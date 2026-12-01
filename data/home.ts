@@ -114,7 +114,7 @@ export const proof = {
 export const plan = {
   heading: "Plan your stay",
   title: "Tell us where and when. We'll do the rest.",
-  text: "There is no booking engine and no waiting for a system. A person at Citrine reads your enquiry, checks the dates with the property, and comes back to you with options and a price.",
+  text: "A dedicated Citrine representative reads your enquiry, checks the dates with the property, and comes back to you with the available options and their prices.",
 };
 
 export type Faq = { q: string; a: string };
@@ -131,7 +131,7 @@ function whereAnswer() {
 export const faqs: Faq[] = [
   {
     q: "How do I book a stay with Citrine?",
-    a: "Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A person checks availability with the property and replies with options and a price. There is no online booking engine.",
+    a: "Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A dedicated Citrine representative checks availability with the property and replies with the available options and their prices.",
   },
   {
     q: "Where are Citrine's hotels and resorts?",

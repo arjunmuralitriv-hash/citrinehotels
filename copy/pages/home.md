@@ -192,7 +192,7 @@ Vanya Holiday Resort: SATA Award and Metro Expedition Award, Best Jungle Resort/
 
 ### Tell us where and when. We'll do the rest.
 
-There is no booking engine and no waiting for a system. A person at Citrine reads your enquiry, checks the dates with the property, and comes back to you with options and a price.
+A dedicated Citrine representative reads your enquiry, checks the dates with the property, and comes back to you with the available options and their prices.
 
 Form: Wake up [by a lake ▾] in [Wayanad ▾] on [check-in] until [check-out] for [2 guests ▾]. Name. Mobile number. Anything we should know?
 Button: **Send enquiry**
@@ -255,7 +255,7 @@ Follow: Instagram (citrinehotels) · Facebook, LinkedIn, YouTube [B-59] [CLIENT:
 **FAQ** (visible on the page, short; property detail lives on property pages)
 
 **How do I book a stay with Citrine?**
-Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A person checks availability with the property and replies with options and a price. There is no online booking engine.
+Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A dedicated Citrine representative checks availability with the property and replies with the available options and their prices.
 
 **Where are Citrine's hotels and resorts?**
 In India, Malaysia and Spain. In India they are in Kerala: Wayanad, Calicut, Nelliampathi, Munnar, Vagamon, Kollam, Edava near Varkala, and Thiruvananthapuram. In Malaysia, Lotus Desaru Beach Resort & Spa is on the coast of Johor. In Spain, Torres de Selma is in the Catalan mountains. See all our stays.
