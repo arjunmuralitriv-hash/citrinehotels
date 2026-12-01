@@ -74,11 +74,12 @@ const img = (src: string, width: number, height: number, alt: string, position =
 
 /** Vanya's rooms, stated for every room type: the client's sheet and their confirmation (content/external/vanya-details.md). */
 // balcony: every room type has one (client, 2026-12-01)
-const vanyaRoom: AmenityKey[] = ["air-conditioning", "balcony", "wifi", "tv", "kettle", "bed-king", "breakfast"];
+// queen-size beds in every room (user, 2026-12-02)
+const vanyaRoom: AmenityKey[] = ["air-conditioning", "balcony", "wifi", "tv", "kettle", "bed-queen", "breakfast"];
 // first read from the client's room photographs; the user's room copy (2026-12-02) lists them, so they stand
 const vanyaFromPhotos = {
   Hornbill: ["sitting-area", "forest-view"],
-  Woodpecker: ["sitting-area", "garden-access"],
+  Woodpecker: ["sitting-area", "garden-view"], // a garden view, not access (user, 2026-12-02)
 } satisfies Record<string, AmenityKey[]>;
 
 export const stayPages: StayPage[] = [
@@ -115,9 +116,9 @@ export const stayPages: StayPage[] = [
       tagline: "A stay shaped by the forest.",
       intro: "Fourteen thoughtfully appointed rooms across three distinct styles, each offering its own connection to the surrounding greenery. Every stay includes breakfast.",
       items: [
-        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a king-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a king-size bed", "45% 55%") },
-        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable king-size bed, inviting cane chairs and direct access to the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The setting", value: "Step straight into the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a king-size bed, cane chairs and a door to the garden", "55% 55%") },
-        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a king-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a king-size bed") },
+        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a queen-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a queen-size bed", "45% 55%") },
+        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable queen-size bed, inviting cane chairs and a view of the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The view", value: "Over the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a queen-size bed and cane chairs", "55% 55%") },
+        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a queen-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a queen-size bed") },
       ],
       together: {
         heading: "Staying together",

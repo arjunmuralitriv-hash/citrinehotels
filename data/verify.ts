@@ -35,7 +35,6 @@ export const verifyIds: Record<string, string[]> = {
   "vanya-nelliampathi:awards": ["V-08"],
   "vanya-nelliampathi:rooms": ["V-18"],
   "vanya-nelliampathi:roomPhoto:Bulbul": ["V-14"],
-  "vanya-nelliampathi:amenity:bed-king": ["V-01"],
   // V-05 (the viewpoint photo's location) closed by the client: it is on Vanya's grounds (2026-12-01)
   "vanya-nelliampathi:address": ["V-11"],
   "vanya-nelliampathi:directions": ["B-10"],

@@ -7,6 +7,8 @@ Extracted images: `content/external/vanya-pdf/` (`p1-1` is the Vanya letterhead 
 ## Client corrections (user, 2026-12-01)
 - Every room type (Bulbul, Woodpecker, Hornbill) has air-conditioning, a TV and a kettle (user, 2026-12-01).
 - Every Vanya room has a balcony (user, 2026-12-01).
+- Every room has a queen-size bed, not king (user, 2026-12-02).
+- Woodpecker has a garden view, not garden access (user, 2026-12-02).
 - Vanya has **no spa** and **no conference hall**. The old site's amenity list was wrong on both; never mention either for Vanya, and Vanya is not an events venue for conferences.
 
 ## About (page 1)

@@ -33,6 +33,7 @@ export const amenityLabels = {
   "water-park": "Water park",
   gym: "Gym",
   "bed-king": "King-size bed",
+  "bed-queen": "Queen-size bed",
   "bed-twin": "Twin beds",
   "bed-four-poster": "Four-poster bed",
   "sitting-area": "Private sitting area",

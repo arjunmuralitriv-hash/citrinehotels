@@ -54,17 +54,17 @@ In 2022 Vanya won both the SATA Award and the Metro Expedition Award for Best Ju
 There are 14 rooms in three categories, and every stay includes breakfast.
 
 ### Bulbul
-A comfortable room with a king-size bed. [V-01] Breakfast included.
+A comfortable room with a queen-size bed. [V-01] Breakfast included.
 Photo: `vanya-pdf/p2-2.jpeg`
 **Enquire about Bulbul**
 
 ### Woodpecker
-A king-size bed, cane chairs to sit in [V-01], and a door out to the green. [V-02] Breakfast included.
+A queen-size bed, cane chairs to sit in, and a view of the garden. Breakfast included.
 Photo: `vanya-pdf/p2-3.jpeg`
 **Enquire about Woodpecker**
 
 ### Hornbill
-A glass wall onto the forest, [V-03] a sitting area by the window and a king-size bed. [V-01] Breakfast included.
+A glass wall onto the forest, [V-03] a sitting area by the window and a queen-size bed. [V-01] Breakfast included.
 Photo: `vanya-pdf/p3-2.jpeg`
 **Enquire about Hornbill**
 
@@ -172,8 +172,8 @@ Tell us your dates, how many adults and children, and which room you'd like. We'
 - `p1-4`: "Covered entrance walkway at Vanya Holiday Resort, with balconies on every floor"
 - `p1-2`: "View from a balcony at Vanya over the garden, gazebo and forest"
 - `p1-5`: "Sunset over the Nelliampathi hills from the viewpoint in the grounds of Vanya Holiday Resort" (client, 2026-12-01: the viewpoint is on the property)
-- `p2-2`: "Bulbul room at Vanya Holiday Resort with a king-size bed"
-- `p2-3`: "Woodpecker room at Vanya with a king-size bed, cane chairs and a door to the garden"
+- `p2-2`: "Bulbul room at Vanya Holiday Resort with a queen-size bed"
+- `p2-3`: "Woodpecker room at Vanya with a queen-size bed and cane chairs"
 - `p3-2`: "Hornbill room at Vanya with a glass wall onto the forest and a sitting area"
 
 **FAQ**
@@ -234,3 +234,4 @@ The SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 20
 }
 ```
 No `priceRange` (no prices on the page, by client decision). No `checkoutTime` until the client confirms it. No per-room `occupancy` until the client gives it. Do not add `aggregateRating` (the 4.8/5 on `/vanya/` has no source). `BreadcrumbList`: Home → Stays → Kerala → Vanya Holiday Resort. `FAQPage`.
+> Note (2026-12-02): the live room copy is in data/stays.ts (the user's room copy); queen-size beds, Woodpecker has a garden view.
