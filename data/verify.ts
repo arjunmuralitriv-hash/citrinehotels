@@ -30,9 +30,8 @@ export const verifyIds: Record<string, string[]> = {
 
   // Vanya's page
   "vanya-nelliampathi:eyebrow": ["B-04"],
-  "vanya-nelliampathi:h1": ["V-12"],
+  "vanya-nelliampathi:lede": ["V-12"],
   "vanya-nelliampathi:intro": ["V-10"],
-  "vanya-nelliampathi:introImage": ["V-04"],
   "vanya-nelliampathi:awards": ["V-08"],
   "vanya-nelliampathi:rooms": ["V-18"],
   "vanya-nelliampathi:room:Hornbill": ["V-03"],

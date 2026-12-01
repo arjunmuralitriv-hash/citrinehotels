@@ -6,6 +6,7 @@
 
 export const amenityLabels = {
   wifi: "Free Wi-Fi",
+  "welcome-drink": "Welcome drink",
   pool: "Swimming pool",
   "kids-pool": "Kids' pool",
   "kids-play": "Kids' play area",

@@ -9,6 +9,7 @@ const c = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 $
 const wave = (y: number) => `M2 ${y}c1.7 0 1.7-1.2 3.3-1.2s1.7 1.2 3.4 1.2 1.6-1.2 3.3-1.2 1.7 1.2 3.3 1.2 1.7-1.2 3.4-1.2 1.6 1.2 3.3 1.2`;
 
 export const amenityIcons: Record<AmenityKey, string[]> = {
+  "welcome-drink": ["M6 4h12l-2 9a4 4 0 0 1-8 0Z", "M12 17v4", "M8.5 21h7", "M6.5 7h11", "M14 4l2-2.5"],
   wifi: ["M5 12.5a10 10 0 0 1 14 0", "M8.5 15.8a5 5 0 0 1 7 0", "M2 9a15 15 0 0 1 20 0", "M12 19.5h.01"],
   pool: ["M8 15V5.5a2 2 0 0 1 4 0", "M16 15V5.5a2 2 0 0 0-2-2", "M8 8h8", "M8 11.5h8", wave(19)],
   "kids-pool": [c(12, 6.5, 2.5), "M9 12.5l3-2.5 3 2.5", wave(16.5), wave(20.5)],

@@ -10,7 +10,7 @@ import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
-import { AmenitiesPanel, RoomAmenities } from "@/components/Amenities";
+import { AmenitiesPanel, RoomAmenities, AmenityIcon } from "@/components/Amenities";
 import { amenitiesFor } from "@/data/amenities";
 import { Gallery } from "@/components/gallery/Gallery";
 import { galleryFor } from "@/data/gallery";
@@ -132,6 +132,11 @@ export default async function StayRoute({ params }: Props) {
             <h1 id="stay-title" className="hero-title max-w-[14em]" {...vAttr(`${stay.slug}:h1`)}>
               {stay.h1}
             </h1>
+            {stay.lede && (
+              <p className="hero-lede" {...vAttr(`${stay.slug}:lede`)}>
+                {stay.lede}
+              </p>
+            )}
             <div className="flex flex-wrap justify-center gap-3">
               <EnquireLink property={stay.slug} plan className="btn btn-primary">
                 Plan your stay
@@ -166,16 +171,21 @@ export default async function StayRoute({ params }: Props) {
         {/* Intro and awards */}
         <section className="section" aria-labelledby="awards-title">
           <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <p className="text-body-lg text-fg-secondary lg:col-span-6" {...vAttr(`${stay.slug}:intro`)}>
-              {stay.intro}
-            </p>
+            <div className="grid content-start gap-5 text-body-lg text-fg-secondary lg:col-span-6" {...vAttr(`${stay.slug}:intro`)}>
+              {stay.intro.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
             <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8">
               <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
                 {stay.awards.heading}
               </h2>
-              <p className="text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
-                {stay.awards.text}
-              </p>
+              {stay.awards.label && <p className="eyebrow text-fg-muted">{stay.awards.label}</p>}
+              <div className="grid gap-4 text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
+                {stay.awards.paragraphs.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
             </div>
             {stay.introImage && (
               <div {...vAttr(`${stay.slug}:introImage`)} className="relative overflow-hidden rounded-card lg:col-span-12" style={{ aspectRatio: "21 / 9" }}>
@@ -234,23 +244,37 @@ export default async function StayRoute({ params }: Props) {
         {/* What's included, amenities */}
         <section className="section" aria-labelledby="included-title">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="grid content-start gap-10 lg:col-span-5">
+            <div className="grid content-start gap-10 lg:col-span-7">
               <div className="grid gap-4">
                 <h2 id="included-title" className="font-heading text-h2 text-fg-primary">
                   {stay.included.heading}
                 </h2>
-                <ul className="grid gap-2 text-body text-fg-primary">
+                <ul className="included-grid">
                   {stay.included.items.map((x) => (
-                    <li key={x} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-3 size-1.5 flex-none rounded-full bg-fg-primary" />
-                      {x}
+                    <li key={x.title} className="included-item">
+                      <span className="included-ring">
+                        <AmenityIcon k={x.icon} />
+                      </span>
+                      <span>
+                        <strong>{x.title}</strong>
+                        <small>{x.detail}</small>
+                      </span>
                     </li>
                   ))}
+                  {/* what costs extra fills the last cell, set apart */}
+                  <li className="included-item included-extra">
+                    <span className="included-ring">
+                      <AmenityIcon k="restaurant" />
+                    </span>
+                    <span>
+                      <strong>{stay.included.note.title}</strong>
+                      <small>{stay.included.note.detail}</small>
+                    </span>
+                  </li>
                 </ul>
-                <p className="text-body text-fg-secondary">{stay.included.note}</p>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded-card lg:col-span-6 lg:col-start-7" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
+            <div className="relative overflow-hidden rounded-card lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:self-start" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
               <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
             </div>
           </div>

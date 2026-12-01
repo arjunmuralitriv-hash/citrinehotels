@@ -19,12 +19,15 @@ export type StayPage = {
   slug: string;
   seo: { title: string; description: string };
   h1: string;
+  /** The line under the name in the hero. */
+  lede?: string;
   eyebrow: string;
-  intro: string;
+  intro: string[];
   hero: SiteImage;
-  awards: { heading: string; text: string };
+  awards: { heading: string; label?: string; paragraphs: string[] };
   rooms: { heading: string; intro: string; items: Room[]; note: string };
-  included: { heading: string; items: string[]; note: string };
+  /** Each item an icon (data/amenities.ts), a short title and its condition; the note is what costs extra. */
+  included: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
   /** Beside the intro: the "this is your view" photograph. */
   introImage?: SiteImage;
   /** "At the resort": its photograph; the amenities themselves are data/amenities.ts (the icon panel). */
@@ -53,7 +56,8 @@ export type StayPage = {
 const img = (src: string, width: number, height: number, alt: string, position = "50% 50%", positionMobile = position): SiteImage => ({ src, width, height, alt, position, positionMobile });
 
 /** Vanya's rooms, stated for every room type: the client's sheet and their confirmation (content/external/vanya-details.md). */
-const vanyaRoom: AmenityKey[] = ["air-conditioning", "wifi", "tv", "kettle", "bed-king", "breakfast"];
+// balcony: every room type has one (client, 2026-12-01)
+const vanyaRoom: AmenityKey[] = ["air-conditioning", "balcony", "wifi", "tv", "kettle", "bed-king", "breakfast"];
 // ---- FROM THE CLIENT'S ROOM PHOTOGRAPHS, NOT YET CONFIRMED BY THE CLIENT. To drop one, delete it here. ----
 const vanyaFromPhotos = {
   Hornbill: ["sitting-area", "forest-view"],
@@ -68,15 +72,25 @@ export const stayPages: StayPage[] = [
       title: "Vanya, Award-Winning Jungle Resort in Nelliyampathy",
       description: "SATA Award winner for Best Jungle Resort/Lodge, 2022 and 2023. Forest, birdsong, a pool, safaris and campfires in Nelliampathi. Send an enquiry for your dates.",
     },
-    h1: "Vanya Holiday Resort: an award-winning jungle resort in Nelliampathi",
+    // user, 2026-12-01
+    h1: "Vanya Holiday Resort",
+    lede: "An award-winning forest retreat, nestled in the untamed beauty of Nelliampathi.",
     eyebrow: "Nelliampathi, Palakkad · Managed by Citrine Hotels and Resorts",
-    intro:
-      "High in the forest hills of the Western Ghats, Vanya Holiday Resort sits among tall trees, tea and coffee estates, and viewpoints where the mist rests in the valleys until mid-morning. Days begin with birdsong and end around the campfire. Nelliampathi (also spelt Nelliyampathy) is a quiet place, and here the quiet is the point.",
+    // intro and awards: the user's copy, 2026-12-01
+    intro: [
+      "Set high in the forested hills of the Western Ghats, Vanya Holiday Resort is surrounded by towering trees, sprawling tea and coffee estates, and breathtaking viewpoints overlooking mist-filled valleys.",
+      "Here, mornings unfold to the sound of birdsong, as mist drifts gently through the hills. Days invite you to slow down, explore the wilderness and take in the beauty of your surroundings. As evening falls, gather around the campfire and let the quiet of the forest take over.",
+      "Nelliampathi (also spelt Nelliyampathy) is a destination that rewards those who seek a slower pace of life. At Vanya, that sense of tranquillity is not simply part of the experience. It is the essence of it.",
+    ],
     hero: img("/images/vanya-exterior.webp", 1536, 1024, "The main building at Vanya Holiday Resort among tall forest trees, with stone steps up the slope", "55% 40%", "52% 50%"),
     introImage: img("/images/vanya-balcony-view.webp", 1536, 1024, "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", "60% 45%"),
     awards: {
-      heading: "Best Jungle Resort/Lodge, two years running",
-      text: "In 2022, Vanya received both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, and in 2023 the SATA Award once more. The forest that earned them is all around you.",
+      heading: "Recognised among the best in jungle hospitality",
+      label: "Best Jungle Resort/Lodge · SATA Awards, 2022 & 2023",
+      paragraphs: [
+        "Vanya’s distinctive setting and hospitality have earned it recognition on the regional tourism stage. In 2022, the resort received both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, followed by the SATA Award again in 2023.",
+        "Two consecutive years of SATA recognition, and an experience shaped by the very wilderness that surrounds it.",
+      ],
     },
     rooms: {
       heading: "Rooms",
@@ -91,15 +105,15 @@ export const stayPages: StayPage[] = [
     included: {
       heading: "Included in every stay",
       items: [
-        "A welcome drink on arrival",
-        "Buffet breakfast each morning",
-        "The jeep from Pulayampara up to the resort",
-        "The swimming pool, from 7 am to 7 pm",
-        "An evening campfire, weather permitting",
-        "The children’s park",
-        "Free Wi-Fi",
+        { icon: "welcome-drink", title: "Welcome drink", detail: "On arrival" },
+        { icon: "breakfast", title: "Buffet breakfast", detail: "Each morning" },
+        { icon: "jeep-transfer", title: "Jeep to the resort", detail: "From Pulayampara, up the hill" },
+        { icon: "pool", title: "Swimming pool", detail: "Open 7 am to 7 pm" },
+        { icon: "campfire", title: "Evening campfire", detail: "Weather permitting" },
+        { icon: "kids-play", title: "Children’s park", detail: "For younger guests" },
+        { icon: "wifi", title: "Free Wi-Fi", detail: "Included with your room" },
       ],
-      note: "Lunch and dinner are served in the resort’s restaurant, at an additional charge.",
+      note: { title: "Lunch and dinner", detail: "In the resort’s restaurant, at an additional charge" },
     },
     amenities: {
       heading: "At the resort",
