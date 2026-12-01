@@ -123,7 +123,7 @@ export const eventVenues: EventVenue[] = [
       "13 halls, from meeting rooms to a ballroom with stage lights, an LED screen and a PA system",
       "793 apartments, suites and penthouses",
       "On the beach, with the SPLASH water park and eight restaurants",
-      "Team building: treasure hunts, archery, paintball",
+      "Team building and group activities",
       "About 10 to 12 minutes from the Desaru Coast ferry terminal (ferry from Singapore, Thursday to Sunday)",
     ],
     glance: { weddings: "Yes", meetings: "13 halls and a ballroom", retreats: "Yes, with team building" },
@@ -133,7 +133,7 @@ export const eventVenues: EventVenue[] = [
         cta: "Plan your wedding here",
       },
       meetings: {
-        text: "Thirteen halls, from small meeting rooms to a ballroom with stage lighting, an LED screen and a PA system, on Desaru's beach. There are 793 suites and apartments for the group, eight restaurants, and team building with treasure hunts, archery and paintball. A ferry runs from Singapore Thursday to Sunday.",
+        text: "Thirteen halls, from small meeting rooms to a ballroom with stage lighting, an LED screen and a PA system, on Desaru's beach. There are 793 suites and apartments for the group, eight restaurants, and team building and group activities. A ferry runs from Singapore Thursday to Sunday.",
         cta: "Plan your event here",
       },
     },

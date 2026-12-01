@@ -2,7 +2,7 @@
  * The properties that have a page (/stays/<slug>), kept apart from data/stays.ts so client components can ask without
  * shipping every page's content. lib/content.test.ts fails if it and data/stays.ts disagree.
  */
-export const stayPageSlugs = ["vanya-nelliampathi"];
+export const stayPageSlugs = ["vanya-nelliampathi", "lotus-desaru-beach-resort"];
 
 /**
  * Every page that exists (app/ routes and the stay pages above). Navigation that must never 404, such as the footer, is

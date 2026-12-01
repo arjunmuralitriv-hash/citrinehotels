@@ -18,4 +18,5 @@ export const travelIcons: Record<TravelIcon, string[]> = {
   food: amenityIcons.restaurant,
   pet: [c(6.5, 10, 1.6), c(10, 6.5, 1.6), c(14, 6.5, 1.6), c(17.5, 10, 1.6), "M8.5 16c1-2.2 2-3.3 3.5-3.3s2.5 1.1 3.5 3.3c.8 1.8-.2 3.5-2 3.5-.9 0-1.2-.4-1.5-.4s-.6.4-1.5.4c-1.8 0-2.8-1.7-2-3.5Z"],
   campfire: amenityIcons.campfire,
+  beach: amenityIcons.beach,
 };

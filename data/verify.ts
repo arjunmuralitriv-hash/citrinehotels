@@ -47,10 +47,16 @@ export const verifyIds: Record<string, string[]> = {
   "vanya-nelliampathi:directions": ["B-10"],
   "vanya-nelliampathi:cancellation": ["V-07"],
 
+  // Lotus Desaru's page: items the client's fact sheet itself flags as unconfirmed or third-party (user, 2026-12-01)
+  "lotus-desaru-beach-resort:lede": ["LD-16"],
+  "lotus-desaru-beach-resort:item:Sauna and steam": ["LD-14"],
+  "lotus-desaru-beach-resort:item:More to try": ["LD-15"],
+  "lotus-desaru-beach-resort:directions": ["LD-04"],
+
   // events
   "venue:wave-water-front-resort-wayanad": ["W-01", "W-03"],
   "venue:amritha-heritage-thiruvananthapuram": ["AM-01"],
-  "venue:lotus-desaru-beach-resort": ["LD-06"],
+  // LD-06 (793 units) closed by the client's fact sheet (2026-12-01)
   "events:step:coordinator": ["B-11"],
   "events:step:visit": ["B-12"],
   "events:incentive": ["B-13"],

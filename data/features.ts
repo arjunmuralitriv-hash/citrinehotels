@@ -181,7 +181,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     },
     unsure: [
       "'Three more pools' reads the stays copy's 'also a main pool, a quieter pool for adults, and a children's pool' as three pools besides the water park.",
-      "Left out on purpose: the 793 units [LD-06 discrepancy], check-in times [LD-07 unconfirmed] and the ferry timetable [LD-08].",
+      "Left out on purpose: check-in times [LD-07 unconfirmed] and the ferry timetable [LD-08].",
       "No second photo of Lotus Desaru exists in public/images; the main image is reused.",
     ],
   },

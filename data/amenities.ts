@@ -40,6 +40,30 @@ export const amenityLabels = {
   "garden-view": "Garden view",
   "garden-access": "Opens onto the garden",
   desk: "Desk",
+  // Lotus Desaru (content/external/lotus-desaru-factsheet.md)
+  "living-dining": "Living and dining area",
+  kitchenette: "Kitchenette",
+  microwave: "Microwave",
+  fridge: "Refrigerator",
+  safe: "In-room safe",
+  bathroom: "Private bathroom",
+  "lazy-river": "Lazy river",
+  slide: "Water slides",
+  gazebo: "Gazebo",
+  "sea-sports": "Sea sports",
+  golf: "Mini golf",
+  paddle: "Pickleball",
+  aviary: "Aviary",
+  steam: "Sauna and steam",
+  team: "Team building",
+  target: "Archery and games",
+  "front-desk": "24-hour front desk",
+  housekeeping: "Daily housekeeping",
+  shuttle: "Airport and local shuttles",
+  laundry: "Laundry",
+  shop: "Retail shop",
+  accessible: "Accessible parking and lifts",
+  doctor: "Doctor on call",
 } as const;
 export type AmenityKey = keyof typeof amenityLabels;
 export const amenityKeys = Object.keys(amenityLabels) as AmenityKey[];
@@ -49,6 +73,8 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   // content/external/vanya-details.md: "Resort amenities" (p. 4) and "Inclusions" (p. 3)
   "vanya-nelliampathi": ["pool", "kids-pool", "kids-play", "games", "restaurant", "breakfast", "campfire", "jeep-transfer", "wifi"],
   // content/external/amritha-heritage.md: "At a glance" and "Event spaces" (the brochure, with the client's update)
+  // content/external/lotus-desaru-factsheet.md: "General facilities" and the facilities sections
+  "lotus-desaru-beach-resort": ["beach", "water-park", "pool", "kids-pool", "spa", "gym", "restaurant", "event-space", "wifi", "parking", "front-desk", "housekeeping", "laundry", "shuttle", "shop", "accessible", "doctor", "kids-play"],
   "amritha-heritage-thiruvananthapuram": ["air-conditioning", "wifi", "parking", "restaurant", "catering", "event-space", "boardroom", "garden", "lawn"],
 };
 

@@ -80,9 +80,9 @@ export function galleryFor(slug: string): GalleryPhoto[] {
   const seed = [
     photo(s.hero, "Exterior"),
     ...(s.introImage ? [photo(s.introImage, "Grounds & views")] : []),
-    ...s.rooms.items.map((r) => photo(r.image, "Rooms")),
-    photo(s.amenities.image, "Grounds & views"),
-    photo(s.activity.image, "Surroundings"),
+    ...s.rooms.items.flatMap((r) => (r.image ? [photo(r.image, "Rooms")] : [])),
+    ...(s.amenities ? [photo(s.amenities.image, "Grounds & views")] : []),
+    ...(s.activity ? [photo(s.activity.image, "Surroundings")] : []),
   ];
   return seed.filter((p, i) => seed.findIndex((q) => q.src === p.src) === i);
 }

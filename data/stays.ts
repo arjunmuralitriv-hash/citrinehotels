@@ -8,12 +8,16 @@
 import type { AmenityKey } from "./amenities.ts";
 import type { SiteImage } from "./properties.ts";
 
-export type Row = { label: string; value: string };
+/** `value` is optional: a list of places without distances shows the names alone. */
+export type Row = { label: string; value?: string };
+/** An icon grid in the "Included in every stay" style (water park, things to do). */
+export type IconSection = { heading: string; intro?: string; items: { icon: AmenityKey; title: string; detail?: string }[]; note?: string };
 /** Icons for the "Before you travel" block (lib/travel-icons.ts). */
-export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire";
+export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire" | "beach";
 /** `facts`: short label and value pairs, only from stated data (bed, view, size, guests); absent facts are not shown. */
 /** `amenities`: in-room amenities, only where stated (data/amenities.ts); none shows nothing. */
-export type Room = { name: string; text: string; image: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
+/** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
+export type Room = { name: string; text: string; image?: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
 
 export type StayPage = {
   slug: string;
@@ -24,16 +28,25 @@ export type StayPage = {
   eyebrow: string;
   intro: string[];
   hero: SiteImage;
-  awards: { heading: string; label?: string; paragraphs: string[] };
-  rooms: { heading: string; intro: string; items: Room[]; note: string };
+  /** Beside the intro: the awards, or for a property without any, `glance` (key facts as a table). One of the two. */
+  awards?: { heading: string; label?: string; paragraphs: string[] };
+  glance?: { heading: string; rows: Row[] };
+  /** `common`: in-room amenities shared by every room, shown once above the rooms. */
+  rooms: { heading: string; intro: string; items: Room[]; note: string; common?: { heading: string; items: AmenityKey[]; note?: string } };
   /** Each item an icon (data/amenities.ts), a short title and its condition; the note is what costs extra. */
-  included: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
+  included?: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
   /** Beside the intro: the "this is your view" photograph. */
   introImage?: SiteImage;
   /** "At the resort": its photograph; the amenities themselves are data/amenities.ts (the icon panel). */
-  amenities: { heading: string; image: SiteImage };
-  activity: { heading: string; text: string; image: SiteImage };
-  nearby: { heading: string; rows: Row[]; guide: { label: string; href: string } };
+  amenities?: { heading: string; image: SiteImage };
+  activity?: { heading: string; text: string; image: SiteImage };
+  /** Sections a larger resort needs; each renders only when present. */
+  waterPark?: IconSection;
+  dining?: { heading: string; intro?: string; items: { name: string; concept: string }[]; note?: string };
+  recreation?: IconSection;
+  /** Halls with their published capacities (shown largest first) and the occasions the venue takes. */
+  events?: { heading: string; intro: string; halls: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
+  nearby: { heading: string; rows: Row[]; note?: string; guide?: { label: string; href: string } };
   gettingThere: { heading: string; rows: Row[]; note: string; address: string };
   /**
    * The arrival as a route of stops (each with a key fact as a chip), then the house rules as a grid. `route` is optional:
@@ -45,12 +58,12 @@ export type StayPage = {
     route?: { heading: string; intro?: string; stops: { icon: TravelIcon; title: string; text: string; chip: string }[]; activityPhoto?: boolean };
     tips: { heading: string; items: { icon: TravelIcon; title: string; text: string }[] };
   };
-  cancellation: { heading: string; items: string[]; note: string };
+  cancellation?: { heading: string; items: string[]; note: string };
   plan: { heading: string; text: string };
-  alsoIn: { heading: string; items: { slug: string; text: string }[] };
+  alsoIn?: { heading: string; items: { slug: string; text: string }[] };
   faqs: { q: string; a: string }[];
-  /** structured data facts that are not already in the copy above */
-  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; checkinTime: string; numberOfRooms: number; petsAllowed: boolean; award: string[]; amenities: string[] };
+  /** structured data facts that are not already in the copy above; `country` is the ISO code (default IN) */
+  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; country?: string; checkinTime?: string; numberOfRooms: number; petsAllowed: boolean; award?: string[]; amenities: string[] };
 };
 
 const img = (src: string, width: number, height: number, alt: string, position = "50% 50%", positionMobile = position): SiteImage => ({ src, width, height, alt, position, positionMobile });
@@ -207,6 +220,200 @@ export const stayPages: StayPage[] = [
       petsAllowed: false,
       award: ["SATA Award, Best Jungle Resort/Lodge, 2022", "Metro Expedition Award, Best Jungle Resort/Lodge, 2022", "SATA Award, 2023"],
       amenities: ["Swimming pool", "Kids' pool", "Kids' play area", "Indoor and outdoor games", "Restaurant", "Campfire", "Free Wi-Fi", "Breakfast included"],
+    },
+  },
+  {
+    // Facts: the client's fact sheet (content/external/lotus-desaru-factsheet.md, 2026-12-01), which wins over the resort's
+    // site (content/external/lotus-desaru.md, used only for the house rules). Associated property: never "managed by".
+    // Left out on purpose: prices and charges, check-in times (not in the sheet), the sheet's phone number (LD-17).
+    slug: "lotus-desaru-beach-resort",
+    seo: {
+      title: "Lotus Desaru Beach Resort & Spa, Johor, Malaysia · Citrine",
+      description: "A family beach resort in Desaru, Johor: suites with up to four bedrooms, the SPLASH water park, eight places to eat and 13 event halls. Send us your dates.",
+    },
+    h1: "Lotus Desaru Beach Resort & Spa",
+    lede: "Malaysia’s largest beach resort, with a water park and the South China Sea at the door.",
+    eyebrow: "Desaru, Johor, Malaysia · An associated property of Citrine Hotels and Resorts",
+    intro: [
+      "Lotus Desaru Beach Resort & Spa is on the eastern coast of Johor, looking out over the South China Sea. It is a large holiday resort made for families, with the beach at the door and a water park inside the grounds.",
+      "The suites give families and groups room to spread out, with living and dining areas, kitchenettes and up to four bedrooms. Between swims there is mini golf, pickleball, sea sports and a spa, and peacocks and parrots in the aviary.",
+      "The resort also hosts conferences, team outings, annual dinners and weddings, in thirteen halls of every size.",
+    ],
+    hero: img("/images/lotus-desaru.webp", 1536, 1024, "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", "50% 65%", "52% 50%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Setting", value: "Beachfront" },
+        { label: "Grounds", value: "About 25 acres" },
+        { label: "Accommodation blocks", value: "18" },
+        { label: "Apartments, suites and penthouses", value: "793" },
+        { label: "Water park", value: "SPLASH, on site" },
+        { label: "Places to eat", value: "8" },
+        { label: "Event halls", value: "13" },
+      ],
+    },
+    rooms: {
+      heading: "Suites",
+      intro: "Eight kinds of suite, from a one-bedroom duplex to a four-bedroom family suite and a penthouse with sea views.",
+      common: {
+        heading: "In the suites",
+        items: ["air-conditioning", "living-dining", "kitchenette", "microwave", "fridge", "tv", "kettle", "bathroom", "safe", "wifi"],
+        note: "Features vary by category. Ask us about the suite you have in mind.",
+      },
+      items: [
+        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }] },
+        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }] },
+        { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }] },
+        { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }] },
+        { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }] },
+        { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite.", facts: [{ label: "Bedrooms", value: "Three" }] },
+        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }] },
+        { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }] },
+      ],
+      note: "Tell us how many adults and children are travelling, and we will suggest the right suite.",
+    },
+    waterPark: {
+      heading: "SPLASH Water Park and the pools",
+      intro: "The water park is inside the resort grounds. It suits families, children, school groups and day outings.",
+      items: [
+        { icon: "water-park", title: "Giant Coconut Fall", detail: "A tipping bucket that drenches everyone below" },
+        { icon: "lazy-river", title: "Lazy River", detail: "Float slowly round the park" },
+        { icon: "slide", title: "Water slides", detail: "In the water park" },
+        { icon: "kids-pool", title: "Aqua Play", detail: "Water play for the family" },
+        { icon: "pool", title: "Lagoon Pool", detail: "In the water park" },
+        { icon: "water-park", title: "Poolside Grotto", detail: "In the water park" },
+        { icon: "gazebo", title: "Relaxing Gazebo", detail: "Shade beside the water" },
+        { icon: "pool", title: "Main outdoor pool", detail: "With space to relax poolside" },
+        { icon: "pool", title: "Adult pool", detail: "A quieter pool for grown-ups" },
+        { icon: "kids-pool", title: "Children’s pool", detail: "With a wading area" },
+      ],
+      note: "Ask us for the water park and pool hours when you enquire.",
+    },
+    dining: {
+      heading: "Eight places to eat",
+      intro: "From Malaysian classics to North and South Indian cooking, with vegetarian options, buffets and meals for special events.",
+      items: [
+        { name: "Teratai Coffee House", concept: "Malaysian classics and Western favourites" },
+        { name: "Seafood Restaurant", concept: "Seafood and local cooking" },
+        { name: "Beach Hut Bar", concept: "Food and drinks on the beach, with views of the sea" },
+        { name: "Lotus Spices", concept: "North and South Indian cooking" },
+        { name: "Korean BBQ", concept: "Korean-style grills" },
+        { name: "Coffee Lab", concept: "Coffee in a modern café" },
+        { name: "Lotus Express", concept: "Quick food for a day at the water park" },
+        { name: "DIY Barbecue", concept: "A barbecue you cook yourself" },
+      ],
+      note: "Menus, opening hours and the outlets open can change. Ask us about them, and about dining packages, for your dates.",
+    },
+    recreation: {
+      heading: "Beach, spa and things to do",
+      intro: "The resort opens straight onto the beach, with sport, games and a spa in the grounds.",
+      items: [
+        { icon: "beach", title: "Beach access", detail: "Straight from the resort" },
+        { icon: "sea-sports", title: "Sea sports", detail: "Jet ski, banana boat, parasailing, water skiing, canoe and sailing. Weather permitting; may carry a charge." },
+        { icon: "golf", title: "Lotus Mini Golf", detail: "18 holes" },
+        { icon: "paddle", title: "Lotus Pickleball", detail: "Courts and packages" },
+        { icon: "spa", title: "Lotus Spa", detail: "Ayurveda-inspired treatments and massage" },
+        { icon: "steam", title: "Sauna and steam", detail: "For relaxing after the spa" },
+        { icon: "gym", title: "Fitness centre", detail: "Cardio and strength equipment" },
+        { icon: "games", title: "Indoor games and a fun fair", detail: "For all ages" },
+        { icon: "team", title: "Team building", detail: "Group activities for companies and families" },
+        { icon: "aviary", title: "Aviary", detail: "Peacocks, parrots, geese and ducks" },
+        { icon: "target", title: "More to try", detail: "Archery, basketball, volleyball, table tennis and bicycles" },
+      ],
+    },
+    events: {
+      heading: "Meetings and events",
+      intro: "Thirteen halls, from rooms for thirty to the Seaview hall for up to a thousand. Tell us about your event and we will plan it with you.",
+      halls: [
+        { name: "Ballroom", capacity: 500 },
+        { name: "Lian Hua", capacity: 400 },
+        { name: "Thamarai", capacity: 200 },
+        { name: "Sunflower", capacity: 200 },
+        { name: "Orchid", capacity: 100 },
+        { name: "Rose", capacity: 100 },
+        { name: "Dahlia", capacity: 160 },
+        { name: "Jasmine", capacity: 30 },
+        { name: "Lily", capacity: 30 },
+        { name: "Lavender", capacity: 30 },
+        { name: "Carnation", capacity: 40 },
+        { name: "Bougainvillea", capacity: 150 },
+        { name: "Seaview", capacity: 1000 },
+      ],
+      occasions: ["Corporate meetings", "Conferences and conventions", "Seminars and training", "Team building", "Annual dinners", "Weddings and receptions", "Private functions", "Family reunions"],
+      note: "These are the published capacities. Actual seating depends on the layout.",
+      link: { label: "Weddings, meetings and events with Citrine", href: "/weddings-and-events" },
+    },
+    nearby: {
+      heading: "Nearby",
+      rows: [
+        { label: "Desaru Coast Adventure Waterpark" },
+        { label: "Desaru Fruit Farm" },
+        { label: "The Els Club Desaru Coast (golf)" },
+        { label: "Desaru Mini Zoo" },
+        { label: "Tanjung Balau Fishermen Museum" },
+        { label: "Kota Tinggi Firefly Park" },
+        { label: "Kota Tinggi Museum" },
+        { label: "Crocodile Farm" },
+        { label: "Mangrove Educational Tour" },
+      ],
+      note: "Entry fees for these places are separate.",
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "By road", value: "Senai–Desaru Expressway (E22)" },
+        { label: "Senai International Airport", value: "Airport transfer" },
+        { label: "Kuala Lumpur International Airport", value: "Airport transfer" },
+        { label: "Desaru Coast Ferry Terminal", value: "Transfer" },
+        { label: "Around Desaru", value: "Local shuttles" },
+      ],
+      note: "Tell us if you need a transfer when you enquire, and we will confirm the options and any charge.",
+      address: "Lot 1854, Jalan Desaru, Bandar Penawar, 81930 Kota Tinggi, Johor, Malaysia",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: "A few things to know before you arrive.",
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "pool", title: "Water park and pools", text: "Ask us for the opening hours when you enquire." },
+          { icon: "beach", title: "Sea sports", text: "Sea sports depend on the weather. They can carry a charge." },
+          { icon: "jeep", title: "Transfers", text: "Tell us if you need an airport or ferry transfer. We will confirm the options." },
+          { icon: "child", title: "Children", text: "The water park and the children’s pool suit younger guests. Ask us about age limits." },
+          { icon: "pet", title: "House rules", text: "Do not bring pets, durians or mangosteens into the suites. Do not smoke in the suites, on balconies or in walkways." },
+        ],
+      },
+    },
+    plan: {
+      heading: "Plan your stay at Lotus Desaru",
+      text: "Tell us your dates, how many adults and children are travelling, and the suite you would like. We will check with the resort and reply with the options.",
+    },
+    alsoIn: {
+      heading: "Also by the water",
+      items: [
+        { slug: "wave-water-front-resort-wayanad", text: "a lake, and an infinity pool above it" },
+        { slug: "vishram-village-varkala", text: "bungalows on a hill above a lake" },
+      ],
+    },
+    faqs: [
+      { q: "Where is Lotus Desaru Beach Resort & Spa?", a: "On the beach at Desaru, on the eastern coast of Johor, Malaysia, facing the South China Sea. The address is Lot 1854, Jalan Desaru, Bandar Penawar, 81930 Kota Tinggi, Johor." },
+      { q: "How do I get there?", a: "By road, take the Senai–Desaru Expressway (E22). Transfers are available from Senai International Airport, Kuala Lumpur International Airport and the Desaru Coast Ferry Terminal. Tell us if you need one when you enquire." },
+      { q: "What kinds of suite are there?", a: "Eight: one, two and three bedroom suites, each also in an upgraded Premier version, a four-bedroom family suite on two levels, and a three-bedroom penthouse with sea views." },
+      { q: "Is there a water park?", a: "Yes. SPLASH Water Park is inside the resort, with the Giant Coconut Fall, a lazy river, water slides and a lagoon pool. There is also a main pool, an adult pool and a children’s pool." },
+      { q: "Is there Indian food?", a: "Yes. Lotus Spices serves North and South Indian food, and there are vegetarian options across the resort." },
+      { q: "Can the resort host a conference or a wedding?", a: "Yes. There are thirteen halls. By the published figures, the Seaview hall takes up to 1,000 guests and the Ballroom up to 500; actual seating depends on the layout. Tell us the date and the number of guests." },
+      { q: "Are sea sports available?", a: "Jet skiing, banana boat rides, parasailing, water skiing, canoeing and sailing are offered from the beach. They depend on the weather and can carry a charge." },
+    ],
+    schema: {
+      description: "A family beach resort with a water park on the eastern coast of Johor, Malaysia, facing the South China Sea.",
+      streetAddress: "Lot 1854, Jalan Desaru, Bandar Penawar",
+      locality: "Kota Tinggi",
+      region: "Johor",
+      postalCode: "81930",
+      country: "MY",
+      numberOfRooms: 793,
+      petsAllowed: false,
+      amenities: ["Beachfront", "Water park", "Outdoor pool", "Adult pool", "Children's pool", "Spa", "Fitness centre", "Mini golf", "Pickleball", "Restaurant", "Free Wi-Fi", "Free parking", "Meeting rooms"],
     },
   },
 ];

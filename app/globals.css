@@ -875,6 +875,26 @@ html:not([data-js]) .pause-btn { display: none; }
   .room-amenities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; list-style: none; margin: 0; padding: 0; }
   .room-amenities li { display: flex; align-items: center; gap: 10px; font: 400 14px/18px var(--font-ui); color: var(--text-primary); }
   .room-amenities svg { color: var(--text-secondary); }
+  /* the amenities every room shares, once above the rooms (a wider row of the same compact items) */
+  .room-common { display: grid; gap: 16px; margin: -24px 0 64px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+  @media (min-width: 768px) { .room-amenities-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .room-common { margin: -48px 0 80px; } .room-amenities-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+}
+
+/* ---------- stay pages without room photographs, and the larger resort's sections (data/stays.ts) ---------- */
+@layer components {
+  /* rooms as text cards in two columns, hairlines between: complete without a photograph */
+  .room-cards { display: grid; column-gap: 48px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 768px) { .room-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .room-card { display: grid; gap: 14px; align-content: start; padding: 32px 0 40px; border-top: 1px solid var(--border-subtle); }
+  .room-card .room-name { font-size: var(--type-h3-size); line-height: var(--type-h3-leading); }
+  .room-card .room-facts { margin-top: 0; }
+  /* dining: outlet name in the heading face, its idea beneath */
+  .dining-list { display: grid; column-gap: 32px; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 768px) { .dining-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dining-list li { display: grid; gap: 4px; align-content: start; padding: 20px 0; border-top: 1px solid var(--border-default); }
+  .dining-list h3 { margin: 0; font-family: var(--font-heading); font-size: var(--type-h4-size); line-height: var(--type-h4-leading); font-weight: 400; color: var(--text-primary); }
+  .dining-list p { margin: 0; font: 400 15px/22px var(--font-ui); color: var(--text-secondary); }
 }
 
 /* ---------- review mode (components/ReviewMode.tsx, ?review=1 only): neutral dashed outlines, ink tags, a panel ---------- */

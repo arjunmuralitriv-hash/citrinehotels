@@ -14,8 +14,9 @@ import { AmenitiesPanel, RoomAmenities, AmenityIcon } from "@/components/Ameniti
 import { amenitiesFor } from "@/data/amenities";
 import { Gallery } from "@/components/gallery/Gallery";
 import { galleryFor } from "@/data/gallery";
-import { findProperty, pagePath } from "@/data/properties";
-import { findStay, stayPages, type Row, type StayPage } from "@/data/stays";
+import { findProperty, pagePath, type Property } from "@/data/properties";
+import { findStay, stayPages, type IconSection, type Row, type StayPage } from "@/data/stays";
+import { amenityLabels } from "@/data/amenities";
 import { contact, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
 import { faqPage, graph, orgId } from "@/lib/schema";
@@ -62,7 +63,7 @@ function Table({ rows, caption }: { rows: Row[]; caption: string }) {
             <th scope="row" className="py-3 pr-6 text-left font-normal text-fg-primary">
               {r.label}
             </th>
-            <td className="py-3 text-right font-ui text-ui whitespace-nowrap text-fg-secondary tabular-nums">{r.value}</td>
+            {r.value && <td className="py-3 text-right font-ui text-ui whitespace-nowrap text-fg-secondary tabular-nums">{r.value}</td>}
           </tr>
         ))}
       </tbody>
@@ -70,7 +71,41 @@ function Table({ rows, caption }: { rows: Row[]; caption: string }) {
   );
 }
 
-function schema(stay: StayPage, name: string, coordinates?: { lat: number; lng: number }) {
+/** An icon grid section (water park, things to do) in the "Included in every stay" style; any item may carry a register tag. */
+function IconGrid({ id, data, slug }: { id: string; data: IconSection; slug: string }) {
+  return (
+    <section className="section border-t border-line-subtle" aria-labelledby={id}>
+      <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="grid content-start gap-4 lg:col-span-4">
+          <h2 id={id} className="font-heading text-h2 text-fg-primary">
+            {data.heading}
+          </h2>
+          {data.intro && <p className="text-body-lg text-fg-secondary">{data.intro}</p>}
+          {data.note && <p className="text-body-sm text-fg-muted">{data.note}</p>}
+        </div>
+        <ul className="included-grid lg:col-span-8">
+          {data.items.map((x) => (
+            <li key={x.title} className="included-item" {...vAttr(`${slug}:item:${x.title}`)}>
+              <span className="included-ring">
+                <AmenityIcon k={x.icon} />
+              </span>
+              <span>
+                <strong>{x.title}</strong>
+                {x.detail && <small>{x.detail}</small>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Region page path from the property's data (country, then region); breadcrumbs link it only once the page exists. */
+const regionCrumb = (p: Property) => [p.region, `/stays/${p.country.toLowerCase()}/${p.region.toLowerCase()}`];
+
+function schema(stay: StayPage, property: Property) {
+  const { name, coordinates } = property;
   const url = `${siteUrl}/stays/${stay.slug}`;
   const s = stay.schema;
   return graph(
@@ -81,7 +116,7 @@ function schema(stay: StayPage, name: string, coordinates?: { lat: number; lng: 
       url,
       description: s.description,
       image: `${siteUrl}${stay.hero.src}`,
-      address: { "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: "IN" },
+      address: { "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: s.country ?? "IN" },
       ...(coordinates && { geo: { "@type": "GeoCoordinates", latitude: coordinates.lat, longitude: coordinates.lng } }),
       telephone: "+91-73567-77860",
       email: contact.email,
@@ -91,13 +126,14 @@ function schema(stay: StayPage, name: string, coordinates?: { lat: number; lng: 
       award: s.award,
       amenityFeature: s.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
       containsPlace: stay.rooms.items.map((r) => ({ "@type": "HotelRoom", name: r.name })),
-      parentOrganization: { "@id": orgId },
+      // an associated property is not part of Citrine's organisation (copy/pages/stays-lotus-desaru-beach-resort.md)
+      ...(!property.role?.startsWith("An associated") && { parentOrganization: { "@id": orgId } }),
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         // levels without a page yet are left out, so every item is a URL that answers
-        ...[["Home", "/"], ["Stays", "/stays"], ["Kerala", "/stays/india/kerala"]].filter(([, href]) => pageExists(href)).map(([n, href]) => ({ name: n, item: `${siteUrl}${href}` })),
+        ...[["Home", "/"], ["Stays", "/stays"], regionCrumb(property)].filter(([, href]) => pageExists(href)).map(([n, href]) => ({ name: n, item: `${siteUrl}${href}` })),
         { name, item: url },
       ].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
     },
@@ -153,7 +189,7 @@ export default async function StayRoute({ params }: Props) {
             {[
               ["Home", "/"],
               ["Stays", "/stays"],
-              ["Kerala", "/stays/india/kerala"],
+              regionCrumb(property),
             ].map(([label, href]) => (
               <li key={href} className="flex gap-2">
                 <PageLink className="underline-offset-4 hover:underline" href={href} fallback={label}>
@@ -169,24 +205,34 @@ export default async function StayRoute({ params }: Props) {
         </nav>
 
         {/* Intro and awards */}
-        <section className="section" aria-labelledby="awards-title">
+        <section className="section" aria-labelledby={stay.awards ? "awards-title" : "glance-title"}>
           <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="grid content-start gap-5 text-body-lg text-fg-secondary lg:col-span-6" {...vAttr(`${stay.slug}:intro`)}>
               {stay.intro.map((t) => (
                 <p key={t}>{t}</p>
               ))}
             </div>
-            <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8">
-              <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
-                {stay.awards.heading}
-              </h2>
-              {stay.awards.label && <p className="eyebrow text-fg-muted">{stay.awards.label}</p>}
-              <div className="grid gap-4 text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
-                {stay.awards.paragraphs.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
+            {stay.awards && (
+              <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8">
+                <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
+                  {stay.awards.heading}
+                </h2>
+                {stay.awards.label && <p className="eyebrow text-fg-muted">{stay.awards.label}</p>}
+                <div className="grid gap-4 text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
+                  {stay.awards.paragraphs.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
+            {!stay.awards && stay.glance && (
+              <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8" {...vAttr(`${stay.slug}:glance`)}>
+                <h2 id="glance-title" className="font-heading text-h3 text-fg-primary">
+                  {stay.glance.heading}
+                </h2>
+                <Table rows={stay.glance.rows} caption={stay.glance.heading} />
+              </div>
+            )}
             {stay.introImage && (
               <div {...vAttr(`${stay.slug}:introImage`)} className="relative overflow-hidden rounded-card lg:col-span-12" style={{ aspectRatio: "21 / 9" }}>
                 <Image src={stay.introImage.src} alt={stay.introImage.alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: stay.introImage.position }} />
@@ -204,12 +250,56 @@ export default async function StayRoute({ params }: Props) {
               </h2>
               <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
             </div>
+            {stay.rooms.common && (
+              <div className="room-common" {...vAttr(`${stay.slug}:roomsCommon`)}>
+                <h3 className="eyebrow text-fg-muted">{stay.rooms.common.heading}</h3>
+                <ul className="room-amenities room-amenities-wide" aria-label={stay.rooms.common.heading}>
+                  {stay.rooms.common.items.map((k) => (
+                    <li key={k}>
+                      <AmenityIcon k={k} className="size-[18px] flex-none" />
+                      {amenityLabels[k]}
+                    </li>
+                  ))}
+                </ul>
+                {stay.rooms.common.note && <p className="text-body-sm text-fg-muted">{stay.rooms.common.note}</p>}
+              </div>
+            )}
+            {/* without a photo for every room, the rooms are text cards: no empty frames */}
+            {!stay.rooms.items.every((r) => r.image) ? (
+              <ol className="room-cards">
+                {stay.rooms.items.map((r, i) => (
+                  <li key={r.name} className="room-card">
+                    <p className="room-index" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
+                    </p>
+                    <h3 className="room-name">{r.name}</h3>
+                    <p className="text-body text-fg-secondary" {...vAttr(`${stay.slug}:room:${r.name}`)}>
+                      {r.text}
+                    </p>
+                    <RoomAmenities items={r.amenities} room={r.name} />
+                    {r.facts && r.facts.length > 0 && (
+                      <dl className="room-facts">
+                        {r.facts.map((f) => (
+                          <div key={f.label}>
+                            <dt>{f.label}</dt>
+                            <dd>{f.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <EnquireLink property={stay.slug} room={r.name} className="text-link justify-self-start">
+                      Enquire about this suite<span className="sr-only">: {r.name}</span> <Arrow />
+                    </EnquireLink>
+                  </li>
+                ))}
+              </ol>
+            ) : (
             <ol className="room-rows">
               {stay.rooms.items.map((r, i) => (
                 <li key={r.name} className="room-row">
                   {/* a photo smaller than the column is shown no wider than its own pixels, so it never looks soft */}
-                  <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3", maxWidth: r.image.width < 1000 ? `${r.image.width}px` : undefined }}>
-                    <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
+                  <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3", maxWidth: r.image!.width < 1000 ? `${r.image!.width}px` : undefined }}>
+                    <Image src={r.image!.src} alt={r.image!.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image!.position }} />
                   </div>
                   <div className="room-text">
                     <p className="room-index" aria-hidden="true">
@@ -237,11 +327,13 @@ export default async function StayRoute({ params }: Props) {
                 </li>
               ))}
             </ol>
+            )}
             <p className="rooms-note">{stay.rooms.note}</p>
           </div>
         </section>
 
         {/* What's included, amenities */}
+        {stay.included && (
         <section className="section" aria-labelledby="included-title">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="grid content-start gap-10 lg:col-span-7">
@@ -274,15 +366,46 @@ export default async function StayRoute({ params }: Props) {
                 </ul>
               </div>
             </div>
-            <div className="relative overflow-hidden rounded-card lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:self-start" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
-              <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
-            </div>
+            {stay.amenities && (
+              <div className="relative overflow-hidden rounded-card lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:self-start" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
+                <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
+              </div>
+            )}
           </div>
         </section>
+        )}
+
+        {stay.waterPark && <IconGrid id="waterpark-title" data={stay.waterPark} slug={stay.slug} />}
+
+        {/* Dining: each outlet and its idea, as a quiet two-column list on a grey band */}
+        {stay.dining && (
+          <section className="section bg-surface-subtle" aria-labelledby="dining-title">
+            <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="grid content-start gap-4 lg:col-span-4">
+                <h2 id="dining-title" className="font-heading text-h2 text-fg-primary">
+                  {stay.dining.heading}
+                </h2>
+                {stay.dining.intro && <p className="text-body-lg text-fg-secondary">{stay.dining.intro}</p>}
+                {stay.dining.note && <p className="text-body-sm text-fg-muted">{stay.dining.note}</p>}
+              </div>
+              <ul className="dining-list lg:col-span-8">
+                {stay.dining.items.map((d) => (
+                  <li key={d.name}>
+                    <h3>{d.name}</h3>
+                    <p>{d.concept}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {stay.recreation && <IconGrid id="recreation-title" data={stay.recreation} slug={stay.slug} />}
 
         <AmenitiesPanel items={amenitiesFor(stay.slug)} />
 
         {/* Jeep safari (no price) */}
+        {stay.activity && (
         <section className="section pt-0 lg:pt-0" aria-labelledby="safari-title">
           <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div {...vAttr(`${stay.slug}:activityImage`)} className="relative overflow-hidden rounded-card lg:col-span-7" style={{ aspectRatio: `${stay.activity.image.width} / ${stay.activity.image.height}` }}>
@@ -296,8 +419,42 @@ export default async function StayRoute({ params }: Props) {
             </div>
           </div>
         </section>
+        )}
 
-        <Gallery photos={galleryFor(stay.slug)} />
+        {/* Meetings and events: the halls largest first, with their published capacities */}
+        {stay.events && (
+          <section className="section border-t border-line-subtle" aria-labelledby="events-title">
+            <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="grid content-start gap-5 lg:col-span-5">
+                <h2 id="events-title" className="font-heading text-h2 text-fg-primary">
+                  {stay.events.heading}
+                </h2>
+                <p className="text-body-lg text-fg-secondary">{stay.events.intro}</p>
+                <ul className="venue-facts" aria-label="Occasions">
+                  {stay.events.occasions.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+                <div className="venue-links">
+                  <PageLink className="text-link" href={stay.events.link.href}>
+                    {stay.events.link.label} <Arrow />
+                  </PageLink>
+                  <EnquireLink property={stay.slug} className="text-link">
+                    Enquire about an event <Arrow />
+                  </EnquireLink>
+                </div>
+              </div>
+              <div className="grid content-start gap-4 lg:col-span-6 lg:col-start-7" {...vAttr(`${stay.slug}:halls`)}>
+                <p className="eyebrow text-fg-muted">Halls · guests, largest first</p>
+                <Table rows={[...stay.events.halls].sort((a, b) => b.capacity - a.capacity).map((h) => ({ label: h.name, value: `Up to ${h.capacity.toLocaleString("en-GB")}` }))} caption="Halls and their published capacities" />
+                <p className="text-body-sm text-fg-muted">{stay.events.note}</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* one photo is already the hero: a gallery of it alone adds nothing */}
+        {galleryFor(stay.slug).length > 1 && <Gallery photos={galleryFor(stay.slug)} />}
 
         <Reviews slugs={[stay.slug]} />
 
@@ -308,10 +465,13 @@ export default async function StayRoute({ params }: Props) {
               <h2 id="nearby-title" className="font-heading text-h3 text-fg-primary">
                 {stay.nearby.heading}
               </h2>
-              <Table rows={stay.nearby.rows} caption="Distances from Vanya" />
-              <PageLink className="text-link justify-self-start" href={stay.nearby.guide.href}>
-                {stay.nearby.guide.label} <Arrow />
-              </PageLink>
+              <Table rows={stay.nearby.rows} caption={`${stay.nearby.heading}: ${property.name}`} />
+              {stay.nearby.note && <p className="text-body-sm text-fg-muted">{stay.nearby.note}</p>}
+              {stay.nearby.guide && (
+                <PageLink className="text-link justify-self-start" href={stay.nearby.guide.href}>
+                  {stay.nearby.guide.label} <Arrow />
+                </PageLink>
+              )}
             </div>
             <div className="grid content-start gap-4">
               <h2 className="font-heading text-h3 text-fg-primary">{stay.gettingThere.heading}</h2>
@@ -332,13 +492,14 @@ export default async function StayRoute({ params }: Props) {
         {/* Before you travel: the one dark block on the page, because it decides how the arrival goes */}
         <section className="section pt-0 lg:pt-0" aria-labelledby="before-title">
           <div className="wrap">
-            <BeforeYouTravel data={stay.beforeYouTravel} photo={stay.beforeYouTravel.route?.activityPhoto ? stay.activity.image : undefined} />
+            <BeforeYouTravel data={stay.beforeYouTravel} photo={stay.beforeYouTravel.route?.activityPhoto ? stay.activity?.image : undefined} />
           </div>
         </section>
 
         {/* Cancellation and FAQ */}
-        <section className="section border-t border-line-subtle" aria-labelledby="cancel-title">
+        <section className="section border-t border-line-subtle" aria-labelledby={stay.cancellation ? "cancel-title" : "faq-title"}>
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+            {stay.cancellation && (
             <div className="grid content-start gap-4 lg:col-span-4">
               <h2 id="cancel-title" className="font-heading text-h3 text-fg-primary">
                 {stay.cancellation.heading}
@@ -352,8 +513,9 @@ export default async function StayRoute({ params }: Props) {
                 {stay.cancellation.note}
               </p>
             </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <h2 className="mb-4 font-heading text-h3 text-fg-primary">Questions</h2>
+            )}
+            <div className={stay.cancellation ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-8 lg:col-start-3"}>
+              <h2 id="faq-title" className="mb-4 font-heading text-h3 text-fg-primary">Questions</h2>
               <div className="divide-y divide-line-subtle border-y border-line-subtle">
                 {stay.faqs.map((f) => (
                   <details key={f.q} className="faq group">
@@ -382,6 +544,7 @@ export default async function StayRoute({ params }: Props) {
               <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
                 <PhoneIcon className="size-5 flex-none" /> Call {desk.label}
               </a>
+              {stay.alsoIn && (
               <div className="mt-6 grid gap-3">
                 <h3 className="eyebrow text-fg-muted">{stay.alsoIn.heading}</h3>
                 <ul className="grid gap-2">
@@ -404,6 +567,7 @@ export default async function StayRoute({ params }: Props) {
                   })}
                 </ul>
               </div>
+              )}
             </div>
             <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
               <EnquiryForm layout="inline" prefill={{ property: stay.slug }} whatsapp={false} />
@@ -413,7 +577,7 @@ export default async function StayRoute({ params }: Props) {
       </main>
       <SiteFooter />
       <EnquirySheet whatsapp={false} />
-      <JsonLd data={schema(stay, property.name, property.coordinates)} />
+      <JsonLd data={schema(stay, property)} />
     </>
   );
 }

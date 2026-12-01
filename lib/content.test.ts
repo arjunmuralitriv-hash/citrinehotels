@@ -133,3 +133,17 @@ test("WhatsApp goes to the right line for each property", () => {
     assert.match(whatsappFor(p.slug), /wa\.me\/917356777860$/, p.slug);
   assert.equal(whatsappFor("vanya-nelliampathi", "Hello & hi"), "https://wa.me/917356777860?text=Hello%20%26%20hi");
 });
+
+// Lotus Desaru (client fact sheet, 2026-12-01): an associated property; no prices, no outside booking, nothing "outsourced".
+test("the Lotus Desaru page: no price, no role beyond associated, no outside link, no unconfirmed phone", () => {
+  const lotus = stayPages.find((s) => s.slug === "lotus-desaru-beach-resort");
+  assert.ok(lotus, "Lotus Desaru has a page");
+  const all = JSON.stringify(lotus);
+  assert.doesNotMatch(all, /₹|\bRs\.?\s*\d|\bINR\b|\bRM\s*\d|\bMYR\b|\$\s*\d|€\s*\d|\bprices?\b|\brates?\b/i);
+  assert.doesNotMatch(all, /managed by|manages|operated by|run by|outsourc|third[- ]part/i);
+  assert.doesNotMatch(all, /lotusdesaru\.com|https?:\/\//i);
+  assert.doesNotMatch(all, /9567|check-?in|check-?out/i);
+  assert.match(lotus.eyebrow, /An associated property of Citrine Hotels and Resorts/);
+  assert.equal(lotus.schema.numberOfRooms, 793);
+  assert.equal(lotus.events?.halls.length, 13);
+});
