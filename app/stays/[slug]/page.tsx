@@ -258,11 +258,11 @@ export default async function StayRoute({ params }: Props) {
         <section className="section" aria-labelledby="rooms-title">
           <div className="wrap">
             <div className="rooms-head" {...vAttr(`${stay.slug}:rooms`)}>
-              {/* with a tagline, "Rooms" is the small label and the tagline the large heading (the house pattern) */}
-              <h2 id="rooms-title" className={stay.rooms.tagline ? "eyebrow text-fg-muted" : "font-heading text-h2 text-fg-primary"}>
+              {/* the tagline is the small label above, "Rooms" the large heading (user, 2026-12-02) */}
+              {stay.rooms.tagline && <p className="eyebrow text-fg-muted">{stay.rooms.tagline}</p>}
+              <h2 id="rooms-title" className="font-heading text-h2 text-fg-primary">
                 {stay.rooms.heading}
               </h2>
-              {stay.rooms.tagline && <p className="font-heading text-h2 text-fg-primary">{stay.rooms.tagline}</p>}
               <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
             </div>
             {stay.rooms.common && (
