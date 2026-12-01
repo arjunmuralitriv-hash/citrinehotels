@@ -122,7 +122,7 @@ export const stayPages: StayPage[] = [
     activity: {
       heading: "By jeep to Meenampara and Mattumala",
       text: "The resort’s jeep safari climbs to two of Nelliampathi’s viewpoints, Meenampara and Mattumala, in about two and a half hours, with room for up to seven in each jeep. Set out early, while the mist still fills the valley. The safari is charged separately; ask us about it when you enquire.",
-      image: img("/images/vanya-jeep.png", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
+      image: img("/images/vanya-jeep.webp", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
     },
     nearby: {
       heading: "Nearby",

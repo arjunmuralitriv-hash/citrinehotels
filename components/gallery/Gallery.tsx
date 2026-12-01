@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { galleryFilters, type GalleryPhoto } from "@/data/gallery";
 import { getLenis } from "@/lib/motion";
 import { ChevronIcon, CloseIcon } from "../icons";

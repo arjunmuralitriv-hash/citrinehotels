@@ -11,7 +11,8 @@
     "test": "node --test \"lib/**/*.test.ts\"",
     "tokens": "python design-system/build_tokens.py",
     "register": "node scripts/build-register.mjs",
-    "prebuild": "node scripts/build-register.mjs"
+    "prebuild": "node scripts/blur.mjs",
+    "blur": "node scripts/blur.mjs"
   },
   "dependencies": {
     "animejs": "^4.5.0",

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { SiteImage } from "@/data/properties";
 import type { StayPage, TravelIcon } from "@/data/stays";
 import { travelIcons } from "@/lib/travel-icons";

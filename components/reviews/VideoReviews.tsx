@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { Video } from "@/data/reviews";
 import { getLenis } from "@/lib/motion";
 import { CloseIcon, PlayIcon } from "../icons";

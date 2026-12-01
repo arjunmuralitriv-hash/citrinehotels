@@ -113,5 +113,5 @@ Byte copies (no edit) of brochure images that show a subject no client photograp
 - `public/images/vanya-entrance-sign.webp`: Vanya Holiday Resort entrance sign ('Vanya Holiday Resort by Citrine') on a brick wall with a hornbill figure, pool beyond. Supplied by the user in chat, 2026-12-01.
 - `public/images/vanya-grounds-paths.webp`: Vanya grounds from above: paths, lawns, gazebo and hornbill arch among tall trees. Supplied by the user, 2026-12-01.
 - `public/images/vanya-grounds-hill.webp`: Vanya gazebo and hornbill arch with a green hill beyond. Supplied by the user, 2026-12-01.
-- `public/images/vanya-jeep.png`: Vanya Holiday Resort jeep (white Mahindra, 'Vanya Holiday Resort by Citrine' on the windscreen) on a wet forest road. Supplied by the user in the build session, 2026-12-01.
-- Vanya jeep-safari block on the stay page: now `vanya-jeep.png` (1672 × 941, client). `vanya-viewpoint.webp` moved to the Vanya gallery only (Surroundings, after the jeep). Photo session, 2026-12-01.
+- `public/images/vanya-jeep.webp` (converted from the PNG, 2026-12-01, for load time): Vanya Holiday Resort jeep (white Mahindra, 'Vanya Holiday Resort by Citrine' on the windscreen) on a wet forest road. Supplied by the user in the build session, 2026-12-01.
+- Vanya jeep-safari block on the stay page: now `vanya-jeep.webp` (1672 × 941, client). `vanya-viewpoint.webp` moved to the Vanya gallery only (Surroundings, after the jeep). Photo session, 2026-12-01.

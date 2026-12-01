@@ -26,7 +26,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/vanya-grounds-hill.webp", width: 1671, height: 941, alt: "The gazebo and hornbill arch at Vanya Holiday Resort among tall trees, with a green hill beyond", category: "Grounds & views" },
     { src: "/images/vanya-hornbill-gazebo.jpg", width: 1920, height: 1080, alt: "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch", category: "Grounds & views" },
     { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", category: "Grounds & views" },
-    { src: "/images/vanya-jeep.png", width: 1672, height: 941, alt: "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", category: "Surroundings" },
+    { src: "/images/vanya-jeep.webp", width: 1672, height: 941, alt: "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", category: "Surroundings" },
     { src: "/images/vanya-forest.jpg", width: 1024, height: 683, alt: "A red-earth track through dense green forest", category: "Surroundings" },
   ],
   "amritha-heritage-thiruvananthapuram": [

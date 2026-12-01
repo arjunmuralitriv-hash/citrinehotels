@@ -1,5 +1,5 @@
 /** Homepage sections after the hero (research/homepage-flow.md), copy from copy/pages/home.md. Server components unless noted. */
-import Image from "next/image";
+import Image from "@/components/Img";
 import { vAttr } from "@/data/verify";
 import { pagePath, properties, type SiteImage } from "@/data/properties";
 import { bentoStyles } from "@/lib/bento";

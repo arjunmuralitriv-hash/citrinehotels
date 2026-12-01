@@ -1,5 +1,5 @@
 /** /weddings-and-events and its two paths (CLAUDE.md "Weddings, Events and MICE"; copy reviewed 2026-12-01). Server component. */
-import Image from "next/image";
+import Image from "@/components/Img";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";

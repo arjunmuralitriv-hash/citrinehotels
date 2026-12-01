@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { vAttr } from "@/data/verify";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { animate, utils, type JSAnimation } from "animejs";
 import { pagePath, placeGroups, properties } from "@/data/properties";
 import { hero as copy } from "@/data/home";

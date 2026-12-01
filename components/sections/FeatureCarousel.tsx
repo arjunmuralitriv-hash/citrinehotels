@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { useEffect, useRef, useState } from "react";
 import type { FeatureEntry } from "@/data/home";
 import { pagePath, properties } from "@/data/properties";

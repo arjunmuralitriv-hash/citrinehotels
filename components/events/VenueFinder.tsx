@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/Img";
 import { pagePath } from "@/data/properties";
 import { capacityLine, cardFacts, finderVenues, fitsBand, guestBands, occasionFilters, occasionLine, type Occasion } from "@/data/events";
 import { empty } from "@/data/event-pages";
