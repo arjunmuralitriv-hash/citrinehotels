@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Concept 1 · Seven Landscapes · Citrine hero prototype</title>
+<script>document.documentElement.setAttribute('data-js', ''); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-motion', '')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/lenis.css">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="preload" as="image" href="assets/wave.jpg" fetchpriority="high">
+<script type="importmap">{ "imports": { "animejs": "./node_modules/animejs/dist/bundles/anime.esm.min.js", "lenis": "./node_modules/lenis/dist/lenis.mjs" } }</script>
+<style>
+  body{background:var(--color-ink-25)}
+  /* 180vh section with a sticky first screen (desktop). The frame is oversized by 24px with a permanent radius, so scaling it down reveals the corners without animating border-radius. */
+  .hero{position:relative;height:180vh;height:calc(var(--hero-min-height) + 80vh)}
+  .hero-sticky{position:sticky;top:0;height:var(--hero-min-height);overflow:clip}
+  .hero-frame{position:absolute;inset:-24px;border-radius:var(--hero-frame-radius);overflow:hidden;background:var(--color-ink-800);transform-origin:50% 50%}
+  .hero-media{position:absolute;inset:0}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--hero-settle-scale))}
+  .hero-scrim{position:absolute;inset:0;background:var(--hero-scrim);pointer-events:none}
+  .hero-content{position:absolute;inset:auto 0 0;color:var(--text-inverse);padding-bottom:var(--place-index-bottom)}
+  .hero-copy{display:grid;gap:var(--space-4);margin-bottom:var(--space-16)}
+  .hero-title{max-width:11em}
+  .hero-eyebrow{display:grid;min-height:1.2em}
+  .hero-eyebrow>span,.hero-sub>span{grid-area:1/1}
+  .hero-sub{display:grid;margin:0;font-size:var(--type-body-lg-size);line-height:var(--type-body-lg-leading)}
+  .hero-sub a{color:var(--text-inverse);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;justify-self:start;transition:border-color var(--duration-fast) var(--easing-standard)}
+  .hero-sub a:hover{border-color:#fff}
+  .hero-index{display:flex;align-items:flex-end;gap:var(--space-6)}
+  .places{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-4);flex:1;margin:0;padding:0;list-style:none}
+  .place{all:unset;box-sizing:border-box;display:grid;gap:var(--space-3);width:100%;padding:var(--space-3) 0 var(--space-1);cursor:pointer;font-family:var(--font-ui);font-size:var(--type-ui-size);font-weight:var(--font-weight-medium);letter-spacing:var(--type-ui-tracking);color:var(--place-index-text-inactive);transition:color var(--duration-fast) var(--easing-standard)}
+  .place:hover,.place[aria-selected=true]{color:var(--place-index-text)}
+  .place:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-inverse);outline-offset:4px;border-radius:2px}
+  .rule{position:relative;display:block;height:var(--place-index-rule-active-height);order:-1}
+  .rule::before{content:"";position:absolute;inset:auto 0 0;height:var(--place-index-rule-height);background:var(--place-index-rule)}
+  .fill{position:absolute;inset:0;background:var(--place-index-rule-active);transform-origin:left center;transform:scaleX(0)}
+  .place[aria-selected=true] .fill{transform:scaleX(1)}
+  html[data-motion] .place[aria-selected=true] .fill{transform:scaleX(0)}
+  .pause{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;font-family:var(--font-ui);font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);letter-spacing:var(--type-ui-tracking);flex:none;transition:background-color var(--duration-fast) var(--easing-standard)}
+  .pause:hover{background:rgba(255,255,255,.14)}
+  .pause:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-inverse);outline-offset:var(--focus-ring-offset)}
+  .pause svg{width:14px;height:14px}
+  /* hidden only while the entrance is pending */
+  html[data-motion] .hero-eyebrow,html[data-motion] .hero-sub,html[data-motion] .places li,html[data-motion] .pause{opacity:0}
+  html[data-motion] .hero-title{visibility:hidden}
+  .is-ready .hero-title{visibility:visible!important}
+  @media (prefers-reduced-motion:reduce){.rule .fill{display:none}.place[aria-selected=true] .rule::before{height:var(--place-index-rule-active-height);background:#fff}}
+
+  @media (max-width:1023px){
+    .hero{height:auto}
+    .hero-sticky{position:relative}
+    .hero-frame{inset:0;border-radius:0}
+    .hero-content{padding-bottom:var(--space-6)}
+    .hero-copy{margin-bottom:var(--space-8);gap:var(--space-3)}
+    .hero-eyebrow{font-size:var(--font-size-xs)}
+    .hero-sub{font-size:var(--type-body-size)}
+    .hero-index{gap:var(--space-2);align-items:center;margin-right:calc(-1 * var(--layout-gutter-tablet))}
+    .places{display:flex;gap:var(--space-2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:var(--space-1) 0;margin:0;scroll-padding-inline:var(--space-8)}
+    .places::-webkit-scrollbar{display:none}
+    .places li{scroll-snap-align:center;flex:none}
+    .place{display:inline-flex;align-items:center;height:40px;padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.35);font-size:var(--font-size-sm);gap:0;position:relative;overflow:hidden}
+    .place[aria-selected=true]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.8)}
+    .rule{position:absolute;inset:auto 14px 5px;height:2px}
+    .rule::before{display:none}
+    .pause{order:2;width:44px;padding:0;justify-content:center;margin-right:var(--layout-gutter-tablet)}
+    .pause .pause-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .hero-frame{touch-action:pan-y}
+  }
+  @media (max-width:767px){.hero-index{margin-right:calc(-1 * var(--layout-gutter-mobile))}.pause{margin-right:var(--layout-gutter-mobile)}}
+  .driver-note{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:var(--z-toast);font-family:var(--font-ui);font-size:var(--font-size-xs);background:var(--surface-page);border-radius:var(--radius-pill);padding:6px var(--space-3);box-shadow:var(--shadow-md)}
+</style>
+</head>
+<body>
+<header class="site-header is-overlay">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Citrine Hotels and Resorts, prototypes home"><span class="logo"><img src="assets/logo.png" alt="" width="531" height="212"></span><span class="logo--mark"><img src="assets/logo.png" alt="" width="531" height="212"></span></a>
+    <ul class="nav-links"><li><a href="#">Stays</a></li><li><a href="#">Weddings &amp; Events</a></li><li><a href="#">Our Story</a></li><li><a href="#">Contact</a></li></ul>
+    <button class="btn btn--primary btn--sm nav-cta" type="button" data-enquire>Plan your stay</button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="Our places">
+    <div class="hero-sticky">
+      <div class="hero-frame" id="hero-panel" role="tabpanel" aria-labelledby="tab-wayanad">
+        <div class="hero-media"><img class="hero-img" src="assets/wave.jpg" alt="Aerial view over the lake and wooded hill, with cottages among the trees" width="1600" height="900" fetchpriority="high"></div>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow"><span>Wayanad · Wave Water Front Resort · Lake</span></p>
+            <h1 class="display hero-title"><span data-count>Seven</span> places in Kerala. Each one, cared for.</h1>
+            <p class="hero-sub"><span><a href="https://citrinehotels.com/directory/business/wave-water-front-resort/">Explore Wave Water Front Resort →</a></span></p>
+          </div>
+          <div class="hero-index">
+            <ul class="places" role="tablist" aria-label="Choose a place"></ul>
+            <button class="pause" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg><span class="pause-text">Pause</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" data-reveal-group>
+    <div class="container intro__inner">
+      <p class="eyebrow" data-reveal>Citrine Hotels and Resorts</p>
+      <h2 class="h2" data-reveal>Citrine looks after <span data-count-lower>seven</span> hotels and resorts across Kerala, from the tea hills of Munnar to a lakeside village near Varkala.</h2>
+      <a class="text-link" href="#" data-reveal>Our story →</a>
+    </div>
+  </section>
+  <section class="tail"><div class="container"><p>End of prototype. Placeholder copy; built from facts on citrinehotels.com.</p></div></section>
+</main>
+<a class="proto-flag" href="index.html">← Prototypes · Concept 1</a>
+<script type="module" src="concept-1.js"></script>
+</body>
+</html>

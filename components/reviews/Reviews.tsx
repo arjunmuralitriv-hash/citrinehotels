@@ -1,0 +1,95 @@
+/**
+ * The Reviews section (client, 2026-12-01): video reviews and films, and Google reviews, for one property (stay pages) or
+ * mixed across properties (homepage). Server component; the Google part is fetched on the server and cached for a day.
+ * With no video and no Google data the section is not rendered at all. Nothing here is invented: no sample reviews.
+ *
+ * No aggregateRating in JSON-LD from these: Google does not show review rich results for reviews a business publishes
+ * about itself (self-serving reviews), and third-party Google ratings may not be marked up as the site's own.
+ */
+import { findProperty } from "@/data/properties";
+import { reviewsFor } from "@/data/reviews";
+import { googleReviews } from "@/lib/google-reviews";
+import type { PlaceReviews } from "@/lib/google-places";
+import { VideoReviews, type VideoCard } from "./VideoReviews";
+import { ReviewText } from "./ReviewText";
+
+const stars = (n?: number) => (n ? `${n.toFixed(1).replace(/\.0$/, "")} out of 5` : "");
+
+function GoogleBlock({ data, property }: { data: PlaceReviews; property?: string }) {
+  return (
+    <div className="grid gap-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          {data.rating !== undefined && <span className="font-heading text-h3 text-fg-primary tabular-nums">{data.rating.toFixed(1)}</span>}
+          <span className="font-ui text-ui text-fg-secondary">
+            {data.rating !== undefined && <span className="sr-only">{stars(data.rating)}, </span>}
+            {data.count !== undefined && `${data.count.toLocaleString("en-IN")} ${data.count === 1 ? "review" : "reviews"}`}
+            {property && `, ${property}`}
+          </span>
+        </p>
+        {/* Attribution (Google Maps Platform policies): third-party data is credited to Google beside it */}
+        <p className="google-credit">
+          Reviews from <span translate="no">Google</span>
+        </p>
+      </div>
+      {data.reviews.length > 0 && (
+        <ul className="review-list">
+          {data.reviews.map((r, i) => (
+            <li key={`${r.author}-${i}`} className="review-card">
+              <div className="flex items-center gap-3">
+                {r.photoUri && (
+                  // eslint-disable-next-line @next/next/no-img-element -- Google's own author photo URL, shown as returned
+                  <img src={r.photoUri} alt="" width={36} height={36} className="size-9 rounded-full" referrerPolicy="no-referrer" loading="lazy" />
+                )}
+                <div className="grid">
+                  {r.authorUri ? (
+                    <a className="font-ui text-ui font-medium text-fg-primary underline-offset-4 hover:underline" href={r.authorUri} target="_blank" rel="noopener noreferrer">
+                      {r.author}
+                    </a>
+                  ) : (
+                    <span className="font-ui text-ui font-medium text-fg-primary">{r.author}</span>
+                  )}
+                  <span className="font-ui text-label text-fg-muted">
+                    {r.rating !== undefined && <span>{stars(r.rating)}</span>}
+                    {r.rating !== undefined && r.when && ", "}
+                    {r.when}
+                  </span>
+                </div>
+              </div>
+              <ReviewText text={r.text} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {data.mapsUri && (
+        <a className="text-link justify-self-start" href={data.mapsUri} target="_blank" rel="noopener noreferrer">
+          Read all reviews on Google<span className="sr-only">{property ? ` for ${property}` : ""} (opens Google Maps)</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** `slugs`: one property on a stay page; several on the homepage, where each card and block names its property. */
+export async function Reviews({ slugs, heading = "Reviews" }: { slugs: string[]; heading?: string }) {
+  const mixed = slugs.length > 1;
+  const videos: VideoCard[] = slugs.flatMap((slug) => (reviewsFor(slug).videos ?? []).map((v) => ({ ...v, property: mixed ? findProperty(slug)?.name : undefined })));
+  const google = (await Promise.all(slugs.map(async (slug) => ({ slug, data: await googleReviews(reviewsFor(slug).googlePlaceId) })))).filter(
+    (g): g is { slug: string; data: PlaceReviews } => !!g.data && (g.data.rating !== undefined || g.data.reviews.length > 0),
+  );
+  if (!videos.length && !google.length) return null;
+
+  return (
+    <section className="section" aria-labelledby="reviews-title">
+      <div className="wrap grid gap-12">
+        <h2 id="reviews-title" className="font-heading text-h2 text-fg-primary">
+          {heading}
+        </h2>
+        {videos.length > 0 && <VideoReviews videos={videos} />}
+        {google.map((g) => (
+          <GoogleBlock key={g.slug} data={g.data} property={mixed ? findProperty(g.slug)?.name : undefined} />
+        ))}
+      </div>
+    </section>
+  );
+}

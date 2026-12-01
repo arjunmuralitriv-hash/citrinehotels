@@ -1,0 +1,255 @@
+# Amenities: data source for the icon panels
+
+This file feeds two things on each property page:
+- the amenities panel, which lists property-wide amenities with icons;
+- each room's row, which lists that room's amenities.
+
+The build maps every **key** below to one icon and one label. Use the keys exactly as written; a missing key means "show nothing", never a default.
+
+**Rules** (`CLAUDE.md`, "Content caution"; orchestrator brief 2026-12-01):
+- **Confirmed facts only, each with its source.**
+- **Source order:** the client's sheets and brochures in `content/external/` come first. The property's own website (Lotus Desaru, Torres de Selma) comes next. `content/properties.md` (the old Citrine site) is used only where nothing from the client contradicts it.
+- **Nothing inferred from photographs.** For example, no TV or kettle because one appears in a picture.
+- **Vanya has no spa and no conference hall** (client, 2026-12-01). The old site's amenity list was wrong on both, so nothing else from that list is used for Vanya either.
+- **Never show a `wifi` icon for Torres de Selma.** The property has no Wi-Fi and no mobile signal by design. It shows `digital-detox` instead.
+- **No prices.** Paid extras are shown as "on request" or "charged extra", never with an amount.
+
+Source keys:
+- **[V]**: `content/external/vanya-details.md`, the client sheet of 2026-11-30, with the corrections of 2026-12-01.
+- **[A]**: `content/external/amritha-heritage.md`, the client brochure of 2026-12-01, plus the client update block.
+- **[LD]**: `content/external/lotus-desaru.md`, from the resort's own site.
+- **[TS]**: `content/external/torres-de-selma.md`, from the property's own site.
+- **[P§n]**: `content/properties.md`, section n, from the old Citrine site.
+
+## Key vocabulary
+
+Keep keys short and generic, so one icon serves every property.
+
+| Key | Label | Key | Label |
+|---|---|---|---|
+| `pool` | Swimming pool | `kids-pool` | Children's pool |
+| `infinity-pool` | Infinity pool | `adults-pool` | Adults' pool |
+| `natural-pond` | Natural swimming pond | `water-park` | Water park |
+| `beach` | Beach access | `garden` | Garden |
+| `lawn` | Lawn | `courtyard` | Courtyard |
+| `restaurant` | Restaurant | `catering` | In-house catering |
+| `breakfast` | Breakfast included | `in-room-dining` | In-room dining |
+| `shared-kitchen` | Shared kitchen | `wifi` | Free Wi-Fi |
+| `digital-detox` | No Wi-Fi or signal | `parking` | Parking |
+| `air-conditioning` | Air-conditioned | `spa` | Spa |
+| `gym` | Gym | `sauna` | Sauna |
+| `ayurveda` | Ayurveda centre | `yoga` | Yoga |
+| `treatment-rooms` | Treatment rooms | `practice-room` | Practice room |
+| `kids-play-area` | Children's play area | `games` | Indoor and outdoor games |
+| `campfire` | Campfire | `picnic` | Picnic spots |
+| `boat-rides` | Boat rides | `jeep-transfer` | Jeep transfer |
+| `travel-desk` | Travel desk | `security-24h` | 24-hour security |
+| `event-hall` | Event hall | `boardroom` | Boardroom |
+| `meeting-halls` | Meeting halls | `team-building` | Team building |
+| `mini-golf` | Mini golf | `pickleball` | Pickleball |
+| `sea-sports` | Sea sports | `shop` | Shop |
+| `lounge` | Lounge | `library` | Library |
+| `terrace` | Terraces | `smoke-free` | Smoke-free |
+| `adults-only` | Adults only | `no-pets` | No pets |
+| **Room keys** | | | |
+| `balcony` | Private balcony | `veranda` | Veranda |
+| `lake-view` | Lake view | `garden-view` | Garden view |
+| `valley-view` | Valley view | `tv` | TV |
+| `desk` | Work desk | `seating` | Sitting area |
+| `toiletries` | Toiletries | `hot-water` | Hot water, 24 hours |
+| `fans` | Ceiling fans | `twin-option` | Double or twin on request |
+| `twin-beds` | Twin beds | `four-poster` | Four-poster bed |
+| `living-area` | Living and dining area | `kitchenette` | Kitchenette |
+| `two-bathrooms` | Two bathrooms | `bathtub` | Bath and shower |
+| `rain-shower` | Rain shower | `safe` | In-room safe |
+| `housekeeping` | Daily housekeeping | `buggy` | Buggy service |
+| `organic-linen` | Organic cotton linen | `private-entrance` | Private entrance |
+| `family-room` | Family room | `kettle` | Kettle |
+| `bed-king` | King-size bed | | |
+
+Room rows also carry these fields, where stated: `size` (sq ft for India, m² for Malaysia), `sleeps`, `beds`, `category`.
+
+---
+
+## India · Kerala (north to south)
+
+### Wave Water Front Resort, Wayanad
+- **Property-wide:**
+  - `infinity-pool` (lake view) [P§1]
+  - `spa` [P§1]
+  - `gym` [P§1]
+  - `restaurant` (multi-cuisine) [P§1]
+- **Every room:** `air-conditioning`, `balcony` [P§1]. Do not show `lake-view` yet: it comes only from an unlinked draft page, and the property page marks it for the client to confirm.
+- **Room types:** not stated.
+- **Open:** [CLIENT: room categories, and each one's in-room amenities; Wi-Fi; parking.]
+
+### Neelagiri Heritage, Calicut
+- **Property-wide:** nothing stated.
+- **Rooms:** nothing stated.
+- **Open:** [CLIENT: property and in-room amenities.]
+
+### Vanya Holiday Resort, Nelliampathi
+- **Property-wide** [V], in this order:
+  - `pool` (7 am to 7 pm, swimwear required)
+  - `kids-pool`
+  - `games` (indoor and outdoor)
+  - `kids-play-area`
+  - `restaurant`
+  - `wifi`
+  - `campfire` (weather permitting)
+  - `breakfast` (buffet)
+  - `jeep-transfer` (from Pulayampara)
+- **Never:** `spa`, `event-hall` or `meeting-halls` (client, 2026-12-01).
+- **Every room** (Bulbul, Woodpecker and Hornbill alike):
+  - `air-conditioning`, `tv`, `kettle` [V, client answer 2026-12-01]
+  - `wifi`, `breakfast` (buffet) [V, inclusions]
+  - `bed-king` (orchestrator, 2026-12-01; it matches the king-size beds in the sheet's room photos, but no written source states it, so the client should confirm)
+- **Room types** [V]: Bulbul (2 rooms), Woodpecker (8), Hornbill (4). No sizes are stated.
+- **Open:** [CLIENT: view, balcony and sitting area for each room type.]
+
+### Anubhav Resort, Munnar
+- **Property-wide:** nothing stated.
+- **Every room:** `valley-view` [P§4].
+- **Open:** [CLIENT: property and in-room amenities.]
+
+### Le Crown Hotel, Vagamon
+- **Property-wide:** nothing stated.
+- **Rooms:** nothing stated.
+- **Open:** [CLIENT: property and in-room amenities.]
+
+### Mango Lantern, Kollam
+- **Property-wide** [P§6]:
+  - `pool` (outdoor)
+  - `garden`
+  - `wifi`
+  - `restaurant` (continental and vegetarian breakfast)
+  - `in-room-dining`
+  - `shared-kitchen`
+  - `kids-play-area` (outdoor)
+  - `picnic`
+- **Every room** [P§6]:
+  - `family-room`
+  - `air-conditioning`
+  - `balcony`
+  - `desk`
+  - `tv`
+  - `toiletries`
+- **Room types:** not stated.
+
+### Vishram Village, near Varkala
+- **Property-wide** [P§7]:
+  - `restaurant` (multi-cuisine)
+  - `ayurveda`
+  - `yoga`
+  - `boat-rides` (country boat)
+  - `travel-desk`
+  - `security-24h`
+- **Every bungalow** [P§7]:
+  - `air-conditioning`
+  - `fans` (room and veranda)
+  - `twin-option` (king bed made up as double or twin on request)
+  - `veranda` (over a private garden)
+  - `lake-view`
+  - `hot-water`
+  - `tv` (LCD, satellite channels)
+- **Room types:** not stated (bungalows; no count or size).
+
+### Amritha Heritage, Thiruvananthapuram
+- **Property-wide** [A]:
+  - `lawn` (the Garden Lawn; outdoor space for 300 covers)
+  - `event-hall` (the Central Hall)
+  - `courtyard` (the Cobblestone Courtyard)
+  - `boardroom` (for 10)
+  - `restaurant` (Kohinoor, 50 covers)
+  - `catering`
+  - `parking` (secure)
+  - `wifi`
+  - `air-conditioning`
+- **Every room** [A]: `air-conditioning`, `wifi`.
+- **Room rows** [A]:
+
+  | Room | Category | Size | Sleeps | Room keys |
+  |---|---|---|---|---|
+  | The Magistrate's Chamber | Deluxe | 287 sq ft | 3 | `four-poster`, `seating`, `desk` |
+  | The Residency | Deluxe | 270 sq ft | 3 | `desk`, `seating` |
+  | The Collector's Chamber | Deluxe | 270 sq ft | 2 | (none beyond every room's) |
+  | Royal's Chamber | Deluxe | 194 sq ft | 2 | `twin-beds` |
+  | The Plantation | Executive | 146 sq ft | 2 | `garden-view` |
+
+- **Check-in and check-out:** check-in 12 noon, check-out 11 am. These go in the policy line, not in the icons.
+
+## Malaysia
+
+### Lotus Desaru Beach Resort & Spa, Johor
+- **Property-wide** [LD]:
+  - `beach`
+  - `water-park` (SPLASH)
+  - `pool` (main)
+  - `adults-pool`
+  - `kids-pool`
+  - `spa`
+  - `gym` (8 am to 8 pm, free for guests)
+  - `restaurant` (8 restaurants)
+  - `meeting-halls` (13)
+  - `team-building`
+  - `mini-golf`
+  - `pickleball` (charged extra)
+  - `sea-sports`
+  - `shop`
+  - `smoke-free` (suites, balconies and walkways)
+  - `no-pets`
+- **Every suite** [LD]:
+  - `living-area`
+  - `kitchenette` (refrigerator, microwave and kettle; the resort does not allow cooking in suites, so the label must not say "cook")
+  - `two-bathrooms`
+  - `bathtub`
+  - `balcony` (a balcony or sun terrace)
+  - `air-conditioning`
+  - `tv`
+  - `safe`
+  - `housekeeping`
+  - `buggy`
+  - `wifi`
+- **Room rows** [LD]:
+
+  | Suite | Size | Beds | Sleeps |
+  |---|---|---|---|
+  | 1 Bedroom Suite (duplex) | 59 m² | king (twin on request) | 2 adults and 1 child |
+  | 2 Bedroom Suite | 78 m² | king and two singles | 4 |
+  | 3 Bedroom Suite | 117 m² | king, queen and two singles | 6 |
+  | Penthouse | 152 m² | king, queen and two singles | 6 |
+  | 4 Bedroom Family Suite | 210 m² | king, queen and four singles | 8 |
+
+  Premier versions of the 1, 2 and 3 Bedroom Suites share the same row, with the label "Premier: newly upgraded".
+
+## Spain
+
+### Torres de Selma, Catalonia
+- **Property-wide** [TS]:
+  - `natural-pond`
+  - `sauna`
+  - `treatment-rooms` (Ayurveda)
+  - `yoga`
+  - `practice-room`
+  - `restaurant` (plant-based, one table for 22)
+  - `lounge` (four)
+  - `library`
+  - `terrace`
+  - `garden` (37 hectares of woodland and gardens)
+  - `digital-detox`
+  - `smoke-free` (the whole estate)
+  - `adults-only` (18 and over)
+- **Never:** `wifi`.
+- **Every room** [TS]:
+  - `rain-shower`
+  - `organic-linen` (organic cotton linen and towels)
+  - `toiletries` (natural soaps)
+  - `housekeeping`
+- **Room rows:** the eight rooms are not named or typed. Five have a `private-entrance`; three are on the first floor of the old building.
+- **Open:** [CLIENT: how many guests each room sleeps.]
+
+## Self-check for the build
+
+- Fail the build if a property's list contains a key not in the vocabulary.
+- Fail it if Vanya has `spa`, `event-hall` or `meeting-halls`.
+- Fail it if Torres de Selma has `wifi`.

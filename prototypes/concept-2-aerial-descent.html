@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Concept 2 · Aerial Descent · Citrine hero prototype</title>
+<script>document.documentElement.setAttribute('data-js', ''); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-motion', '')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/lenis.css">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="preload" as="image" href="assets/wave.jpg" fetchpriority="high">
+<script type="importmap">{ "imports": { "animejs": "./node_modules/animejs/dist/bundles/anime.esm.min.js", "lenis": "./node_modules/lenis/dist/lenis.mjs" } }</script>
+<style>
+  body{background:var(--color-ink-25)}
+  .hero{position:relative;height:calc(var(--hero-min-height) + 120vh)}
+  .hero-sticky{position:sticky;top:0;height:var(--hero-min-height);overflow:clip}
+  .film{position:absolute;inset:-24px;border-radius:var(--radius-xl);overflow:hidden;background:var(--color-ink-800);transform-origin:50% 50%}
+  .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .film .film-alt{opacity:0}
+  .film-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,27,27,.35) 0%,rgba(27,27,27,.12) 40%,rgba(27,27,27,.12) 60%,rgba(27,27,27,.5) 100%);pointer-events:none}
+  .film-line{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff;text-align:center;padding-inline:var(--space-6)}
+  .film-line h1{font-family:var(--font-family-serif);font-weight:var(--font-weight-regular);font-size:1.75rem;line-height:var(--font-line-height-snug);letter-spacing:0;margin:0;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+  .cue{position:absolute;left:50%;bottom:var(--space-10);translate:-50% 0;width:2px;height:40px;color:#fff}
+  .film-controls{position:absolute;right:var(--layout-gutter-desktop);bottom:var(--space-8);display:flex;gap:var(--space-3);align-items:center}
+  .standin{position:absolute;left:var(--layout-gutter-desktop);bottom:var(--space-8);max-width:30ch;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:rgba(16,12,12,.72);color:#fff;font-family:var(--font-ui);font-size:var(--font-size-xs);line-height:1.4;letter-spacing:var(--font-tracking-wide)}
+  .standin strong{color:var(--color-amber-300)}
+  .film-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--space-2);height:44px;padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.5);color:#fff;cursor:pointer;font-family:var(--font-ui);font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);background:rgba(16,12,12,.25)}
+  .film-btn:hover{background:rgba(255,255,255,.16)}
+  .film-btn:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring-inverse);outline-offset:var(--focus-ring-offset)}
+  .film-btn svg{width:14px;height:14px}
+  .is-framed .film-btn{color:var(--text-primary);border-color:var(--border-strong);background:var(--surface-page)}
+  .is-framed .film-btn:hover{background:var(--surface-subtle)}
+  .is-framed .film-btn:focus-visible{outline-color:var(--focus-ring)}
+  /* the contents page that gathers around the shrunken film */
+  .contents{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;pointer-events:none;padding-inline:var(--layout-gutter-desktop)}
+  .contents ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5);max-width:calc(21vw - var(--space-6))}
+  .contents ul:last-child{justify-self:end;text-align:right}
+  .contents .group{font-family:var(--font-eyebrow);font-size:var(--font-size-xs);letter-spacing:var(--font-tracking-caps);text-transform:uppercase;color:var(--text-muted);font-weight:var(--font-weight-semibold)}
+  .contents a{pointer-events:auto;display:grid;gap:2px;text-decoration:none;color:var(--text-primary);border-radius:var(--radius-sm)}
+  .contents a .p{font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-height:1.1;transition:color var(--duration-fast) var(--easing-standard)}
+  .contents a .n{font-size:var(--font-size-sm);color:var(--text-secondary)}
+  .contents a:hover .p,.contents a:focus-visible .p{color:var(--text-brand)}
+  html[data-motion] .film-line h1,html[data-motion] .contents li{opacity:0}
+  .contents[inert]{visibility:hidden}
+  /* mobile and reduced motion: no pin, the list is an ordinary section */
+  .places-list{display:none;padding-block:var(--space-16);background:var(--surface-page)}
+  .places-list ul{list-style:none;margin:var(--space-6) 0 0;padding:0;display:grid;gap:0}
+  .places-list a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--border-subtle);text-decoration:none}
+  .places-list .p{font-family:var(--font-heading);font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold)}
+  .places-list .n{font-size:var(--font-size-sm);color:var(--text-secondary);text-align:right}
+  @media (max-width:1023px){
+    .hero{height:auto}.hero-sticky{position:relative}.film{inset:0;border-radius:0}.contents{display:none}.places-list{display:block}
+    .film-line h1{font-size:1.5rem}
+    .standin{left:var(--layout-gutter-mobile);right:auto;bottom:auto;top:calc(var(--nav-height-mobile) + var(--space-3));max-width:24ch}
+    .film-controls{right:var(--layout-gutter-mobile);bottom:var(--space-6)}
+  }
+  @media (prefers-reduced-motion:reduce){.hero{height:auto}.hero-sticky{position:relative}.film{inset:0;border-radius:0}.contents{display:none}.places-list{display:block}.cue{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header is-overlay">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Citrine Hotels and Resorts, prototypes home"><span class="logo"><img src="assets/logo.png" alt="" width="531" height="212"></span><span class="logo--mark"><img src="assets/logo.png" alt="" width="531" height="212"></span></a>
+    <ul class="nav-links"><li><a href="#">Stays</a></li><li><a href="#">Weddings &amp; Events</a></li><li><a href="#">Our Story</a></li><li><a href="#">Contact</a></li></ul>
+    <button class="btn btn--primary btn--sm nav-cta" type="button" data-enquire>Plan your stay</button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero" aria-label="Film">
+    <div class="hero-sticky">
+      <div class="film" aria-hidden="true">
+        <img class="film-poster" src="assets/wave.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <img class="film-alt" alt="">
+        <div class="film-scrim"></div>
+      </div>
+      <div class="film-line"><h1>Kerala, seven ways.</h1></div>
+      <svg class="cue" viewBox="0 0 2 40" aria-hidden="true"><path d="M1 0V40" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      <p class="standin"><strong>Stand-in.</strong> A drifting still (Citrine's own drone frame) stands in for a 12–16 s aerial film that does not exist yet.</p>
+      <div class="film-controls"><button class="film-btn" type="button" id="film-toggle"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"></svg><span>Pause film</span></button></div>
+      <nav class="contents" aria-label="Our places" inert>
+        <ul></ul><ul></ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="places-list" aria-labelledby="pl-h">
+    <div class="container"><p class="eyebrow" id="pl-h" style="color:var(--text-brand)">Our places</p><ul></ul></div>
+  </section>
+
+  <section class="intro" data-reveal-group>
+    <div class="container intro__inner">
+      <p class="eyebrow" data-reveal>Citrine Hotels and Resorts</p>
+      <h2 class="h2" data-reveal>Citrine looks after <span data-count-lower>seven</span> hotels and resorts across Kerala, from the tea hills of Munnar to a lakeside village near Varkala.</h2>
+      <a class="text-link" href="#" data-reveal>Our story →</a>
+    </div>
+  </section>
+  <section class="tail"><div class="container"><p>End of prototype. Placeholder copy; built from facts on citrinehotels.com.</p></div></section>
+</main>
+<a class="proto-flag" href="index.html">← Prototypes · Concept 2</a>
+<script type="module" src="concept-2.js"></script>
+</body>
+</html>

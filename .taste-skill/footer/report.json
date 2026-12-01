@@ -1,0 +1,1808 @@
+{
+ "url": "http://localhost:3103/our-team",
+ "at": "2026-12-01T06:46:16.039Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.78,
+    0.7,
+    0.31,
+    0.92
+   ],
+   "motion": {
+    "elements": 29,
+    "css": 8,
+    "transitions": 14,
+    "scripted": 7,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3599,
+     "screens": 4,
+     "words": 325,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 16,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 6,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "image?url=%2Fimages%2Fteam%2Fprasad-manjali.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fashwadh-prasad.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fsmitha-prasad.jpg&w",
+      "image?url=%2Fimages%2Fteam%2Fsamson-benedict.jpg",
+      "logo.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "chars": 34,
+     "lines": 2,
+     "size": 60,
+     "vw": 4.2,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.02,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.53,
+     "top": 164,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "lines": 2,
+     "size": 60,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "words": 5,
+      "chars": 34,
+      "lines": 2,
+      "size": 60,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 164,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Meet the team",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 643,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Work with the team",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 1949,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Places to stay, each with its own landscape.",
+      "words": 8,
+      "chars": 44,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.51,
+      "top": 2797,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Outfit",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Source Serif 4",
+       "share": 0.35,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.21,
+       "mono": false
+      },
+      {
+       "family": "Tinos",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      28,
+      44,
+      48,
+      60
+     ],
+     "sizeCount": 14,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 22,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 8.1
+     },
+     "measureChars": 69,
+     "max": {
+      "size": 60,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "text": "The Citrine Hotels leadership team"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0,
+     "smallText": 1
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f5f5f5",
+       "top": 68,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#111113",
+       "top": 3019,
+       "hsl": {
+        "h": 240,
+        "s": 0.06,
+        "l": 0.07
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4a4a4a",
+       "share": 0.39
+      },
+      {
+       "color": "#1b1b1b",
+       "share": 0.33
+      },
+      {
+       "color": "#8f8f8f",
+       "share": 0.07
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.07
+      },
+      {
+       "color": "#f5f5f7",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 1,
+     "radius": 20,
+     "height": 82,
+     "withShadow": 1,
+     "withGradient": 1,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Plan your stay"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 2,
+     "shadowSamples": [
+      "ul.absolute.right-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "section.section.border-t 1440px",
+      "ul.divide-y.divide-line-subtle 733px",
+      "li.flex.flex-wrap 733px",
+      "li.flex.flex-wrap 733px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 2,
+     "roundedBoxes": 3,
+     "boxRadius": 20,
+     "squareMedia": 5,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.09
+     },
+     {
+      "type": "img",
+      "ratio": 0.09
+     }
+    ],
+    "nav": {
+     "links": 8,
+     "fixed": true,
+     "height": 68,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "tinos",
+     "outfit",
+     "outfit fallback",
+     "source serif 4",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3599,
+    "margins": {
+     "left": 68,
+     "right": 68
+    },
+    "sections": [
+     {
+      "sel": "div.bg-surface-subtle",
+      "tag": "div",
+      "top": 68,
+      "height": 463,
+      "words": 48,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The Citrine Hotels leadership team",
+       "size": 60,
+       "tag": "h1"
+      },
+      "left": 80,
+      "right": 605,
+      "textLeft": 80,
+      "textRight": 605,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 531,
+      "height": 1305,
+      "words": 74,
+      "media": 4,
+      "middle": 7,
+      "heading": {
+       "text": "Meet the team",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 68,
+      "right": 68,
+      "textLeft": 80,
+      "textRight": 187,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section.border-t",
+      "tag": "section",
+      "top": 1836,
+      "height": 681,
+      "words": 80,
+      "media": 0,
+      "middle": 194,
+      "heading": {
+       "text": "Work with the team",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 80,
+      "right": 85,
+      "textLeft": 80,
+      "textRight": 85,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer#site-footer",
+      "tag": "footer",
+      "top": 2517,
+      "height": 1082,
+      "words": 106,
+      "media": 1,
+      "middle": 120,
+      "heading": {
+       "text": "Places to stay, each with its own landscape.",
+       "size": 48,
+       "tag": "p"
+      },
+      "left": 0,
+      "right": 104,
+      "textLeft": 80,
+      "textRight": 104,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "size": 60,
+      "top": 164,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 80,
+      "n": 4
+     },
+     {
+      "x": 627,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.25,
+    "voidBox": {
+     "x": 900,
+     "y": 120,
+     "w": 540,
+     "h": 600
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.71,
+    0.36,
+    0.59,
+    0.63
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 8,
+    "transitions": 11,
+    "scripted": 7,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 3483,
+     "screens": 3.4,
+     "words": 312,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 16,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 6,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "image?url=%2Fimages%2Fteam%2Fprasad-manjali.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fashwadh-prasad.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fsmitha-prasad.jpg&w",
+      "image?url=%2Fimages%2Fteam%2Fsamson-benedict.jpg",
+      "logo.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "chars": 34,
+     "lines": 1,
+     "size": 40,
+     "vw": 5.2,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.02,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 128,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "lines": 1,
+     "size": 40,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "words": 5,
+      "chars": 34,
+      "lines": 1,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 128,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Meet the team",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 442,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Work with the team",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1316,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Places to stay, each with its own landscape.",
+      "words": 8,
+      "chars": 44,
+      "lines": 2,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 2221,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Outfit",
+       "share": 0.4,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.14,
+       "mono": false
+      },
+      {
+       "family": "Tinos",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      9,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      28,
+      32,
+      40
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 22,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 8.1
+     },
+     "measureChars": 63,
+     "max": {
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "text": "The Citrine Hotels leadership team"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0,
+     "smallText": 1
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f5f5f5",
+       "top": 64,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#111113",
+       "top": 2369,
+       "hsl": {
+        "h": 240,
+        "s": 0.06,
+        "l": 0.07
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4a4a4a",
+       "share": 0.45
+      },
+      {
+       "color": "#1b1b1b",
+       "share": 0.26
+      },
+      {
+       "color": "#8f8f8f",
+       "share": 0.09
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.09
+      },
+      {
+       "color": "#f5f5f7",
+       "share": 0.08
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 0,
+     "radius": 20,
+     "height": 82,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "section.section.border-t 768px",
+      "ul.divide-y.divide-line-subtle 688px",
+      "li.flex.flex-wrap 688px",
+      "li.flex.flex-wrap 688px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 3,
+     "boxRadius": 20,
+     "squareMedia": 5,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.08
+     },
+     {
+      "type": "img",
+      "ratio": 0.08
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "tinos",
+     "outfit",
+     "outfit fallback",
+     "source serif 4",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 3483,
+    "margins": {
+     "left": 33,
+     "right": 33
+    },
+    "sections": [
+     {
+      "sel": "div.bg-surface-subtle",
+      "tag": "div",
+      "top": 64,
+      "height": 314,
+      "words": 48,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The Citrine Hotels leadership team",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 40,
+      "right": 49,
+      "textLeft": 40,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 378,
+      "height": 873,
+      "words": 74,
+      "media": 4,
+      "middle": 19,
+      "heading": {
+       "text": "Meet the team",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 33,
+      "right": 33,
+      "textLeft": 40,
+      "textRight": 57,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section.border-t",
+      "tag": "section",
+      "top": 1251,
+      "height": 696,
+      "words": 80,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Work with the team",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 63,
+      "textLeft": 40,
+      "textRight": 63,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer#site-footer",
+      "tag": "footer",
+      "top": 1947,
+      "height": 1536,
+      "words": 106,
+      "media": 1,
+      "middle": 19,
+      "heading": {
+       "text": "Places to stay, each with its own landscape.",
+       "size": 32,
+       "tag": "p"
+      },
+      "left": 0,
+      "right": 64,
+      "textLeft": 40,
+      "textRight": 64,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "size": 40,
+      "top": 128,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 40,
+      "n": 6
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.85,
+    0.64,
+    0.38,
+    0.68,
+    0.88,
+    0.9
+   ],
+   "motion": {
+    "elements": 26,
+    "css": 8,
+    "transitions": 11,
+    "scripted": 7,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 4302,
+     "screens": 5.1,
+     "words": 271,
+     "img": 7,
+     "video": 0,
+     "canvas": 0,
+     "svg": 16,
+     "sections": 6,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 6,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "image?url=%2Fimages%2Fteam%2Fprasad-manjali.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fashwadh-prasad.jpg&",
+      "image?url=%2Fimages%2Fteam%2Fsmitha-prasad.jpg&w",
+      "image?url=%2Fimages%2Fteam%2Fsamson-benedict.jpg",
+      "logo.png"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "chars": 34,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.02,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 128,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "The Citrine Hotels leadership team",
+     "words": 5,
+     "lines": 2,
+     "size": 40,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "words": 5,
+      "chars": 34,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 128,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Meet the team",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 567,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Prasad Manjali",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 854,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Ashwadh Prasad",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1222,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Smitha Prasad",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1591,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Samson Benedict",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1960,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Work with the team",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2203,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Planning a stay?",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 2307,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Planning an event or an offsite?",
+      "words": 6,
+      "chars": 32,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 2417,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "A travel agent?",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2570,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Who runs Citrine Hotels and Resorts?",
+      "words": 6,
+      "chars": 36,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.27,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2719,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Places to stay, each with its own landscape.",
+      "words": 8,
+      "chars": 44,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.02,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3184,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Outfit",
+       "share": 0.4,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.14,
+       "mono": false
+      },
+      {
+       "family": "Tinos",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      9,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      28,
+      32,
+      40
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 20,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 8.1
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "text": "The Citrine Hotels leadership team"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0,
+     "smallText": 1
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f5f5f5",
+       "top": 64,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#111113",
+       "top": 3642,
+       "hsl": {
+        "h": 240,
+        "s": 0.06,
+        "l": 0.07
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4a4a4a",
+       "share": 0.45
+      },
+      {
+       "color": "#1b1b1b",
+       "share": 0.26
+      },
+      {
+       "color": "#f5f5f7",
+       "share": 0.1
+      },
+      {
+       "color": "#d4d4d4",
+       "share": 0.09
+      },
+      {
+       "color": "#8f8f8f",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 0,
+     "radius": 16,
+     "height": 82,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "section.section.border-t 390px",
+      "ul.divide-y.divide-line-subtle 350px",
+      "li.flex.flex-wrap 350px",
+      "li.flex.flex-wrap 350px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 3,
+     "boxRadius": 16,
+     "squareMedia": 5,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.23
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "tinos",
+     "outfit",
+     "outfit fallback",
+     "source serif 4",
+     "source serif 4 fallback",
+     "__nextjs-geist"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 4302,
+    "margins": {
+     "left": 13,
+     "right": 13
+    },
+    "sections": [
+     {
+      "sel": "div.bg-surface-subtle",
+      "tag": "div",
+      "top": 64,
+      "height": 439,
+      "words": 48,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The Citrine Hotels leadership team",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 23,
+      "textLeft": 20,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 503,
+      "height": 1635,
+      "words": 74,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Meet the team",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 13,
+      "right": 13,
+      "textLeft": 20,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section.border-t",
+      "tag": "section",
+      "top": 2138,
+      "height": 857,
+      "words": 80,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Work with the team",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 22,
+      "textLeft": 20,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer#site-footer",
+      "tag": "footer",
+      "top": 2995,
+      "height": 1307,
+      "words": 93,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Places to stay, each with its own landscape.",
+       "size": 32,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 70,
+      "textLeft": 20,
+      "textRight": 70,
+      "fullBleed": true,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "The Citrine Hotels leadership team",
+      "size": 40,
+      "top": 128,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 6
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "1 box-shadow(s) on elements at rest: ul.absolute.right-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars)."
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with gradient fill and shadow/glow.",
+   "fix": "Flat fill, one colour."
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "4 thin rule(s)/divider line(s): section.section.border-t 1440px | ul.divide-y.divide-line-subtle 733px | li.flex.flex-wrap 733px | li.flex.flex-wrap 733px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "2 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell."
+  },
+  {
+   "level": "FAIL",
+   "id": "font-count",
+   "width": 1440,
+   "message": "4 typefaces in use (Outfit, Source Serif 4, Newsreader, Tinos).",
+   "fix": "Two at most: one display, one text. Often one is enough.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "14 different font sizes (9, 12, 13, 14, 15, 16, 17, 18, 20, 22, 28, 44, 48, 60).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "1 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "focal-point",
+   "width": 1440,
+   "message": "The first screen has no dominant element: the largest type is 60px (4.2vw) and no single picture holds a third of the viewport.",
+   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+  },
+  {
+   "level": "WARN",
+   "id": "first-action",
+   "width": 768,
+   "message": "No visible button in the first screen.",
+   "fix": "Give the one primary action a real button in the first screen (a filled or solid-bordered control, 44px or taller), not only a link in the navigation.",
+   "alsoAt": [
+    390
+   ]
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\footer\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

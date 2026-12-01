@@ -1,0 +1,395 @@
+import type { Metadata } from "next";
+import { vAttr } from "@/data/verify";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
+import { EnquireLink } from "@/components/enquiry/EnquireLink";
+import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { JsonLd } from "@/components/JsonLd";
+import { Reviews } from "@/components/reviews/Reviews";
+import { AmenitiesPanel, RoomAmenities } from "@/components/Amenities";
+import { amenitiesFor } from "@/data/amenities";
+import { Gallery } from "@/components/gallery/Gallery";
+import { galleryFor } from "@/data/gallery";
+import { findProperty, pagePath } from "@/data/properties";
+import { findStay, stayPages, type Row, type StayPage } from "@/data/stays";
+import { contact, telHref } from "@/config/contact";
+import { siteUrl } from "@/config/site";
+import { faqPage, graph, orgId } from "@/lib/schema";
+import { PhoneIcon } from "@/components/icons";
+import { PageLink } from "@/components/PageLink";
+import { pageExists } from "@/data/pages";
+import { BeforeYouTravel } from "@/components/stay/BeforeYouTravel";
+
+/** Only properties with reviewed copy get a page (data/stays.ts): those are prerendered, and every other slug falls through
+ * to notFound() until its copy is ready. (dynamicParams = false is not allowed with cacheComponents.) */
+export const generateStaticParams = () => stayPages.map((s) => ({ slug: s.slug }));
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const stay = findStay((await params).slug);
+  if (!stay) return {};
+  const path = `/stays/${stay.slug}`;
+  return {
+    title: { absolute: stay.seo.title },
+    description: stay.seo.description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: "Citrine Hotels and Resorts",
+      title: stay.seo.title,
+      description: stay.seo.description,
+      url: path,
+      images: [{ url: stay.hero.src, width: stay.hero.width, height: stay.hero.height, alt: stay.hero.alt }],
+    },
+  };
+}
+
+const Arrow = () => <span aria-hidden="true">→</span>;
+
+function Table({ rows, caption }: { rows: Row[]; caption: string }) {
+  return (
+    <table className="w-full border-collapse text-body">
+      <caption className="sr-only">{caption}</caption>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.label} className="border-b border-line-subtle">
+            <th scope="row" className="py-3 pr-6 text-left font-normal text-fg-primary">
+              {r.label}
+            </th>
+            <td className="py-3 text-right font-ui text-ui whitespace-nowrap text-fg-secondary tabular-nums">{r.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function schema(stay: StayPage, name: string, coordinates?: { lat: number; lng: number }) {
+  const url = `${siteUrl}/stays/${stay.slug}`;
+  const s = stay.schema;
+  return graph(
+    {
+      "@type": "Resort",
+      "@id": `${url}#resort`,
+      name,
+      url,
+      description: s.description,
+      image: `${siteUrl}${stay.hero.src}`,
+      address: { "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: "IN" },
+      ...(coordinates && { geo: { "@type": "GeoCoordinates", latitude: coordinates.lat, longitude: coordinates.lng } }),
+      telephone: "+91-73567-77860",
+      email: contact.email,
+      checkinTime: s.checkinTime,
+      numberOfRooms: s.numberOfRooms,
+      petsAllowed: s.petsAllowed,
+      award: s.award,
+      amenityFeature: s.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
+      containsPlace: stay.rooms.items.map((r) => ({ "@type": "HotelRoom", name: r.name })),
+      parentOrganization: { "@id": orgId },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        // levels without a page yet are left out, so every item is a URL that answers
+        ...[["Home", "/"], ["Stays", "/stays"], ["Kerala", "/stays/india/kerala"]].filter(([, href]) => pageExists(href)).map(([n, href]) => ({ name: n, item: `${siteUrl}${href}` })),
+        { name, item: url },
+      ].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
+    },
+    faqPage(stay.faqs),
+  );
+}
+
+export default async function StayRoute({ params }: Props) {
+  const stay = findStay((await params).slug);
+  const property = stay && findProperty(stay.slug);
+  if (!stay || !property) notFound();
+  // WhatsApp is shown as Call only until the client confirms the number takes WhatsApp (copy note); this is the sheet's number.
+  const desk = contact.mobiles[0];
+  const directions = property.coordinates && `https://www.google.com/maps/search/?api=1&query=${property.coordinates.lat},${property.coordinates.lng}`;
+
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        {/* Full-bleed photo under the glass header, as on the homepage */}
+        <section id="hero" className="hero stay-hero on-photo" aria-labelledby="stay-title">
+          <div className="hero-media">
+            <div className="hero-slide">
+              <Image src={stay.hero.src} alt={stay.hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ "--pos": stay.hero.position, "--pos-m": stay.hero.positionMobile } as React.CSSProperties} />
+            </div>
+          </div>
+          <div className="hero-scrim" />
+          <div className="hero-copy">
+            <p className="eyebrow" {...vAttr(`${stay.slug}:eyebrow`)}>
+              {stay.eyebrow}
+            </p>
+            <h1 id="stay-title" className="hero-title max-w-[14em]" {...vAttr(`${stay.slug}:h1`)}>
+              {stay.h1}
+            </h1>
+            <div className="flex flex-wrap justify-center gap-3">
+              <EnquireLink property={stay.slug} plan className="btn btn-primary">
+                Plan your stay
+              </EnquireLink>
+              <a className="btn btn-secondary" href={telHref(desk)}>
+                Call {desk.label}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <nav aria-label="Breadcrumb" className="wrap pt-6">
+          <ol className="flex flex-wrap gap-2 font-ui text-label text-fg-muted">
+            {[
+              ["Home", "/"],
+              ["Stays", "/stays"],
+              ["Kerala", "/stays/india/kerala"],
+            ].map(([label, href]) => (
+              <li key={href} className="flex gap-2">
+                <PageLink className="underline-offset-4 hover:underline" href={href} fallback={label}>
+                  {label}
+                </PageLink>
+                <span aria-hidden="true">/</span>
+              </li>
+            ))}
+            <li aria-current="page" className="text-fg-primary">
+              {property.name}
+            </li>
+          </ol>
+        </nav>
+
+        {/* Intro and awards */}
+        <section className="section" aria-labelledby="awards-title">
+          <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+            <p className="text-body-lg text-fg-secondary lg:col-span-6" {...vAttr(`${stay.slug}:intro`)}>
+              {stay.intro}
+            </p>
+            <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8">
+              <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
+                {stay.awards.heading}
+              </h2>
+              <p className="text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
+                {stay.awards.text}
+              </p>
+            </div>
+            {stay.introImage && (
+              <div {...vAttr(`${stay.slug}:introImage`)} className="relative overflow-hidden rounded-card lg:col-span-12" style={{ aspectRatio: "21 / 9" }}>
+                <Image src={stay.introImage.src} alt={stay.introImage.alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: stay.introImage.position }} />
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Rooms: editorial rows, one room each, alternating sides (the strongest photographs lead in the data) */}
+        <section className="section" aria-labelledby="rooms-title">
+          <div className="wrap">
+            <div className="rooms-head" {...vAttr(`${stay.slug}:rooms`)}>
+              <h2 id="rooms-title" className="font-heading text-h2 text-fg-primary">
+                {stay.rooms.heading}
+              </h2>
+              <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
+            </div>
+            <ol className="room-rows">
+              {stay.rooms.items.map((r, i) => (
+                <li key={r.name} className="room-row">
+                  {/* a photo smaller than the column is shown no wider than its own pixels, so it never looks soft */}
+                  <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3", maxWidth: r.image.width < 1000 ? `${r.image.width}px` : undefined }}>
+                    <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
+                  </div>
+                  <div className="room-text">
+                    <p className="room-index" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
+                    </p>
+                    <h3 className="room-name">{r.name}</h3>
+                    <p className="text-body-lg text-fg-secondary" {...vAttr(`${stay.slug}:room:${r.name}`)}>
+                      {r.text}
+                    </p>
+                    <RoomAmenities items={r.amenities} room={r.name} verify={(k) => vAttr(`${stay.slug}:amenity:${r.name}:${k}`)["data-verify"] ?? vAttr(`${stay.slug}:amenity:${k}`)["data-verify"]} />
+                    {r.facts && r.facts.length > 0 && (
+                      <dl className="room-facts">
+                        {r.facts.map((f) => (
+                          <div key={f.label}>
+                            <dt>{f.label}</dt>
+                            <dd>{f.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <EnquireLink property={stay.slug} room={r.name} className="text-link justify-self-start">
+                      Enquire about {r.name} <Arrow />
+                    </EnquireLink>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="rooms-note">{stay.rooms.note}</p>
+          </div>
+        </section>
+
+        {/* What's included, amenities */}
+        <section className="section" aria-labelledby="included-title">
+          <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="grid content-start gap-10 lg:col-span-5">
+              <div className="grid gap-4">
+                <h2 id="included-title" className="font-heading text-h2 text-fg-primary">
+                  {stay.included.heading}
+                </h2>
+                <ul className="grid gap-2 text-body text-fg-primary">
+                  {stay.included.items.map((x) => (
+                    <li key={x} className="flex gap-3">
+                      <span aria-hidden="true" className="mt-3 size-1.5 flex-none rounded-full bg-fg-primary" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-body text-fg-secondary">{stay.included.note}</p>
+              </div>
+            </div>
+            <div className="relative overflow-hidden rounded-card lg:col-span-6 lg:col-start-7" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
+              <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
+            </div>
+          </div>
+        </section>
+
+        <AmenitiesPanel items={amenitiesFor(stay.slug)} />
+
+        {/* Jeep safari (no price) */}
+        <section className="section pt-0 lg:pt-0" aria-labelledby="safari-title">
+          <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <div {...vAttr(`${stay.slug}:activityImage`)} className="relative overflow-hidden rounded-card lg:col-span-7" style={{ aspectRatio: `${stay.activity.image.width} / ${stay.activity.image.height}` }}>
+              <Image src={stay.activity.image.src} alt={stay.activity.image.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
+            </div>
+            <div className="grid gap-4 lg:col-span-4 lg:col-start-9">
+              <h2 id="safari-title" className="font-heading text-h2 text-fg-primary">
+                {stay.activity.heading}
+              </h2>
+              <p className="text-body text-fg-secondary">{stay.activity.text}</p>
+            </div>
+          </div>
+        </section>
+
+        <Gallery photos={galleryFor(stay.slug)} />
+
+        <Reviews slugs={[stay.slug]} />
+
+        {/* Nearby and getting there */}
+        <section className="section border-t border-line-subtle" aria-labelledby="nearby-title">
+          <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="grid content-start gap-4">
+              <h2 id="nearby-title" className="font-heading text-h3 text-fg-primary">
+                {stay.nearby.heading}
+              </h2>
+              <Table rows={stay.nearby.rows} caption="Distances from Vanya" />
+              <PageLink className="text-link justify-self-start" href={stay.nearby.guide.href}>
+                {stay.nearby.guide.label} <Arrow />
+              </PageLink>
+            </div>
+            <div className="grid content-start gap-4">
+              <h2 className="font-heading text-h3 text-fg-primary">{stay.gettingThere.heading}</h2>
+              <Table rows={stay.gettingThere.rows} caption="Getting there" />
+              <p className="text-body text-fg-secondary">{stay.gettingThere.note}</p>
+              <address className="not-italic text-body text-fg-primary" {...vAttr(`${stay.slug}:address`)}>
+                {stay.gettingThere.address}
+              </address>
+              {directions && (
+                <a className="text-link justify-self-start" href={directions} target="_blank" rel="noopener noreferrer" {...vAttr(`${stay.slug}:directions`)}>
+                  Get directions <Arrow />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Before you travel: the one dark block on the page, because it decides how the arrival goes */}
+        <section className="section pt-0 lg:pt-0" aria-labelledby="before-title">
+          <div className="wrap">
+            <BeforeYouTravel data={stay.beforeYouTravel} photo={stay.beforeYouTravel.route?.activityPhoto ? stay.activity.image : undefined} />
+          </div>
+        </section>
+
+        {/* Cancellation and FAQ */}
+        <section className="section border-t border-line-subtle" aria-labelledby="cancel-title">
+          <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="grid content-start gap-4 lg:col-span-4">
+              <h2 id="cancel-title" className="font-heading text-h3 text-fg-primary">
+                {stay.cancellation.heading}
+              </h2>
+              <ul className="grid gap-2 text-body text-fg-primary">
+                {stay.cancellation.items.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <p className="text-body-sm text-fg-secondary" {...vAttr(`${stay.slug}:cancellation`)}>
+                {stay.cancellation.note}
+              </p>
+            </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <h2 className="mb-4 font-heading text-h3 text-fg-primary">Questions</h2>
+              <div className="divide-y divide-line-subtle border-y border-line-subtle">
+                {stay.faqs.map((f) => (
+                  <details key={f.q} className="faq group">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-heading text-h5 text-fg-primary">
+                      {f.q}
+                      <span aria-hidden="true" className="transition-transform duration-(--duration-fast) group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <p className="max-w-narrow pb-6 text-body text-fg-secondary">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* The closing enquiry band */}
+        <section id="plan-your-stay" className="section bg-surface-subtle" aria-labelledby="plan-title">
+          <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="grid content-start gap-5 lg:col-span-4">
+              <h2 id="plan-title" className="font-heading text-h2 text-fg-primary">
+                {stay.plan.heading}
+              </h2>
+              <p className="text-body-lg text-fg-secondary">{stay.plan.text}</p>
+              <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
+                <PhoneIcon className="size-5 flex-none" /> Call {desk.label}
+              </a>
+              <div className="mt-6 grid gap-3">
+                <h3 className="eyebrow text-fg-muted">{stay.alsoIn.heading}</h3>
+                <ul className="grid gap-2">
+                  {stay.alsoIn.items.map((a) => {
+                    const p = findProperty(a.slug);
+                    return p ? (
+                      <li key={a.slug} className="text-body text-fg-secondary">
+                        {pagePath(p) ? (
+                          <Link className="font-semibold text-fg-primary underline-offset-4 hover:underline" href={pagePath(p)!}>
+                            {p.name}, {p.place}
+                          </Link>
+                        ) : (
+                          <strong className="font-semibold text-fg-primary">
+                            {p.name}, {p.place}
+                          </strong>
+                        )}
+                        : {a.text} <Arrow />
+                      </li>
+                    ) : null;
+                  })}
+                </ul>
+              </div>
+            </div>
+            <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
+              <EnquiryForm layout="inline" prefill={{ property: stay.slug }} whatsapp={false} />
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+      <EnquirySheet whatsapp={false} />
+      <JsonLd data={schema(stay, property.name, property.coordinates)} />
+    </>
+  );
+}

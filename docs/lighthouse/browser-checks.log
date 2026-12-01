@@ -1,0 +1,122 @@
+t≈3s eyebrow: Wave Water Front Resort · Ambalavayal, Wayanad · Overlooking Karapuzha Lake | selected: Wayanad
+t≈11s eyebrow: Vanya Holiday Resort · Nelliampathi · In the Nelliampathi forests | selected: Nelliampathi (expect one auto-advance)
+ArrowRight → Munnar | focused: Munnar | eyebrow: Anubhav Resort · Munnar · Among tea plantations and misty valleys
+pause label after manual choice: Play the slideshow
+End → Varkala
+Home → Wayanad
+after Enter on Pause: Pause the slideshow
+after second Enter: Play the slideshow
+mid-scroll: {"y":200,"solid":true,"frame":"scale(0.962963)","copy":"0"}
+after half hero: {"y":920,"frame":"scale(0.92)","dock":true,"dockInert":false}
+dock at footer: false
+Hills filter visible cards: 2
+sheet open: true | property prefilled: wave-water-front-resort-wayanad
+summary focused: alert | errors: 2
+result: This form is not connected yet, so your enquiry has not been sent.
+
+To plan your stay now, call 1800 2020 166 (toll free), WhatsApp +91 73567 77860, or email crs@citrinehotels.com.
+sheet closed by Esc: true
+mobile overflow-x: 0
+menu open: true
+mobile bar shown: true | solid: true
+reduced: pause button present: 0 | still on Wayanad → Wayanad | lenis: false
+reduced: switched to Anubhav Resort · Munnar · Among tea plantations and misty valleys
+no-js: headline visible: true | hero opacity: 1
+
+console errors/warnings: none
+header solid at top: true
+people: [
+  'Prasad Manjali',
+  'Ashwadh Prasad',
+  'Smitha Prasad',
+  'Samson Benedict'
+]
+bios rendered: 4
+disclosure open: true | Our Team aria-current: page
+closed by Esc: true | focus on summary: SUMMARY
+enquiry sheet opens on this page: true
+mobile overflow-x: 0
+no-js people visible: true
+footer links Our Team: 1
+console errors/warnings: none
+focus checks with dock shown: 43, worst share of a focused element under the dock: 0%
+PASS desktop at load · Wayanad · headline on top
+PASS desktop at load · Wayanad · tab on top
+PASS desktop at load · Wayanad · pause on top
+PASS desktop at load · Wayanad · scrim on top
+PASS desktop after two advances · Nelliampathi · headline on top
+PASS desktop after two advances · Nelliampathi · tab on top
+PASS desktop after two advances · Nelliampathi · pause on top
+PASS desktop after two advances · Nelliampathi · scrim on top
+PASS desktop after a manual switch · Munnar · headline on top
+PASS desktop after a manual switch · Munnar · tab on top
+PASS desktop after a manual switch · Munnar · pause on top
+PASS desktop after a manual switch · Munnar · scrim on top
+PASS desktop on the palest photo · Calicut · headline on top
+PASS desktop on the palest photo · Calicut · tab on top
+PASS desktop on the palest photo · Calicut · pause on top
+PASS desktop on the palest photo · Calicut · scrim on top
+PASS mobile at load · Wayanad · headline on top
+PASS mobile at load · Wayanad · tab on top
+PASS mobile at load · Wayanad · pause on top
+PASS mobile at load · Wayanad · scrim on top
+PASS mobile after two advances · Nelliampathi · headline on top
+PASS mobile after two advances · Nelliampathi · tab on top
+PASS mobile after two advances · Nelliampathi · pause on top
+PASS mobile after two advances · Nelliampathi · scrim on top
+PASS mobile after a manual switch · Munnar · headline on top
+PASS mobile after a manual switch · Munnar · tab on top
+PASS mobile after a manual switch · Munnar · pause on top
+PASS mobile after a manual switch · Munnar · scrim on top
+PASS mobile on the palest photo · Calicut · headline on top
+PASS mobile on the palest photo · Calicut · tab on top
+PASS mobile on the palest photo · Calicut · pause on top
+PASS mobile on the palest photo · Calicut · scrim on top
+
+all stacking checks passed
+chrome top: [{"label":"Plan your stay","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":false,"running":"","paused":1,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+chrome with dock: [{"label":"Plan your stay","shown":true,"running":"","paused":1,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+chrome our-team: [{"label":"Plan your stay","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+chrome CLS: 0.0000
+chrome reduced top: [{"label":"Plan your stay","shown":true,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+chrome console errors: none
+webkit top: [{"label":"Plan your stay","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":false,"running":"","paused":1,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+webkit with dock: [{"label":"Plan your stay","shown":true,"running":"","paused":1,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+webkit our-team: [{"label":"Plan your stay","shown":true,"running":"shine-sweep","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+webkit CLS: 0.0000
+webkit reduced top: [{"label":"Plan your stay","shown":true,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Enquire","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"},{"label":"Plan your stay","shown":false,"running":"","paused":0,"img":"linear-gradient(rgb(214, 2, 80"}]
+webkit console errors: none
+PASS desktop at load · Wayanad · headline on top
+PASS desktop at load · Wayanad · tab on top
+PASS desktop at load · Wayanad · pause on top
+PASS desktop at load · Wayanad · scrim on top
+PASS desktop after two advances · Nelliampathi · headline on top
+PASS desktop after two advances · Nelliampathi · tab on top
+PASS desktop after two advances · Nelliampathi · pause on top
+PASS desktop after two advances · Nelliampathi · scrim on top
+PASS desktop after a manual switch · Munnar · headline on top
+PASS desktop after a manual switch · Munnar · tab on top
+PASS desktop after a manual switch · Munnar · pause on top
+PASS desktop after a manual switch · Munnar · scrim on top
+PASS desktop on the palest photo · Calicut · headline on top
+PASS desktop on the palest photo · Calicut · tab on top
+PASS desktop on the palest photo · Calicut · pause on top
+PASS desktop on the palest photo · Calicut · scrim on top
+PASS mobile at load · Wayanad · headline on top
+PASS mobile at load · Wayanad · tab on top
+PASS mobile at load · Wayanad · pause on top
+PASS mobile at load · Wayanad · scrim on top
+PASS mobile after two advances · Nelliampathi · headline on top
+PASS mobile after two advances · Nelliampathi · tab on top
+PASS mobile after two advances · Nelliampathi · pause on top
+PASS mobile after two advances · Nelliampathi · scrim on top
+PASS mobile after a manual switch · Munnar · headline on top
+PASS mobile after a manual switch · Munnar · tab on top
+PASS mobile after a manual switch · Munnar · pause on top
+PASS mobile after a manual switch · Munnar · scrim on top
+PASS mobile on the palest photo · Calicut · headline on top
+PASS mobile on the palest photo · Calicut · tab on top
+PASS mobile on the palest photo · Calicut · pause on top
+PASS mobile on the palest photo · Calicut · scrim on top
+
+all stacking checks passed

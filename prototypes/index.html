@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Citrine hero prototypes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  body{background:var(--color-ink-25)}
+  .wrap{max-width:var(--layout-container-narrow);margin-inline:auto;padding:var(--space-16) var(--layout-gutter-desktop) var(--space-24)}
+  .logo{margin-bottom:var(--space-10)}
+  h1{margin:0 0 var(--space-4)}
+  .lede{margin:0 0 var(--space-12);color:var(--text-secondary)}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+  a.card{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-5);align-items:center;padding:var(--space-5) var(--space-6);background:var(--card-bg);border-radius:var(--card-radius);box-shadow:var(--card-shadow);text-decoration:none;transition:box-shadow var(--duration-slow) var(--easing-standard),translate var(--duration-slow) var(--easing-standard)}
+  a.card:hover{box-shadow:var(--card-shadow-hover);translate:0 -2px}
+  .num{font-family:var(--font-ui);font-weight:var(--font-weight-semibold);color:var(--text-brand);font-size:var(--font-size-sm)}
+  .card p{margin:var(--space-1) 0 0;font-size:var(--type-body-sm-size);color:var(--text-secondary)}
+  .tag{font-family:var(--font-ui);font-size:var(--font-size-xs);font-weight:var(--font-weight-semibold);padding:4px 10px;border-radius:var(--radius-pill);background:var(--accent-badge-bg);color:var(--accent-badge-text);white-space:nowrap}
+  .foot{margin-top:var(--space-12);font-size:var(--type-body-sm-size);color:var(--text-muted)}
+  @media (max-width:767px){.wrap{padding-inline:var(--layout-gutter-mobile)}a.card{grid-template-columns:1fr}.tag{justify-self:start}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="logo"><img src="assets/logo.png" alt="Citrine Hotels and Resorts" width="531" height="212"></span>
+  <h1 class="h2">Hero prototypes</h1>
+  <p class="lede body-lg">Four ways to open the homepage, built from <em>research/hero-concepts.md</em> with Citrine's own photographs. Each page is the hero plus one short section, so you can feel the scroll hand-off. Throwaway code, not the site.</p>
+  <ol>
+    <li><a class="card" href="concept-1-seven-landscapes.html"><span class="num">01</span><span><strong class="h4">Seven Landscapes</strong><p>One full-screen place at a time; an index of all seven places is the switcher. Slow auto-advance with Pause.</p></span><span class="tag">Recommended</span></a></li>
+    <li><a class="card" href="concept-2-aerial-descent.html"><span class="num">02</span><span><strong class="h4">Aerial Descent</strong><p>A wordless aerial film that shrinks into a window as the seven places gather round. Drifting still stands in for the film.</p></span></a></li>
+    <li><a class="card" href="concept-3-kerala-line.html"><span class="num">03</span><span><strong class="h4">The Kerala Line</strong><p>A fine line draws the state north to south and each place lights as it passes. Type-led, on an off-white page.</p></span></a></li>
+    <li><a class="card" href="concept-4-plan-your-stay.html"><span class="num">04</span><span><strong class="h4">Plan-your-stay sentence</strong><p>The hero is an enquiry you complete: “Wake up by a lake in Wayanad…”, over a softened photo that follows your choice.</p></span></a></li>
+  </ol>
+  <p class="foot">Try each at full width and on a phone, and with “reduce motion” turned on. Notes on what each does and does not implement are in README.md.</p>
+</main>
+</body>
+</html>

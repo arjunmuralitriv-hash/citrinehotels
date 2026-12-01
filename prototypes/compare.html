@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Current build vs revised direction · Citrine</title>
+<style>
+  body{margin:0;background:#FFFDF8;color:#1B1B1B;font:16px/1.5 system-ui,sans-serif}
+  header{padding:32px 40px 8px;max-width:1600px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:18px;margin:44px 0 12px}
+  p{margin:0;color:#4E453C;max-width:80ch}
+  main{padding:0 40px 64px;max-width:1600px;margin:0 auto}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:24px}
+  .row.one{grid-template-columns:minmax(0,900px)}
+  .row.three{grid-template-columns:repeat(3,1fr)}
+  .row.phone{grid-template-columns:repeat(4,minmax(0,300px));justify-content:start;gap:24px}
+  figure{margin:0}
+  figcaption{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6B6056;margin-bottom:8px}
+  img{display:block;width:100%;height:auto;border:1px solid #E8E0D4;background:#fff}
+  a{color:#6B3600}
+  @media (max-width:800px){header,main{padding-left:16px;padding-right:16px}.row,.row.three{grid-template-columns:1fr}.row.phone{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Current build vs revised direction</h1>
+  <p>Left: the built site as reviewed (<code>docs/screenshots/</code>). Right: <a href="revised-direction.html">revised-direction.html</a> in the user’s visual vision: no pink in the interface, liquid-glass controls, and a fluid citrine ground that follows the cursor. It keeps the serif-led type, the data-driven bento, the nine-property, three-country structure, enquiry first, and Lenis with anime.js. All revised captures are real-time headless Chrome (WebGL via SwiftShader) with the motion running. Reasoning: <code>research/reference-direction.md</code>. Palette: <a href="palette.html">palette.html</a>.</p>
+</header>
+<main>
+  <h2>1440 × 900 · first screen</h2>
+  <div class="row">
+    <figure><figcaption>Current</figcaption><img src="screenshots/current/02-hero-settled.png" alt="Current build hero with pink logo-gradient button"></figure>
+    <figure><figcaption>Revised</figcaption><img src="screenshots/revised/revised-1440-1.png" alt="Revised hero: glass header over the citrine ground, citrine-glass Plan your stay, dark-glass H1 pill and Pause, place index grouped Kerala, India / Spain / Johor, Malaysia, glass enquiry bar on the photo's edge"></figure>
+  </div>
+  <h2>The fluid ground follows the pointer (closing band, frames 150 ms apart; the crosshair marks the pointer)</h2>
+  <div class="row">
+    <figure><figcaption>Animated GIF, 32 frames</figcaption><img src="screenshots/ground/ground-pointer.gif" alt="Animated: the warm bloom in the citrine field eases toward the pointer as it moves"></figure>
+    <figure><figcaption>Eight frames</figcaption><img src="screenshots/ground/ground-pointer-sheet.jpg" alt="Eight frames showing the bloom lagging behind and settling at each pointer position"></figure>
+  </div>
+  <h2>1440 × 900 · screen 2 and the closing band: where the ground shows</h2>
+  <div class="row">
+    <figure><figcaption>Revised · intro on the veiled ground; header and enquiry bar docked as glass</figcaption><img src="screenshots/revised/revised-1440-2.png" alt="Intro over a veiled citrine ground, glass header and glass enquiry bar"></figure>
+    <figure><figcaption>Revised · closing band on the full ground, glass buttons, footer line</figcaption><img src="screenshots/revised/revised-1440-3.png" alt="Closing band: Tell us where and when, three glass buttons on the citrine field, footer line"></figure>
+  </div>
+  <h2>Grounds: three treatments (A applied; B and C for the client to name) — see palette.html</h2>
+  <div class="row">
+    <figure><figcaption>Palette sheet, A and the logo against it</figcaption><img src="screenshots/palette/palette-1.png" alt="Palette A swatches with contrast table and the logo on a cream glass plate and bare on citrine and tangerine"></figure>
+    <figure><figcaption>Palette sheet, B</figcaption><img src="screenshots/palette/palette-2.png" alt="Palette B swatches: cream, blush, coral, orange-red, pink"></figure>
+  </div>
+  <h2>Clear-glass header over the darkest, brightest and night slides, over photo tiles and over the page (1440 and 375)</h2>
+  <div class="row">
+    <figure><figcaption>1440: Neelagiri, Anubhav, Le Crown, Mango, scrolled, over tiles</figcaption><img src="screenshots/apple/nav1440-header-sheet.png" alt="Six header crops at 1440 over different backgrounds"></figure>
+    <figure><figcaption>375: the same backgrounds</figcaption><img src="screenshots/apple/nav375-header-sheet.png" alt="Six header crops at 375"></figure>
+  </div>
+  <h2>1540 · hero index on one baseline</h2>
+  <div class="row one">
+    <figure><figcaption>Revised · 1540</figcaption><img src="screenshots/revised/revised-1540-index-1.png" alt="Hero index with group labels, rules and names aligned across Kerala, Catalonia and Johor groups"></figure>
+  </div>
+  <h2>1440 · Stays menu: country → region → property</h2>
+  <div class="row one">
+    <figure><figcaption>Revised · Stays open</figcaption><img src="screenshots/revised/revised-1440-stays-1.png" alt="Stays panel: India / Kerala with seven properties, Spain with Torres de Selma, Malaysia / Johor with Lotus Desaru; All nine stays"></figure>
+  </div>
+  <h2>1440 · Choose your landscape: nine properties, three countries</h2>
+  <div class="row">
+    <figure><figcaption>Current · 1440 × 900</figcaption><img src="screenshots/current/06-places.png" alt="Current build grid of seven Kerala cards with pink pill filters"></figure>
+    <figure><figcaption>Revised · whole photos in justified rows (1440 × 1700 capture)</figcaption><img src="screenshots/revised/revised-1440-bento-1.png" alt="Bento in justified rows: every photo at its own ratio, rows of three, two, two and three with the enquiry tile closing the last row"></figure>
+  </div>
+  <h2>1246 · the same grid, re-partitioned (every photo whole)</h2>
+  <div class="row one">
+    <figure><figcaption>Revised · 1246 × 1600</figcaption><img src="screenshots/revised/revised-1246-bento-1.png" alt="Bento at 1246: rows of two, each tile at its photo's own ratio"></figure>
+  </div>
+  <h2>1440 · filters: Where leads, Landscape refines</h2>
+  <div class="row">
+    <figure><figcaption>Where = Kerala, India</figcaption><img src="screenshots/revised/revised-1440-filter-1.png" alt="Filtered to Kerala: even rows"></figure>
+    <figure><figcaption>Kerala + Hills (Beach disabled)</figcaption><img src="screenshots/revised/revised-1440-filter-2.png" alt="Kerala and Hills: two tiles and the enquiry tile"></figure>
+  </div>
+  <h2>1440 · stress case, <code>?stress=12</code> (placeholders marked)</h2>
+  <div class="row one">
+    <figure><figcaption>Twelve properties: ten shown, “See all twelve stays”</figcaption><img src="screenshots/revised/revised-1440-stress12-1.png" alt="Stress bento with dashed placeholder tiles and a See all link"></figure>
+  </div>
+  <h2>900 · tablet</h2>
+  <div class="row one">
+    <figure><figcaption>Revised · 900 × 1100</figcaption><img src="screenshots/revised/revised-900-1.png" alt="Tablet: two columns"></figure>
+  </div>
+  <h2>1440 · reduced motion (still ground, paused cycle, Play)</h2>
+  <div class="row">
+    <figure><figcaption>First screen</figcaption><img src="screenshots/revised/revised-1440-reduced-1.png" alt="Reduced motion first screen"></figure>
+    <figure><figcaption>Closing band, still ground</figcaption><img src="screenshots/revised/revised-1440-reduced-2.png" alt="Reduced motion closing band with a still gradient"></figure>
+  </div>
+  <h2>390 · phone</h2>
+  <div class="row phone">
+    <figure><figcaption>Current · hero</figcaption><img src="screenshots/current/20-mobile-hero.png" alt="Current build phone hero"></figure>
+    <figure><figcaption>Current · scrolled</figcaption><img src="screenshots/current/22-mobile-scrolled-bar.png" alt="Current build phone scrolled"></figure>
+    <figure><figcaption>Current · places</figcaption><img src="screenshots/current/24-mobile-places.png" alt="Current build phone places"></figure>
+    <span></span>
+    <figure><figcaption>Revised · hero</figcaption><img src="screenshots/revised/revised-375-1.png" alt="Revised phone hero with glass header and glass action bar"></figure>
+    <figure><figcaption>Revised · intro</figcaption><img src="screenshots/revised/revised-375-2.png" alt="Revised phone intro on the veiled ground"></figure>
+    <figure><figcaption>Revised · 375, each photo at its own ratio</figcaption><img src="screenshots/revised/revised-375-2.png" alt="Revised phone tiles, text below the photo"></figure>
+    <figure><figcaption>Revised · closing band, glass action bar</figcaption><img src="screenshots/revised/revised-375-4.png" alt="Revised phone closing band on the ground with glass buttons and the glass action bar"></figure>
+  </div>
+  <h2>Typography specimens (<a href="type-specimens.html">type-specimens.html</a>, 1440 at 1×)</h2>
+  <p>A current · B Newsreader · C Bodoni Moda (rejected) · D Literata + Hanken Grotesk · E Newsreader 19 px text · <b>F Newsreader + Source Serif 4 + Outfit (recommended)</b>. The specimens predate the no-pink decision, so their button is still pink; the type judgement is unaffected.</p>
+  <div class="row three" style="margin-top:12px">
+    <figure><figcaption>A · current</figcaption><img src="screenshots/type/spec-1440-1.png" alt="Specimen A"></figure>
+    <figure><figcaption>B · Newsreader</figcaption><img src="screenshots/type/spec-1440-2.png" alt="Specimen B"></figure>
+    <figure><figcaption>C · Bodoni Moda</figcaption><img src="screenshots/type/spec-1440-3.png" alt="Specimen C"></figure>
+    <figure><figcaption>E · Newsreader 19 px text</figcaption><img src="screenshots/type/spec-1440-4.png" alt="Specimen E"></figure>
+    <figure><figcaption>F · recommended</figcaption><img src="screenshots/type/spec-1440-5.png" alt="Specimen F"></figure>
+    <figure><figcaption>D · Literata + Hanken</figcaption><img src="screenshots/type/spec-1440-6.png" alt="Specimen D"></figure>
+  </div>
+</main>
+</body>
+</html>

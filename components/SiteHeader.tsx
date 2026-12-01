@@ -1,0 +1,304 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { shownNav } from "@/data/home";
+import { pageExists } from "@/data/pages";
+import { contact, telHref } from "@/config/contact";
+import { openEnquiry } from "@/lib/enquiry";
+import { pagePath, placeGroups } from "@/data/properties";
+import { getLenis, onSmoothScroll, prefersReducedMotion } from "@/lib/motion";
+import { LogoFull } from "./Logo";
+import { ChevronIcon, CloseIcon, MenuIcon } from "./icons";
+
+/**
+ * One even, colourless frosted glass bar (prototypes/revised-direction.html): over the hero photo its white veil is the
+ * active photo's measured --nav-veil (set by the hero), past it 86 % white glass. Past the hero it hides on the way down
+ * and returns on any scroll up; the docked enquiry bar follows it. Without JavaScript it is the 86 % bar, the menu link
+ * jumps to the footer links and "Plan your stay" to the form.
+ */
+/** `plan` replaces "Plan your stay" with a page's own primary action (the event pages' "Plan your event"), as a plain link. */
+export function SiteHeader({ plan }: { plan?: { label: string; href: string } } = {}) {
+  const [solid, setSolid] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
+  const more = useRef<HTMLDetailsElement>(null);
+  const path = usePathname();
+  const current = (href: string) => (path === href ? ("page" as const) : undefined);
+
+  // The "Our Story" disclosure closes on Escape and on a click or focus outside it.
+  useEffect(() => {
+    const d = more.current;
+    if (!d) return;
+    const outside = (e: Event) => d.open && !d.contains(e.target as Node) && (d.open = false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !d.open) return;
+      d.open = false;
+      d.querySelector("summary")?.focus();
+    };
+    document.addEventListener("click", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+
+  // One "Plan your stay" on screen at a time (client): while an in-page one ([data-plan]: the enquiry dock, a page's own) is
+  // in view, the header's collapses and the phone bar's steps aside. Hidden buttons are inert, so they can't be tabbed to.
+  useEffect(() => {
+    const root = document.documentElement;
+    const seen = new Set<Element>();
+    const sync = () => {
+      const elsewhere = seen.size > 0;
+      root.classList.toggle("plan-elsewhere", elsewhere);
+      document.querySelectorAll<HTMLElement>(".header-plan, .mbar .btn-primary").forEach((b) => (b.inert = elsewhere));
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      sync();
+    });
+    document.querySelectorAll("[data-plan]").forEach((el) => io.observe(el));
+    sync();
+    return () => {
+      io.disconnect();
+      root.classList.remove("plan-elsewhere");
+    };
+  }, [path]);
+
+  useEffect(() => {
+    // Geometry, not scroll maths: Lenis reports its eased value, so read where the hero actually is. Runs on load too,
+    // so a link straight to an anchor arrives with the right bar.
+    const root = document.documentElement;
+    let lastY = scrollY;
+    const update = () => {
+      const hero = document.getElementById("hero");
+      // Eases out on the way down once a third of the hero has scrolled by (the copy has gone and the place index is
+      // near the top); returns on any scroll up.
+      const hideFrom = hero ? hero.getBoundingClientRect().top + scrollY + hero.offsetHeight / 3 : 120;
+      const header = document.querySelector<HTMLElement>(".site-header")!;
+      setSolid(!hero || hero.getBoundingClientRect().bottom <= header.offsetHeight);
+      const y = scrollY;
+      if (!prefersReducedMotion()) {
+        if (y <= hideFrom || y < lastY) root.classList.remove("header-hidden");
+        else if (y > lastY && !header.contains(document.activeElement)) root.classList.add("header-hidden");
+      }
+      lastY = y;
+    };
+    update();
+    const off = onSmoothScroll(update);
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    return () => {
+      off();
+      root.classList.remove("header-hidden");
+      removeEventListener("scroll", update);
+      removeEventListener("resize", update);
+    };
+  }, []);
+
+  const openMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    getLenis()?.stop();
+    menu.current?.showModal();
+    setMenuOpen(true);
+  };
+  const onMenuClose = () => {
+    getLenis()?.start();
+    setMenuOpen(false);
+  };
+  const enquire = (e: React.MouseEvent) => {
+    e.preventDefault();
+    menu.current?.close();
+    openEnquiry();
+  };
+
+  return (
+    <header className={`site-header${solid ? " is-solid" : ""}`}>
+      <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute left-4 top-4 z-10">
+        Skip to content
+      </a>
+      <div className="wrap relative flex h-full items-center gap-8">
+        <Link href="/" className="flex flex-none items-center" aria-label="Citrine Hotels and Resorts, home">
+          <LogoFull />
+        </Link>
+        <nav aria-label="Main" className="ml-auto hidden lg:block">
+          <ul className="flex gap-8">
+            {shownNav.map((l) => (
+              <li key={l.label} className="relative flex items-center gap-2">
+                {l.label === "Stays" ? (
+                  <StaysMenu />
+                ) : (
+                  l.href && (
+                    <a className="nav-link" href={l.href} aria-current={current(l.href)}>
+                      {l.label}
+                    </a>
+                  )
+                )}
+                {l.label !== "Stays" && l.children.length > 0 && (
+                  <details ref={more} className={l.href ? "nav-more -mr-2" : "nav-more"}>
+                    {l.href ? (
+                      <summary className="menu-btn grid size-11 cursor-pointer list-none place-items-center rounded-full hover:bg-black/5" aria-label={`More in ${l.label}`}>
+                        <ChevronIcon className="size-4" />
+                      </summary>
+                    ) : (
+                      // no page of its own yet: the label opens its menu
+                      <summary className="nav-link flex cursor-pointer list-none items-center gap-1.5">
+                        {l.label} <ChevronIcon className="size-3" />
+                      </summary>
+                    )}
+                    <ul className="absolute right-0 top-full z-10 mt-4 min-w-48 rounded-md border border-line-subtle bg-surface-raised p-2 shadow-dropdown">
+                      {l.children.map((c) => (
+                        <li key={c.href}>
+                          <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-surface-subtle aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
+                            {c.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a className="header-tel hidden lg:inline" href={telHref(contact.tollFree)}>
+          {contact.tollFree.label}
+        </a>
+        <Link href={plan?.href ?? "/#plan-your-stay"} onClick={plan ? undefined : enquire} className="btn btn-primary header-plan hidden lg:inline-flex">
+          {plan?.label ?? "Plan your stay"}
+        </Link>
+        <a
+          href="#site-footer"
+          onClick={openMenu}
+          className="menu-btn icon-btn icon-btn-plain ml-auto lg:hidden"
+          aria-label="Menu"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+        >
+          <MenuIcon />
+        </a>
+      </div>
+
+      <dialog id="site-menu" ref={menu} className="sheet" aria-label="Menu" onClose={onMenuClose} data-lenis-prevent>
+        <div className="flex min-h-full flex-col gap-8 p-6">
+          <div className="flex items-start justify-between gap-4">
+            <LogoFull alt="Citrine Hotels and Resorts" />
+            <form method="dialog">
+              <button className="icon-btn icon-btn-plain" aria-label="Close menu">
+                <CloseIcon />
+              </button>
+            </form>
+          </div>
+          <nav aria-label="Main">
+            <ul className="grid gap-2">
+              {shownNav.map((l) => (
+                <li key={l.label}>
+                  {l.href ? (
+                    <a className="block py-2 font-heading text-h4 text-fg-primary no-underline aria-[current=page]:underline" href={l.href} aria-current={current(l.href)} onClick={() => menu.current?.close()}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <p className="py-2 font-heading text-h4 text-fg-primary">{l.label}</p>
+                  )}
+                  {l.children.length > 0 && (
+                    <ul className="mb-2 grid border-l-2 border-line-subtle pl-4">
+                      {l.children.map((c) => (
+                        <li key={c.href}>
+                          <a className="block py-2 font-ui text-body-lg font-medium text-fg-secondary no-underline aria-[current=page]:underline" href={c.href} aria-current={current(c.href)} onClick={() => menu.current?.close()}>
+                            {c.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-auto grid gap-3">
+            {plan ? (
+              <a className="btn btn-primary w-full" href={plan.href} onClick={() => menu.current?.close()}>
+                {plan.label}
+              </a>
+            ) : (
+              <button type="button" className="btn btn-primary w-full" onClick={enquire}>
+                Plan your stay
+              </button>
+            )}
+            <a className="btn btn-secondary w-full" href={telHref(contact.tollFree)}>
+              Call {contact.tollFree.label} (toll free)
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </header>
+  );
+}
+
+/**
+ * Stays: a panel of every property, country → region → property, from the data. A native <details>, so it opens without
+ * JavaScript; closes on Escape and on a click or focus outside it.
+ */
+function StaysMenu() {
+  const d = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const el = d.current!;
+    const outside = (e: Event) => el.open && !el.contains(e.target as Node) && (el.open = false);
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !el.open) return;
+      el.open = false;
+      el.querySelector("summary")?.focus();
+    };
+    document.addEventListener("click", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", esc);
+    };
+  }, []);
+  const countries = [...new Set(placeGroups().map((g) => g.country))];
+  return (
+    <details ref={d} className="nav-stays">
+      <summary className="nav-link flex cursor-pointer list-none items-center gap-1.5">
+        Stays <ChevronIcon className="size-3" />
+      </summary>
+      <div className="stays-panel" data-lenis-prevent>
+        <div className="wrap stays-grid">
+          {countries.map((c) => (
+            <section key={c}>
+              <p className="eyebrow mb-3.5 text-fg-muted">{c}</p>
+              {placeGroups()
+                .filter((g) => g.country === c)
+                .map((g) => (
+                  <div key={g.label}>
+                    <p className="stays-region">{g.region}</p>
+                    <ul>
+                      {g.properties.map((p) => (
+                        <li key={p.slug}>
+                          {pagePath(p) ? <a href={pagePath(p)}>{p.name}</a> : p.name}
+                          <span>{p.short ?? p.place}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </section>
+          ))}
+          {pageExists("/stays") && (
+            <div className="self-end">
+              <Link className="text-link" href="/stays">
+                All stays <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </details>
+  );
+}

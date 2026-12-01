@@ -1,0 +1,2384 @@
+{
+ "url": "http://127.0.0.1:4173/revised-direction.html",
+ "at": "2026-11-30T14:08:34.043Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.93,
+    0.97,
+    0.99,
+    0.45
+   ],
+   "motion": {
+    "elements": 62,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 62,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3422,
+     "screens": 3.8,
+     "words": 520,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 67.7,
+     "vw": 4.7,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.4,
+     "top": 307,
+     "tag": "p",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+     "words": 10,
+     "lines": 1,
+     "size": 12,
+     "font": "Outfit"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 67.7,
+      "vw": 4.7,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.4,
+      "top": 307,
+      "tag": "p",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.41,
+      "top": 1053,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1472,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Anubhav Resort",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 1995,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Le Crown Hotel",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 1995,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Mango Lantern",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 2283,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vishram Village",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 2283,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.5,
+      "top": 2997,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Outfit",
+       "share": 0.46,
+       "mono": false
+      },
+      {
+       "family": "Source Serif 4",
+       "share": 0.38,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.16,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      22,
+      28,
+      44,
+      68
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 22,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.4
+     },
+     "measureChars": 69,
+     "max": {
+      "size": 67.7,
+      "vw": 4.7,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 19,
+     "microLabelShare": 0.167,
+     "microSamples": [
+      "Citrine Hotels and Resorts: places to st",
+      "Kerala, India",
+      "Catalonia, Spain",
+      "Johor, Malaysia",
+      "Where",
+      "When"
+     ],
+     "upperShare": 0.17,
+     "centerShare": 0.33,
+     "smallText": 16
+    },
+    "eyebrows": [
+     {
+      "text": "About Citrine",
+      "above": "About Citrine Hotels and Resorts About C",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1013
+     },
+     {
+      "text": "Munnar, Kerala · Hills",
+      "above": "Anubhav Resort",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1975
+     },
+     {
+      "text": "Vagamon, Kerala · Hills",
+      "above": "Le Crown Hotel",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1975
+     },
+     {
+      "text": "Kollam, Kerala · Garden",
+      "above": "Mango Lantern",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2263
+     },
+     {
+      "text": "Varkala, Kerala · Water",
+      "above": "Vishram Village",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2263
+     },
+     {
+      "text": "Plan your stay",
+      "above": "Tell us where and when. We’ll do the res",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2959
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 88,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#fffdf8",
+       "top": 1410,
+       "hsl": {
+        "h": 43,
+        "s": 1,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.55
+      },
+      {
+       "color": "#1b1b1b",
+       "share": 0.26
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.14
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#f9d06b",
+      "hsl": {
+       "h": 43,
+       "s": 0.92,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 52,
+     "withShadow": 6,
+     "withGradient": 6,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Plan your stay",
+      "Plan your stay"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 4,
+     "shadowSamples": [
+      "h1#h1.eyebrow.glass → rgba(255, 255, 255, 0.28) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 8px 24px",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.glass → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1"
+     ],
+     "gradients": 3,
+     "scrims": 0,
+     "gradientSamples": [
+      "header.site-header.glass → linear-gradient(rgba(255, 250, 240, 0.84) 0%, rgba(255, 250, 240, 0.72) 55%)",
+      "form#plan.enquiry.glass → linear-gradient(rgba(255, 250, 240, 0.9) 0%, rgba(255, 250, 240, 0.78) 55%)",
+      "li.tile.tile--ask → radial-gradient(90% 80% at 85% 15%, rgb(249, 208, 107), rgba(0, 0, 0, 0) 70%), linear-gradient(200deg, rgb(252"
+     ],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "header.site-header.glass 1440px",
+      "a#place-link.link 253px",
+      "div.wrap 1440px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 10,
+     "roundedBoxes": 9,
+     "boxRadius": 6,
+     "squareMedia": 11,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 5,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": true,
+     "height": 88,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3422,
+    "margins": {
+     "left": 80,
+     "right": 80
+    },
+    "sections": [
+     {
+      "sel": "div.ground-top",
+      "tag": "div",
+      "top": 0,
+      "height": 144,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 88,
+      "height": 756,
+      "words": 49,
+      "media": 1,
+      "middle": 24,
+      "heading": {
+       "text": "Different",
+       "size": 68,
+       "tag": "span"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 116,
+      "textRight": 131,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 901,
+      "height": 509,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 345,
+      "right": 345,
+      "textLeft": 345,
+      "textRight": 345,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1410,
+      "height": 1437,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 2847,
+      "height": 470,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 353,
+      "right": 353,
+      "textLeft": 353,
+      "textRight": 353,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+      "size": 12,
+      "top": 256,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 80,
+      "n": 1
+     },
+     {
+      "x": 224,
+      "n": 1
+     },
+     {
+      "x": 316,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 22,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.99,
+    0.98,
+    0.84,
+    0.85,
+    0.83,
+    0.82,
+    0.78,
+    0.53
+   ],
+   "motion": {
+    "elements": 62,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 62,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7619,
+     "screens": 7.4,
+     "words": 442,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 40,
+     "vw": 5.2,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.44,
+     "top": 395,
+     "tag": "p",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+     "words": 10,
+     "lines": 1,
+     "size": 12,
+     "font": "Outfit"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.44,
+      "top": 395,
+      "tag": "p",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.55,
+      "top": 1072,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 1400,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.67,
+      "top": 7109,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 10,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Outfit",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Source Serif 4",
+       "share": 0.41,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.18,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 20,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.4
+     },
+     "measureChars": 72,
+     "max": {
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 16,
+     "microLabelShare": 0.173,
+     "microSamples": [
+      "Citrine Hotels and Resorts: places to st",
+      "Kerala, India",
+      "Catalonia, Spain",
+      "Johor, Malaysia",
+      "About Citrine",
+      "Wayanad, Kerala · Water"
+     ],
+     "upperShare": 0.17,
+     "centerShare": 0.35,
+     "smallText": 16
+    },
+    "eyebrows": [
+     {
+      "text": "About Citrine",
+      "above": "About Citrine Hotels and Resorts About C",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1032
+     },
+     {
+      "text": "Plan your stay",
+      "above": "Tell us where and when. We’ll do the res",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 7071
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 72,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#fffdf8",
+       "top": 1376,
+       "hsl": {
+        "h": 43,
+        "s": 1,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1b1b1b",
+       "share": 0.37
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.33
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.15
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.15
+      }
+     ],
+     "button": {
+      "bg": "#f9d06b",
+      "hsl": {
+       "h": 43,
+       "s": 0.92,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 11,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 5,
+     "withGradient": 5,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Wayanad",
+      "Calicut",
+      "Nelliampathi",
+      "Munnar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 3,
+     "shadowSamples": [
+      "h1#h1.eyebrow.glass → rgba(255, 255, 255, 0.28) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 8px 24px",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.glass → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1"
+     ],
+     "gradients": 4,
+     "scrims": 0,
+     "gradientSamples": [
+      "header.site-header.glass → linear-gradient(rgba(255, 250, 240, 0.84) 0%, rgba(255, 250, 240, 0.72) 55%)",
+      "h1#h1.eyebrow.glass → linear-gradient(rgba(26, 18, 8, 0.74) 0%, rgba(26, 18, 8, 0.62) 55%)",
+      "div.action-bar.glass → linear-gradient(rgba(255, 250, 240, 0.78) 0%, rgba(255, 250, 240, 0.66) 55%)",
+      "a.btn.btn--primary → linear-gradient(rgba(249, 208, 107, 0.86) 0%, rgba(249, 208, 107, 0.74) 55%)"
+     ],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "header.site-header.glass 768px",
+      "a#place-link.link 253px",
+      "div.wrap 768px",
+      "div.action-bar.glass 768px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 10,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 5,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.87
+     },
+     {
+      "type": "img",
+      "ratio": 0.87
+     },
+     {
+      "type": "img",
+      "ratio": 0.87
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7619,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "div.ground-top",
+      "tag": "div",
+      "top": 0,
+      "height": 128,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 72,
+      "height": 888,
+      "words": 41,
+      "media": 1,
+      "middle": 513,
+      "heading": {
+       "text": "Different",
+       "size": 40,
+       "tag": "span"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 76,
+      "textRight": 9,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 960,
+      "height": 416,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 26,
+      "right": 26,
+      "textLeft": 26,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1376,
+      "height": 5583,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 282,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 6959,
+      "height": 451,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 37,
+      "right": 37,
+      "textLeft": 37,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 7410,
+      "height": 133,
+      "words": 15,
+      "media": 0,
+      "middle": 168,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+      "size": 12,
+      "top": 350,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Kollam",
+      "side": "right",
+      "px": 9
+     }
+    ],
+    "edges": [
+     {
+      "x": 20,
+      "n": 1
+     },
+     {
+      "x": 123,
+      "n": 1
+     },
+     {
+      "x": 188,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.98,
+    0.93,
+    0.89,
+    0.83,
+    0.72,
+    0.87,
+    0.76,
+    0.42
+   ],
+   "motion": {
+    "elements": 62,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 62,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 6175,
+     "screens": 7.3,
+     "words": 442,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.87,
+     "top": 303,
+     "tag": "p",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+     "words": 10,
+     "lines": 2,
+     "size": 12,
+     "font": "Outfit"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 303,
+      "tag": "p",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.61,
+      "top": 892,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1345,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Wave Water Front Resort",
+      "words": 4,
+      "chars": 23,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1876,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Neelagiri Heritage",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2303,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vanya Holiday Resort",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2713,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Anubhav Resort",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3062,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Le Crown Hotel",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3387,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Mango Lantern",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3710,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vishram Village",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4059,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Torres de Selma",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4493,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Lotus Desaru Beach Resort & Spa",
+      "words": 6,
+      "chars": 31,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4928,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest.",
+      "words": 9,
+      "chars": 42,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 5131,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 5479,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Outfit",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Source Serif 4",
+       "share": 0.41,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.18,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 20,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.4
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 16,
+     "microLabelShare": 0.173,
+     "microSamples": [
+      "Citrine Hotels and Resorts: places to st",
+      "Kerala, India",
+      "Catalonia, Spain",
+      "Johor, Malaysia",
+      "About Citrine",
+      "Wayanad, Kerala · Water"
+     ],
+     "upperShare": 0.17,
+     "centerShare": 0.35,
+     "smallText": 16
+    },
+    "eyebrows": [
+     {
+      "text": "About Citrine",
+      "above": "About Citrine Hotels and Resorts About C",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 852
+     },
+     {
+      "text": "Wayanad, Kerala · Water",
+      "above": "Wave Water Front Resort",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1852
+     },
+     {
+      "text": "Calicut, Kerala · City",
+      "above": "Neelagiri Heritage",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2279
+     },
+     {
+      "text": "Nelliampathi, Kerala · Forest",
+      "above": "Vanya Holiday Resort",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 2689
+     },
+     {
+      "text": "Munnar, Kerala · Hills",
+      "above": "Anubhav Resort",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3038
+     },
+     {
+      "text": "Vagamon, Kerala · Hills",
+      "above": "Le Crown Hotel",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3363
+     },
+     {
+      "text": "Kollam, Kerala · Garden",
+      "above": "Mango Lantern",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 3686
+     },
+     {
+      "text": "Varkala, Kerala · Water",
+      "above": "Vishram Village",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4035
+     },
+     {
+      "text": "Aiguamúrcia, Catalonia, Spain · Forest",
+      "above": "Torres de Selma",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4469
+     },
+     {
+      "text": "Desaru, Johor, Malaysia · Beach",
+      "above": "Lotus Desaru Beach Resort & Spa",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 4904
+     },
+     {
+      "text": "Not sure yet?",
+      "above": "Tell us where and when. We’ll do the res",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 5115
+     },
+     {
+      "text": "Plan your stay",
+      "above": "Tell us where and when. We’ll do the res",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 5441
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 72,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#fffdf8",
+       "top": 1321,
+       "hsl": {
+        "h": 43,
+        "s": 1,
+        "l": 0.99
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1b1b1b",
+       "share": 0.37
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.33
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.15
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.15
+      }
+     ],
+     "button": {
+      "bg": "#f9d06b",
+      "hsl": {
+       "h": 43,
+       "s": 0.92,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 11,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 5,
+     "withGradient": 5,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Wayanad",
+      "Calicut",
+      "Nelliampathi",
+      "Munnar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 5,
+     "shadowOverlay": 3,
+     "shadowSamples": [
+      "h1#h1.eyebrow.glass → rgba(255, 255, 255, 0.28) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 8px 24px",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+      "a.btn.glass → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1"
+     ],
+     "gradients": 7,
+     "scrims": 0,
+     "gradientSamples": [
+      "header.site-header.glass → linear-gradient(rgba(255, 250, 240, 0.84) 0%, rgba(255, 250, 240, 0.72) 55%)",
+      "h1#h1.eyebrow.glass → linear-gradient(rgba(26, 18, 8, 0.74) 0%, rgba(26, 18, 8, 0.62) 55%)",
+      "a.btn.btn--primary → linear-gradient(rgba(249, 208, 107, 0.86) 0%, rgba(249, 208, 107, 0.74) 55%)",
+      "a.btn.glass → linear-gradient(rgba(255, 250, 240, 0.78) 0%, rgba(255, 250, 240, 0.66) 55%)"
+     ],
+     "gradientText": 0,
+     "hairlines": 4,
+     "hairlineSamples": [
+      "header.site-header.glass 390px",
+      "a#place-link.link 253px",
+      "div.wrap 390px",
+      "div.action-bar.glass 390px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 10,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 5,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     },
+     {
+      "type": "img",
+      "ratio": 0.84
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 6175,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "div.ground-top",
+      "tag": "div",
+      "top": 0,
+      "height": 128,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 72,
+      "height": 708,
+      "words": 37,
+      "media": 1,
+      "middle": 888,
+      "heading": {
+       "text": "Different",
+       "size": 40,
+       "tag": "span"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 21,
+      "textRight": 21,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 780,
+      "height": 541,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 21,
+      "right": 21,
+      "textLeft": 21,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1321,
+      "height": 4008,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 30,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 5329,
+      "height": 610,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 26,
+      "right": 26,
+      "textLeft": 26,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 5938,
+      "height": 161,
+      "words": 15,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 48,
+      "textLeft": 20,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN BY LANDSCAPE",
+      "size": 12,
+      "top": 242,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 1
+     },
+     {
+      "x": 123,
+      "n": 1
+     },
+     {
+      "x": 188,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "6 eyebrow/kicker label(s) above headings: \"About Citrine\" above \"About Citrine Hotels and Resorts About C\"; \"Munnar, Kerala · Hills\" above \"Anubhav Resort\"; \"Vagamon, Kerala · Hills\" above \"Le Crown Hotel\"; \"Kollam, Kerala · Garden\" above \"Mango Lantern\"; \"Varkala, Kerala · Water\" above \"Vishram Village\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "19 tiny uppercase letter-spaced labels (e.g. \"Citrine Hotels and Resorts: places to st\", \"Kerala, India\", \"Catalonia, Spain\", \"Johor, Malaysia\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "3 gradient fill(s): header.site-header.glass → linear-gradient(rgba(255, 250, 240, 0.84) 0%, rgba(255, 250, 240, 0.72) 55%) | form#plan.enquiry.glass → linear-gradient(rgba(255, 250, 240, 0.9) 0%, rgba(255, 250, 240, 0.78) 55%) | li.tile.tile--ask → radial-gradient(90% 80% at 85% 15%, rgb(249, 208, 107), rgba(0, 0, 0, 0) 70%), linear-gradient(200deg, rgb(252",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "5 box-shadow(s) on elements at rest: h1#h1.eyebrow.glass → rgba(255, 255, 255, 0.28) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.5) 0px 8px 24px | a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1 | a.btn.btn--primary → rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(60, 30, 0, 0.08) 0px -1px 1",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "text-shadow",
+   "width": 1440,
+   "message": "5 text-shadow(s).",
+   "fix": "Remove; fix legibility with a scrim or a different crop.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with gradient fill and shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "3 thin rule(s)/divider line(s): header.site-header.glass 1440px | a#place-link.link 253px | div.wrap 1440px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "10 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #fffdf8).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Outfit, Source Serif 4, Newsreader).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "16 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "small-title",
+   "width": 1440,
+   "message": "The h1 is 12px (\"CITRINE HOTELS AND RESORTS: PLACES TO STAY, CHOSEN\").",
+   "fix": "Set the title at display size, or make the large text of the first screen the h1.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 768,
+   "message": "10 different font sizes (11, 12, 14, 15, 16, 18, 20, 24, 32, 40).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 768,
+   "message": "1 text block(s) sit within 16px of the screen edge: \"Kollam\" (9px from the right)",
+   "fix": "Keep text inside the page margin (16–32px or more). Only display type deliberately bled past the edge may touch it."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 768,
+   "message": "Large text lies under another element at some scroll position: \"Wave Water Front Resort\" (screen 2, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\tablet-page-01.jpg",
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\.taste-skill\\before\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

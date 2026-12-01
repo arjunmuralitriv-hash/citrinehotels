@@ -1,0 +1,1988 @@
+{
+ "url": "http://127.0.0.1:4173/revised-direction.html",
+ "at": "2026-11-30T14:27:02.849Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.93,
+    0.56,
+    0.84,
+    0.35
+   ],
+   "motion": {
+    "elements": 60,
+    "css": 0,
+    "transitions": 2,
+    "scripted": 58,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 3332,
+     "screens": 3.7,
+     "words": 505,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 67.7,
+     "vw": 4.7,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.4,
+     "top": 282,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "lines": 2,
+     "size": 67.7,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 67.7,
+      "vw": 4.7,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.4,
+      "top": 282,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.41,
+      "top": 1015,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1433,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Anubhav Resort",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 1936,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Le Crown Hotel",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 1936,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Mango Lantern",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 2224,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vishram Village",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.01,
+      "leading": 1.14,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.41,
+      "top": 2224,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 1,
+      "size": 43.9,
+      "vw": 3,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.5,
+      "top": 2920,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Outfit",
+       "share": 0.43,
+       "mono": false
+      },
+      {
+       "family": "Source Serif 4",
+       "share": 0.39,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.18,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      13,
+      14,
+      15,
+      22,
+      28,
+      44,
+      68
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 22,
+      "leading": 1.45,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 69,
+     "max": {
+      "size": 67.7,
+      "vw": 4.7,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.3,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 0,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1371,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.55
+      },
+      {
+       "color": "#1b1b1b",
+       "share": 0.39
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.03
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#fad06b",
+      "hsl": {
+       "h": 42,
+       "s": 0.93,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 52,
+     "withShadow": 6,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Plan your stay",
+      "Plan your stay"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 1,
+     "scrims": 0,
+     "gradientSamples": [
+      "li.tile.tile--ask → radial-gradient(70% 80% at 85% 15%, rgba(249, 211, 94, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(60% 70% a"
+     ],
+     "gradientText": 0,
+     "hairlines": 1,
+     "hairlineSamples": [
+      "header.site-header 1440px"
+     ],
+     "outlinedBoxes": 1,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 11,
+     "boxRadius": 6,
+     "squareMedia": 11,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.94
+     },
+     {
+      "type": "img",
+      "ratio": 0.94
+     },
+     {
+      "type": "img",
+      "ratio": 0.94
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": true,
+     "height": 88,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 3332,
+    "margins": {
+     "left": 80,
+     "right": 80
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 844,
+      "words": 39,
+      "media": 1,
+      "middle": 24,
+      "heading": {
+       "text": "Different",
+       "size": 68,
+       "tag": "h1"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 116,
+      "textRight": 105,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 903,
+      "height": 468,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 345,
+      "right": 345,
+      "textLeft": 345,
+      "textRight": 345,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1371,
+      "height": 1437,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 2808,
+      "height": 432,
+      "words": 51,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 353,
+      "right": 353,
+      "textLeft": 353,
+      "textRight": 353,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "size": 68,
+      "top": 282,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 80,
+      "n": 1
+     },
+     {
+      "x": 224,
+      "n": 1
+     },
+     {
+      "x": 316,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 22,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.92,
+    0.56,
+    0.76,
+    0.76,
+    0.73,
+    0.68,
+    0.46,
+    0.24
+   ],
+   "motion": {
+    "elements": 61,
+    "css": 0,
+    "transitions": 3,
+    "scripted": 58,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7451,
+     "screens": 7.3,
+     "words": 427,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 40,
+     "vw": 5.2,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.44,
+     "top": 307,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "lines": 2,
+     "size": 40,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.44,
+      "top": 307,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.55,
+      "top": 972,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 1299,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.67,
+      "top": 6954,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 4,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 10,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Outfit",
+       "share": 0.39,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 20,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 72,
+     "max": {
+      "size": 40,
+      "vw": 5.2,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.33,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 0,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1275,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1b1b1b",
+       "share": 0.51
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.21
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.13
+      }
+     ],
+     "button": {
+      "bg": "#fad06b",
+      "hsl": {
+       "h": 42,
+       "s": 0.93,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 11,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 5,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Wayanad",
+      "Calicut",
+      "Nelliampathi",
+      "Munnar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "header.site-header 768px",
+      "div.action-bar.glass 768px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.88
+     },
+     {
+      "type": "img",
+      "ratio": 0.88
+     },
+     {
+      "type": "img",
+      "ratio": 0.88
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7451,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 31,
+      "media": 1,
+      "middle": 436,
+      "heading": {
+       "text": "Different",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 76,
+      "textRight": 32,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 900,
+      "height": 375,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 26,
+      "right": 26,
+      "textLeft": 26,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1275,
+      "height": 5567,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 195,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 6842,
+      "height": 413,
+      "words": 51,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 37,
+      "right": 37,
+      "textLeft": 37,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 7255,
+      "height": 120,
+      "words": 15,
+      "media": 0,
+      "middle": 168,
+      "heading": null,
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "size": 40,
+      "top": 307,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 1
+     },
+     {
+      "x": 123,
+      "n": 1
+     },
+     {
+      "x": 188,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.98,
+    0.57,
+    0.71,
+    0.79,
+    0.57,
+    0.67,
+    0.43,
+    0.43
+   ],
+   "motion": {
+    "elements": 61,
+    "css": 0,
+    "transitions": 3,
+    "scripted": 58,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 6067,
+     "screens": 7.2,
+     "words": 427,
+     "img": 19,
+     "video": 0,
+     "canvas": 1,
+     "svg": 6,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 19,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "logo.png",
+      "wave.jpg",
+      "neelagiri-facade.webp",
+      "vanya.jpg",
+      "anubhav.jpg",
+      "lecrown-dusk.webp",
+      "mango.jpg",
+      "vishram.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "chars": 71,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Newsreader",
+     "weight": 300,
+     "tracking": -0.022,
+     "leading": 1.06,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.87,
+     "top": 237,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Different places. One warm welcome. Different places. One warm welcome.",
+     "words": 10,
+     "lines": 2,
+     "size": 40,
+     "font": "Newsreader"
+    },
+    "headings": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "words": 10,
+      "chars": 71,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "weight": 300,
+      "tracking": -0.022,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 237,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "About Citrine Hotels and Resorts About Citrine Hotels and Resorts",
+      "words": 10,
+      "chars": 65,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.61,
+      "top": 852,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Choose your landscape Choose your landscape",
+      "words": 6,
+      "chars": 43,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1304,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Wave Water Front Resort",
+      "words": 4,
+      "chars": 23,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1811,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Neelagiri Heritage",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2238,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vanya Holiday Resort",
+      "words": 3,
+      "chars": 20,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2648,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Anubhav Resort",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2997,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Le Crown Hotel",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3322,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Mango Lantern",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3645,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Vishram Village",
+      "words": 2,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3994,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Torres de Selma",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4428,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Lotus Desaru Beach Resort & Spa",
+      "words": 6,
+      "chars": 31,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4863,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Not sure yet? Tell us where and when. We’ll do the rest.",
+      "words": 12,
+      "chars": 56,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Newsreader",
+      "weight": 400,
+      "tracking": -0.005,
+      "leading": 1.17,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 5074,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us where and when. We’ll do the rest. Tell us where and when. We’ll do the rest.",
+      "words": 18,
+      "chars": 85,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Newsreader",
+      "weight": 350,
+      "tracking": -0.015,
+      "leading": 1.09,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 5384,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 3,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Source Serif 4",
+       "share": 0.42,
+       "mono": false
+      },
+      {
+       "family": "Outfit",
+       "share": 0.39,
+       "mono": false
+      },
+      {
+       "family": "Newsreader",
+       "share": 0.19,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      32,
+      40
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Source Serif 4",
+      "size": 20,
+      "leading": 1.5,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 17.2
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 40,
+      "vw": 10.3,
+      "font": "Newsreader",
+      "text": "Different"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.33,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#2a2a28",
+       "top": 0,
+       "hsl": {
+        "h": 60,
+        "s": 0.02,
+        "l": 0.16
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1280,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#1b1b1b",
+       "share": 0.51
+      },
+      {
+       "color": "#4e453c",
+       "share": 0.21
+      },
+      {
+       "color": "#6b6056",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.13
+      }
+     ],
+     "button": {
+      "bg": "#fad06b",
+      "hsl": {
+       "h": 42,
+       "s": 0.93,
+       "l": 0.7
+      },
+      "fg": "#1b1b1b"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 11,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 5,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Wayanad",
+      "Calicut",
+      "Nelliampathi",
+      "Munnar"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "header.site-header 390px",
+      "div.action-bar.glass 390px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 9,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 10,
+     "roundedMedia": 9,
+     "mediaRadius": 6,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 1
+     },
+     {
+      "type": "img",
+      "ratio": 0.92
+     },
+     {
+      "type": "img",
+      "ratio": 0.92
+     },
+     {
+      "type": "img",
+      "ratio": 0.92
+     }
+    ],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 72,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "newsreader",
+     "outfit",
+     "source serif 4"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 6067,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 780,
+      "words": 28,
+      "media": 1,
+      "middle": 814,
+      "heading": {
+       "text": "Different",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 21,
+      "textRight": 0,
+      "fullBleed": true,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.intro",
+      "tag": "section",
+      "top": 780,
+      "height": 500,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "About",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 21,
+      "right": 21,
+      "textLeft": 21,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.places-section",
+      "tag": "section",
+      "top": 1280,
+      "height": 3992,
+      "words": 196,
+      "media": 9,
+      "middle": 0,
+      "heading": {
+       "text": "Choose",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 30,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.closing",
+      "tag": "section",
+      "top": 5272,
+      "height": 572,
+      "words": 51,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 26,
+      "right": 26,
+      "textLeft": 26,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 5843,
+      "height": 148,
+      "words": 15,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 48,
+      "textLeft": 20,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Different places. One warm welcome. Different places. One warm welcome.",
+      "size": 40,
+      "top": 237,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Nelliampathi",
+      "side": "right",
+      "px": 0
+     }
+    ],
+    "edges": [
+     {
+      "x": 20,
+      "n": 1
+     },
+     {
+      "x": 123,
+      "n": 1
+     },
+     {
+      "x": 188,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 3,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "1 gradient fill(s): li.tile.tile--ask → radial-gradient(70% 80% at 85% 15%, rgba(249, 211, 94, 0.42), rgba(0, 0, 0, 0) 70%), radial-gradient(60% 70% a",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility."
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with shadow/glow.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "hairline",
+   "width": 1440,
+   "message": "1 thin rule(s)/divider line(s): header.site-header 1440px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields."
+  },
+  {
+   "level": "WARN",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "1 box(es) drawn with a 1px outline.",
+   "fix": "Prefer a filled surface or no box."
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "9 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Outfit, Source Serif 4, Newsreader).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 768,
+   "message": "2 thin rule(s)/divider line(s): header.site-header 768px | div.action-bar.glass 768px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "edge-text",
+   "width": 390,
+   "message": "1 text block(s) sit within 12px of the screen edge: \"Nelliampathi\" (0px from the right)",
+   "fix": "Keep text inside the page margin (16–20px). Only display type deliberately bled past the edge may touch it."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 390,
+   "message": "Large text lies under another element at some scroll position: \"Le Crown Hotel\" (screen 4, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\tablet-page-01.jpg",
+    "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\arjun\\Downloads\\citrine\\prototypes\\.taste-skill\\after\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

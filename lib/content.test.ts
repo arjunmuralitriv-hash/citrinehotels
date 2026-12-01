@@ -1,0 +1,117 @@
+// No copy placeholder may reach the site (copy/README.md, step 4): fails if a content file holds [CLIENT: or [VERIFY:.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const files = [...readdirSync("data").map((f) => `data/${f}`), "config/contact.ts", "config/site.ts"];
+
+test("content files hold no [CLIENT: or [VERIFY: placeholder", () => {
+  for (const f of files) assert.doesNotMatch(readFileSync(f, "utf8"), /\[(CLIENT|VERIFY):/, f);
+});
+
+// Brand scope (CLAUDE.md): brand-level copy names no state and no count; places and counts come from the data.
+import { faqs, footer, hero, intro, nav, places, seo } from "../data/home.ts";
+import { teamPage } from "../data/team.ts";
+import { placeGroups, properties } from "../data/properties.ts";
+
+const brandLevel = [
+  seo.title, seo.description, hero.h1, hero.headline, intro.heading, ...intro.paragraphs, places.heading, footer.tagline,
+  ...nav.flatMap((n) => [n.label, ...(n.children ?? []).map((c) => c.label)]),
+  teamPage.title, teamPage.description, teamPage.h1, teamPage.intro,
+];
+
+test("brand-level copy names no state and no hard-coded count", () => {
+  for (const s of brandLevel) {
+    assert.doesNotMatch(s, /Kerala/, s);
+    assert.doesNotMatch(s, /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\d/i, s);
+  }
+});
+
+test("properties are grouped country, then region, each group once", () => {
+  const labels = placeGroups().map((g) => g.label);
+  assert.equal(new Set(labels).size, labels.length, `a country or region is split: ${labels.join(" / ")}`);
+  assert.equal(placeGroups().reduce((n, g) => n + g.properties.length, 0), properties.length);
+  for (const p of properties) assert.ok(p.country, `${p.slug} has no country`);
+});
+
+test("the places answer lists every country from the data", () => {
+  const a = faqs.find((f) => f.q.startsWith("Where are"))!.a;
+  for (const c of new Set(properties.map((p) => p.country))) assert.match(a, new RegExp(c), c);
+});
+
+// Client decision (CLAUDE.md, Citrine's role): nothing may say Citrine manages, operates or runs Torres de Selma.
+test("no string about Torres de Selma states Citrine's role", () => {
+  const torres = properties.find((p) => p.name === "Torres de Selma")!;
+  const strings = [JSON.stringify(torres), ...faqs.map((f) => f.a).filter((a) => a.includes(torres.name))];
+  for (const s of strings) assert.doesNotMatch(s, /managed by|manages|operated by|run by/i, s);
+});
+
+// CLAUDE.md "Prices": no prices anywhere on the site. Every visible string comes from data/ and config/, so a rupee
+// amount there would reach a page. docs/browser-checks-stay.mjs checks the rendered page as well.
+test("no price in any content file", () => {
+  for (const f of files) assert.doesNotMatch(readFileSync(f, "utf8"), /₹\s*\d|\bRs\.?\s*\d|\bINR\s*\d/i, f);
+});
+
+// Nothing links to a page that would 404: data/pages.ts must list exactly the properties data/stays.ts has pages for.
+import { stayPages } from "../data/stays.ts";
+import { stayPageSlugs } from "../data/pages.ts";
+test("the page list matches the pages that exist", () => {
+  assert.deepEqual([...stayPageSlugs].sort(), stayPages.map((s) => s.slug).sort());
+  for (const slug of stayPageSlugs) assert.ok(properties.some((p) => p.slug === slug), `${slug} is not a property`);
+});
+
+// Client correction (2026-12-01): Vanya has no spa and no conference hall. Checked across every content file, sentence by
+// sentence, so a sentence naming Vanya can never claim either.
+test("no sentence naming Vanya mentions a spa or a conference", () => {
+  for (const f of files) {
+    const sentences = readFileSync(f, "utf8").split(/(?<=[.!?;"])\s+|\n/);
+    for (const s of sentences.filter((x) => /Vanya/.test(x))) assert.doesNotMatch(s, /\bspas?\b|conference/i, `${f}: ${s.trim()}`);
+  }
+});
+
+// The footer and other must-not-404 navigation link only to pages in data/pages.ts sitePages; each must have its page.
+import { existsSync } from "node:fs";
+import { sitePages } from "../data/pages.ts";
+test("every listed page has a route", () => {
+  for (const path of sitePages) {
+    const file = path.startsWith("/stays/") ? "app/stays/[slug]/page.tsx" : `app${path === "/" ? "" : path}/page.tsx`;
+    assert.ok(existsSync(file), `${path}: no ${file}`);
+  }
+});
+
+// The header and the mobile menu (shownNav) link only to pages that exist, or to an anchor on the same page.
+import { shownNav } from "../data/home.ts";
+import { pageExists } from "../data/pages.ts";
+test("header and mobile-menu links never 404", () => {
+  const hrefs = shownNav.flatMap((l) => [l.href, ...l.children.map((c) => c.href)]).filter((h): h is string => !!h);
+  for (const h of hrefs) assert.ok(h.startsWith("#") || pageExists(h), `nav links to a missing page: ${h}`);
+  // labels without a page stay as menu openers, and nothing the client asked for drops out
+  assert.deepEqual(shownNav.map((l) => l.label), ["Stays", "Weddings & Events", "Our Story", "Contact"]);
+  assert.ok(hrefs.includes("/our-team"));
+});
+
+// Client answers, 2026-12-01 (content/external/client-answers.md).
+import { contact } from "../config/contact.ts";
+test("client answers: legal name, reply time, socials, enquiries for the associated properties", () => {
+  assert.equal(contact.company, "Citrine Hospitality Ventures Private Limited");
+  assert.equal(contact.replyTime, "within 6 hours");
+  // only links the client gave: no guessed Facebook, LinkedIn or YouTube pages
+  assert.deepEqual(contact.social.map((s) => s.href), ["https://www.instagram.com/citrinehotels/"]);
+  // Lotus Desaru and Torres de Selma take enquiries through Citrine's own form, never their own booking sites
+  for (const slug of ["lotus-desaru-beach-resort", "torres-de-selma-catalonia"]) {
+    assert.ok(placeGroups().some((g) => g.properties.some((p) => p.slug === slug)), `${slug}: in the enquiry form's list`);
+    const p = JSON.stringify(properties.find((x) => x.slug === slug));
+    assert.doesNotMatch(p, /https?:\/\/(?!images\.)/, `${slug}: no outside link`);
+  }
+});
+
+// "Before you travel": the arrival as a route of stops, each with its chip; the rules as a grid; every icon drawn.
+import { travelIcons } from "./travel-icons.ts";
+test("before you travel: Vanya's route and tips, every icon drawn", () => {
+  const b = stayPages.find((s) => s.slug === "vanya-nelliampathi")!.beforeYouTravel;
+  assert.deepEqual(b.route?.stops.map((s) => s.chip), ["Before 3 pm", "Paid parking", "Free resort jeep", "From 2 pm"]);
+  // Simplified Technical English: short sentences (at most 20 words each), no "so ... " chains
+  for (const x of [...b.route!.stops, ...b.tips.items]) for (const sentence of x.text.split(/(?<=\.) /)) assert.ok(sentence.split(" ").length <= 20, sentence);
+  assert.deepEqual(b.tips.items.map((t) => t.title), ["Photo ID", "Pool", "Children", "Food", "Pets", "Campfire"]);
+  for (const s of stayPages) for (const x of [...(s.beforeYouTravel.route?.stops ?? []), ...s.beforeYouTravel.tips.items]) assert.ok(travelIcons[x.icon]?.length, `${s.slug}: ${x.icon}`);
+});

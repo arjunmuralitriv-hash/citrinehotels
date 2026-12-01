@@ -1,0 +1,333 @@
+/**
+ * Every property in Citrine's portfolio, grouped country, then region, then property (CLAUDE.md, brand scope).
+ * Nothing in the site assumes how many there are or where they are. Shaped like CMS documents (plain data, image as { src, width, height, alt }) so it can move to a CMS later.
+ */
+
+import { stayPageSlugs } from "./pages.ts";
+
+export type Landscape = "Hills" | "Forest" | "Water" | "Garden" | "City" | "Beach";
+
+export type SiteImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** object-position on wide screens and on phones (the photos have no separate mobile crops). */
+  position?: string;
+  positionMobile?: string;
+  /** Hero only, measured per photo in prototypes/revised-direction.data.js: the white veil the frosted header needs over it
+   *  for ink text at 4.5:1, an extra centre shade where a bright subject sits behind the copy, and a CSS filter grade. */
+  navVeil?: number;
+  heroShade?: number;
+  grade?: string;
+};
+
+export type Property = {
+  /** Page slug, as in copy/seo-strategy.md (/stays/<slug>/). Also the property id the enquiry form uses. */
+  slug: string;
+  /** From copy/naming.md. */
+  name: string;
+  /** Country, then region (a state), as facts about the property. */
+  country: string;
+  region: string;
+  /** Short town for the map and the footer. */
+  place: string;
+  /** The hero index label, where it differs from place (the index already names the region). */
+  short?: string;
+  /** Place line under the name (copy/pages/home.md, section 2). */
+  placeLine: string;
+  /** Place as listed under "Where we are" (first mention of Calicut carries Kozhikode, naming.md). */
+  area: string;
+  group: Landscape;
+  /** One fact for the hero's place line. */
+  heroFact: string;
+  /** One line for the property card. */
+  fact: string;
+  /** A stated distance or setting for "Where we are", where the site gives one. */
+  locationNote?: string;
+  /** From the listing's "Get Directions" link; left out where the pin is known to be wrong. */
+  coordinates?: { lat: number; lng: number };
+  /** Left out until a photograph is supplied (the page shows a plain panel). */
+  image?: SiteImage;
+  /** Citrine's role, shown where a page states one (CLAUDE.md "Citrine's role"); left out where none may be stated. */
+  role?: string;
+};
+
+export const landscapes: Landscape[] = ["Hills", "Forest", "Water", "Garden", "City", "Beach"];
+
+export const propertyPath = (p: Property) => `/stays/${p.slug}`;
+/** The property's page, or undefined while it has none (data/pages.ts): nothing links to a page that would 404. */
+export const pagePath = (p: Property) => (stayPageSlugs.includes(p.slug) ? propertyPath(p) : undefined);
+
+/**
+ * Copy: copy/pages/home.md (reviewed). Facts: content/properties.md. Kept grouped by country, then region
+ * (lib/content.test.ts checks it), so every list can run in data order; within Kerala, north to south.
+ * Left out until the client answers (copy/client-questions.md): drive times, Vanya's rates on the card, "four-star" for Le Crown.
+ */
+export const properties: Property[] = [
+  {
+    slug: "wave-water-front-resort-wayanad",
+    name: "Wave Water Front Resort",
+    country: "India",
+    region: "Kerala",
+    place: "Wayanad",
+    placeLine: "Ambalavayal, Wayanad",
+    area: "Ambalavayal, Wayanad",
+    group: "Water",
+    heroFact: "Overlooking Karapuzha Lake",
+    fact: "An infinity pool that looks out over Karapuzha Lake.",
+    locationNote: "Near Edakkal Caves.",
+    coordinates: { lat: 11.7151292, lng: 76.1271185 },
+    image: {
+      src: "/images/wave.jpg",
+      width: 1600,
+      height: 900,
+      alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
+      position: "50% 50%",
+      positionMobile: "42% 50%",
+      navVeil: 0.49,
+    },
+  },
+  {
+    slug: "neelagiri-heritage-calicut",
+    name: "Neelagiri Heritage",
+    country: "India",
+    region: "Kerala",
+    place: "Calicut",
+    placeLine: "Calicut",
+    area: "Calicut (Kozhikode)",
+    group: "City",
+    heroFact: "A short walk from Calicut Railway Station",
+    fact: "A short walk from Calicut Railway Station.",
+    locationNote: "A short walk from Calicut Railway Station.",
+    coordinates: { lat: 11.2452051, lng: 75.7820345 },
+    image: {
+      src: "/images/neelagiri-facade.webp",
+      width: 1564,
+      height: 1006,
+      alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night",
+      position: "50% 45%",
+      positionMobile: "50% 50%",
+      navVeil: 0.67,
+    },
+  },
+  {
+    slug: "vanya-nelliampathi",
+    name: "Vanya Holiday Resort",
+    country: "India",
+    region: "Kerala",
+    place: "Nelliampathi",
+    placeLine: "Nelliampathi",
+    area: "Nelliampathi, Palakkad",
+    group: "Forest",
+    heroFact: "In the Nelliampathi forests",
+    fact: "SATA Award, Best Jungle Resort/Lodge, 2022 and 2023.",
+    locationNote: "In the Western Ghats.",
+    coordinates: { lat: 10.5165515, lng: 76.7135949 },
+    image: {
+      // The client's photograph (2026-12-01): the hornbills sit left of centre, the gazebo right.
+      src: "/images/vanya-hornbill-gazebo.jpg",
+      width: 1920,
+      height: 1080,
+      alt: "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch",
+      position: "45% 45%",
+      positionMobile: "30% 50%",
+      navVeil: 0.51,
+      heroShade: 0.2,
+    },
+  },
+  {
+    slug: "anubhav-resort-munnar",
+    name: "Anubhav Resort",
+    country: "India",
+    region: "Kerala",
+    place: "Munnar",
+    placeLine: "Munnar",
+    area: "Munnar",
+    group: "Hills",
+    heroFact: "Among tea plantations and misty valleys",
+    fact: "Valley-view rooms among the tea plantations.",
+    coordinates: { lat: 10.1431807, lng: 77.0432542 },
+    image: {
+      src: "/images/anubhav.jpg",
+      width: 1560,
+      height: 660,
+      alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar",
+      position: "50% 50%",
+      positionMobile: "62% 50%",
+      navVeil: 0.3,
+      heroShade: 0.62,
+    },
+  },
+  {
+    slug: "le-crown-hotel-vagamon",
+    name: "Le Crown Hotel",
+    country: "India",
+    region: "Kerala",
+    place: "Vagamon",
+    placeLine: "Vagamon",
+    area: "Vagamon",
+    group: "Hills",
+    heroFact: "In Vagamon's rolling hills",
+    // "four-star" left out until the client confirms it (copy/pages/home.md fact-check note).
+    fact: "A business class hotel in the Vagamon hills.",
+    coordinates: { lat: 9.6838897, lng: 76.9072775 },
+    image: {
+      // 2.4:1, so phones see only the middle fifth: centred on the lit sign.
+      src: "/images/lecrown-dusk.webp",
+      width: 1930,
+      height: 815,
+      alt: "Le Crown Hotel in Vagamon, lit at dusk",
+      position: "48% 50%",
+      positionMobile: "49% 50%",
+      navVeil: 0.56,
+      heroShade: 0.09,
+    },
+  },
+  {
+    slug: "mango-lantern-kollam",
+    name: "Mango Lantern",
+    country: "India",
+    region: "Kerala",
+    place: "Kollam",
+    placeLine: "Kollam",
+    area: "Kollam",
+    group: "Garden",
+    heroFact: "A garden resort for families",
+    fact: "Family rooms, a pool, and a play area for children.",
+    locationNote: "Kollam Railway Station within 8 km; Thiruvananthapuram International Airport 68 km.",
+    coordinates: { lat: 8.9358671, lng: 76.5980152 },
+    image: {
+      src: "/images/mango.jpg",
+      width: 1200,
+      height: 500,
+      alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk",
+      position: "50% 55%",
+      positionMobile: "40% 50%",
+      navVeil: 0.62,
+      heroShade: 0.12,
+    },
+  },
+  {
+    slug: "vishram-village-varkala",
+    name: "Vishram Village",
+    country: "India",
+    region: "Kerala",
+    place: "Varkala",
+    placeLine: "Edava, near Varkala",
+    area: "Edava",
+    group: "Water",
+    heroFact: "On the banks of Hariharapuram Lake",
+    fact: "Bungalows on a hill above Hariharapuram Lake.",
+    locationNote: "About four kilometres from Varkala; a 15-minute boat ride to Kappil beach.",
+    coordinates: { lat: 8.779549, lng: 76.6978475 },
+    image: {
+      src: "/images/vishram.jpg",
+      width: 1560,
+      height: 660,
+      alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village",
+      position: "50% 50%",
+      positionMobile: "50% 50%",
+      navVeil: 0.53,
+    },
+  },
+  {
+    // Southernmost in Kerala, so last of the Kerala group. Facts: content/external/amritha-heritage.md (client brochure).
+    slug: "amritha-heritage-thiruvananthapuram",
+    name: "Amritha Heritage",
+    country: "India",
+    region: "Kerala",
+    place: "Thiruvananthapuram",
+    // the hero index column is too narrow for the full name; Trivandrum is the site's own short form (office, Our Team)
+    short: "Trivandrum",
+    placeLine: "Thycaud, Thiruvananthapuram",
+    area: "Thycaud, Thiruvananthapuram",
+    group: "City",
+    heroFact: "A restored early-1900s bungalow in the city",
+    fact: "A century-old heritage bungalow with five rooms and a garden for events.",
+    locationNote: "1 km from Thiruvananthapuram Central station; 10 km from the airport.",
+    // CLAUDE.md "Associated properties" (2026-12-01): the same line for Amritha, Lotus Desaru and Torres de Selma
+    role: "An associated property of Citrine Hotels and Resorts",
+    image: {
+      // The client's own photograph, 2026-12-01 (docs/image-sources.md).
+      src: "/images/amritha-heritage-dusk.webp",
+      width: 1535,
+      height: 1024,
+      alt: "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front",
+      position: "55% 45%",
+      positionMobile: "60% 50%",
+    },
+  },
+  {
+    slug: "lotus-desaru-beach-resort",
+    name: "Lotus Desaru Beach Resort & Spa",
+    country: "Malaysia",
+    region: "Johor",
+    place: "Johor",
+    short: "Desaru",
+    placeLine: "Desaru, Johor, Malaysia",
+    area: "On the coast of Johor",
+    group: "Beach",
+    // associated with Citrine (client, 2026-12-01); the earlier "Managed by Citrine" is withdrawn
+    role: "An associated property of Citrine Hotels and Resorts",
+    heroFact: "A beach resort laid out for families",
+    fact: "Family suites for up to eight, a water park and the beach at the door.",
+    coordinates: { lat: 1.563356, lng: 104.250578 },
+    image: {
+      // The lazy river and gardens sit behind the copy; the coloured blocks stay at the edges.
+      src: "/images/lotus-desaru.webp",
+      width: 1536,
+      height: 1024,
+      alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa",
+      position: "50% 65%",
+      positionMobile: "52% 50%",
+      navVeil: 0.54,
+      heroShade: 0.12,
+      grade: "saturate(.8) contrast(.98)",
+    },
+  },
+  {
+    // Place from the property's own site (copy/pages/stays-torres-de-selma-catalonia.md). No pin: the old listing's is in Kerala
+    // and the property's site states none, so it is not drawn on any map until the client supplies coordinates.
+    slug: "torres-de-selma-catalonia",
+    name: "Torres de Selma",
+    country: "Spain",
+    region: "Catalonia",
+    place: "Catalonia",
+    short: "Aiguamúrcia",
+    placeLine: "Aiguamúrcia, Catalonia, Spain",
+    area: "Aiguamúrcia, Catalonia",
+    group: "Forest",
+    // associated with Citrine (client, 2026-12-01); never managed, operated or run by
+    role: "An associated property of Citrine Hotels and Resorts",
+    heroFact: "An Ayurveda retreat in the Catalan mountains",
+    fact: "An Ayurveda retreat in a stone estate begun around 945.",
+    locationNote: "About an hour by car from Barcelona and Reus airports.",
+    image: {
+      src: "/images/torres-de-selma.jpg",
+      width: 2000,
+      height: 1334,
+      alt: "Aerial view of Torres de Selma, stone buildings among forested hills",
+      position: "50% 45%",
+      positionMobile: "33% 50%",
+      navVeil: 0.3,
+    },
+  },
+];
+
+export type PlaceGroup = { country: string; region: string; label: string; properties: Property[] };
+
+/** Properties grouped country, then region, in data order, labelled region first ("Kerala, India"), as in the prototype. */
+export const placeGroups = (list = properties): PlaceGroup[] => {
+  const groups: PlaceGroup[] = [];
+  for (const p of list) {
+    const last = groups.at(-1);
+    if (last && last.country === p.country && last.region === p.region) last.properties.push(p);
+    else groups.push({ country: p.country, region: p.region, label: `${p.region}, ${p.country}`, properties: [p] });
+  }
+  return groups;
+};
+
+export const countries = [...new Set(properties.map((p) => p.country))];
+
+export const findProperty = (slug: string) => properties.find((p) => p.slug === slug);

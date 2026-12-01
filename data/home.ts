@@ -1,0 +1,203 @@
+/**
+ * Homepage copy, loaded from copy/pages/home.md (reviewed by the copy session) with names from copy/naming.md.
+ * Brand-level copy names no state and no count (CLAUDE.md, brand scope); lists of places come from data/properties.ts.
+ * Anything the copy marks as a CLIENT placeholder is left out, never rendered; lib/content.test.ts checks both.
+ */
+import { countries, pagePath, placeGroups, properties, type SiteImage } from "./properties.ts";
+import { pageExists } from "./pages.ts";
+
+export const seo = {
+  title: "Citrine Hotels and Resorts · Lake, Forest and Hill Stays",
+  description:
+    "Hotels and resorts where the landscape comes first: by a lake, by the sea, in a forest, among tea hills. Tell us your dates and a person plans your stay.",
+};
+
+export const hero = {
+  // copy/pages/home.md: the H1 carries the brand and is visually hidden (prototypes/revised-direction.html);
+  // option A is the visible display line.
+  h1: "Citrine Hotels and Resorts: places to stay, chosen by landscape",
+  headline: "Many destinations. One feeling of belonging.",
+};
+
+export const intro = {
+  heading: "About us",
+  // Client's wording (2026-12-01).
+  paragraphs: [
+    "Citrine Hotels & Resorts brings together distinctive stays shaped by the places they call home.",
+    "From the tranquil lakes of Wayanad and the forested landscapes of Nelliampathi to the sun-kissed shores of Johor, Malaysia, every property has its own character, rooted in its surroundings.",
+    "Different settings. Different experiences. One enduring spirit of warm hospitality.",
+  ],
+  link: { label: "Our story", href: "/our-story" },
+};
+
+export const places = { heading: "Choose your landscape" };
+
+export type WayToStay = { title: string; text: string; cta: string; href: string; image: SiteImage };
+
+/** Images are the photographs that exist; the copy's alt suggestions describe photos not yet taken. */
+export const waysToStay: WayToStay[] = [
+  {
+    title: "Family holidays",
+    text: "Pools, gardens, space for children to run. Mango Lantern has a play area and picnic spots; Wave and Vanya have pools with a view.",
+    cta: "Find a family stay",
+    href: "/stays",
+    image: { src: "/images/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", position: "50% 70%" },
+  },
+  {
+    title: "Weddings and celebrations",
+    text: "Lakeside and hillside settings for the days that matter. Tell us the date and the guest list, and we'll tell you what fits.",
+    cta: "Plan an event",
+    href: "/weddings-and-events",
+    image: { src: "/images/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", position: "35% 50%" },
+  },
+  {
+    title: "Teams and business",
+    text: "Le Crown's business class rooms in Vagamon and Neelagiri Heritage by the station in Calicut, for a team that needs to think.",
+    cta: "Plan an offsite",
+    href: "/weddings-and-events/meetings",
+    image: { src: "/images/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", position: "48% 50%" },
+  },
+  {
+    title: "Ayurveda and quiet",
+    text: "An Ayurveda centre and a yoga centre at Vishram Village, and a spa at Wave.",
+    cta: "Find a quiet stay",
+    href: "/stays",
+    image: { src: "/images/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path at Vishram Village", position: "50% 50%" },
+  },
+];
+
+export const feature = {
+  slug: "vanya-nelliampathi",
+  heading: "One place, up close: Vanya",
+  title: "Wake up to birdsong in Nelliampathi",
+  paragraphs: [
+    "Vanya sits in the Nelliampathi forests, high in the Western Ghats, away from the din of the city. The mornings are the reason to come. Birds start before you do. The air is cool and clean. You walk out among the trees before breakfast and come back hungry.",
+    "Days here are as busy or as slow as you like. Take a jeep ride or a jungle safari, trek, watch birds, walk through a tea estate, then end the day around a campfire. Or stay by the pool and do nothing at all.",
+    "In 2022 Vanya won both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, and won the SATA Award again in 2023.",
+  ],
+  thingsToDo: ["Jungle safari", "Trekking", "Campfire nights", "Tea estate walk", "Bird watching", "Jeep ride"],
+  cta: "Enquire about Vanya",
+  // One photograph of the place only, so the section has no motion (research/homepage-flow.md §5).
+  image: { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" } satisfies SiteImage,
+};
+
+export const proof = {
+  heading: "Why guests come back",
+  award: {
+    title: "Awarded in the forest",
+    text: "Vanya Holiday Resort: SATA Award and Metro Expedition Award, Best Jungle Resort/Lodge, 2022. SATA Award again in 2023.",
+  },
+  quotesTitle: "In our guests' words",
+  // Reproduced as captured (copy/pages/home.md). The client is asked for permission to show these names.
+  quotes: [
+    {
+      text: "My stay at Varkala Vishram Village was absolutely wonderful. The peaceful atmosphere, clean rooms, and friendly staff made it a perfect getaway. The excellent management by Citrine Hospitality Pvt Ltd truly reflects in the quality of service and overall experience.",
+      name: "Sofia, traveller",
+      property: "Vishram Village",
+    },
+    {
+      text: "My stay at Anubhav Resort was absolutely wonderful. The breathtaking hill views and peaceful atmosphere made our trip to Munnar truly memorable.",
+      name: "Ajmi",
+      property: "Anubhav Resort",
+    },
+  ],
+};
+
+export const plan = {
+  heading: "Plan your stay",
+  title: "Tell us where and when. We'll do the rest.",
+  text: "There is no booking engine and no waiting for a system. A person at Citrine reads your enquiry, checks the dates with the property, and comes back to you with options and a price.",
+};
+
+export type Faq = { q: string; a: string };
+
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
+
+/** "In India, Malaysia and Spain. In India, Kerala: Wayanad, … and Varkala. In Malaysia, Johor: Lotus Desaru …", from the data. */
+function whereAnswer() {
+  const groups = placeGroups().map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => p.place) : g.properties.map((p) => p.name))}.`);
+  return [`In ${list(countries)}.`, ...groups].join(" ");
+}
+
+/** Every answer is a known fact; an answer still holding a placeholder would be left out. */
+export const faqs: Faq[] = [
+  {
+    q: "How do I book a stay with Citrine?",
+    a: "Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A person checks availability with the property and replies with options and a price. There is no online booking engine.",
+  },
+  {
+    q: "Where are Citrine's hotels and resorts?",
+    a: whereAnswer(),
+  },
+  {
+    q: "Which Citrine stay is best for families?",
+    a: "Mango Lantern in Kollam has family rooms, an outdoor pool, a garden and a play area for children. Wave in Wayanad lists family holidays among what it is made for, and Vanya has a kids' play area and a pool.",
+  },
+  {
+    q: "Can Citrine host a wedding or a company offsite?",
+    a: "Yes. Tell us the date, the number of guests and what you need, and we'll suggest the property that fits. Wave lists weddings, retreats and corporate gatherings.",
+  },
+  {
+    q: "Does any Citrine property have awards?",
+    a: "Vanya Holiday Resort won the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 2022, and the SATA Award again in 2023.",
+  },
+];
+
+/** The copy's journal guides (later routes, copy/pages/journal-*.md). */
+export const journal = {
+  heading: "From the journal",
+  links: [
+    { title: "Things to do in Nelliampathi, and where to stay", href: "/journal/nelliampathi-travel-guide" },
+    { title: "A weekend in Wayanad from Bengaluru", href: "/journal/bangalore-to-wayanad-weekend" },
+    { title: "Kappil beach and the backwaters north of Varkala", href: "/journal/kappil-beach-varkala-guide" },
+  ],
+};
+
+export const footer = {
+  tagline: "Citrine Hotels and Resorts. Places to stay, each with its own landscape.",
+  /** The closing statement beside the logo (brand-level: no place, no count). */
+  statement: "Places to stay, each with its own landscape.",
+  /** Shown only when the page exists (data/pages.ts sitePages); the rest wait for their pages. */
+  events: [
+    { label: "Weddings and events", href: "/weddings-and-events" },
+    { label: "Weddings", href: "/weddings-and-events/weddings" },
+    { label: "Meetings and offsites", href: "/weddings-and-events/meetings" },
+    { label: "Travel trade", href: "/travel-trade" },
+  ],
+  // "For hotel owners" waits for the client to approve that page.
+  company: [
+    { label: "Our story", href: "/our-story" },
+    { label: "Our team", href: "/our-team" },
+    { label: "Journal", href: "/journal" },
+    { label: "Contact", href: "/contact" },
+  ],
+};
+
+export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+
+/** The four top-level labels (DESIGN.md §9.1). Our Team sits under Our Story. */
+export const nav: NavItem[] = [
+  { label: "Stays", href: "/stays" },
+  { label: "Weddings & Events", href: "/weddings-and-events" },
+  { label: "Our Story", href: "/our-story", children: [{ label: "Our Team", href: "/our-team" }] },
+  { label: "Contact", href: "/contact" },
+];
+
+export type ShownNavItem = { label: string; href: string | null; children: { label: string; href: string }[] };
+
+/**
+ * The nav as the header and the mobile menu show it: built from data/pages.ts so it never links to a page that does not
+ * exist yet. A missing page keeps its label (as the opener of its menu) but loses its link; missing children are left
+ * out. Stays lists the properties that have a page; Contact points to the footer's contact band until /contact exists.
+ */
+export const shownNav: ShownNavItem[] = nav
+  .map((l) => ({
+    label: l.label,
+    href: pageExists(l.href) ? l.href : l.label === "Contact" ? "#site-footer" : null,
+    children:
+      l.label === "Stays"
+        ? properties.flatMap((p) => (pagePath(p) ? [{ label: p.name, href: pagePath(p)! }] : []))
+        : (l.children ?? []).filter((c) => pageExists(c.href)),
+  }))
+  .filter((l) => l.href || l.children.length);
+

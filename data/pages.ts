@@ -1,0 +1,19 @@
+/**
+ * The properties that have a page (/stays/<slug>), kept apart from data/stays.ts so client components can ask without
+ * shipping every page's content. lib/content.test.ts fails if it and data/stays.ts disagree.
+ */
+export const stayPageSlugs = ["vanya-nelliampathi"];
+
+/**
+ * Every page that exists (app/ routes and the stay pages above). Navigation that must never 404, such as the footer, is
+ * built from this list: a page not listed is left out, not linked. lib/content.test.ts checks each route has its page.
+ */
+export const sitePages = [
+  "/",
+  "/our-team",
+  "/weddings-and-events",
+  "/weddings-and-events/weddings",
+  "/weddings-and-events/meetings",
+  ...stayPageSlugs.map((s) => `/stays/${s}`),
+];
+export const pageExists = (href: string) => sitePages.includes(href.replace(/[?#].*$/, ""));

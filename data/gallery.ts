@@ -1,0 +1,92 @@
+/**
+ * Property galleries (client, 2026-12-01): every photo with its own size and a category from a fixed set. The photo
+ * session owns the entries (`galleries` below); until a property has its own list, its gallery is seeded from the
+ * photographs its stay page already shows, so it is never empty. Only categories that have photos are offered.
+ */
+import type { SiteImage } from "./properties.ts";
+import { findStay } from "./stays.ts";
+
+export const galleryCategories = ["Exterior", "Rooms", "Dining", "Pool & leisure", "Grounds & views", "Events", "Surroundings"] as const;
+export type GalleryCategory = (typeof galleryCategories)[number];
+
+export type GalleryPhoto = { src: string; width: number; height: number; alt: string; category: GalleryCategory };
+
+/** Each property's own gallery, in the order it should read. Filled by the photo session. */
+// Sources and quality per photo, and the facilities captions must not suggest: copy/gallery-plan.md.
+export const galleries: Record<string, GalleryPhoto[]> = {
+  "vanya-nelliampathi": [
+    { src: "/images/vanya-entrance-sign.webp", width: 1672, height: 941, alt: "The entrance wall at Vanya Holiday Resort, lettered 'Vanya Holiday Resort by Citrine' beside a painted hornbill, with the pool beyond", category: "Exterior" },
+    { src: "/images/vanya-exterior.webp", width: 1536, height: 1024, alt: "The main building at Vanya Holiday Resort among tall forest trees, with stone steps up the slope", category: "Exterior" },
+    { src: "/images/vanya-entrance-walkway.jpg", width: 1280, height: 852, alt: "A railed walkway leading to the entrance of a three-storey building at Vanya Holiday Resort, with brick-red pillars and balconies", category: "Exterior" },
+    { src: "/images/vanya-hornbill-room.webp", width: 1612, height: 976, alt: "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a king-size bed", category: "Rooms" },
+    { src: "/images/vanya-woodpecker-room.webp", width: 1661, height: 947, alt: "Woodpecker room at Vanya Holiday Resort, with a king-size bed, cane chairs and a door to the garden", category: "Rooms" },
+    { src: "/images/vanya-room-bulbul.jpg", width: 692, height: 426, alt: "Bulbul room at Vanya Holiday Resort with a king-size bed", category: "Rooms" },
+    { src: "/images/vanya-grounds-paths.webp", width: 1672, height: 941, alt: "Winding paths and lawns through the forest grounds at Vanya Holiday Resort, with the gazebo and the hornbill arch", category: "Grounds & views" },
+    { src: "/images/vanya-viewpoint.webp", width: 1536, height: 1024, alt: "A viewpoint on the grounds of Vanya Holiday Resort, with log seats over the Nelliampathi hills and the sun low on the horizon", category: "Grounds & views" },
+    { src: "/images/vanya-grounds-hill.webp", width: 1671, height: 941, alt: "The gazebo and hornbill arch at Vanya Holiday Resort among tall trees, with a green hill beyond", category: "Grounds & views" },
+    { src: "/images/vanya-hornbill-gazebo.jpg", width: 1920, height: 1080, alt: "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch", category: "Grounds & views" },
+    { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", category: "Grounds & views" },
+    { src: "/images/vanya-jeep.png", width: 1672, height: 941, alt: "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", category: "Surroundings" },
+    { src: "/images/vanya-forest.jpg", width: 1024, height: 683, alt: "A red-earth track through dense green forest", category: "Surroundings" },
+  ],
+  "amritha-heritage-thiruvananthapuram": [
+    { src: "/images/amritha-heritage-dusk.webp", width: 1535, height: 1024, alt: "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front", category: "Exterior" },
+    { src: "/images/amritha-front-day.jpg", width: 1700, height: 1132, alt: "The front of Amritha Heritage by day, a tiled-roof bungalow behind a low white wall, with a patterned forecourt and lawn", category: "Exterior" },
+    { src: "/images/amritha-room-gabled.jpg", width: 1700, height: 1486, alt: "A room at Amritha Heritage under a sloping timber ceiling, with a four-poster bed, a writing desk and a patterned tiled floor", category: "Rooms" },
+    { src: "/images/amritha-room-carved-bed.jpg", width: 1700, height: 1231, alt: "A room at Amritha Heritage with a carved wooden bed, a timber ceiling and a black-and-white tiled floor", category: "Rooms" },
+    { src: "/images/amritha-room-arch.jpg", width: 1700, height: 956, alt: "A room at Amritha Heritage with a carved four-poster bed, an arched doorway and a patterned floor", category: "Rooms" },
+    { src: "/images/amritha-restaurant.jpg", width: 1700, height: 1275, alt: "The restaurant at Amritha Heritage, with dining tables under a timber ceiling, white arches and a patterned floor", category: "Dining" },
+    { src: "/images/amritha-garden-bungalow.webp", width: 1536, height: 1024, alt: "A table for two on the lawn at Amritha Heritage, under a green umbrella, with the bungalow behind", category: "Dining" },
+    { src: "/images/amritha-lawn-wedding-night.webp", width: 1672, height: 941, alt: "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", category: "Events" },
+    { src: "/images/amritha-lawn-dining.webp", width: 1536, height: 1024, alt: "The lawn at Amritha Heritage set with dining tables under green umbrellas at dusk", category: "Events" },
+    { src: "/images/amritha-courtyard-lanterns.jpg", width: 1700, height: 1275, alt: "A courtyard at Amritha Heritage set for an evening dinner under paper lanterns, string lights and yellow drapes", category: "Events" },
+  ],
+  "wave-water-front-resort-wayanad": [
+    { src: "/images/wave.jpg", width: 1600, height: 900, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", category: "Exterior" },
+    { src: "/images/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", category: "Pool & leisure" },
+    { src: "/images/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", category: "Grounds & views" },
+  ],
+  "neelagiri-heritage-calicut": [
+    { src: "/images/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
+  ],
+  "anubhav-resort-munnar": [
+    { src: "/images/anubhav.jpg", width: 1560, height: 660, alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar", category: "Surroundings" },
+  ],
+  "le-crown-hotel-vagamon": [
+    { src: "/images/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", category: "Exterior" },
+    { src: "/images/lecrown.jpg", width: 1200, height: 500, alt: "Le Crown Hotel by day, on a hillside above tea gardens, with green hills behind", category: "Exterior" },
+  ],
+  "mango-lantern-kollam": [
+    { src: "/images/mango.jpg", width: 1200, height: 500, alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", category: "Grounds & views" },
+  ],
+  "vishram-village-varkala": [
+    { src: "/images/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village", category: "Grounds & views" },
+  ],
+  "lotus-desaru-beach-resort": [
+    { src: "/images/lotus-desaru.webp", width: 1536, height: 1024, alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", category: "Pool & leisure" },
+  ],
+  "torres-de-selma-catalonia": [
+    { src: "/images/torres-de-selma.jpg", width: 2000, height: 1334, alt: "Aerial view of Torres de Selma, stone buildings among forested hills", category: "Exterior" },
+  ],
+};
+
+const photo = (i: SiteImage, category: GalleryCategory): GalleryPhoto => ({ src: i.src, width: i.width, height: i.height, alt: i.alt, category });
+
+/** The gallery for a stay page: its own list, or the page's photographs (hero, intro, rooms, "At the resort", activity). */
+export function galleryFor(slug: string): GalleryPhoto[] {
+  if (galleries[slug]?.length) return galleries[slug];
+  const s = findStay(slug);
+  if (!s) return [];
+  const seed = [
+    photo(s.hero, "Exterior"),
+    ...(s.introImage ? [photo(s.introImage, "Grounds & views")] : []),
+    ...s.rooms.items.map((r) => photo(r.image, "Rooms")),
+    photo(s.amenities.image, "Grounds & views"),
+    photo(s.activity.image, "Surroundings"),
+  ];
+  return seed.filter((p, i) => seed.findIndex((q) => q.src === p.src) === i);
+}
+
+/** The categories that have photos, in the fixed order, with their counts. */
+export const galleryFilters = (list: GalleryPhoto[]) =>
+  galleryCategories.map((c) => ({ category: c, count: list.filter((p) => p.category === c).length })).filter((f) => f.count > 0);

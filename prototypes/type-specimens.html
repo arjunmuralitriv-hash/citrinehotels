@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Type specimens · Citrine revised direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Every family here is on Google Fonts (OFL) and loadable with next/font/google. Italics are requested as real italic styles, never synthesised. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&family=Hanken+Grotesk:wght@400..600&display=swap">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#1B1B1B;font-synthesis:none} /* no faux bold or italic anywhere */
+  .spec{min-height:900px;padding:28px 56px 40px;border-bottom:8px solid #F6F2EC;display:grid;grid-template-columns:1.25fr 1fr;gap:28px 44px;align-content:start}
+  .spec > header{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;font:500 13px/1.3 system-ui,sans-serif;color:#686162}
+  .spec > header b{font-size:18px;color:#1B1B1B}
+  .nav{grid-column:1/-1;display:flex;align-items:center;gap:28px;height:72px;border-bottom:1px solid #E5E0E0}
+  .logo{display:block;width:150px;aspect-ratio:254/89;overflow:hidden;flex:none}
+  .logo img{display:block;width:209.06%;height:auto;max-width:none;margin:-22.05% 0 0 -53.94%}
+  .nav a{color:inherit;text-decoration:none;font-family:var(--ui);font-size:15px;font-weight:500}
+  .nav .sp{flex:1}
+  .btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;background:#AF0040;color:#fff!important;font-family:var(--ui);font-weight:500;font-size:15px;letter-spacing:.02em}
+  .hero{position:relative;height:430px;border-radius:6px;overflow:hidden;color:#fff;display:grid;place-content:center;text-align:center;justify-items:center;gap:14px;padding:0 40px}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,.22) 30%,rgba(0,0,0,.36) 62%,rgba(0,0,0,.64))}
+  .eyebrow{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0}
+  .display{font-family:var(--display);font-weight:var(--display-wght);font-size:64px;line-height:1.04;letter-spacing:var(--display-track);margin:0;max-width:11em;text-wrap:balance;font-variation-settings:var(--display-opsz)}
+  .placeline{font-family:var(--text);font-style:italic;font-size:19px;margin:0}
+  .col{display:grid;gap:16px;align-content:start}
+  .h2{font-family:var(--display);font-weight:var(--h2-wght);font-size:40px;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance;font-variation-settings:var(--display-opsz)}
+  .lede{font-family:var(--text);font-size:var(--lede-size,20px);line-height:1.55;margin:0;color:#514B4C;text-wrap:pretty}
+  .body{font-family:var(--text);font-size:var(--body-size,17px);line-height:1.65;margin:0;max-width:34em;text-wrap:pretty;font-variant-numeric:oldstyle-nums proportional-nums}
+  .small{font-family:var(--text);font-size:15px;line-height:1.5;margin:0;color:#514B4C}
+  .tile{position:relative;height:300px;border-radius:6px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;gap:6px;isolation:isolate}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.74),rgba(0,0,0,.6) 60%,rgba(0,0,0,0) 92%)}
+  .tile .name{font-family:var(--display);font-weight:var(--name-wght);font-size:24px;line-height:1.2;margin:0}
+  .facts{font-family:var(--text);font-size:16px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+  .facts dt{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#686162;padding-top:3px}
+  .facts dd{margin:0;font-variant-numeric:lining-nums tabular-nums}
+  blockquote{margin:0;font-family:var(--text);font-style:italic;font-size:21px;line-height:1.45;color:#1B1B1B}
+  .feat{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;font-family:var(--text);font-size:19px;color:#1B1B1B;border-top:1px solid #E5E0E0;padding-top:14px}
+  .feat .ui{font-family:var(--ui);font-size:16px}
+    .wm{display:flex;align-items:center;gap:18px}
+  @media (max-width:860px){.spec{grid-template-columns:1fr;padding:20px}.display{font-size:40px}.nav{gap:14px}.nav a:not(.btn){display:none}.hero{height:420px}.h2{font-size:32px}}
+</style>
+</head>
+<body>
+<main id="specs"></main>
+<template id="t">
+  <section class="spec">
+    <header><b class="pname"></b><span class="pdesc"></span></header>
+    <nav class="nav"><span class="logo"><img src="assets/logo.png" alt="Citrine Hotels and Resorts" width="531" height="212"></span><span class="sp"></span><a href="#">Stays</a><a href="#">Weddings &amp; Events</a><a href="#">Our Story</a><a href="#">Contact</a><a class="btn" href="#">Plan your stay</a></nav>
+    <div class="col">
+      <div class="hero"><img src="assets/wave.jpg" alt="">
+        <p class="eyebrow">Citrine Hotels and Resorts</p>
+        <p class="display">Different places. One warm welcome.</p>
+        <p class="placeline">Wave Water Front Resort · Ambalavayal, Wayanad, Kerala</p>
+      </div>
+      <p class="eyebrow" style="color:#686162">About Citrine</p>
+      <h2 class="h2">About Citrine Hotels and Resorts</h2>
+      <p class="lede">Each one keeps its own character. Our team keeps the welcome the same.</p>
+      <p class="body">Vanya sits in the Nelliampathi forests, high in the Western Ghats. The mornings are the reason to come. Birds start before you do. In 2022 Vanya won the SATA Award and the Metro Expedition Award, and won the SATA Award again in 2023.</p>
+    </div>
+    <div class="col">
+      <div class="tile"><img src="assets/vanya.jpg" alt=""><p class="eyebrow">Nelliampathi, Kerala · Forest</p><p class="name">Vanya Holiday Resort</p><p class="small" style="color:rgba(255,255,255,.9)">SATA Award, Best Jungle Resort/Lodge, 2022 and 2023.</p></div>
+      <dl class="facts"><dt>Call</dt><dd>1800&nbsp;2020&nbsp;166</dd><dt>From</dt><dd>₹6,500 a night</dd><dt>Units</dt><dd>793 apartments, suites &amp; penthouses</dd><dt>Seasons</dt><dd>October–February</dd></dl>
+      <blockquote>“The breathtaking hill views and peaceful atmosphere made our trip to Munnar truly memorable.”</blockquote>
+      <p class="small">Ajmi · Anubhav Resort, Munnar</p>
+    </div>
+    <div class="feat">
+      <span class="fs" style="font-variant-numeric:lining-nums">lining 2022–2023 · 1800&nbsp;2020&nbsp;166</span>
+      <span class="fs" style="font-variant-numeric:oldstyle-nums">old-style 2022–2023 · 1800&nbsp;2020&nbsp;166</span>
+      <span class="fs" style="font-variant-caps:small-caps">small caps: Kerala Hotels</span>
+      <span class="fs">₹6,500 · €120 · RM 450</span>
+      <span class="fs" style="font-style:italic">true italic: Ambalavayal, Wayanad</span>
+      <span class="fs ui">UI face ₹6,500 · 1800&nbsp;2020&nbsp;166</span>
+    </div>
+  </section>
+</template>
+<script>
+const P = [
+  { name: 'A · Current: Source Serif 4 Light + Outfit', desc: 'Serif for display and text, Outfit for UI', display: '"Source Serif 4"', text: '"Source Serif 4"', ui: 'Outfit', dw: 300, h2: 300, nw: 400, track: '-0.015em', opsz: '"opsz" 60' },
+  { name: 'B · Newsreader + Outfit', desc: 'Newsreader (Production Type): optical sizes 6–72, true italics, old-style and tabular figures', display: 'Newsreader', text: 'Newsreader', ui: 'Outfit', dw: 300, h2: 350, nw: 400, track: '-0.02em', opsz: '"opsz" 72' },
+  { name: 'C · Bodoni Moda + Source Serif 4 + Outfit', desc: 'High-contrast Didone for display only; text stays Source Serif 4', display: '"Bodoni Moda"', text: '"Source Serif 4"', ui: 'Outfit', dw: 400, h2: 400, nw: 500, track: '-0.01em', opsz: '"opsz" 96' },
+  { name: 'E · Newsreader 19 px text + Outfit', desc: 'B with the text set one size up to make up for Newsreader’s small x-height', display: 'Newsreader', text: 'Newsreader', ui: 'Outfit', dw: 300, h2: 350, nw: 400, track: '-0.02em', opsz: '"opsz" 72', body: '19px', lede: '22px' },
+  { name: 'F · Newsreader display + Source Serif 4 text + Outfit', desc: 'Newsreader where it is strongest (display, headings, names, quotes), Source Serif 4 where it is strongest (text)', display: 'Newsreader', text: '"Source Serif 4"', ui: 'Outfit', dw: 300, h2: 350, nw: 400, track: '-0.02em', opsz: '"opsz" 72', body: '18px', lede: '20px' },
+  { name: 'G · Outfit throughout (Apple-bar sans)', desc: 'One family for display, text and UI: Outfit 600 display at −0.035em, 400 text; the nearest free match to an Apple-like page already loaded by the site', display: 'Outfit', text: 'Outfit', ui: 'Outfit', dw: 600, h2: 600, nw: 600, track: '-0.035em', opsz: 'normal', body: '18px', lede: '21px' },
+  { name: 'D · Literata + Hanken Grotesk', desc: 'Literata (TypeTogether, made for long reading on screens) with a neutral grotesque', display: 'Literata', text: 'Literata', ui: '"Hanken Grotesk"', dw: 300, h2: 300, nw: 400, track: '-0.02em', opsz: '"opsz" 72' },
+]
+const main = document.getElementById('specs'), tpl = document.getElementById('t')
+P.forEach(p => {
+  const n = tpl.content.cloneNode(true), s = n.querySelector('.spec')
+  s.style.cssText = `--display:${p.display},Georgia,serif;--text:${p.text},Georgia,serif;--ui:${p.ui},system-ui,sans-serif;--display-wght:${p.dw};--h2-wght:${p.h2};--name-wght:${p.nw};--display-track:${p.track};--display-opsz:${p.opsz};--body-size:${p.body || '17px'};--lede-size:${p.lede || '20px'}`
+  s.querySelector('.pname').textContent = p.name; s.querySelector('.pdesc').textContent = p.desc
+  s.dataset.text = p.text; s.dataset.display = p.display
+  main.append(n)
+})
+document.fonts.ready.then(() => { document.body.dataset.ready = '1' })
+</script>
+</body>
+</html>

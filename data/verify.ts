@@ -1,0 +1,68 @@
+/**
+ * Which items on the site carry an unsure or conflicting claim, keyed to copy/verify-register.md (client, 2026-12-01:
+ * "mark any and all info that is not sure, or has any discrepancy"). Components render only the IDs, as a data-verify
+ * attribute; visitors see nothing. The register's text (claim, status, question) is fetched only in review mode
+ * (?review=1, components/ReviewMode.tsx) from public/review/register.json, which scripts/build-register.mjs writes from
+ * the register. lib/verify.test.ts checks every ID here exists in the register.
+ */
+import { contact, telHref, whatsappHref } from "../config/contact.ts";
+
+export const verifyIds: Record<string, string[]> = {
+  // whole site
+  // B-05 (the legal name) closed by the client: Citrine Hospitality Ventures Private Limited (2026-12-01)
+  "home:quotes": ["B-09"],
+  "home:faq:How do I book a stay with Citrine?": ["B-01"],
+  "home:award": ["V-08"],
+  "home:feature:award": ["V-08"],
+  "home:feature:activities": ["V-09"],
+  "home:ways:Family holidays": ["ML-02"],
+  "home:ways:Ayurveda and quiet": ["VV-02"],
+
+  // each property's card and hero line (the fact or photo a register row questions)
+  "property:wave-water-front-resort-wayanad": ["W-01"],
+  "property:neelagiri-heritage-calicut": ["N-02"], // N-01 closed by the client (2026-12-01)
+  "property:vanya-nelliampathi": ["V-08", "V-12"],
+  "property:anubhav-resort-munnar": ["AN-01"],
+  "property:mango-lantern-kollam": ["ML-02"],
+  "property:vishram-village-varkala": ["VV-01"],
+  "property:lotus-desaru-beach-resort": ["LD-03"],
+  "property:torres-de-selma-catalonia": ["TS-03"], // TS-01 closed: enquiries go to Citrine's form (2026-12-01)
+
+  // Vanya's page
+  "vanya-nelliampathi:eyebrow": ["B-04"],
+  "vanya-nelliampathi:h1": ["V-12"],
+  "vanya-nelliampathi:intro": ["V-10"],
+  "vanya-nelliampathi:introImage": ["V-04"],
+  "vanya-nelliampathi:awards": ["V-08"],
+  "vanya-nelliampathi:rooms": ["V-18"],
+  "vanya-nelliampathi:room:Hornbill": ["V-03"],
+  "vanya-nelliampathi:room:Woodpecker": ["V-02"],
+  "vanya-nelliampathi:roomPhoto:Bulbul": ["V-14"],
+  "vanya-nelliampathi:amenity:bed-king": ["V-01"],
+  "vanya-nelliampathi:amenity:Hornbill:sitting-area": ["V-03"],
+  "vanya-nelliampathi:amenity:Hornbill:forest-view": ["V-03"],
+  "vanya-nelliampathi:amenity:Woodpecker:sitting-area": ["V-02"],
+  "vanya-nelliampathi:amenity:Woodpecker:garden-access": ["V-02"],
+  // V-05 (the viewpoint photo's location) closed by the client: it is on Vanya's grounds (2026-12-01)
+  "vanya-nelliampathi:address": ["V-11"],
+  "vanya-nelliampathi:directions": ["B-10"],
+  "vanya-nelliampathi:cancellation": ["V-07"],
+
+  // events
+  "venue:wave-water-front-resort-wayanad": ["W-01", "W-03"],
+  "venue:amritha-heritage-thiruvananthapuram": ["AM-01"],
+  "venue:lotus-desaru-beach-resort": ["LD-06"],
+  "events:step:coordinator": ["B-11"],
+  "events:step:visit": ["B-12"],
+  "events:incentive": ["B-13"],
+  "events:services:weddings": ["B-56"],
+};
+
+/** Links tagged by where they go, wherever they appear (applied by the review script, not rendered). */
+export const verifyLinks: Record<string, string[]> = {
+  [whatsappHref]: ["B-01"],
+  [telHref(contact.tollFree)]: ["B-03"],
+};
+
+/** Props for a tagged element: the IDs only, never the register's text. */
+export const vAttr = (key: string) => (verifyIds[key] ? { "data-verify": verifyIds[key].join(" ") } : {});

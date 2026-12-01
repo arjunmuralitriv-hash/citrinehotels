@@ -1,0 +1,202 @@
+import { countries, pagePath, properties } from "@/data/properties";
+import { footer } from "@/data/home";
+import { pageExists } from "@/data/pages";
+import { contact, mailHref, telHref } from "@/config/contact";
+import { LogoFull } from "./Logo";
+import { vAttr } from "@/data/verify";
+import { ChevronIcon, MailIcon, PhoneIcon } from "./icons";
+
+/** The year, cached so the static page can prerender it (Cache Components rejects a bare new Date() at prerender). */
+async function Year() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17.5 6.5h.01" />
+  </svg>
+);
+// Facebook and LinkedIn icons come back with the client's links (FacebookIcon was a line "f" in this style).
+const LinkedInIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
+    <path d="M2 9h4v12H2Z" />
+    <path d="M2 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0" />
+  </svg>
+);
+const social: Record<string, () => React.JSX.Element> = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon };
+
+type Item = { label: string; href?: string; note?: string };
+/** A link group; `sections` splits it under small labels (stays by country). */
+type Group = { id: string; title: string; items: Item[]; sections?: { label: string; items: Item[] }[] };
+
+/**
+ * The close of every page, in two fields. A light band: the logo at full presence (the raster and its black tagline stay
+ * on a light ground, as the logo rule requires), one line of brand voice and the two ways to reach a person, large.
+ * Then deep ink: a disciplined link grid and a bottom bar. Links come only from pages that exist (data/pages.ts), so the
+ * footer never points at a 404; stays are grouped by country from the data. Phones get the link groups as an accordion.
+ * Left out until the client answers: +91 73567 77861 (its purpose is not stated anywhere), the office street address,
+ * the Instagram handle, Privacy and Terms, "For hotel owners".
+ */
+export function SiteFooter() {
+  const live = (xs: { label: string; href: string }[]) => xs.filter((x) => pageExists(x.href));
+  const [reservations, , amritha] = contact.mobiles;
+  const groups: Group[] = [
+    {
+      id: "footer-stays",
+      title: "Stays",
+      items: [],
+      sections: countries.map((c) => ({ label: c, items: properties.filter((p) => p.country === c).map((p) => ({ label: p.name, href: pagePath(p) })) })),
+    },
+    { id: "footer-events", title: "Weddings & Events", items: live(footer.events) },
+    { id: "footer-company", title: "Company", items: live(footer.company) },
+  ].filter((g) => g.items.length > 0 || g.sections?.length);
+  const reach: Group = {
+    id: "footer-reservations",
+    title: "Reservations",
+    items: [
+      { label: contact.tollFree.label, href: telHref(contact.tollFree), note: "Toll free in India" },
+      { label: reservations.label, href: telHref(reservations), note: "Reservations" },
+      { label: amritha.label, href: telHref(amritha), note: "Events at Amritha Heritage" },
+      { label: contact.email, href: mailHref, note: "Email" },
+    ],
+  };
+
+  const list = (g: Group) =>
+    g.sections ? (
+      <div className="footer-sections">
+        {[g.sections.slice(0, 1), g.sections.slice(1)].map((part, i) => (
+          <div key={i} className="footer-sections-part">
+            {part.map((sec) => (
+              <div key={sec.label}>
+                <h3 className="footer-sub">{sec.label}</h3>
+                {items(sec.items)}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ) : (
+      items(g.items)
+    );
+  const items = (xs: Item[]) => (
+    <ul className="footer-list">
+      {xs.map((x) => (
+        <li key={x.label}>
+          {x.note && <span className="footer-note">{x.note}</span>}
+          {x.href ? (
+            <a className="footer-link" href={x.href}>
+              {x.label}
+            </a>
+          ) : (
+            <span className="footer-plain">{x.label}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <footer id="site-footer">
+      <section className="footer-close" aria-labelledby="footer-statement">
+        <div className="wrap footer-close-grid">
+          <div className="grid content-start gap-8">
+            <span className="footer-logo">
+              <LogoFull alt="Citrine Hotels and Resorts" />
+            </span>
+            <p id="footer-statement" className="footer-statement">
+              {footer.statement}
+            </p>
+          </div>
+          <ul className="footer-actions" aria-label="Reach a person">
+            <li>
+              <a className="footer-action" href={telHref(contact.tollFree)}>
+                <PhoneIcon />
+                <span>
+                  Call {contact.tollFree.label}
+                  <small>Toll free in India</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              {/* Call, not WhatsApp, until the client confirms the number takes WhatsApp (copy/verify-register.md B-01) */}
+              <a className="footer-action" href={telHref(reservations)}>
+                <PhoneIcon />
+                <span>
+                  Call {reservations.label}
+                  <small>Reservations</small>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a className="footer-action" href={mailHref}>
+                <MailIcon />
+                <span>
+                  {contact.email}
+                  <small>Reservations by email</small>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div className="footer-ink">
+        {/* desktop and tablet: the grid */}
+        {/* three balanced columns: stays (by country), the site's other pages, reservations */}
+        <div className="wrap footer-grid">
+          {[groups.filter((g) => g.sections), groups.filter((g) => !g.sections), [reach]].map((col, i) => (
+            <div key={i} className="footer-col">
+              {col.map((g) => (
+                <nav key={g.id} aria-labelledby={g.id}>
+                  <h2 id={g.id} className="footer-heading">
+                    {g.title}
+                  </h2>
+                  {list(g)}
+                </nav>
+              ))}
+            </div>
+          ))}
+        </div>
+        {/* phones: the same groups as an accordion (native disclosures, so they work without JavaScript) */}
+        <div className="wrap footer-accordion">
+          {[reach, ...groups].map((g) => (
+            <details key={g.id} className="footer-fold" open={g === reach || undefined}>
+              <summary>
+                {g.title}
+                <ChevronIcon />
+              </summary>
+              {list(g)}
+            </details>
+          ))}
+        </div>
+
+        <div className="wrap footer-bar">
+          <p {...vAttr("company")}>
+            © <Year /> {contact.company}
+          </p>
+          <ul className="footer-social" aria-label="Citrine elsewhere">
+            {contact.social.map((s) => {
+              const Icon = social[s.label];
+              return (
+                <li key={s.href}>
+                  <a className="footer-icon" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+                    {Icon && <Icon />}
+                    <span>{s.label}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <a className="footer-top" href="#main">
+            Back to top
+            <ChevronIcon />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
