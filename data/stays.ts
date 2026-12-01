@@ -51,7 +51,8 @@ export type StayPage = {
   /** `image`: one hall, shown full width above the list, captioned with its name and capacity. */
   events?: { heading: string; intro: string; image?: WidePhoto; halls: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
   nearby: { heading: string; rows: Row[]; note?: string; guide?: { label: string; href: string } };
-  gettingThere: { heading: string; rows: Row[]; note: string; address: string };
+  /** `mapQuery`: the property's own Google listing, for the map (loaded on request) and the directions link. */
+  gettingThere: { heading: string; rows: Row[]; note: string; address: string; mapQuery?: string };
   /**
    * The arrival as a route of stops (each with a key fact as a chip), then the house rules as a grid. `route` is optional:
    * a property with a simple arrival leaves it out. `route.activityPhoto` frames the activity photograph beside the route.
@@ -163,6 +164,8 @@ export const stayPages: StayPage[] = [
       guide: { label: "Read our Nelliampathi guide: viewpoints, the best time to go and the way up", href: "/journal/nelliampathi-travel-guide" },
     },
     gettingThere: {
+      // the listing the user shared (share.google, 2026-12-02)
+      mapQuery: "Vanya by Citrine, Nelliampathi",
       heading: "Getting there",
       rows: [
         { label: "Cochin International Airport (COK)", value: "110 km" },

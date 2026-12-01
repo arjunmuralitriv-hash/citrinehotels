@@ -24,6 +24,7 @@ import { PhoneIcon } from "@/components/icons";
 import { PageLink } from "@/components/PageLink";
 import { pageExists } from "@/data/pages";
 import { BeforeYouTravel } from "@/components/stay/BeforeYouTravel";
+import { StayMap } from "@/components/stay/StayMap";
 
 /** Only properties with reviewed copy get a page (data/stays.ts): those are prerendered, and every other slug falls through
  * to notFound() until its copy is ready. (dynamicParams = false is not allowed with cacheComponents.) */
@@ -160,7 +161,10 @@ export default async function StayRoute({ params }: Props) {
   if (!stay || !property) notFound();
   // WhatsApp is shown as Call only until the client confirms the number takes WhatsApp (copy note); this is the sheet's number.
   const desk = contact.mobiles[0];
-  const directions = property.coordinates && `https://www.google.com/maps/search/?api=1&query=${property.coordinates.lat},${property.coordinates.lng}`;
+  // the property's own listing where we have it; otherwise its coordinates
+  const directions = stay.gettingThere.mapQuery
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.gettingThere.mapQuery)}`
+    : property.coordinates && `https://www.google.com/maps/search/?api=1&query=${property.coordinates.lat},${property.coordinates.lng}`;
 
   return (
     <>
@@ -526,6 +530,11 @@ export default async function StayRoute({ params }: Props) {
                 </a>
               )}
             </div>
+            {stay.gettingThere.mapQuery && (
+              <div className="lg:col-span-2">
+                <StayMap query={stay.gettingThere.mapQuery} name={property.name} />
+              </div>
+            )}
           </div>
         </section>
 
