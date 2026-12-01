@@ -3,7 +3,7 @@
  * out, a field left out is not shown, and a missing capacity reads "Ask us". A property with no entry here is not a
  * featured venue and never appears in the finder. Never work out a capacity from a floor area. No role line on a card.
  */
-import { contact, type Phone } from "../config/contact.ts";
+import { contact } from "../config/contact.ts";
 import { properties, type Property, type SiteImage } from "./properties.ts";
 
 export const occasions = {
@@ -38,7 +38,6 @@ export type EventVenue = {
   /** The card's photograph, where an event photo beats the property's main image. */
   image?: SiteImage;
   /** The venue's own enquiry line; absent = the central desk. */
-  phone?: Phone;
   source: string;
 };
 
@@ -96,7 +95,6 @@ export const eventVenues: EventVenue[] = [
       alt: "The garden lawn at Amritha Heritage set for a wedding at night, with a floral stage and rows of gold chairs",
       position: "50% 55%",
     },
-    phone: contact.mobiles[2],
     source: "content/external/amritha-heritage.md (the client update block wins over the brochure)",
   },
   {

@@ -13,7 +13,7 @@ const has = (source: string, n: string) => new RegExp(`(^|[^\\d.])${n.replace(".
 test("a venue card shows no number that is not in that venue's data", () => {
   for (const v of eventVenues) {
     const source = JSON.stringify(v);
-    const card = [...cardFacts(v), capacityLine(v), ...strings(v.blurb), v.phone?.label ?? ""];
+    const card = [...cardFacts(v), capacityLine(v), ...strings(v.blurb)];
     for (const n of card.flatMap(numbers)) assert.ok(has(source, n), `${v.slug}: ${n} is not in its data`);
   }
 });

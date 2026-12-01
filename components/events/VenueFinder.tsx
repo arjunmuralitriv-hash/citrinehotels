@@ -4,7 +4,6 @@ import Image from "@/components/Img";
 import { pagePath } from "@/data/properties";
 import { capacityLine, cardFacts, finderVenues, fitsBand, guestBands, occasionFilters, occasionLine, type Occasion } from "@/data/events";
 import { empty } from "@/data/event-pages";
-import { telHref } from "@/config/contact";
 import { chooseVenue } from "@/lib/enquiry";
 import { Listbox } from "../forms/Listbox";
 import { useHydrated } from "../forms/popover";
@@ -85,11 +84,6 @@ export function VenueFinder({ choices, blurb, ctaHref }: { choices: Occasion[]; 
                       {text?.cta ?? "Plan your event here"}
                       <span className="sr-only">: {p.name}</span>
                     </a>
-                    {v.phone && (
-                      <a className="text-link" href={telHref(v.phone)}>
-                        Call {v.phone.label}
-                      </a>
-                    )}
                   </div>
                 </div>
               </li>

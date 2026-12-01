@@ -241,13 +241,16 @@ export function EventsPage({ page, hub = false }: { page: EventPage; hub?: boole
             </div>
             <VenueFinder choices={page.choices} blurb={page.blurb} ctaHref={FORM} />
             {hub && (
-              <p className="text-body text-fg-secondary">
-                No featured venue fits?{" "}
-                <BriefLink className="text-link" href={FORM}>
+              /* the graphite card, as "Not sure yet?" on the homepage (user, 2026-12-02) */
+              <div className="ask-card">
+                <div className="grid gap-2">
+                  <p className="font-heading text-h3">No featured venue fits?</p>
+                  <p className="text-body text-white/75">Send your brief and we&rsquo;ll find the right place and arrange it.</p>
+                </div>
+                <BriefLink className="btn btn-secondary" href={FORM}>
                   Send your brief
-                </BriefLink>{" "}
-                and we&rsquo;ll find the right place and arrange it.
-              </p>
+                </BriefLink>
+              </div>
             )}
           </div>
         </section>

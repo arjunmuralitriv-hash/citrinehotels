@@ -666,6 +666,13 @@
   .included-extra strong { color: var(--text-secondary); }
   @media (max-width: 639px) { .included-grid { grid-template-columns: minmax(0, 1fr); } }
 
+  /* ---------- a graphite ask card (Weddings & Events "No featured venue fits?"), the same ground as .tile-ask ---------- */
+  .ask-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 36px 40px; border-radius: var(--card-radius); background: linear-gradient(135deg, #2C2C2E, #111113); color: #FFFFFF; }
+  .ask-card p { margin: 0; }
+  .ask-card .btn { flex: none; }
+  .ask-card :focus-visible { outline-color: #FFFFFF; }
+  @media (max-width: 639px) { .ask-card { padding: 28px 24px; } }
+
   /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
   .feature-slides { display: grid; }
   .feature-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 700ms var(--easing-standard), visibility 0s 700ms; }
