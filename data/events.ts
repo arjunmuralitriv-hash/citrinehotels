@@ -140,7 +140,7 @@ export const eventVenues: EventVenue[] = [
     source: "content/external/lotus-desaru.md",
   },
   {
-    // No role line on a venue card; the property's own line is "An associated property of Citrine Hotels and Resorts".
+    // No role line anywhere (user, 2026-12-02).
     slug: "torres-de-selma-catalonia",
     occasions: ["retreat", "offsite", "meeting"],
     spaces: [{ name: "Practice room", note: "Above the restaurant" }],

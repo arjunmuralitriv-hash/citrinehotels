@@ -20,7 +20,8 @@ export const amenityIcons: Record<AmenityKey, string[]> = {
   campfire: ["M12 3c2.5 3 4 5 4 7.5A4 4 0 0 1 8 10.5C8 8.5 9.5 7 10 5c.8 1.2 1.3 2 2 2.5C12 6 12 4.5 12 3Z", "M4 20l16-3", "M4 17l16 3"],
   "jeep-transfer": ["M3 16v-4l2-5h10l3 5h3v4", "M3 16h1.5", "M9.5 16h5", "M19.5 16H21", c(7, 16.5, 2), c(17, 16.5, 2), "M5 12h16"],
   parking: ["M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z", "M10 17V7h3.5a3 3 0 0 1 0 6H10"],
-  "air-conditioning": ["M12 2v20", "M4.5 6.5l15 11", "M19.5 6.5l-15 11", "M9.5 3.5 12 6l2.5-2.5", "M9.5 20.5 12 18l2.5 2.5"],
+  // a wall-mounted split unit, its vent, and air flowing down (user, 2026-12-02: the asterisk read as a snowflake)
+  "air-conditioning": ["M4 4h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z", "M6 9h12", "M17.5 6.5h.01", "M8 15c0 1.5-1 2-1 3.5S8 21 8 21", "M12 15c0 1.5-1 2-1 3.5s1 2.5 1 2.5", "M16 15c0 1.5-1 2-1 3.5s1 2.5 1 2.5"],
   tv: ["M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z", "M8 21h8", "M9 2.5 12 6l3-3.5"],
   kettle: ["M6 9h10l1 10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z", "M8 9V6a3 3 0 0 1 6 0v3", "M16.5 12h2a2 2 0 0 1 0 4h-1.6"],
   minibar: ["M6 2h12a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z", "M5 9h14", "M8 5v1.5", "M8 12v3"],

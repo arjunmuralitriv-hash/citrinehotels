@@ -49,7 +49,8 @@ export type Property = {
   coordinates?: { lat: number; lng: number };
   /** Left out until a photograph is supplied (the page shows a plain panel). */
   image?: SiteImage;
-  /** Citrine's role, shown where a page states one (CLAUDE.md "Citrine's role"); left out where none may be stated. */
+  /** Citrine's role. Never shown on a page (user, 2026-12-02: no "managed by" or "associated" tags); kept only so structured
+   * data leaves associated properties out of Citrine's organisation. */
   role?: string;
 };
 

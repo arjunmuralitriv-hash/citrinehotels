@@ -91,7 +91,8 @@ export const stayPages: StayPage[] = [
     // user, 2026-12-01
     h1: "Vanya Holiday Resort",
     lede: "An award-winning forest retreat, nestled in the untamed beauty of Nelliampathi.",
-    eyebrow: "Nelliampathi, Palakkad · Managed by Citrine Hotels and Resorts",
+    // no role line on any property (user, 2026-12-02)
+    eyebrow: "Nelliampathi, Palakkad",
     // intro and awards: the user's copy, 2026-12-01
     intro: [
       "Set high in the forested hills of the Western Ghats, Vanya Holiday Resort is surrounded by towering trees, sprawling tea and coffee estates, and breathtaking viewpoints overlooking mist-filled valleys.",
@@ -236,7 +237,7 @@ export const stayPages: StayPage[] = [
     },
     h1: "Lotus Desaru Beach Resort & Spa",
     lede: "Malaysia’s largest beach resort, with a water park and the South China Sea at the door.",
-    eyebrow: "Desaru, Johor, Malaysia · An associated property of Citrine Hotels and Resorts",
+    eyebrow: "Desaru, Johor, Malaysia",
     intro: [
       "Lotus Desaru Beach Resort & Spa is on the eastern coast of Johor, looking out over the South China Sea. It is a large holiday resort made for families, with the beach at the door and a water park inside the grounds.",
       "The suites give families and groups room to spread out, with living and dining areas, kitchenettes and up to four bedrooms. Between swims there is mini golf, pickleball, sea sports and a spa, and peacocks and parrots in the aviary.",

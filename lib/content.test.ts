@@ -143,7 +143,7 @@ test("the Lotus Desaru page: no price, no role beyond associated, no outside lin
   assert.doesNotMatch(all, /managed by|manages|operated by|run by|outsourc|third[- ]part/i);
   assert.doesNotMatch(all, /lotusdesaru\.com|https?:\/\//i);
   assert.doesNotMatch(all, /9567|check-?in|check-?out/i);
-  assert.match(lotus.eyebrow, /An associated property of Citrine Hotels and Resorts/);
+  assert.doesNotMatch(lotus.eyebrow, /associated|managed/i); // no role tag (user, 2026-12-02)
   assert.equal(lotus.schema.numberOfRooms, 793);
   assert.equal(lotus.events?.halls.length, 13);
 });
@@ -156,4 +156,10 @@ test("each gallery holds only its own property's photos", () => {
     const prefix = slug.startsWith("le-crown") ? "lecrown" : slug.split("-")[0];
     for (const p of photos) assert.ok(p.src.startsWith(`/images/${prefix}`), `${slug}: ${p.src}`);
   }
+});
+
+// No role tag on any property (user, 2026-12-02): no "Managed by Citrine…" or "An associated property…" in any visible copy.
+test("no property shows a role tag", () => {
+  for (const s of stayPages) assert.doesNotMatch(JSON.stringify({ ...s, schema: undefined }), /managed by|associated property/i, s.slug);
+  for (const f of ["data/home.ts", "data/events.ts", "data/event-pages.ts", "data/features.ts"]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/\/\/.*$/gm, ""), /managed by|associated property/i, f);
 });
