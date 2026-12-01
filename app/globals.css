@@ -87,7 +87,7 @@
   --nav-height: 68px; --nav-height-mobile: 64px; --nav-logo-width: 150px;
   --layout-gutter-mobile: 20px; --layout-gutter-tablet: 40px; --layout-gutter-desktop: 80px;
   --button-height: 48px; --button-height-sm: 44px; --button-font-weight: 500;
-  --hero-drift-scale: 1.045; --hero-parallax: 0.12;
+  --hero-drift-scale: 1.04; --hero-settle-scale: 1.02; --hero-parallax: 0.12;
   --dock-overlap: 56px;
   /* One radius for photo cards (client: "rounded corners for bento grids", Apple manner): 20 px, 16 px on phones. The design
      system's own token, so Tailwind's rounded-card follows it and the Our Team photos can share it later. */

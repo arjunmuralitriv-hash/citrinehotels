@@ -270,7 +270,8 @@ export function Hero() {
       });
       if (!reduce) {
         const dwell = t(isCompact() ? "--duration-dwell-mobile" : "--duration-dwell");
-        animate(slide, { scale: [t("--hero-drift-scale"), 1], duration: dwell + t("--duration-crossfade"), ease: "linear" });
+        // opens on the full frame and drifts slowly in (user, 2026-12-02: starting zoomed in hid too much of each photo)
+        animate(slide, { scale: [1, t("--hero-drift-scale")], duration: dwell + t("--duration-crossfade"), ease: "linear" });
       }
       half = window.setTimeout(() => alive && setCurrent(target), reduce ? 0 : duration / 2);
     });
