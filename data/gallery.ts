@@ -68,6 +68,10 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/lotus-premier-1-bedroom-duplex.webp", width: 952, height: 600, alt: "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed and a lit headboard wall", category: "Rooms" },
     { src: "/images/lotus-hall-lian-hua.webp", width: 1535, height: 1025, alt: "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs", category: "Events" },
     { src: "/images/lotus-banquet-hall.webp", width: 1672, height: 941, alt: "A banquet hall at Lotus Desaru Beach Resort & Spa, laid with round tables and a red carpet leading to a stage", category: "Events" },
+    { src: "/images/lotus-aerial-sea.webp", width: 1448, height: 1086, alt: "Aerial view of Lotus Desaru Beach Resort & Spa with the South China Sea beyond", category: "Exterior" },
+    { src: "/images/lotus-lawn-towers.webp", width: 1447, height: 1087, alt: "The central lawn at Lotus Desaru under an evening sky, with a beach volleyball court and the resort's towered blocks around it", category: "Grounds & views" },
+    { src: "/images/lotus-pool-sunset.webp", width: 1672, height: 941, alt: "The main pool at Lotus Desaru at sunset, with the resort's towers beyond", category: "Pool & leisure" },
+    { src: "/images/lotus-family-suite-dining.webp", width: 1671, height: 941, alt: "Dining area and kitchenette of a 4 Bedroom Family Suite at Lotus Desaru", category: "Rooms" },
     { src: "/images/lotus-parasailing.webp", width: 1600, height: 900, alt: "Parasailing off the beach at Lotus Desaru, above a speedboat on the South China Sea", category: "Pool & leisure" },
   ],
   "torres-de-selma-catalonia": [

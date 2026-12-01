@@ -242,7 +242,7 @@ export const stayPages: StayPage[] = [
       "The suites give families and groups room to spread out, with living and dining areas, kitchenettes and up to four bedrooms. Between swims there is mini golf, pickleball, sea sports and a spa, and peacocks and parrots in the aviary.",
       "The resort also hosts conferences, team outings, annual dinners and weddings, in thirteen halls of every size.",
     ],
-    hero: img("/images/lotus-desaru.webp", 1536, 1024, "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", "50% 65%", "52% 50%"),
+    hero: img("/images/lotus-aerial-sea.webp", 1448, 1086, "Aerial view of Lotus Desaru Beach Resort & Spa, its pastel blocks with red roofs and white towers set among trees, with the South China Sea beyond", "50% 55%", "45% 50%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -270,12 +270,13 @@ export const stayPages: StayPage[] = [
         { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }] },
         { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }] },
         { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite.", facts: [{ label: "Bedrooms", value: "Three" }] },
-        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }] },
+        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus-family-suite-dining.webp", 1671, 941, "Dining area of a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a round table for six, a kitchenette with a fridge and microwave, and stairs up to the bedrooms", "50% 60%") },
         { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }] },
       ],
       note: "Tell us how many adults and children are travelling, and we will suggest the right suite.",
     },
     waterPark: {
+      image: { ...img("/images/lotus-pool-sunset.webp", 1672, 941, "The main pool at Lotus Desaru at sunset, with loungers, a children's play structure and the resort's towers beyond", "50% 60%"), caption: "The main pool at sunset" },
       heading: "SPLASH Water Park and the pools",
       intro: "The water park is inside the resort grounds. It suits families, children, school groups and day outings.",
       items: [
