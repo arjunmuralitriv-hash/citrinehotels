@@ -26,25 +26,8 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
   const path = usePathname();
   const current = (href: string) => (path === href ? ("page" as const) : undefined);
 
-  // The "Our Story" disclosure closes on Escape and on a click or focus outside it.
-  useEffect(() => {
-    const d = more.current;
-    if (!d) return;
-    const outside = (e: Event) => d.open && !d.contains(e.target as Node) && (d.open = false);
-    const esc = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || !d.open) return;
-      d.open = false;
-      d.querySelector("summary")?.focus();
-    };
-    document.addEventListener("click", outside);
-    document.addEventListener("focusin", outside);
-    document.addEventListener("keydown", esc);
-    return () => {
-      document.removeEventListener("click", outside);
-      document.removeEventListener("focusin", outside);
-      document.removeEventListener("keydown", esc);
-    };
-  }, []);
+  // The "Our Story" disclosure closes on Escape and on a click or focus outside it, easing out first.
+  useMenuClose(more);
 
   // One "Plan your stay" on screen at a time (client): while an in-page one ([data-plan]: the enquiry dock, a page's own) is
   // in view, the header's collapses and the phone bar's steps aside. Hidden buttons are inert, so they can't be tabbed to.
@@ -248,23 +231,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
  */
 function StaysMenu() {
   const d = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const el = d.current!;
-    const outside = (e: Event) => el.open && !el.contains(e.target as Node) && (el.open = false);
-    const esc = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || !el.open) return;
-      el.open = false;
-      el.querySelector("summary")?.focus();
-    };
-    document.addEventListener("click", outside);
-    document.addEventListener("focusin", outside);
-    document.addEventListener("keydown", esc);
-    return () => {
-      document.removeEventListener("click", outside);
-      document.removeEventListener("focusin", outside);
-      document.removeEventListener("keydown", esc);
-    };
-  }, []);
+  useMenuClose(d);
   const countries = [...new Set(placeGroups().map((g) => g.country))];
   return (
     <details ref={d} className="nav-stays">
@@ -304,4 +271,47 @@ function StaysMenu() {
       </div>
     </details>
   );
+}
+
+/**
+ * A header menu (<details>) closes on Escape, on a click or focus outside it, and on its own label, easing out first:
+ * data-closing fades the panel (globals.css), then it closes once the fade is done. Browsers cannot yet animate a
+ * <details> closing on their own, so the delay lives here. Reduced motion closes at once.
+ */
+function useMenuClose(ref: React.RefObject<HTMLDetailsElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let timer = 0;
+    const close = (focus = false) => {
+      if (!el.open || el.dataset.closing) return;
+      const done = () => {
+        delete el.dataset.closing;
+        el.open = false;
+        if (focus) el.querySelector("summary")?.focus();
+      };
+      if (prefersReducedMotion()) return done();
+      el.dataset.closing = "";
+      timer = window.setTimeout(done, 180);
+    };
+    const outside = (e: Event) => !el.contains(e.target as Node) && close();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && close(true);
+    const label = (e: Event) => {
+      if (!el.open) return;
+      e.preventDefault(); // the native toggle would close it at once
+      close();
+    };
+    const summary = el.querySelector("summary");
+    summary?.addEventListener("click", label);
+    document.addEventListener("click", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", esc);
+    return () => {
+      clearTimeout(timer);
+      summary?.removeEventListener("click", label);
+      document.removeEventListener("click", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [ref]);
 }

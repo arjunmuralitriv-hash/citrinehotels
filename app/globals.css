@@ -394,8 +394,6 @@
     overscroll-behavior: contain;
   }
   .sheet::backdrop { background: rgb(0 0 0 / 0.5); }
-  .sheet[open] { animation: sheet-in var(--duration-base) var(--easing-flutter); }
-  @keyframes sheet-in { from { transform: translateX(var(--motion-reveal-distance)); opacity: 0; } }
   @media (max-width: 767px) { .sheet { width: 100%; border-radius: 0; } }
 
   /* ---------- form fields ---------- */
@@ -637,8 +635,7 @@
     html:has(.mbar) .wa-fab { display: none; }
   }
   .wa-pop { position: fixed; inset: auto 24px 92px auto; margin: 0; width: min(400px, calc(100vw - 24px)); max-height: min(620px, calc(100svh - 140px)); padding: 0; border-radius: 20px; color: var(--text-primary); --g-a: 0.92; --g-blur: 24px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); overflow: hidden; display: none; }
-  .wa-pop:popover-open { display: flex; flex-direction: column; animation: wa-in 260ms var(--easing-emphasized); }
-  @keyframes wa-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .wa-pop:popover-open { display: flex; flex-direction: column; }
   .wa-head { position: relative; display: grid; gap: 6px; padding: 24px 64px 16px 24px; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
   .wa-head h2 { margin: 0; }
   .wa-head p { margin: 0; font-size: 15px; line-height: 22px; }
@@ -653,7 +650,6 @@
   .wa-row-here { background: rgb(0 0 0 / 0.04); margin-bottom: 4px; }
   .wa-row-any { margin-top: 8px; border-top: 1px solid rgb(0 0 0 / 0.08); border-radius: 0 0 12px 12px; }
   @media (max-width: 1023px) { .wa-pop { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; width: auto; max-height: calc(100svh - 160px); } }
-  @media (prefers-reduced-motion: reduce) { .wa-pop:popover-open { animation: none; } }
 
   /* ---------- Included in every stay: icon rows in two columns, hairlines between, the paid extra set apart ---------- */
   .included-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 8px 0 0; padding: 0; list-style: none; }
@@ -672,6 +668,56 @@
   .ask-card .btn { flex: none; }
   .ask-card :focus-visible { outline-color: #FFFFFF; }
   @media (max-width: 639px) { .ask-card { padding: 28px 24px; } }
+
+  /* ---------- open and close motion (user, 2026-12-02: "animation for closing buttons and opening menus") ----------
+     Every dialog, popover and header menu eases in when it opens and plays a quicker reverse when it closes. The platform's
+     own open states drive it: `transition-behavior: allow-discrete` keeps display/overlay (and a <details>' content) alive
+     while the exit runs, and @starting-style gives the entry its first frame. A transition on the closed state runs on
+     close (short); one on the open state runs on open (longer). Browsers without these features open and close instantly. */
+  .sheet, .lightbox, .video-dialog, .wa-pop {
+    transition: opacity 200ms var(--easing-standard), transform 200ms var(--easing-standard), overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  .sheet { opacity: 0; transform: translateX(40px); }
+  .lightbox { opacity: 0; }
+  .video-dialog { opacity: 0; transform: scale(0.96); }
+  .wa-pop { opacity: 0; transform: translateY(12px) scale(0.98); transform-origin: bottom right; }
+  .sheet[open], .lightbox[open], .video-dialog[open], .wa-pop:popover-open {
+    opacity: 1; transform: none;
+    transition-duration: 340ms; transition-timing-function: var(--easing-emphasized);
+  }
+  @starting-style {
+    .sheet[open] { opacity: 0; transform: translateX(40px); }
+    .lightbox[open] { opacity: 0; }
+    .video-dialog[open] { opacity: 0; transform: scale(0.96); }
+    .wa-pop:popover-open { opacity: 0; transform: translateY(12px) scale(0.98); }
+  }
+  /* the dimmed backdrop fades with its dialog */
+  .sheet::backdrop, .lightbox::backdrop, .video-dialog::backdrop { transition: opacity 200ms var(--easing-standard), overlay 200ms allow-discrete, display 200ms allow-discrete; opacity: 0; }
+  .sheet[open]::backdrop, .lightbox[open]::backdrop, .video-dialog[open]::backdrop { opacity: 1; transition-duration: 340ms; }
+  @starting-style { .sheet[open]::backdrop, .lightbox[open]::backdrop, .video-dialog[open]::backdrop { opacity: 0; } }
+
+  /* header menus (<details>): the Stays panel and the Our Story list fade and settle in, and back out */
+  .nav-stays::details-content, .nav-more::details-content { transition: content-visibility 180ms allow-discrete; }
+  .nav-stays[open]::details-content, .nav-more[open]::details-content { transition-duration: 300ms; }
+  .nav-stays .stays-panel, .nav-more > ul { opacity: 0; transform: translateY(-8px); transition: opacity 180ms var(--easing-standard), transform 180ms var(--easing-standard); }
+  .nav-stays[open] .stays-panel, .nav-more[open] > ul { opacity: 1; transform: none; transition-duration: 300ms; transition-timing-function: var(--easing-emphasized); }
+  @starting-style { .nav-stays[open] .stays-panel, .nav-more[open] > ul { opacity: 0; transform: translateY(-8px); } }
+  /* closing: useMenuClose (SiteHeader) sets data-closing, the panel fades out, then the menu closes */
+  .nav-stays[data-closing] .stays-panel, .nav-more[data-closing] > ul { opacity: 0; transform: translateY(-8px); transition-duration: 180ms; transition-timing-function: var(--easing-standard); }
+  .nav-stays[data-closing] summary svg, .nav-more[data-closing] summary svg { transform: none; }
+  .nav-stays summary svg, .nav-more summary svg, .footer-fold summary svg { transition: transform 240ms var(--easing-standard); }
+
+  /* close buttons: the cross turns a quarter on hover and the button presses in */
+  :is(button, a)[aria-label^="Close"] svg { transition: transform 240ms var(--easing-emphasized); }
+  :is(button, a)[aria-label^="Close"]:hover svg { transform: rotate(90deg); }
+  :is(button, a)[aria-label^="Close"]:active { transform: scale(0.92); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet, .lightbox, .video-dialog, .wa-pop, .sheet::backdrop, .lightbox::backdrop, .video-dialog::backdrop,
+    .nav-stays .stays-panel, .nav-more > ul, .nav-stays::details-content, .nav-more::details-content,
+    :is(button, a)[aria-label^="Close"], :is(button, a)[aria-label^="Close"] svg { transition: none; }
+    :is(button, a)[aria-label^="Close"]:hover svg { transform: none; }
+  }
 
   /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
   .feature-slides { display: grid; }
@@ -952,9 +998,7 @@ html:not([data-js]) .pause-btn { display: none; }
 
   .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0E0E0F; color: #FFFFFF; }
   .lightbox::backdrop { background: #0E0E0F; }
-  .lightbox[open] { animation: lightbox-in var(--duration-base) var(--easing-standard); }
-  @keyframes lightbox-in { from { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } .gallery-item img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } }
   .lightbox-body { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; padding: 16px 72px 20px; gap: 12px; }
   .lightbox-counter { margin: 0; align-self: center; font: 500 14px/20px var(--font-ui); color: rgb(255 255 255 / 0.8); font-variant-numeric: tabular-nums; }
   .lightbox-close { position: absolute; top: 12px; right: 16px; }
