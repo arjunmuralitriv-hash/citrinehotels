@@ -15,7 +15,7 @@ import { amenitiesFor } from "@/data/amenities";
 import { Gallery } from "@/components/gallery/Gallery";
 import { galleryFor } from "@/data/gallery";
 import { findProperty, pagePath, type Property } from "@/data/properties";
-import { findStay, stayPages, type IconSection, type Row, type StayPage } from "@/data/stays";
+import { findStay, stayPages, type IconSection, type Row, type StayPage, type WidePhoto } from "@/data/stays";
 import { amenityLabels } from "@/data/amenities";
 import { contact, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
@@ -72,10 +72,23 @@ function Table({ rows, caption }: { rows: Row[]; caption: string }) {
 }
 
 /** An icon grid section (water park, things to do) in the "Included in every stay" style; any item may carry a register tag. */
+/** A section's one photo, full width above it (Lotus: the hall, the sea sports), with an optional caption. */
+function WideFigure({ image }: { image: WidePhoto }) {
+  return (
+    <figure className="grid gap-3 lg:col-span-12">
+      <div className="relative overflow-hidden rounded-card" style={{ aspectRatio: "21 / 9" }}>
+        <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: image.position }} />
+      </div>
+      {image.caption && <figcaption className="text-body-sm text-fg-muted">{image.caption}</figcaption>}
+    </figure>
+  );
+}
+
 function IconGrid({ id, data, slug }: { id: string; data: IconSection; slug: string }) {
   return (
     <section className="section border-t border-line-subtle" aria-labelledby={id}>
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+        {data.image && <WideFigure image={data.image} />}
         <div className="grid content-start gap-4 lg:col-span-4">
           <h2 id={id} className="font-heading text-h2 text-fg-primary">
             {data.heading}
@@ -269,6 +282,12 @@ export default async function StayRoute({ params }: Props) {
               <ol className="room-cards">
                 {stay.rooms.items.map((r, i) => (
                   <li key={r.name} className="room-card">
+                    {/* photos arrive one suite at a time: a card shows its photo as soon as it has one */}
+                    {r.image && (
+                      <div className="room-card-photo relative overflow-hidden rounded-card">
+                        <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
+                      </div>
+                    )}
                     <p className="room-index" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
                     </p>
@@ -425,6 +444,7 @@ export default async function StayRoute({ params }: Props) {
         {stay.events && (
           <section className="section border-t border-line-subtle" aria-labelledby="events-title">
             <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+              {stay.events.image && <WideFigure image={stay.events.image} />}
               <div className="grid content-start gap-5 lg:col-span-5">
                 <h2 id="events-title" className="font-heading text-h2 text-fg-primary">
                   {stay.events.heading}

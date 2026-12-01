@@ -44,3 +44,6 @@ next-env.d.ts
 # local only
 **/node_modules
 .claude/settings.local.json
+
+# Lotus Desaru originals from lotusdesaru.com (2026-12-01): pick from here, convert into public/images; not committed
+content/external/lotus-photos/

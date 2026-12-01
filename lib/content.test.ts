@@ -147,3 +147,13 @@ test("the Lotus Desaru page: no price, no role beyond associated, no outside lin
   assert.equal(lotus.schema.numberOfRooms, 793);
   assert.equal(lotus.events?.halls.length, 13);
 });
+
+// A photo filed under the wrong property's gallery: each photo's file name starts with its property's name
+// (le-crown-… → lecrown-…), so a misplaced entry fails here.
+import { galleries } from "../data/gallery.ts";
+test("each gallery holds only its own property's photos", () => {
+  for (const [slug, photos] of Object.entries(galleries)) {
+    const prefix = slug.startsWith("le-crown") ? "lecrown" : slug.split("-")[0];
+    for (const p of photos) assert.ok(p.src.startsWith(`/images/${prefix}`), `${slug}: ${p.src}`);
+  }
+});

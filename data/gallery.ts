@@ -64,6 +64,11 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   ],
   "lotus-desaru-beach-resort": [
     { src: "/images/lotus-desaru.webp", width: 1536, height: 1024, alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", category: "Pool & leisure" },
+    { src: "/images/lotus-1-bedroom-duplex.webp", width: 1580, height: 995, alt: "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed and parquet floor", category: "Rooms" },
+    { src: "/images/lotus-premier-1-bedroom-duplex.webp", width: 952, height: 600, alt: "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed and a lit headboard wall", category: "Rooms" },
+    { src: "/images/lotus-hall-lian-hua.webp", width: 1535, height: 1025, alt: "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs", category: "Events" },
+    { src: "/images/lotus-banquet-hall.webp", width: 1672, height: 941, alt: "A banquet hall at Lotus Desaru Beach Resort & Spa, laid with round tables and a red carpet leading to a stage", category: "Events" },
+    { src: "/images/lotus-parasailing.webp", width: 1600, height: 900, alt: "Parasailing off the beach at Lotus Desaru, above a speedboat on the South China Sea", category: "Pool & leisure" },
   ],
   "torres-de-selma-catalonia": [
     { src: "/images/torres-de-selma.jpg", width: 2000, height: 1334, alt: "Aerial view of Torres de Selma, stone buildings among forested hills", category: "Exterior" },

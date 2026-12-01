@@ -11,7 +11,9 @@ import type { SiteImage } from "./properties.ts";
 /** `value` is optional: a list of places without distances shows the names alone. */
 export type Row = { label: string; value?: string };
 /** An icon grid in the "Included in every stay" style (water park, things to do). */
-export type IconSection = { heading: string; intro?: string; items: { icon: AmenityKey; title: string; detail?: string }[]; note?: string };
+/** `image`: one photo shown full width above the section, with an optional caption. */
+export type WidePhoto = SiteImage & { caption?: string };
+export type IconSection = { heading: string; intro?: string; image?: WidePhoto; items: { icon: AmenityKey; title: string; detail?: string }[]; note?: string };
 /** Icons for the "Before you travel" block (lib/travel-icons.ts). */
 export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire" | "beach";
 /** `facts`: short label and value pairs, only from stated data (bed, view, size, guests); absent facts are not shown. */
@@ -45,7 +47,8 @@ export type StayPage = {
   dining?: { heading: string; intro?: string; items: { name: string; concept: string }[]; note?: string };
   recreation?: IconSection;
   /** Halls with their published capacities (shown largest first) and the occasions the venue takes. */
-  events?: { heading: string; intro: string; halls: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
+  /** `image`: one hall, shown full width above the list, captioned with its name and capacity. */
+  events?: { heading: string; intro: string; image?: WidePhoto; halls: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
   nearby: { heading: string; rows: Row[]; note?: string; guide?: { label: string; href: string } };
   gettingThere: { heading: string; rows: Row[]; note: string; address: string };
   /**
@@ -261,8 +264,8 @@ export const stayPages: StayPage[] = [
         note: "Features vary by category. Ask us about the suite you have in mind.",
       },
       items: [
-        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }] },
-        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }] },
+        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }], image: img("/images/lotus-1-bedroom-duplex.webp", 1580, 995, "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and a railing over the room below", "50% 55%") },
+        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }], image: img("/images/lotus-premier-1-bedroom-duplex.webp", 952, 600, "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall, a dressing table and the bathroom beyond", "50% 55%") },
         { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }] },
         { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }] },
         { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }] },
@@ -305,6 +308,7 @@ export const stayPages: StayPage[] = [
       note: "Menus, opening hours and the outlets open can change. Ask us about them, and about dining packages, for your dates.",
     },
     recreation: {
+      image: { ...img("/images/lotus-parasailing.webp", 1600, 900, "Parasailing off the beach at Lotus Desaru, a rainbow canopy above a speedboat on the South China Sea, with small sailing boats on the horizon", "50% 45%"), caption: "Parasailing off Desaru beach" },
       heading: "Beach, spa and things to do",
       intro: "The resort opens straight onto the beach, with sport, games and a spa in the grounds.",
       items: [
@@ -322,6 +326,7 @@ export const stayPages: StayPage[] = [
       ],
     },
     events: {
+      image: { ...img("/images/lotus-hall-lian-hua.webp", 1535, 1025, "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs, a lectern and a head table", "50% 55%"), caption: "Lian Hua, for up to 400 guests" },
       heading: "Meetings and events",
       intro: "Thirteen halls, from rooms for thirty to the Seaview hall for up to a thousand. Tell us about your event and we will plan it with you.",
       halls: [

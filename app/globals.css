@@ -887,6 +887,7 @@ html:not([data-js]) .pause-btn { display: none; }
   .room-cards { display: grid; column-gap: 48px; list-style: none; margin: 0; padding: 0; }
   @media (min-width: 768px) { .room-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .room-card { display: grid; gap: 14px; align-content: start; padding: 32px 0 40px; border-top: 1px solid var(--border-subtle); }
+  .room-card-photo { aspect-ratio: 3 / 2; margin-bottom: 8px; }
   .room-card .room-name { font-size: var(--type-h3-size); line-height: var(--type-h3-leading); }
   .room-card .room-facts { margin-top: 0; }
   /* dining: outlet name in the heading face, its idea beneath */
