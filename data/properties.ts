@@ -275,13 +275,13 @@ export const properties: Property[] = [
     fact: "Family suites for up to eight, a water park and the beach at the door.",
     coordinates: { lat: 1.563356, lng: 104.250578 },
     image: {
-      // The lazy river and gardens sit behind the copy; the coloured blocks stay at the edges.
-      src: "/images/lotus-desaru.webp",
-      width: 1536,
-      height: 1024,
-      alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa",
-      position: "50% 65%",
-      positionMobile: "52% 50%",
+      // the aerial with the sea beyond (user, 2026-12-02), as on the stay page's hero
+      src: "/images/lotus-aerial-sea.webp",
+      width: 1448,
+      height: 1086,
+      alt: "Aerial view of Lotus Desaru Beach Resort & Spa, its pastel blocks with red roofs set among trees, with the South China Sea beyond",
+      position: "50% 55%",
+      positionMobile: "45% 50%",
       navVeil: 0.54,
       heroShade: 0.12,
       grade: "saturate(.8) contrast(.98)",
