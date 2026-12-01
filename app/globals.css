@@ -719,6 +719,45 @@
     :is(button, a)[aria-label^="Close"]:hover svg { transform: none; }
   }
 
+  /* ---------- "coming soon" page (components/stay/ComingSoonPage): one photograph, the name, a drawn mark ---------- */
+  .cs-hero { position: relative; display: grid; place-items: center; min-height: 100svh; overflow: hidden; background: #111113; color: #FFFFFF; text-align: center; }
+  .cs-photo { position: absolute; inset: 0; }
+  .cs-photo img { object-fit: cover; }
+  .cs-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
+  .cs-copy { position: relative; display: grid; justify-items: center; gap: 22px; max-width: 920px; padding: calc(var(--nav-height) + 48px) 24px 88px; }
+  .cs-copy .eyebrow { color: rgb(255 255 255 / 0.86); }
+  .cs-title { margin: 0; font-family: var(--font-display); font-size: clamp(52px, 8.4vw, 124px); line-height: 0.98; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+  .cs-mark { display: flex; align-items: center; gap: 18px; margin: 4px 0 0; font: 500 13px/1 var(--font-ui); letter-spacing: 0.42em; text-transform: uppercase; padding-left: 0.42em; color: #FFFFFF; }
+  .cs-rule { display: block; width: clamp(40px, 9vw, 96px); height: 1px; background: rgb(255 255 255 / 0.7); }
+  .cs-rule:first-child { transform-origin: right; } .cs-rule:last-child { transform-origin: left; }
+  .cs-lede { max-width: 30em; margin: 0; font-family: var(--font-body); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: rgb(255 255 255 / 0.9); text-wrap: balance; }
+  .cs-copy .btn-secondary { --g-a: 0.9; }
+  html[data-motion] .cs-photo img { animation: cs-drift 24s var(--easing-standard) both; }
+  html[data-motion] .cs-copy > * { animation: hero-rise var(--duration-reveal) var(--easing-emphasized) backwards; }
+  html[data-motion] .cs-copy > :nth-child(2) { animation-delay: 120ms; } html[data-motion] .cs-copy > :nth-child(3) { animation-delay: 320ms; }
+  html[data-motion] .cs-copy > :nth-child(4) { animation-delay: 440ms; } html[data-motion] .cs-copy > :nth-child(5) { animation-delay: 560ms; }
+  html[data-motion] .cs-rule { animation: cs-draw 1100ms var(--easing-emphasized) 520ms backwards; }
+  @keyframes cs-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
+  @keyframes cs-draw { from { transform: scaleX(0); } }
+  .cs-expect { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .cs-expect { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; } }
+  .cs-expect li { display: grid; align-content: start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-default); }
+  .cs-expect h3, .cs-expect p { margin: 0; }
+  .cs-num { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--text-muted); font-variant-numeric: lining-nums; }
+  .cs-notify { display: grid; align-content: end; gap: 16px; min-height: 360px; padding: 40px; border-radius: var(--card-radius); color: #FFFFFF;
+    /* the place, fading into graphite behind the words */
+    background: linear-gradient(180deg, rgb(17 17 19 / 0.15) 0%, rgb(17 17 19 / 0.55) 45%, #111113 88%), var(--cs-photo, none) 50% 40% / cover no-repeat, #111113; }
+  .cs-notify h2, .cs-notify p { margin: 0; }
+  .cs-mark-sm { gap: 14px; font-size: 11px; color: rgb(255 255 255 / 0.8); }
+  .cs-mark-sm .cs-rule { width: 40px; transform-origin: left; }
+  @media (max-width: 639px) { .cs-notify { min-height: 0; padding: 28px 24px; } }
+  .cs-others { display: grid; gap: 48px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 768px) { .cs-others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cs-other { display: grid; align-content: start; gap: 12px; }
+  .cs-other h3, .cs-other p { margin: 0; }
+  .cs-other > div:first-child { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: reduce) { .cs-photo img, .cs-copy > *, .cs-rule { animation: none !important; } }
+
   /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
   .feature-slides { display: grid; }
   .feature-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 700ms var(--easing-standard), visibility 0s 700ms; }

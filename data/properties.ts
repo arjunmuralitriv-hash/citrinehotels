@@ -3,7 +3,7 @@
  * Nothing in the site assumes how many there are or where they are. Shaped like CMS documents (plain data, image as { src, width, height, alt }) so it can move to a CMS later.
  */
 
-import { stayPageSlugs } from "./pages.ts";
+import { comingSoonSlugs, stayPageSlugs } from "./pages.ts";
 
 export type Landscape = "Hills" | "Forest" | "Water" | "Garden" | "City" | "Beach";
 
@@ -58,7 +58,7 @@ export const landscapes: Landscape[] = ["Hills", "Forest", "Water", "Garden", "C
 
 export const propertyPath = (p: Property) => `/stays/${p.slug}`;
 /** The property's page, or undefined while it has none (data/pages.ts): nothing links to a page that would 404. */
-export const pagePath = (p: Property) => (stayPageSlugs.includes(p.slug) ? propertyPath(p) : undefined);
+export const pagePath = (p: Property) => (stayPageSlugs.includes(p.slug) || comingSoonSlugs.includes(p.slug) ? propertyPath(p) : undefined);
 
 /**
  * Copy: copy/pages/home.md (reviewed). Facts: content/properties.md. Kept grouped by country, then region

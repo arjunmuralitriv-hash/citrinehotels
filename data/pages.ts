@@ -2,6 +2,9 @@
  * The properties that have a page (/stays/<slug>), kept apart from data/stays.ts so client components can ask without
  * shipping every page's content. lib/content.test.ts fails if it and data/stays.ts disagree.
  */
+/** Properties not yet open, each with a "coming soon" page of its own route (app/stays/<slug>/page.tsx), not a stay page. */
+export const comingSoonSlugs = ["anubhav-resort-munnar"];
+
 export const stayPageSlugs = ["vanya-nelliampathi", "lotus-desaru-beach-resort"];
 
 /**
@@ -15,5 +18,6 @@ export const sitePages = [
   "/weddings-and-events/weddings",
   "/weddings-and-events/meetings",
   ...stayPageSlugs.map((s) => `/stays/${s}`),
+  ...comingSoonSlugs.map((s) => `/stays/${s}`),
 ];
 export const pageExists = (href: string) => sitePages.includes(href.replace(/[?#].*$/, ""));
