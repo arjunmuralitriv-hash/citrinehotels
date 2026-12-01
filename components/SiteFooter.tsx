@@ -43,7 +43,7 @@ type Group = { id: string; title: string; items: Item[]; sections?: { label: str
  */
 export function SiteFooter() {
   const live = (xs: { label: string; href: string }[]) => xs.filter((x) => pageExists(x.href));
-  const [reservations, , amritha] = contact.mobiles;
+  const [reservations] = contact.mobiles;
   const groups: Group[] = [
     {
       id: "footer-stays",
@@ -60,7 +60,6 @@ export function SiteFooter() {
     items: [
       { label: contact.tollFree.label, href: telHref(contact.tollFree), note: "Toll free in India" },
       { label: reservations.label, href: telHref(reservations), note: "Reservations" },
-      { label: amritha.label, href: telHref(amritha), note: "Events at Amritha Heritage" },
       { label: contact.email, href: mailHref, note: "Email" },
     ],
   };

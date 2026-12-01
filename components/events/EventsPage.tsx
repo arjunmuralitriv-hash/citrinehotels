@@ -110,7 +110,6 @@ export function EventsPage({ page, hub = false }: { page: EventPage; hub?: boole
   const url = `${siteUrl}${page.path}`;
   const crumbs: [string, string][] = hub ? [["Home", "/"]] : [["Home", "/"], ["Weddings & Events", "/weddings-and-events"]];
   const venues = finderVenues(page.choices);
-  const amritha = contact.mobiles[2];
   return (
     <>
       <SiteHeader plan={{ label: page.primary, href: FORM }} />
@@ -292,13 +291,6 @@ export function EventsPage({ page, hub = false }: { page: EventPage; hub?: boole
                   </a>
                 </li>
               </ul>
-              <p className="text-body text-fg-secondary">
-                For Amritha Heritage: WhatsApp or call{" "}
-                <a className="text-link" href={telHref(amritha)}>
-                  {amritha.label}
-                </a>
-                .
-              </p>
             </div>
             <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
               <EventEnquiryForm kind={page.form} />
