@@ -530,9 +530,9 @@ export default async function StayRoute({ params }: Props) {
                 </a>
               )}
             </div>
-            {stay.gettingThere.mapQuery && (
+            {stay.gettingThere.mapQuery && property.coordinates && (
               <div className="lg:col-span-2">
-                <StayMap query={stay.gettingThere.mapQuery} name={property.name} />
+                <StayMap name={property.name} address={stay.gettingThere.address} lat={property.coordinates.lat} lng={property.coordinates.lng} directions={directions || undefined} />
               </div>
             )}
           </div>
