@@ -258,9 +258,11 @@ export default async function StayRoute({ params }: Props) {
         <section className="section" aria-labelledby="rooms-title">
           <div className="wrap">
             <div className="rooms-head" {...vAttr(`${stay.slug}:rooms`)}>
-              <h2 id="rooms-title" className="font-heading text-h2 text-fg-primary">
+              {/* with a tagline, "Rooms" is the small label and the tagline the large heading (the house pattern) */}
+              <h2 id="rooms-title" className={stay.rooms.tagline ? "eyebrow text-fg-muted" : "font-heading text-h2 text-fg-primary"}>
                 {stay.rooms.heading}
               </h2>
+              {stay.rooms.tagline && <p className="font-heading text-h2 text-fg-primary">{stay.rooms.tagline}</p>}
               <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
             </div>
             {stay.rooms.common && (
@@ -325,9 +327,11 @@ export default async function StayRoute({ params }: Props) {
                       {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
                     </p>
                     <h3 className="room-name">{r.name}</h3>
+                    {r.tagline && <p className="room-tagline">{r.tagline}</p>}
                     <p className="text-body-lg text-fg-secondary" {...vAttr(`${stay.slug}:room:${r.name}`)}>
                       {r.text}
                     </p>
+                    {r.amenities && r.amenities.length > 0 && <p className="eyebrow text-fg-muted">Amenities</p>}
                     <RoomAmenities items={r.amenities} room={r.name} verify={(k) => vAttr(`${stay.slug}:amenity:${r.name}:${k}`)["data-verify"] ?? vAttr(`${stay.slug}:amenity:${k}`)["data-verify"]} />
                     {r.facts && r.facts.length > 0 && (
                       <dl className="room-facts">
@@ -347,7 +351,23 @@ export default async function StayRoute({ params }: Props) {
               ))}
             </ol>
             )}
-            <p className="rooms-note">{stay.rooms.note}</p>
+            {stay.rooms.note && <p className="rooms-note">{stay.rooms.note}</p>}
+            {stay.rooms.together && (
+              <div className="rooms-together">
+                <div className="grid content-start gap-3">
+                  <h3 className="font-heading text-h3 text-fg-primary">{stay.rooms.together.heading}</h3>
+                  <p className="text-body text-fg-secondary">{stay.rooms.together.text}</p>
+                </div>
+                <dl className="together-list">
+                  {stay.rooms.together.items.map((x) => (
+                    <div key={x.label}>
+                      <dt>{x.label}</dt>
+                      <dd>{x.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
           </div>
         </section>
 

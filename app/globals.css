@@ -758,6 +758,18 @@
   .cs-other > div:first-child { margin-bottom: 8px; }
   @media (prefers-reduced-motion: reduce) { .cs-photo img, .cs-copy > *, .cs-rule { animation: none !important; } }
 
+  /* ---------- rooms: the tagline under a room's name, and "Staying together" ---------- */
+  .room-tagline { margin: -6px 0 0; font-family: var(--font-heading); font-size: 20px; line-height: 1.35; color: var(--text-secondary); }
+  .rooms-together { display: grid; gap: 24px 64px; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border-subtle); }
+  @media (min-width: 1024px) { .rooms-together { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .rooms-together h3, .rooms-together p { margin: 0; }
+  .together-list { display: grid; margin: 0; }
+  @media (min-width: 768px) { .together-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } }
+  .together-list > div { display: grid; gap: 6px; padding: 18px 0; border-top: 1px solid var(--border-subtle); }
+  @media (min-width: 768px) { .together-list > div { border-top: 0; border-left: 1px solid var(--border-subtle); padding: 4px 0 4px 24px; } }
+  .together-list dt { font: 500 13px/18px var(--font-ui); letter-spacing: 0.04em; color: var(--text-muted); }
+  .together-list dd { margin: 0; font-family: var(--font-heading); font-size: 22px; line-height: 1.3; color: var(--text-primary); }
+
   /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
   .feature-slides { display: grid; }
   .feature-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 700ms var(--easing-standard), visibility 0s 700ms; }

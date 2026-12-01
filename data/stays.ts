@@ -19,7 +19,7 @@ export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | 
 /** `facts`: short label and value pairs, only from stated data (bed, view, size, guests); absent facts are not shown. */
 /** `amenities`: in-room amenities, only where stated (data/amenities.ts); none shows nothing. */
 /** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
-export type Room = { name: string; text: string; image?: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
+export type Room = { name: string; tagline?: string; text: string; image?: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
 
 export type StayPage = {
   slug: string;
@@ -34,7 +34,8 @@ export type StayPage = {
   awards?: { heading: string; label?: string; paragraphs: string[] };
   glance?: { heading: string; rows: Row[] };
   /** `common`: in-room amenities shared by every room, shown once above the rooms. */
-  rooms: { heading: string; intro: string; items: Room[]; note: string; common?: { heading: string; items: AmenityKey[]; note?: string } };
+  /** `tagline`: the large line under the "Rooms" label; `together`: sharing a room, as a titled block (Vanya). */
+  rooms: { heading: string; tagline?: string; intro: string; items: Room[]; note?: string; together?: { heading: string; text: string; items: { label: string; value: string }[] }; common?: { heading: string; items: AmenityKey[]; note?: string } };
   /** Each item an icon (data/amenities.ts), a short title and its condition; the note is what costs extra. */
   included?: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
   /** Beside the intro: the "this is your view" photograph. */
@@ -74,12 +75,11 @@ const img = (src: string, width: number, height: number, alt: string, position =
 /** Vanya's rooms, stated for every room type: the client's sheet and their confirmation (content/external/vanya-details.md). */
 // balcony: every room type has one (client, 2026-12-01)
 const vanyaRoom: AmenityKey[] = ["air-conditioning", "balcony", "wifi", "tv", "kettle", "bed-king", "breakfast"];
-// ---- FROM THE CLIENT'S ROOM PHOTOGRAPHS, NOT YET CONFIRMED BY THE CLIENT. To drop one, delete it here. ----
+// first read from the client's room photographs; the user's room copy (2026-12-02) lists them, so they stand
 const vanyaFromPhotos = {
   Hornbill: ["sitting-area", "forest-view"],
   Woodpecker: ["sitting-area", "garden-access"],
 } satisfies Record<string, AmenityKey[]>;
-// ---- end of the unconfirmed block ----
 
 export const stayPages: StayPage[] = [
   {
@@ -110,14 +110,24 @@ export const stayPages: StayPage[] = [
       ],
     },
     rooms: {
+      // the user's room copy, 2026-12-02
       heading: "Rooms",
-      intro: "Fourteen rooms in three styles, each with breakfast included.",
+      tagline: "A stay shaped by the forest.",
+      intro: "Fourteen thoughtfully appointed rooms across three distinct styles, each offering its own connection to the surrounding greenery. Every stay includes breakfast.",
       items: [
-        { name: "Hornbill", text: "A wall of glass onto the forest, a sitting area by the window and a king-size bed.", facts: [{ label: "View", value: "The forest, through a wall of glass" }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a king-size bed", "45% 55%") },
-        { name: "Woodpecker", text: "A king-size bed, a pair of cane chairs and a door that opens onto the green.", facts: [{ label: "Opens onto", value: "The garden" }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a king-size bed, cane chairs and a door to the garden", "55% 55%") },
-        { name: "Bulbul", text: "A restful room built around a king-size bed.", amenities: [...vanyaRoom], image: img("/images/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a king-size bed") },
+        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a king-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a king-size bed", "45% 55%") },
+        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable king-size bed, inviting cane chairs and direct access to the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The setting", value: "Step straight into the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a king-size bed, cane chairs and a door to the garden", "55% 55%") },
+        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a king-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a king-size bed") },
       ],
-      note: "Extra adults and children can share a room. Children up to 6 stay free, a child rate applies from 7 to 12, and the adult rate from 13.",
+      together: {
+        heading: "Staying together",
+        text: "Travelling with family? Additional adults and children can be accommodated in the same room, subject to occupancy limits.",
+        items: [
+          { label: "Children up to 6 years", value: "Complimentary stay" },
+          { label: "Children aged 7–12 years", value: "Child rate applicable" },
+          { label: "Guests aged 13 years and above", value: "Adult rate applicable" },
+        ],
+      },
     },
     included: {
       heading: "Included in every stay",

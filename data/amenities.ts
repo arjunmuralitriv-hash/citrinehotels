@@ -5,7 +5,7 @@
  */
 
 export const amenityLabels = {
-  wifi: "Free Wi-Fi",
+  wifi: "Complimentary Wi-Fi",
   "welcome-drink": "Welcome drink",
   pool: "Swimming pool",
   "kids-pool": "Kids' pool",
@@ -35,10 +35,10 @@ export const amenityLabels = {
   "bed-king": "King-size bed",
   "bed-twin": "Twin beds",
   "bed-four-poster": "Four-poster bed",
-  "sitting-area": "Sitting area",
-  "forest-view": "Forest view",
+  "sitting-area": "Private sitting area",
+  "forest-view": "Forest views",
   "garden-view": "Garden view",
-  "garden-access": "Opens onto the garden",
+  "garden-access": "Garden access",
   desk: "Desk",
   // Lotus Desaru (content/external/lotus-desaru-factsheet.md)
   "living-dining": "Living and dining area",
