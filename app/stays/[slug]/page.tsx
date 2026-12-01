@@ -593,36 +593,50 @@ export default async function StayRoute({ params }: Props) {
               <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
                 <PhoneIcon className="size-5 flex-none" /> Call {desk.label}
               </a>
-              {stay.alsoIn && (
-              <div className="mt-6 grid gap-3">
-                <h3 className="eyebrow text-fg-muted">{stay.alsoIn.heading}</h3>
-                <ul className="grid gap-2">
-                  {stay.alsoIn.items.map((a) => {
-                    const p = findProperty(a.slug);
-                    return p ? (
-                      <li key={a.slug} className="text-body text-fg-secondary">
-                        {pagePath(p) ? (
-                          <Link className="font-semibold text-fg-primary underline-offset-4 hover:underline" href={pagePath(p)!}>
-                            {p.name}, {p.place}
-                          </Link>
-                        ) : (
-                          <strong className="font-semibold text-fg-primary">
-                            {p.name}, {p.place}
-                          </strong>
-                        )}
-                        : {a.text} <Arrow />
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
-              </div>
-              )}
             </div>
             <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
               <EnquiryForm layout="inline" prefill={{ property: stay.slug }} whatsapp={false} />
             </div>
           </div>
         </section>
+
+        {/* Elsewhere with Citrine: photo cards, as on the coming-soon page */}
+        {stay.alsoIn && (
+          <section className="section" aria-labelledby="also-title">
+            <div className="wrap grid gap-10">
+              <h2 id="also-title" className="font-heading text-h2 text-fg-primary">
+                {stay.alsoIn.heading}
+              </h2>
+              <ul className="cs-others">
+                {stay.alsoIn.items.map((a) => {
+                  const o = findProperty(a.slug);
+                  if (!o) return null;
+                  return (
+                    <li key={o.slug} className="cs-other">
+                      {o.image && (
+                        <div className="relative aspect-3/2 overflow-hidden rounded-card">
+                          <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />
+                        </div>
+                      )}
+                      <p className="eyebrow text-fg-muted">{o.placeLine}</p>
+                      <h3 className="font-heading text-h3 text-fg-primary">{o.name}</h3>
+                      <p className="text-body text-fg-secondary">{a.text.charAt(0).toUpperCase() + a.text.slice(1)}.</p>
+                      {pagePath(o) ? (
+                        <Link className="text-link justify-self-start" href={pagePath(o)!}>
+                          Explore {o.name} <Arrow />
+                        </Link>
+                      ) : (
+                        <EnquireLink property={o.slug} className="text-link justify-self-start">
+                          Enquire about {o.name} <Arrow />
+                        </EnquireLink>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter />
       <EnquirySheet whatsapp={false} />
