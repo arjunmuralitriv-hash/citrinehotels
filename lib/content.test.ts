@@ -115,3 +115,21 @@ test("before you travel: Vanya's route and tips, every icon drawn", () => {
   assert.deepEqual(b.tips.items.map((t) => t.title), ["Photo ID", "Pool", "Children", "Food", "Pets", "Campfire"]);
   for (const s of stayPages) for (const x of [...(s.beforeYouTravel.route?.stops ?? []), ...s.beforeYouTravel.tips.items]) assert.ok(travelIcons[x.icon]?.length, `${s.slug}: ${x.icon}`);
 });
+
+// "One place, up close" tours every property (user, 2026-12-01), Vanya first: each exactly once, no prices.
+import { features } from "../data/home.ts";
+test("the property tour has every property once, Vanya first", () => {
+  assert.equal(features[0].slug, "vanya-nelliampathi");
+  assert.deepEqual(features.map((f) => f.slug).sort(), properties.map((p) => p.slug).sort());
+  for (const f of features) assert.doesNotMatch(JSON.stringify(f), /₹|\bRs\.?\s*\d|\bINR\b|€\s*\d|RM\s*\d/, f.slug);
+});
+
+// WhatsApp lines by property (client, 2026-12-01).
+import { whatsappFor } from "../config/contact.ts";
+test("WhatsApp goes to the right line for each property", () => {
+  assert.match(whatsappFor("neelagiri-heritage-calicut"), /wa\.me\/917356777861$/);
+  assert.match(whatsappFor("wave-water-front-resort-wayanad"), /wa\.me\/919072317775$/);
+  for (const p of properties.filter((x) => !["neelagiri-heritage-calicut", "wave-water-front-resort-wayanad"].includes(x.slug)))
+    assert.match(whatsappFor(p.slug), /wa\.me\/917356777860$/, p.slug);
+  assert.equal(whatsappFor("vanya-nelliampathi", "Hello & hi"), "https://wa.me/917356777860?text=Hello%20%26%20hi");
+});

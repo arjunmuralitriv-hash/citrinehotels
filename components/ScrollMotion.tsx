@@ -17,7 +17,8 @@ const REVEAL = [
   "main section:not(#hero) :is(h2, h3, h4, p, li, a.btn, a.text-link, details, figure, table, address, form, .callout, .eyebrow)",
   "#site-footer :is(nav, .wrap > div)",
 ].join(", ");
-const SKIP = "#hero, .site-header, .dock-wrap, .mbar, dialog, [data-reveal], .sr-only";
+// the property tour crossfades its own slides; a held reveal on a hidden slide would leave its text at opacity 0
+const SKIP = "#hero, .site-header, .dock-wrap, .mbar, dialog, [popover], .feature-carousel, [data-reveal], .sr-only";
 const DEPTH_IMG = "main section:not(#hero) :is(.tile-media, .card-media, .overflow-hidden) > img, main section:not(#hero) .overflow-hidden > span > img";
 const DEPTH_HEAD = "main section:not(#hero) h2";
 
@@ -27,7 +28,7 @@ const token = (name: string) => getComputedStyle(document.documentElement).getPr
 function scrub(el: HTMLElement, from: Keyframe, to: Keyframe, at: (r: DOMRect, vh: number) => number) {
   const a = el.animate([from, to], { duration: 1000, fill: "both" });
   a.pause();
-  const off = scrollLinked(el, (r, vh) => (a.currentTime = ((at(r, vh) + 1) / 2) * 1000), { hint: false });
+  const off = scrollLinked(el, (r, vh) => (a.currentTime = ((at(r, vh) + 1) / 2) * 1000), { hint: false, measure: el.parentElement });
   return () => (off(), a.cancel());
 }
 

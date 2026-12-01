@@ -3,6 +3,7 @@
  * Brand-level copy names no state and no count (CLAUDE.md, brand scope); lists of places come from data/properties.ts.
  * Anything the copy marks as a CLIENT placeholder is left out, never rendered; lib/content.test.ts checks both.
  */
+import { featureEntries } from "./features.ts";
 import { countries, pagePath, placeGroups, properties, type SiteImage } from "./properties.ts";
 import { pageExists } from "./pages.ts";
 
@@ -48,7 +49,7 @@ export const waysToStay: WayToStay[] = [
     text: "Lakeside and hillside settings for the days that matter. Tell us the date and the guest list, and we'll tell you what fits.",
     cta: "Plan an event",
     href: "/weddings-and-events",
-    image: { src: "/images/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", position: "35% 50%" },
+    image: { src: "/images/amritha-lawn-wedding-night.webp", width: 1672, height: 941, alt: "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", position: "50% 55%" },
   },
   {
     title: "Teams and business",
@@ -66,7 +67,10 @@ export const waysToStay: WayToStay[] = [
   },
 ];
 
-export const feature = {
+/** One property's "One place, up close" story. `verify`: review-mode IDs (data/verify.ts) per paragraph, then for the chips. */
+export type FeatureEntry = { slug: string; heading: string; title: string; paragraphs: string[]; thingsToDo: string[]; cta: string; image: SiteImage; verify?: string[]; verifyThings?: string };
+
+export const feature: FeatureEntry = {
   slug: "vanya-nelliampathi",
   heading: "One place, up close: Vanya",
   title: "Wake up to birdsong in Nelliampathi",
@@ -77,9 +81,13 @@ export const feature = {
   ],
   thingsToDo: ["Jungle safari", "Trekking", "Campfire nights", "Tea estate walk", "Bird watching", "Jeep ride"],
   cta: "Enquire about Vanya",
-  // One photograph of the place only, so the section has no motion (research/homepage-flow.md §5).
-  image: { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" } satisfies SiteImage,
+  image: { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" },
+  verify: ["", "home:feature:activities", "home:feature:award"],
+  verifyThings: "home:feature:activities",
 };
+
+/** Every property in turn, 30 seconds each (user, 2026-12-01), starting with Vanya. */
+export const features: FeatureEntry[] = [feature, ...featureEntries];
 
 export const proof = {
   heading: "Why guests come back",

@@ -61,6 +61,7 @@ export function heroProgress() {
  * set only while active. `update` receives the element's rect and the viewport height; transforms and opacity only.
  */
 const linked = new Map<Element, (r: DOMRect, vh: number) => void>();
+const measured = new Map<Element, Element>();
 const hinted = new WeakSet<Element>();
 const active = new Set<Element>();
 let linkedIO: IntersectionObserver | null = null;
@@ -68,16 +69,23 @@ let frame = 0;
 const runLinked = () => {
   frame = 0;
   const vh = innerHeight;
-  active.forEach((el) => linked.get(el)?.(el.getBoundingClientRect(), vh));
+  active.forEach((el) => linked.get(el)?.((measured.get(el) ?? el).getBoundingClientRect(), vh));
+};
+// Lenis fires inside its own frame: run now, as a new rAF would apply the drift a frame late and judder against the page
+const runNow = () => {
+  cancelAnimationFrame(frame);
+  runLinked();
 };
 const scheduleLinked = () => {
   frame ||= requestAnimationFrame(runLinked);
 };
 let unhook: (() => void) | null = null;
 
-/** `hint: false` leaves the element's attributes alone (no will-change), for elements another tree may still hydrate. */
-export function scrollLinked(el: HTMLElement, update: (r: DOMRect, vh: number) => void, { hint = true } = {}) {
+/** `hint: false` leaves the element's attributes alone (no will-change), for elements another tree may still hydrate.
+ * `measure`: the element whose rect is passed, for an element that moves itself (its own rect would feed back: shimmer). */
+export function scrollLinked(el: HTMLElement, update: (r: DOMRect, vh: number) => void, { hint = true, measure }: { hint?: boolean; measure?: Element | null } = {}) {
   if (hint) hinted.add(el);
+  if (measure) measured.set(el, measure);
   if (!linkedIO) {
     linkedIO = new IntersectionObserver(
       (entries) =>
@@ -89,7 +97,7 @@ export function scrollLinked(el: HTMLElement, update: (r: DOMRect, vh: number) =
         }),
       { rootMargin: "25% 0px" },
     );
-    const off = onSmoothScroll(scheduleLinked);
+    const off = onSmoothScroll(runNow);
     addEventListener("resize", scheduleLinked);
     unhook = () => {
       off();
@@ -101,6 +109,7 @@ export function scrollLinked(el: HTMLElement, update: (r: DOMRect, vh: number) =
   scheduleLinked();
   return () => {
     linked.delete(el);
+    measured.delete(el);
     active.delete(el);
     linkedIO?.unobserve(el);
     el.style.willChange = "";

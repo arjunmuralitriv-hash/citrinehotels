@@ -73,6 +73,8 @@ Chosen over `p2-1` (the bungalow by day): the cover shows the same front, lit at
 
 ### Event pages (2026-12-01)
 
+Homepage "Ways to stay" weddings card: `amritha-lawn-wedding-night.webp` (user, 2026-12-01; was `wave-pavilion.jpg`).
+
 The brochure conversions first used here (`amritha-lawn-table`, `amritha-wedding-lawn`, `amritha-lawn-dinner`) were removed once the client's photographs below arrived. Now: `/weddings-and-events` hero `amritha-garden-bungalow.webp`; `/weddings` hero and the Amritha venue card `amritha-lawn-wedding-night.webp`; `/meetings` hero and the weddings page's "Not only the wedding" block `amritha-lawn-dining.webp` (cropped left, 35% 55%). Vanya: homepage hero and tile `vanya-hornbill-gazebo.jpg`; stay page hero `vanya-exterior.webp`, intro `vanya-balcony-view.webp`, "At the resort" `vanya-hornbill-gazebo.jpg`, Woodpecker and Hornbill cards the new room photos (Bulbul still the brochure image).
 
 - `public/images/amritha-lawn-wedding-night.webp`: Amritha Heritage garden lawn set for a wedding ceremony at night (stage, gold chairs). Supplied by the user in chat, 2026-12-01.

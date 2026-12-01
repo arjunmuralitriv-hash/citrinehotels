@@ -17,10 +17,7 @@ export const contact = {
     { label: "+91 73567 77861", tel: "+917356777861" },
     { label: "+91 73567 77862", tel: "+917356777862" },
   ] satisfies Phone[],
-  /**
-   * NEEDS CLIENT: the live /rooms/ form sends WhatsApp to this number, but its own script says
-   * "Replace with Client WhatsApp Number". Confirm which mobile takes WhatsApp before launch.
-   */
+  /** The main WhatsApp line (client, 2026-12-01): Vanya and every place without its own line (whatsappFor, below). */
   whatsapp: { label: "+91 73567 77860", number: "917356777860" },
   email: "crs@citrinehotels.com",
   office: "Trivandrum, Kerala",
@@ -37,3 +34,15 @@ export const contact = {
 export const telHref = (p: Phone) => `tel:${p.tel}`;
 export const whatsappHref = `https://wa.me/${contact.whatsapp.number}`;
 export const mailHref = `mailto:${contact.email}`;
+
+/**
+ * WhatsApp by property (client, 2026-12-01): Neelagiri Heritage +91 73567 77861, Wave +91 90723 17775; Vanya and every
+ * other place +91 73567 77860 (contact.whatsapp).
+ */
+const whatsappByProperty: Record<string, string> = {
+  "neelagiri-heritage-calicut": "917356777861",
+  "wave-water-front-resort-wayanad": "919072317775",
+};
+export const whatsappNumberFor = (slug?: string) => (slug && whatsappByProperty[slug]) || contact.whatsapp.number;
+/** A wa.me link to the right line, with the guest's first message written for them. */
+export const whatsappFor = (slug?: string, text?: string) => `https://wa.me/${whatsappNumberFor(slug)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

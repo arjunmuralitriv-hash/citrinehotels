@@ -1,0 +1,211 @@
+import type { SiteImage } from "./properties.ts";
+
+// Copy for "One place, up close", one entry per property except Vanya (data/home.ts `feature`), in data order.
+// Facts only from copy/pages/stays-<slug>.md, content/ and copy/verify-register.md; `unsure` lists lines to check.
+export const featureEntries: { slug: string; heading: string; title: string; paragraphs: string[]; thingsToDo: string[]; cta: string; image: SiteImage; unsure?: string[] }[] = [
+  {
+    slug: "wave-water-front-resort-wayanad",
+    heading: "One place, up close: Wave",
+    title: "Swim out towards Karapuzha Lake",
+    paragraphs: [
+      "Wave sits above Karapuzha Lake in Ambalavayal, Wayanad, and the whole place is arranged to face the water. The infinity pool runs out towards the lake, so a morning swim feels like swimming out over it. Every room is air-conditioned and has a private balcony of its own.",
+      "Spend the afternoon at the spa, or keep your routine in the gym. When you want to see more of Wayanad, the Edakkal Caves, known for the ancient carvings on their rock walls, are close by. It suits a family holiday, a weekend for two, or a few slow days of swimming, eating well and sleeping.",
+    ],
+    thingsToDo: ["Infinity pool", "Spa", "Gym", "Edakkal Caves"],
+    cta: "Enquire about Wave",
+    image: {
+      src: "/images/wave.jpg",
+      width: 1600,
+      height: 900,
+      alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
+      position: "50% 50%",
+    },
+    unsure: [
+      "All Wave facts (pool, balconies, spa, gym, Edakkal Caves) are OLD SITE ONLY [W-01]; not yet confirmed by the client.",
+      "Image wave-pool.jpg comes from the old site's unlinked Wave draft page (/new/); the photo shows a pool by a building, not the lake. It is also the homepage 'Leisure and family' tile, so it may repeat on the page.",
+      "Left out on purpose: boating, nature walks, spa therapies and international dishes (W-02 draft-only, W-08/W-09 UNCONFIRMED).",
+    ],
+  },
+  {
+    slug: "neelagiri-heritage-calicut",
+    heading: "One place, up close: Neelagiri Heritage",
+    title: "A short walk from the Calicut platform",
+    paragraphs: [
+      "Step off the train and you are almost there. Neelagiri Heritage is in the heart of Calicut, a short walk from the railway station, so there is no taxi to find and no traffic to sit in. Leave early for a meeting, or for the drive up to Wayanad, without fighting the city.",
+      "Outside, the hotel keeps the lines of traditional architecture. Inside, it has the comfort of a modern hotel. Come on business, for a family visit, or for a few days of Calicut's food and history, and come back to somewhere calm after a busy day in town.",
+    ],
+    thingsToDo: [],
+    cta: "Enquire about Neelagiri Heritage",
+    image: {
+      src: "/images/neelagiri-facade.webp",
+      width: 1564,
+      height: 1006,
+      alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night",
+      position: "50% 45%",
+    },
+    unsure: [
+      "'A short walk from the railway station', 'in the heart of Calicut' and 'traditional architecture with modern comfort' are OLD SITE ONLY [N-02].",
+      "'Calicut's food and history' and the Wayanad drive are general travel facts carried over from the reviewed stays copy, not hotel facts.",
+      "No things to do: the sources state no activities or facilities for Neelagiri [N-03 to N-07 missing].",
+      "Image neelagiri.jpg is the old-site photo the facade picture replaced; it shows the same front at night, so it is a near-repeat of the main image. The visible sign also names another business; check before use.",
+    ],
+  },
+  {
+    slug: "anubhav-resort-munnar",
+    heading: "One place, up close: Anubhav",
+    title: "Open the curtains on a Munnar valley",
+    paragraphs: [
+      "Anubhav Resort is a quiet hill retreat in Devikulam, Munnar, surrounded by tea gardens and misty valleys. The rooms look out over the valley, so the view is there the moment you open the curtains. The city is a long way behind you.",
+      "It is a place for couples who want the quiet and the mist, families who want space and cool air, and anyone who simply likes tea slopes and long views. Slow mornings are the point here.",
+    ],
+    thingsToDo: [],
+    cta: "Enquire about Anubhav",
+    image: {
+      src: "/images/anubhav.jpg",
+      width: 1560,
+      height: 660,
+      alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar",
+      position: "50% 50%",
+    },
+    unsure: [
+      "Valley-view rooms, tea plantations and misty valleys, Devikulam are OLD SITE ONLY [AN-01]; whether every room has the view is unconfirmed [AN-07].",
+      "No things to do: the stays copy's tea walks and viewpoints sit under a MISSING placeholder [AN-05], so they are left out.",
+      "No second photo of Anubhav exists; the main image is reused.",
+    ],
+  },
+  {
+    slug: "le-crown-hotel-vagamon",
+    heading: "One place, up close: Le Crown",
+    title: "Cool air and green hills in Vagamon",
+    paragraphs: [
+      "Le Crown is a business class hotel set among Vagamon's rolling hills, where the climate stays cool and the views stay green. It is made for two kinds of trip: the one where you work, and the one where you don't.",
+      "Travellers on business stay here, and so do holidaymakers. Couples come for the mist and the quiet, families for the space and the cool air, and weekenders for a short break in the hills.",
+    ],
+    thingsToDo: [],
+    cta: "Enquire about Le Crown",
+    image: {
+      src: "/images/lecrown-dusk.webp",
+      width: 1930,
+      height: 815,
+      alt: "Le Crown Hotel in Vagamon, lit at dusk",
+      position: "48% 50%",
+    },
+    unsure: [
+      "'Business class hotel' and 'caters to business travellers as well as holidaymakers' are OLD SITE ONLY [LC-02]; 'four-star' left out [LC-01].",
+      "No things to do: the sources state none for the hotel itself (Vagamon's meadows, pine forest and lake are destination facts, and the pool is from an OTA only).",
+      "Image lecrown.jpg is the old-site photo replaced by lecrown-dusk.webp and is listed as unused and soft (1200 px); swap for the main image if the softness shows.",
+    ],
+  },
+  {
+    slug: "mango-lantern-kollam",
+    heading: "One place, up close: Mango Lantern",
+    title: "A pool, a garden and room to play in Kollam",
+    paragraphs: [
+      "Mango Lantern is a family resort in Kollam, built around a lush garden and an outdoor swimming pool. The children have a play area of their own, and the family rooms have a private balcony each. There is a shared kitchen for a familiar meal or a cup of tea at midnight.",
+      "Breakfast is served by the in-house restaurant, outdoors among the trees if you like, and there are picnic spots around the grounds. When you want to go further, Ashtamudi Lake is 14 km away and Varkala Cliff 31 km.",
+    ],
+    thingsToDo: ["Outdoor pool", "Children's play area", "Garden picnics", "Ashtamudi Lake", "Varkala Cliff"],
+    cta: "Enquire about Mango Lantern",
+    image: {
+      src: "/images/mango.jpg",
+      width: 1200,
+      height: 500,
+      alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk",
+      position: "50% 55%",
+    },
+    unsure: [
+      "All Mango Lantern facts and distances are OLD SITE ONLY [ML-01, ML-02, ML-03].",
+      "No second photo of Mango Lantern exists; the main image is reused.",
+    ],
+  },
+  {
+    slug: "vishram-village-varkala",
+    heading: "One place, up close: Vishram Village",
+    title: "A veranda above Hariharapuram Lake",
+    paragraphs: [
+      "Vishram Village is built on a green hill in Edava that slopes gently down to Hariharapuram Lake. Each bungalow has a veranda over a private garden, with the water beyond. The bungalows pair Kerala Vastu with French comfort, and they are spacious and air-conditioned.",
+      "There is an Ayurveda centre and a yoga centre on site. Drift across the lake in a country boat, or take the 15-minute boat ride to the sandy beach at Kappil. Varkala is about four kilometres away, close enough for an evening out.",
+    ],
+    thingsToDo: ["Ayurveda centre", "Yoga", "Country boat rides", "Kappil beach", "Varkala"],
+    cta: "Enquire about Vishram Village",
+    image: {
+      src: "/images/vishram.jpg",
+      width: 1560,
+      height: 660,
+      alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village",
+      position: "50% 50%",
+    },
+    unsure: [
+      "All Vishram facts are OLD SITE ONLY [VV-01, VV-02, VV-03]; whether the resort itself arranges the Kappil boat is unconfirmed [VV-03].",
+      "No second photo of Vishram Village exists; the main image is reused.",
+    ],
+  },
+  {
+    slug: "amritha-heritage-thiruvananthapuram",
+    heading: "One place, up close: Amritha Heritage",
+    title: "A 1900s bungalow in the middle of the city",
+    paragraphs: [
+      "Amritha Heritage was built in the early 1900s as Essenden Bungalow, and now stands restored in a garden in Thycaud, a kilometre from Thiruvananthapuram Central station. Five guest rooms sit around a central hall, with verandas, inner courtyards, teak and patterned floors.",
+      "Kohinoor, the restaurant film people knew in the 1970s, is back, with seats for 50 and Kerala favourites alongside Indian, Indo-Chinese and European dishes. Outside, the garden lawn and courtyard take 300 covers for a wedding or a dinner under the trees, and a boardroom seats 10.",
+    ],
+    thingsToDo: ["Dinner at Kohinoor", "Weddings on the lawn", "Banana-leaf meal on request", "Boardroom meetings"],
+    cta: "Enquire about Amritha Heritage",
+    image: {
+      src: "/images/amritha-garden-bungalow.webp",
+      width: 1536,
+      height: 1024,
+      alt: "A table for two under a green umbrella on the lawn at Amritha Heritage, with the tiled-roof bungalow behind",
+      position: "50% 50%",
+    },
+    unsure: [
+      "300 covers and 50 seats follow the client update in content/external/amritha-heritage.md (brochure said 200 and 46) [AM-01]; the 300 is stated for the outdoor space, not split between lawn and courtyard [AM-07], so the copy gives 300 for the lawn and courtyard together.",
+      "'Back' for Kohinoor follows the stays copy ('brings back the restaurant film people knew in the 1970s').",
+    ],
+  },
+  {
+    slug: "lotus-desaru-beach-resort",
+    heading: "One place, up close: Lotus Desaru",
+    title: "A suite with the beach at the door",
+    paragraphs: [
+      "Lotus Desaru Beach Resort & Spa sits on Desaru's long sandy shore in Kota Tinggi, Johor, facing the South China Sea. Every stay is a suite with its own living room and balcony, made for families who want room to spread out. Mornings are for sunrise walks, evenings for a barbecue on the beach.",
+      "Inside the grounds, SPLASH Water Park has slides, a lazy river and a giant coconut waterfall, and there are three more pools. Lotus Spa offers massages and facials, among them Abhyanga and Shirodhara. There are eight places to eat, from Malaysian to North and South Indian.",
+    ],
+    thingsToDo: ["SPLASH Water Park", "Lotus Spa", "Mini golf", "Pickleball", "Sea sports", "Beach barbecue"],
+    cta: "Enquire about Lotus Desaru",
+    image: {
+      src: "/images/lotus-desaru.webp",
+      width: 1536,
+      height: 1024,
+      alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa",
+      position: "50% 65%",
+    },
+    unsure: [
+      "'Three more pools' reads the stays copy's 'also a main pool, a quieter pool for adults, and a children's pool' as three pools besides the water park.",
+      "Left out on purpose: the 793 units [LD-06 discrepancy], check-in times [LD-07 unconfirmed] and the ferry timetable [LD-08].",
+      "No second photo of Lotus Desaru exists in public/images; the main image is reused.",
+    ],
+  },
+  {
+    slug: "torres-de-selma-catalonia",
+    heading: "One place, up close: Torres de Selma",
+    title: "Ayurveda behind a thousand years of stone",
+    paragraphs: [
+      "Torres de Selma is an Ayurveda retreat in the mountains of Aiguamúrcia near Tarragona, about an hour's drive from Barcelona and Reus airports. Two towers stand on a rock where the first stones were laid around the year 945. Inside are eight guest rooms, and around them 37 hectares of forest and garden, with no mobile signal.",
+      "Every stay is a personal programme. The resident Ayurvedic doctor sees you first, then sets your treatments, your yoga and meditation, and what you eat. Between sessions, walk the forest paths, swim in the natural pond, or sit in the sauna.",
+    ],
+    thingsToDo: ["Ayurveda programmes", "Yoga and meditation", "Forest walks", "Natural swimming pond", "Sauna"],
+    cta: "Enquire about Torres de Selma",
+    image: {
+      src: "/images/torres-de-selma.jpg",
+      width: 2000,
+      height: 1334,
+      alt: "Aerial view of Torres de Selma, stone buildings among forested hills",
+      position: "50% 45%",
+    },
+    unsure: [
+      "Location kept to the stays copy's wording (Aiguamúrcia near Tarragona, an hour from Barcelona and Reus); the old map pin is wrong [TS-02].",
+      "Programme prices left out (no prices on the site; TS-04 also unconfirmed).",
+      "No second photo of Torres de Selma exists (property photos not downloaded, TS-03); the main image is reused.",
+    ],
+  },
+];

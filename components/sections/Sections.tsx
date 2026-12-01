@@ -3,13 +3,14 @@ import Image from "next/image";
 import { vAttr } from "@/data/verify";
 import { pagePath, properties, type SiteImage } from "@/data/properties";
 import { bentoStyles } from "@/lib/bento";
-import { faqs, feature, intro, journal, places, plan, proof, waysToStay } from "@/data/home";
+import { faqs, features, intro, journal, places, plan, proof, waysToStay } from "@/data/home";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { Reveal } from "../Reveal";
 import { EnquireLink } from "../enquiry/EnquireLink";
 import { EnquiryForm } from "../enquiry/EnquiryForm";
 import { ChatIcon, MailIcon, PhoneIcon } from "../icons";
 import { PlacesFilter } from "./PlacesFilter";
+import { FeatureCarousel } from "./FeatureCarousel";
 import { PageLink } from "@/components/PageLink";
 import { pageExists } from "@/data/pages";
 
@@ -182,50 +183,15 @@ export function WaysToStay() {
   );
 }
 
-/* 5. One place, up close (one photograph only, so no motion) */
+/* 5. One place, up close: every property in turn (FeatureCarousel) */
 export function Feature() {
-  const p = properties.find((x) => x.slug === feature.slug)!;
   return (
     <section aria-labelledby="feature-title" className="section">
-      <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7">
-          <Photo image={feature.image} sizes="(min-width: 1280px) 740px, (min-width: 1024px) 58vw, 100vw" className="aspect-3/2 rounded-md" />
-        </div>
-        <Reveal className="grid gap-6 lg:col-span-5">
-          <h2 data-reveal id="feature-title" className="eyebrow text-fg-muted">
-            {feature.heading}
-          </h2>
-          <h3 data-reveal className="balance font-heading text-h2 text-fg-primary">
-            {feature.title}
-          </h3>
-          <div data-reveal className="grid gap-4 text-body text-fg-secondary">
-            {feature.paragraphs.map((t, i) => (
-              <p key={t} {...vAttr(i === 1 ? "home:feature:activities" : i === 2 ? "home:feature:award" : "")}>
-                {t}
-              </p>
-            ))}
-          </div>
-          <div data-reveal className="grid gap-3">
-            <h4 className="font-ui text-label text-fg-primary">Things to do</h4>
-            <ul className="flex flex-wrap gap-2" {...vAttr("home:feature:activities")}>
-              {feature.thingsToDo.map((x) => (
-                <li key={x} className="rounded-full border border-line-subtle px-3 py-1 font-ui text-label text-fg-primary">
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal className="flex flex-wrap items-center gap-4">
-            <EnquireLink property={p.slug} className="btn btn-primary">
-              {feature.cta}
-            </EnquireLink>
-            {pagePath(p) && (
-              <a className="text-link" href={pagePath(p)}>
-                Explore {p.name} <Arrow />
-              </a>
-            )}
-          </div>
-        </Reveal>
+      <h2 id="feature-title" className="sr-only">
+        One place, up close
+      </h2>
+      <div className="wrap">
+        <FeatureCarousel entries={features} />
       </div>
     </section>
   );

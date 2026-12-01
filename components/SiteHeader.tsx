@@ -81,11 +81,14 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
       const header = document.querySelector<HTMLElement>(".site-header")!;
       setSolid(!hero || hero.getBoundingClientRect().bottom <= header.offsetHeight);
       const y = scrollY;
-      if (!prefersReducedMotion()) {
-        if (y <= hideFrom || y < lastY) root.classList.remove("header-hidden");
-        else if (y > lastY && !header.contains(document.activeElement)) root.classList.add("header-hidden");
+      // a dead zone: Lenis's eased scroll steps back by sub-pixels, which flipped the header (and the docked bar under it)
+      const dy = y - lastY;
+      if (y <= hideFrom) root.classList.remove("header-hidden");
+      else if (!prefersReducedMotion() && Math.abs(dy) > 8) {
+        if (dy < 0) root.classList.remove("header-hidden");
+        else if (!header.contains(document.activeElement)) root.classList.add("header-hidden");
       }
-      lastY = y;
+      if (y <= hideFrom || Math.abs(dy) > 8) lastY = y;
     };
     update();
     const off = onSmoothScroll(update);

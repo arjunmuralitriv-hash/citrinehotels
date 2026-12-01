@@ -7,6 +7,7 @@ import { siteUrl } from "@/config/site";
 import { Glass } from "@/components/Glass";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { ReviewMode } from "@/components/ReviewMode";
+import { WhatsAppChat } from "@/components/WhatsAppChat";
 
 // Self-hosted at build time (reference-direction.md §3.2): Newsreader for display and headings, Source Serif 4 for
 // reading, Outfit for UI. The hashed families plug into --font-display, --font-body and --font-ui (app/globals.css).
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <ScrollMotion />
         <ReviewMode />
+        <WhatsAppChat />
         <Glass />
       </body>
     </html>

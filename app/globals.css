@@ -519,10 +519,12 @@
 
   /* ---------- enquiry dock: overlaps the hero's lower edge, then docks under the header (desktop); a glass action bar
      fixed at the bottom on phones ---------- */
-  .dock-wrap { position: sticky; top: var(--nav-height); z-index: 30; margin-top: calc(-1 * var(--dock-overlap)); transition: transform var(--duration-slow) var(--easing-emphasized); }
-  /* once docked, the bar follows the header up as it eases out, so it never leaves a gap */
-  html.header-hidden .dock-wrap.is-docked { transform: translateY(calc(-1 * var(--nav-height))); }
-  .dock { display: grid; grid-template-columns: 1.3fr 1.4fr 0.9fr auto; align-items: stretch; border-radius: 16px; padding: 10px 10px 10px 8px; --g-a: 0.78; --g-blur: 22px; }
+  .dock-wrap { position: sticky; top: var(--nav-height); z-index: 30; margin-top: calc(-1 * var(--dock-overlap)); transition: top var(--duration-slow) var(--easing-emphasized); pointer-events: none; }
+  .dock-wrap :is(.dock, .dock-alt) { pointer-events: auto; }
+  /* the bar follows the header: its sticky offset moves, not a transform, so it never pauses at the docking point and its
+     text is never on a fractional translate (which made it shimmer) */
+  html.header-hidden .dock-wrap { top: 0; }
+  .dock { display: grid; grid-template-columns: 1.3fr 1.4fr 0.9fr auto; align-items: stretch; border-radius: 16px; padding: 10px 10px 10px 8px; --g-a: 0.78; --g-blur: 22px; transition: border-radius var(--duration-slow) var(--easing-emphasized); }
   .dock-wrap.is-docked .dock { border-radius: 0 0 16px 16px; }
   .dock-field { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 8px 20px; border: 0; border-right: 1px solid rgb(0 0 0 / 0.12); margin: 0; }
   .dock-field:nth-child(3) { border-right: 0; }
@@ -531,9 +533,10 @@
   .dock-field :is(select, input) { width: 100%; min-width: 0; border: 0; background: transparent; padding: 0; font-family: var(--font-body); font-size: var(--type-body-size); line-height: 24px; color: var(--text-primary); outline: none; font-variant-numeric: lining-nums tabular-nums; text-overflow: ellipsis; }
   .dock-actions { display: flex; align-items: center; gap: 8px; padding-left: 8px; }
   .dock-actions .btn { height: 56px; padding-inline: 32px; }
-  .dock-alt { display: flex; justify-content: center; gap: 24px; margin: 14px 0 0; font: 400 14px/20px var(--font-ui); color: var(--text-secondary); }
+  .dock-alt { display: flex; justify-content: center; gap: 24px; margin: 14px 0 0; font: 400 14px/20px var(--font-ui); color: var(--text-secondary); transition: opacity var(--duration-fast, 200ms) ease, visibility 0s; }
   .dock-alt a { color: var(--text-primary); text-underline-offset: 3px; }
-  .dock-wrap.is-docked .dock-alt { display: none; }
+  /* fade, never display:none: removing the line would shorten the sticky block and jump the page by its height */
+  .dock-wrap.is-docked .dock-alt { opacity: 0; visibility: hidden; transition: opacity var(--duration-fast, 200ms) ease, visibility 0s 200ms; }
   @media (max-width: 1023px) { .dock-wrap { display: none; } }
   .mbar {
     position: fixed; inset: auto 0 0; z-index: var(--z-sticky); display: none; grid-template-columns: 1fr 52px 52px; gap: 8px;
@@ -620,6 +623,65 @@
   @media (min-width: 768px) and (max-width: 1023px) {
     .bento { gap: 24px; }
     .tile, .tile[style] { flex: 1 1 calc(50% - 12px) !important; }
+    /* alone on its row at full width: a banner (headline left, button right), not a tall slab with one corner used */
+    .tile.tile-ask[style] { flex-basis: 100% !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; padding: 32px 40px; }
+    .tile-ask .tile-name { margin: 0; }
+  }
+
+  /* ---------- WhatsApp, routed by property (WhatsAppChat): a pill at the bottom right; phones use the phone bar's icon ---------- */
+  .wa-fab { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-sticky); height: 52px; gap: 10px; padding-inline: 22px 24px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
+  .wa-fab svg { width: 20px; height: 20px; }
+  /* phones and tablets: where the phone bar is on the page its chat icon opens the popup; elsewhere the pill stays */
+  @media (max-width: 1023px) {
+    .wa-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+    html:has(.mbar) .wa-fab { display: none; }
+  }
+  .wa-pop { position: fixed; inset: auto 24px 92px auto; margin: 0; width: min(400px, calc(100vw - 24px)); max-height: min(620px, calc(100svh - 140px)); padding: 0; border-radius: 20px; color: var(--text-primary); --g-a: 0.92; --g-blur: 24px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); overflow: hidden; display: none; }
+  .wa-pop:popover-open { display: flex; flex-direction: column; animation: wa-in 260ms var(--easing-emphasized); }
+  @keyframes wa-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+  .wa-head { position: relative; display: grid; gap: 6px; padding: 24px 64px 16px 24px; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+  .wa-head h2 { margin: 0; }
+  .wa-head p { margin: 0; font-size: 15px; line-height: 22px; }
+  .wa-close { position: absolute; top: 14px; right: 14px; }
+  .wa-list { overflow-y: auto; overscroll-behavior: contain; padding: 8px 8px 12px; }
+  .wa-group-label { margin: 12px 16px 4px; font: 500 11px/16px var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .wa-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 16px; border-radius: 12px; color: var(--text-primary); text-decoration: none; font: 500 16px/22px var(--font-ui); }
+  .wa-row small { display: block; font: 400 13px/18px var(--font-ui); color: var(--text-muted); }
+  .wa-row svg { width: 18px; height: 18px; flex: none; color: var(--text-muted); transition: transform var(--duration-fast) var(--easing-standard); }
+  .wa-row:hover, .wa-row:focus-visible { background: rgb(0 0 0 / 0.05); }
+  .wa-row:hover svg { transform: translate(2px, -2px); color: var(--text-primary); }
+  .wa-row-here { background: rgb(0 0 0 / 0.04); margin-bottom: 4px; }
+  .wa-row-any { margin-top: 8px; border-top: 1px solid rgb(0 0 0 / 0.08); border-radius: 0 0 12px 12px; }
+  @media (max-width: 1023px) { .wa-pop { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; width: auto; max-height: calc(100svh - 160px); } }
+  @media (prefers-reduced-motion: reduce) { .wa-pop:popover-open { animation: none; } }
+
+  /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
+  .feature-slides { display: grid; }
+  .feature-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 700ms var(--easing-standard), visibility 0s 700ms; }
+  .feature-slide[data-on] { opacity: 1; visibility: visible; transition: opacity 700ms var(--easing-standard) 120ms, visibility 0s; }
+  .feature-slide[data-on] img { animation: feature-settle 1400ms var(--easing-emphasized) both; }
+  @keyframes feature-settle { from { transform: scale(1.04); } to { transform: none; } }
+  .feature-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 24px; margin-top: 40px; }
+  .feature-segments { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .feature-segments li { flex: 1; }
+  /* a 24 px tall target around a 2 px line */
+  .feature-seg { position: relative; display: block; width: 100%; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .feature-seg::before { content: ""; position: absolute; inset: 11px 0; border-radius: 2px; background: var(--border-subtle); transition: background var(--duration-fast) var(--easing-standard); }
+  .feature-seg:hover::before { background: var(--border-default); }
+  .feature-seg[data-done]::before { background: var(--text-muted); }
+  .feature-fill { position: absolute; inset: 11px 0; border-radius: 2px; background: var(--text-primary); transform-origin: left; animation: feature-fill linear both paused; }
+  .feature-carousel[data-running] .feature-fill { animation-play-state: running; }
+  @keyframes feature-fill { from { transform: scaleX(0); } to { transform: none; } }
+  .feature-count { margin: 0; font: 500 14px/20px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+  .feature-pause svg { width: 14px; height: 14px; }
+  @media (max-width: 767px) {
+    .feature-controls { grid-template-columns: auto 1fr; gap: 16px 12px; margin-top: 32px; }
+    .feature-segments { grid-column: 1 / -1; }
+    .feature-controls > div { justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feature-slide, .feature-slide[data-on] { transition: none; }
+    .feature-slide[data-on] img { animation: none; }
   }
 
   /* ---------- the other cards (Ways to stay) ---------- */

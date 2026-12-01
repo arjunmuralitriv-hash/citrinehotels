@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "animejs";
 import { contact, telHref, whatsappHref } from "@/config/contact";
+import { WHATSAPP_POPOVER } from "../WhatsAppChat";
 import { openEnquiry } from "@/lib/enquiry";
 import { localDate } from "@/lib/enquiry-validation";
 import { ease, isCompact, onSmoothScroll, t } from "@/lib/motion";
@@ -184,9 +185,9 @@ export function EnquiryDock() {
         <button type="button" className="btn btn-primary" onClick={() => openEnquiry()}>
           Plan your stay
         </button>
-        <a className="icon-btn" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
+        <button type="button" className="icon-btn" popoverTarget={WHATSAPP_POPOVER} aria-label="Chat with us on WhatsApp">
           <ChatIcon />
-        </a>
+        </button>
         <a className="icon-btn" href={telHref(contact.tollFree)} aria-label={call}>
           <PhoneIcon />
         </a>
