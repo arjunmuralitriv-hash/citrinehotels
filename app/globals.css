@@ -770,30 +770,10 @@
   .together-list dt { font: 500 13px/18px var(--font-ui); letter-spacing: 0.04em; color: var(--text-muted); }
   .together-list dd { margin: 0; font-family: var(--font-heading); font-size: 22px; line-height: 1.3; color: var(--text-primary); }
 
-  /* ---------- the map on a stay page (StayMap): our own quiet grey map, a graphite pin that pulses, a glass card ---------- */
+  /* ---------- the map on a stay page (StayMap): the property's Google listing, framed like the site's cards ---------- */
   .stay-map { position: relative; overflow: hidden; border-radius: var(--card-radius); aspect-ratio: 21 / 9; background: #EEEEEC; box-shadow: 0 0 0 1px var(--border-subtle); }
-  @media (max-width: 767px) { .stay-map { aspect-ratio: auto; display: grid; } }
-  /* MapLibre makes its container position: relative; this keeps it filling the frame */
-  .stay-map .stay-map-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 900ms var(--easing-standard); }
-  .stay-map[data-ready] .stay-map-canvas { opacity: 1; }
-  /* phones: the map is a 360 px band above the card (!important overrides the component's inline inset) */
-  @media (max-width: 767px) { .stay-map { padding-top: 360px; } .stay-map .stay-map-canvas { bottom: auto !important; height: 360px; } }
-  /* the pin: a graphite dot in a white ring, with a slow ripple */
-  .map-pin { position: relative; width: 22px; height: 22px; }
-  .map-pin-dot { position: absolute; inset: 0; border-radius: 50%; background: #1D1D1F; box-shadow: 0 0 0 5px #FFFFFF, 0 8px 18px rgb(0 0 0 / 0.28); }
-  .map-pin-pulse { position: absolute; inset: -14px; border-radius: 50%; background: rgb(29 29 31 / 0.18); animation: map-pulse 2.6s var(--easing-standard) infinite; }
-  @keyframes map-pulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
-  /* the card */
-  .stay-map-card { position: absolute; top: 24px; left: 24px; z-index: 2; display: grid; gap: 6px; max-width: 320px; padding: 22px 24px; border-radius: 16px; --g-a: 0.86; --g-blur: 18px; box-shadow: 0 18px 44px rgb(0 0 0 / 0.14); }
-  .stay-map-card p, .stay-map-card address { margin: 0; }
-  .stay-map-card .text-link { margin-top: 8px; }
-  @media (max-width: 767px) { .stay-map-card { position: relative; top: auto; left: auto; max-width: none; border-radius: 0; box-shadow: none; } }
-  /* the map's own controls in the site's manner */
-  .stay-map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); border: 0; }
-  .stay-map .maplibregl-ctrl-group button { width: 36px; height: 36px; }
-  .stay-map .maplibregl-ctrl-attrib { font: 400 11px/16px var(--font-ui); background: rgb(255 255 255 / 0.7); }
-  .stay-map .maplibregl-cooperative-gesture-screen { font: 500 15px/22px var(--font-ui); background: rgb(17 17 19 / 0.55); }
-  @media (prefers-reduced-motion: reduce) { .map-pin-pulse { animation: none; opacity: 0; } .stay-map-canvas { transition: none; } }
+  @media (max-width: 767px) { .stay-map { aspect-ratio: 1; } }
+  .stay-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   /* ---------- One place, up close: every property in turn (FeatureCarousel) ---------- */
   .feature-slides { display: grid; }
