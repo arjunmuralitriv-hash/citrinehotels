@@ -72,6 +72,10 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/lotus-lawn-towers.webp", width: 1447, height: 1087, alt: "The central lawn at Lotus Desaru under an evening sky, with a beach volleyball court and the resort's towered blocks around it", category: "Grounds & views" },
     { src: "/images/lotus-pool-sunset.webp", width: 1672, height: 941, alt: "The main pool at Lotus Desaru at sunset, with the resort's towers beyond", category: "Pool & leisure" },
     { src: "/images/lotus-family-suite-dining.webp", width: 1671, height: 941, alt: "Dining area and kitchenette of a 4 Bedroom Family Suite at Lotus Desaru", category: "Rooms" },
+    { src: "/images/lotus-2-bedroom-suite.webp", width: 1674, height: 940, alt: "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", category: "Rooms" },
+    { src: "/images/lotus-premier-2-bedroom-suite.webp", width: 1672, height: 941, alt: "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", category: "Rooms" },
+    { src: "/images/lotus-3-bedroom-suite.webp", width: 1674, height: 940, alt: "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", category: "Rooms" },
+    { src: "/images/lotus-penthouse.webp", width: 1535, height: 1025, alt: "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", category: "Rooms" },
     { src: "/images/lotus-parasailing.webp", width: 1600, height: 900, alt: "Parasailing off the beach at Lotus Desaru, above a speedboat on the South China Sea", category: "Pool & leisure" },
   ],
   "torres-de-selma-catalonia": [
