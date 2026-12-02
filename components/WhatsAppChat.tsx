@@ -7,6 +7,7 @@ import { guestBands } from "@/data/events";
 import { localDate } from "@/lib/enquiry-validation";
 import { buildMessage, businessOccasions, emptyAnswers, pageContext, services, validate, weddingOccasions, type Answers, type Errors, type Service } from "@/lib/whatsapp-chat";
 import { AlertIcon, WhatsAppIcon } from "./icons";
+import { Listbox, type Options } from "./forms/Listbox";
 
 /** The popover's id: any button with popoverTarget={WHATSAPP_POPOVER} opens it (the phone bar's WhatsApp icon does). */
 export const WHATSAPP_POPOVER = "whatsapp-chat";
@@ -74,7 +75,7 @@ export function WhatsAppChat() {
   const fid = (k: string) => `${id}-${k}`;
   const field = (k: keyof Answers) => ({ id: fid(k), name: k, value: a[k], onChange: set(k), className: "field-input", "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `${fid(k)}-error` : undefined });
   const label = (k: string, text: string) => (
-    <label className="field-label" htmlFor={fid(k)}>
+    <label className="field-label" htmlFor={fid(k)} id={`${fid(k)}-label`}>
       {text}
     </label>
   );
@@ -85,22 +86,15 @@ export function WhatsAppChat() {
         <span>{errors[k]}</span>
       </p>
     );
-  const places = (events: boolean) => (
-    <select {...field("place")}>
-      <option value="">{events ? "Not decided" : "Any of our places"}</option>
-      {events && <option value="suggest">Please suggest a venue</option>}
-      {placeGroups().map((g) => (
-        <optgroup key={g.label} label={g.label}>
-          {g.properties.map((p) => (
-            <option key={p.slug} value={p.slug}>
-              {p.name}
-            </option>
-          ))}
-        </optgroup>
-      ))}
-      {events && <option value="elsewhere">Somewhere of my own choosing</option>}
-    </select>
-  );
+  // the house dropdown, as in the enquiry form: its list is drawn in the site's own type, not the browser's
+  const pick = (k: keyof Answers, options: Options) => <Listbox id={fid(k)} labelId={`${fid(k)}-label`} name={k} value={a[k]} options={options} onChange={(v) => setA((x) => ({ ...x, [k]: v }))} />;
+  const places = (events: boolean) =>
+    pick("place", [
+      { value: "", label: events ? "Not decided" : "Any of our places" },
+      ...(events ? [{ value: "suggest", label: "Please suggest a venue" }] : []),
+      ...placeGroups().map((g) => ({ label: g.label, options: g.properties.map((p) => ({ value: p.slug, label: p.name })) })),
+      ...(events ? [{ value: "elsewhere", label: "Somewhere of my own choosing" }] : []),
+    ]);
   const dates = (from: string, to: string) => (
     <div className="wa-two">
       <div className="field">
@@ -117,22 +111,13 @@ export function WhatsAppChat() {
   const count = (k: "adults" | "children", text: string, from: number) => (
     <div className="field">
       {label(k, text)}
-      <select {...field(k)}>
-        {Array.from({ length: 21 - from }, (_, i) => String(from + i)).map((n) => (
-          <option key={n}>{n}</option>
-        ))}
-      </select>
+      {pick(k, Array.from({ length: 21 - from }, (_, i) => ({ value: String(from + i), label: String(from + i) })))}
     </div>
   );
   const choice = (k: "occasion" | "guests", text: string, options: string[]) => (
     <div className="field">
       {label(k, text)}
-      <select {...field(k)}>
-        <option value="">Not sure yet</option>
-        {options.map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
+      {pick(k, [{ value: "", label: "Not sure yet" }, ...options.map((o) => ({ value: o, label: o }))])}
     </div>
   );
 
