@@ -66,7 +66,7 @@ Not used: `neelagiri.jpg` (old-site version of the same front). Gaps: everything
 
 | File | Category | Size | Alt | Source | Quality |
 |---|---|---|---|---|---|
-| `/images/anubhav/anubhav.jpg` | Surroundings | 1560 × 660 | Tea plantation slopes and misty valley near Anubhav Resort, Munnar | old site | ok |
+| `/images/anubhav/anubhav-munnar-valley.webp` | Surroundings | 2560 × 1703 | Tea gardens above a winding reservoir in the Munnar hills at sunrise, with mist in the valley | old site | ok |
 
 Gaps: no photo of the resort itself.
 

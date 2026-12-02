@@ -10,7 +10,7 @@ export const blurs: Record<string, string> = {
   "/images/amritha/amritha-room-arch.jpg": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAQCdASoQAAkAA4BaJZgCdAEeqm5oNUAA4i7i/whq+B2+aYj6YzgFU7DWnwIr/i32tIFIeycomQG8TE/wJ3ChQqq9zAlIiAimaBGqZG3gv/s6USxoAAAA",
   "/images/amritha/amritha-room-carved-bed.jpg": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAwAA4BaJaACdAEejGDRvAAA+8s+WGhyFt7CpLyzAZ1ZDlg0aI6tBI528T1Pl/KjAWNeqAK4Lg4cCWn64HuLWfVMI30md5l1YYTyJywZbnZQAAA=",
   "/images/amritha/amritha-room-gabled.jpg": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAQCdASoQAA4AA4BaJbACdAYv1ODjcAAAzj7r4a5z/vPh2dOKd0lgZHxc/HdMwQEku5qiLfdwYK3C9lYdYC3k6N6aNVq4v01cg4qDXqGdnqOxvOqgivpFNiwwfP7aGGEwbp084GNy3OjUc7S76Ahqha2+CHHAAAA=",
-  "/images/anubhav/anubhav.jpg": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoQAAcAA4BaJYgCdAEegiTmsDAA/P/+OZqiQNpO3X7OHPx+QmhULs4jBjqis88rmBEhz9gWQEqwjcPMgAA=",
+  "/images/anubhav/anubhav-munnar-valley.webp": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAgCdASoQAAsAA4BaJQBOj+ADAp0IjMIAAPYtGAoApS0xDJw2XqFMs3wQjcLAlCdJxvTWvQh2IQgA",
   "/images/lecrown/lecrown-dusk.webp": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQAAcAA4BaJYgCdIDZFEQ+MecAAAD+2sP/RK69ls8XWyUvuNyjpthdzybkL/Fbv6e7TwM8fLyI3hOlvQolfi+z6ULcWMEm6gREh4gAAAA=",
   "/images/lecrown/lecrown.jpg": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAcAA4BaJbACdAEVy0lZzGYAAP5m2sYkP6dxH+zuHY1/B1OD1NfadXkDthK7W03jLOJiLXk7S1BWHpQe4eDsAAA=",
   "/images/lotus/lotus-1-bedroom-duplex.webp": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAoAA4BaJbACdAYt9UI4ryX0APfcYWnxmynrfQb5wsyjsjtMAfzts7ASI5B7zGA0hLmeNKdrwWNuEy6x9NXPLFSUntUOFU/Si5HlN7nbtOTua9LUXb1cAAA=",

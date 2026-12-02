@@ -57,7 +57,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/neelagiri/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
   ],
   "anubhav-resort-munnar": [
-    { src: "/images/anubhav/anubhav.jpg", width: 1560, height: 660, alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar", category: "Surroundings" },
+    { src: "/images/anubhav/anubhav-munnar-valley.webp", width: 2560, height: 1703, alt: "Tea gardens above a winding reservoir in the Munnar hills at sunrise, with mist in the valley", category: "Surroundings" },
   ],
   "le-crown-hotel-vagamon": [
     { src: "/images/lecrown/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", category: "Exterior" },

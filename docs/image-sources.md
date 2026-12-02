@@ -7,7 +7,7 @@ Every photograph in `public/images/` is Citrine's own, from citrinehotels.com (a
 | `wave.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/DJI_0014.jpg (prototype) | 1600 × 900 | Hero (Wayanad), Wave card, Open Graph image |
 | `neelagiri.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/nel.jpg (prototype) | 1560 × 660 | Hero (Calicut), Neelagiri card |
 | `vanya.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/01-1.jpg (prototype) | 1024 × 683 | Hero (Nelliampathi), Vanya card |
-| `anubhav.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/mun.png (prototype; PNG re-saved as JPEG q86) | 1560 × 660 | Hero (Munnar), Anubhav card |
+| `anubhav/anubhav-munnar-valley.webp` | Unsplash, photo by Anjith Paul (`anjith-paul-biC4hql1lWU-unsplash.jpg`, 6048 × 4024), chosen by the user 2026-12-03; Unsplash licence, free for commercial use, credit not required. It shows the Munnar hills, not the resort itself | 2560 × 1703 | Hero (Munnar), Anubhav card and page, gallery |
 | `lecrown.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/13.jpg (prototype) | 1200 × 500 | No longer used (replaced by `lecrown-dusk.webp`) |
 | `mango.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/2-5.png (prototype; PNG re-saved as JPEG q86) | 1200 × 500 | Hero (Kollam), Mango Lantern card |
 | `vishram.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/vishram1.jpg (prototype) | 1560 × 660 | Hero (Varkala), Vishram card, "Ayurveda and wellness" tile, journal |

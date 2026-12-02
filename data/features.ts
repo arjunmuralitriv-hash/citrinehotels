@@ -61,10 +61,10 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: [],
     cta: "Enquire about Anubhav",
     image: {
-      src: "/images/anubhav/anubhav.jpg",
-      width: 1560,
-      height: 660,
-      alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar",
+      src: "/images/anubhav/anubhav-munnar-valley.webp",
+      width: 2560,
+      height: 1703,
+      alt: "Tea gardens above a winding reservoir in the Munnar hills at sunrise, with mist in the valley",
       position: "50% 50%",
     },
     unsure: [
