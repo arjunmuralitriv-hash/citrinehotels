@@ -46,6 +46,12 @@ export const verifyIds: Record<string, string[]> = {
   "lotus-desaru-beach-resort:item:More to try": ["LD-15"],
   "lotus-desaru-beach-resort:directions": ["LD-04"],
 
+  // Torres de Selma's page: what the property's site leaves open (copy/pages/stays-torres-de-selma-catalonia.md)
+  "torres-de-selma-catalonia:rooms": ["TS-06"], // how many guests each room sleeps
+  "torres-de-selma-catalonia:events": ["TS-07"], // the largest group the estate takes
+  "torres-de-selma-catalonia:cancellation": ["TS-08"], // whether the terms apply to enquiries through Citrine
+  "torres-de-selma-catalonia:address": ["TS-02"], // no map pin until the client gives coordinates
+
   // events
   "venue:wave-water-front-resort-wayanad": ["W-01", "W-03"],
   "venue:amritha-heritage-thiruvananthapuram": ["AM-01"],

@@ -105,6 +105,18 @@ test("client answers: legal name, reply time, socials, enquiries for the associa
   }
 });
 
+// Torres de Selma's page (CLAUDE.md role lines and prices): no role line, no price, no Wi-Fi promised, adults-only stated,
+// and its arrival steps in Simplified Technical English (at most 20 words a sentence).
+test("the Torres de Selma page: no role, no price, no Wi-Fi, short instructions", () => {
+  const s = stayPages.find((x) => x.slug === "torres-de-selma-catalonia")!;
+  const all = JSON.stringify(s);
+  assert.doesNotMatch(all, /managed by|operated by|run by|associated property|a Citrine hotel/i);
+  assert.doesNotMatch(all, /€|EUR\s*\d|from \d/);
+  assert.doesNotMatch(all, /free Wi-Fi|complimentary Wi-Fi/i);
+  assert.ok(s.programmes!.items.length > 0 && s.glance!.rows.some((r) => /Adults only/.test(r.value ?? "")));
+  for (const x of [...s.beforeYouTravel.route!.stops, ...s.beforeYouTravel.tips.items]) for (const sentence of x.text.split(/(?<=\.) /)) assert.ok(sentence.split(" ").length <= 20, sentence);
+});
+
 // "Before you travel": the arrival as a route of stops, each with its chip; the rules as a grid; every icon drawn.
 import { travelIcons } from "./travel-icons.ts";
 test("before you travel: Vanya's route and tips, every icon drawn", () => {
@@ -146,7 +158,7 @@ test("the Lotus Desaru page: no price, no role beyond associated, no outside lin
   assert.doesNotMatch(all, /9567|check-?in|check-?out/i);
   assert.doesNotMatch(lotus.eyebrow, /associated|managed/i); // no role tag (user, 2026-12-02)
   assert.equal(lotus.schema.numberOfRooms, 793);
-  assert.equal(lotus.events?.halls.length, 13);
+  assert.equal(lotus.events?.halls?.length, 13);
 });
 
 // A photo filed under the wrong property's gallery: each photo's file name starts with its property's name

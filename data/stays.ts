@@ -20,6 +20,8 @@ export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | 
 /** `amenities`: in-room amenities, only where stated (data/amenities.ts); none shows nothing. */
 /** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
 export type Room = { name: string; tagline?: string; text: string; image?: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
+/** A titled list of named items with one line each, on a grey band: dining outlets, or a retreat's programmes. */
+export type ListBand = { heading: string; intro?: string; items: { name: string; concept: string }[]; note?: string };
 
 export type StayPage = {
   slug: string;
@@ -45,12 +47,16 @@ export type StayPage = {
   activity?: { heading: string; text: string; image: SiteImage };
   /** Sections a larger resort needs; each renders only when present. */
   waterPark?: IconSection;
-  dining?: { heading: string; intro?: string; items: { name: string; concept: string }[]; note?: string };
+  dining?: ListBand;
+  /** A retreat's programmes, each with its length and what it is for (Torres de Selma); shown like the dining list. */
+  programmes?: ListBand;
   recreation?: IconSection;
   /** Halls with their published capacities (shown largest first) and the occasions the venue takes. */
   /** `image`: one hall, shown full width above the list, captioned with its name and capacity. */
-  events?: { heading: string; intro: string; image?: WidePhoto; halls: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
-  nearby: { heading: string; rows: Row[]; note?: string; guide?: { label: string; href: string } };
+  /** `halls`: only with published capacities; a venue without them (an estate taken whole) leaves them out. */
+  events?: { heading: string; intro: string; image?: WidePhoto; halls?: { name: string; capacity: number }[]; occasions: string[]; note: string; link: { label: string; href: string } };
+  /** Left out where the sources name no nearby places. */
+  nearby?: { heading: string; rows: Row[]; note?: string; guide?: { label: string; href: string } };
   /** `mapQuery`: the property's own Google listing, for the map (loaded on request) and the directions link. */
   gettingThere: { heading: string; rows: Row[]; note: string; address: string; mapQuery?: string };
   /**
@@ -435,6 +441,190 @@ export const stayPages: StayPage[] = [
       numberOfRooms: 793,
       petsAllowed: false,
       amenities: ["Beachfront", "Water park", "Outdoor pool", "Adult pool", "Children's pool", "Spa", "Fitness centre", "Mini golf", "Pickleball", "Restaurant", "Free Wi-Fi", "Free parking", "Meeting rooms"],
+    },
+  },
+  {
+    // Copy: copy/pages/stays-torres-de-selma-catalonia.md. Facts: the property's own website, re-read 2026-12-02
+    // (content/external/torres-de-selma.md). No role line (CLAUDE.md "Role lines"), no prices (rates stay in content/ only).
+    // Left out until the client answers: room capacity [TS-06], group size [TS-07], a map pin [TS-02], the estate's own photos
+    // [TS-03], and bed and breakfast (its dates ended in 2025). "Who it suits" is covered by the intro, programmes and retreat
+    // sections. The copy's "Ayurveda in Kerala" link (Vishram) is not used: its Ayurveda centre is unconfirmed [VV-02].
+    slug: "torres-de-selma-catalonia",
+    seo: {
+      title: "Torres de Selma: Ayurveda Retreat in Catalonia · Citrine",
+      description: "An Ayurveda retreat in a stone estate begun around 945, in the Catalan mountains an hour from Barcelona: eight rooms, plant-based food, no Wi-Fi, adults only.",
+    },
+    h1: "Torres de Selma: an Ayurveda retreat in Catalonia",
+    lede: "Two stone towers, 37 hectares of forest and no mobile signal, an hour from Barcelona.",
+    eyebrow: "Aiguamúrcia, Catalonia",
+    intro: [
+      "Torres de Selma is an Ayurveda retreat in the mountains of Aiguamúrcia, in Catalonia, about an hour’s drive from Barcelona and Reus airports. Two stone towers stand on a rock where the first walls went up around the year 945. Around them are 37 hectares of forest, gardens and lakes, and no mobile signal.",
+      "You come for a programme of classical Ayurveda, planned for you by the estate’s Ayurvedic doctor, and for the quiet that lets it work. The tradition behind the treatments comes from Kerala, and the programmes sit alongside medical care, never in place of it.",
+      "The guesthouse is the oldest part of the estate, restored between 2016 and 2023. The rounded walls and small windows set deep in thick stone were kept; glass doors were added to bring in the light.",
+    ],
+    hero: img("/images/torres-de-selma.jpg", 2000, 1334, "Aerial view of Torres de Selma, stone buildings among forested hills", "50% 45%", "33% 50%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Setting", value: "The mountains of Aiguamúrcia" },
+        { label: "Estate", value: "37 hectares of forest, gardens and lakes" },
+        { label: "Rooms", value: "8" },
+        { label: "Programmes", value: "3 to 14 days" },
+        { label: "Food", value: "Vegetarian, at Nalú" },
+        { label: "Wi-Fi", value: "None; a wired socket in every room" },
+        { label: "Guests", value: "Adults only (18 and over)" },
+      ],
+    },
+    programmes: {
+      heading: "Ayurveda programmes",
+      intro: "Every programme starts with the Ayurvedic doctor, who assesses you and sets your treatments, your practice and your meals. It ends with a last consultation and advice to take home.",
+      items: [
+        { name: "Weekend Wellness Retreat", concept: "3 days, Friday to Sunday · A first taste of Ayurveda" },
+        { name: "Poorva Karma", concept: "7 days · The preparation that comes before Panchakarma" },
+        { name: "Ayurvedic Vision and Clarity", concept: "7 days · Traditional eye care and rest from screens" },
+        { name: "Boost Your Vitality", concept: "7 days · A follow-up after a cleanse, here or elsewhere" },
+        { name: "Panchakarma", concept: "12 days · The classic Ayurvedic cleanse, at a gentle pace" },
+        { name: "Ayurvedic Deep Cleansing", concept: "14 days · The estate’s most thorough cleanse" },
+        { name: "Gut Health and Digestive Balance", concept: "14 days · Digestion" },
+        { name: "Ayurvedic Weight Balance", concept: "14 days · Habits, digestion and metabolism; not a diet" },
+        { name: "Body Posture Correction with Marma Therapy", concept: "14 days · Posture, tension and freedom of movement" },
+      ],
+      note: "Treatments are chosen by the doctor: Abhyanga oil massage, herbal steam in a cedar-wood cabin, herbal powder massage, Marma therapy and, on the cleansing programmes, selected Panchakarma procedures. Programmes run on set dates through the year; between them, the estate also offers single consultations and treatments.",
+    },
+    rooms: {
+      heading: "Rooms",
+      intro: "There are eight rooms, and no two are alike. Three are on the first floor of the old building; the others have their own door to the outside.",
+      items: [],
+      together: {
+        heading: "In every room",
+        text: "Each room has its own shape and a view of its own.",
+        items: [
+          { label: "Materials", value: "Natural" },
+          { label: "Mattresses", value: "COCO-MAT" },
+          { label: "Bathroom", value: "Rain shower and natural soaps" },
+          { label: "Linen and towels", value: "Organic cotton" },
+          { label: "Cleaning", value: "Every day" },
+          { label: "Internet", value: "A wired socket; no Wi-Fi" },
+        ],
+      },
+    },
+    included: {
+      heading: "Included in every programme",
+      items: [
+        { icon: "bed-king", title: "Your room", detail: "For every night of your programme" },
+        { icon: "doctor", title: "Consultations", detail: "With the Ayurvedic doctor" },
+        { icon: "ayurveda", title: "Your treatments", detail: "As prescribed for you" },
+        { icon: "yoga", title: "Yoga, pranayama and meditation", detail: "Every day" },
+        { icon: "catering", title: "Cooking workshops and talks", detail: "On Ayurveda" },
+        { icon: "restaurant", title: "All meals", detail: "With herbal teas and filtered water" },
+        { icon: "ayurveda", title: "Herbal remedies", detail: "Those prescribed during your stay" },
+        { icon: "steam", title: "The pond and the sauna", detail: "As part of your treatment plan" },
+      ],
+      note: { title: "Not included", detail: "Flights, airport transfers and travel insurance" },
+    },
+    dining: {
+      heading: "Food at Nalú",
+      intro: "Everyone eats together. Meals are vegetarian and largely plant-based, and cooked to suit your programme.",
+      items: [
+        { name: "Nalú", concept: "One long table for twenty-two, built in 2022 inside the walls of an old ruin" },
+        { name: "From the garden", concept: "Vegetables from the estate’s organic garden and nearby organic farms" },
+        { name: "To drink", concept: "Herbal teas from the garden, and a juice of the day" },
+      ],
+    },
+    recreation: {
+      heading: "At the estate",
+      intro: "The estate makes its own power from the sun, heats with wood in winter and cleans its own water. There is no Wi-Fi, and no mobile signal reaches the valley, so a break from screens comes with the place.",
+      items: [
+        { icon: "pool", title: "Natural swimming pond" },
+        { icon: "steam", title: "Sauna and cedar-wood steam cabin" },
+        { icon: "ayurveda", title: "Ayurveda treatment rooms" },
+        { icon: "yoga", title: "Practice room", detail: "Above the restaurant" },
+        { icon: "sitting-area", title: "Four lounges and terraces" },
+        { icon: "desk", title: "Library", detail: "In the old tower" },
+        { icon: "garden", title: "37 hectares", detail: "Forest, gardens and lakes" },
+        { icon: "forest-view", title: "Walking and mountain-bike routes", detail: "With guided walks" },
+        { icon: "aviary", title: "Horses and donkeys", detail: "Free on the estate" },
+      ],
+    },
+    events: {
+      heading: "Host your own retreat",
+      intro: "Yoga teachers, coaches, therapists and organisations can take the whole estate for a group. It offers the rooms, the practice room with forest on every side, vegetarian or Ayurvedic meals, treatments and massage, the pond and the sauna, and help with transfers. You lead your programme; the estate looks after everything around it.",
+      occasions: ["Yoga retreats", "Coaching and leadership retreats", "Retreats for therapists", "Retreats for organisations"],
+      note: "Each request is considered for fit before it is accepted. Tell us your dates, the size of your group and what you will run, and we’ll come back with a proposal.",
+      link: { label: "Meetings, offsites and retreats with Citrine", href: "/weddings-and-events/meetings" },
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "Barcelona airport", value: "About an hour by car" },
+        { label: "Reus airport", value: "About an hour by car" },
+      ],
+      note: "A rental car is the easiest way to reach the estate. The last 4 km is a forest track that a standard car can drive.",
+      address: "Partida Torres de Selma s/n, 43714 El Pla de Manlleu, Tarragona, Spain",
+    },
+    // ASD-STE100 Simplified Technical English, as on the Vanya page (copy note): one instruction per sentence, at most 20 words.
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: "Read these instructions before you start your journey.",
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "checkpost", title: "Your route", chip: "Before you leave", text: "Plan your route before you leave. There is no mobile signal in the valley." },
+          { icon: "checkpost", title: "El Pla de Manlleu", chip: "Set your GPS", text: "Set your GPS to the village of El Pla de Manlleu. Do not set it to Torres de Selma. Some GPS systems use unsuitable mountain roads." },
+          { icon: "checkpost", title: "The bridge", chip: "Follow the signs", text: "Drive through the village to the bridge. Then follow the signs to Torres de Selma." },
+          { icon: "jeep", title: "The last 4 km", chip: "Forest track, about 15 minutes", text: "The last 4 km is a dirt track. A standard car can drive on it. A very low car can have difficulty." },
+          { icon: "check-in", title: "Arrival time", chip: "Set by your programme", text: "For a programme of 7 days or more, arrive at 13:00 for lunch. For the weekend retreat, arrive on Friday between 15:00 and 16:00." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "jeep", title: "Car", text: "Rent a car. It is the easiest way to get to the estate." },
+          { icon: "child", title: "Age", text: "Guests must be 18 or older to stay. Children can visit only with a parent or guardian." },
+          { icon: "id", title: "Access", text: "The buildings are historic and the ground is uneven. The estate is not accessible for wheelchairs." },
+          { icon: "food", title: "Before your programme", text: "After you book, the estate sends a health questionnaire and diet advice. Start the diet advice one to two weeks before you arrive." },
+          { icon: "id", title: "Health", text: "Tell the estate about medical conditions, medication or recent surgery before you arrive. Continue to take your prescribed medication. Stop only if your doctor tells you to." },
+          { icon: "food", title: "Food", text: "The estate serves only vegetarian food." },
+          { icon: "campfire", title: "Smoking", text: "Do not smoke anywhere on the estate, indoors or outdoors. Do not light a fire." },
+          { icon: "pet", title: "Dogs", text: "Do not bring a dog. Six dogs live at the estate." },
+          { icon: "id", title: "Internet", text: "There is no Wi-Fi. Each room has a wired internet socket (RJ45). Bring your own adaptor." },
+          { icon: "check-in", title: "Departure", text: "A programme of 7 days or more ends at 11:00 on the last day. The weekend retreat ends on Sunday at 17:00." },
+        ],
+      },
+    },
+    cancellation: {
+      heading: "Cancellation",
+      items: ["More than 30 days before arrival: full refund.", "10 to 30 days before arrival: 50 % refund.", "Less than 10 days before arrival: no refund, unless the estate fills your place."],
+      note: "In exceptional cases, you can change your dates. The money you paid then goes to the new dates. For a group that takes the whole estate, the 50 % deposit is not refundable. Pay the remaining 50 % 60 days before the event.",
+    },
+    plan: {
+      heading: "Plan your stay at Torres de Selma",
+      text: "Tell us which programme you are interested in, your dates and how many of you are coming. We’ll check with the estate and confirm availability.",
+    },
+    alsoIn: {
+      heading: "Also in the forest",
+      items: [{ slug: "vanya-nelliampathi", text: "a jungle resort in the Nelliampathi forests" }],
+    },
+    faqs: [
+      { q: "Where is Torres de Selma?", a: "In the mountains of Aiguamúrcia, in Catalonia, Spain, near the village of El Pla de Manlleu in the province of Tarragona. It is about an hour’s drive from Barcelona and Reus airports." },
+      { q: "How do I get there?", a: "By car. Set your GPS to El Pla de Manlleu, not to the retreat, and follow the signs from the bridge. The last 4 km is a forest track of about fifteen minutes; a standard car manages it." },
+      { q: "Is there Wi-Fi?", a: "No. There is no Wi-Fi and no mobile signal. Every room has a wired internet socket; bring your own adaptor." },
+      { q: "Can children stay?", a: "No. Guests must be 18 or over to stay overnight." },
+      { q: "What does a programme include?", a: "Your room, consultations with the Ayurvedic doctor, the treatments prescribed, daily yoga and meditation, workshops, all meals and herbal remedies. Flights, transfers and travel insurance are not included." },
+      { q: "What times do programmes start and end?", a: "Programmes of a week or more start at 13:00 with lunch and end by 11:00 on the last day. The weekend retreat runs from Friday afternoon to Sunday at 17:00." },
+      { q: "Can we hire Torres de Selma for our own retreat?", a: "Yes. The whole estate can be taken by a group, with rooms, meals, practice space and treatments arranged around your programme." },
+      { q: "What is the cancellation policy?", a: "A full refund more than 30 days before arrival, half between 30 and 10 days, and none in the last 10 days unless the place is filled again." },
+    ],
+    schema: {
+      description: "An Ayurveda retreat in a stone estate begun around 945, in the mountains of Aiguamúrcia, Catalonia, Spain.",
+      streetAddress: "Partida Torres de Selma s/n",
+      locality: "El Pla de Manlleu",
+      region: "Tarragona",
+      postalCode: "43714",
+      country: "ES",
+      numberOfRooms: 8,
+      petsAllowed: false,
+      amenities: ["Natural swimming pond", "Sauna", "Ayurveda treatment rooms", "Yoga and meditation room", "Vegetarian restaurant"],
     },
   },
 ];

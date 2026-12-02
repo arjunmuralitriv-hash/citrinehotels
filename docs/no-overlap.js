@@ -18,7 +18,8 @@ window.noOverlap = ({ stress = false } = {}) => {
     const runs = [];
     const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode()); ) {
-      if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === "hidden") continue;
+      // text no one can see (a closed dropdown at opacity 0, display: none, visibility: hidden) cannot overlap anything
+      if (!n.textContent.trim() || !n.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       // squeezed: a column too narrow for one word breaks it across lines ("C / h / o / o / s / e")
       for (const m of n.textContent.matchAll(/\S{2,}/g)) {
         const w = document.createRange();
@@ -49,6 +50,34 @@ window.noOverlap = ({ stress = false } = {}) => {
         const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
         if (x > 1 && y > 1) found.push(`${name}: "${a.text}" overlaps "${b.text}"`);
       }
+  }
+  return [...new Set(found)];
+};
+
+// Page-wide: no visible text may run past the screen's left or right edge (a table too wide for a phone, cut off by the
+// page's overflow clip). Text inside a sideways scroller or an ellipsis box counts only where it shows. One line per element.
+window.noOffscreen = () => {
+  const found = [];
+  const walk = document.createTreeWalker(document.querySelector("main") ?? document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode()); ) {
+    const el = n.parentElement;
+    // screen-reader-only text is clipped to 1px on purpose
+    if (!n.textContent.trim() || el.closest(".sr-only") || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    // what shows: cut to every container that hides its overflow (an ellipsis, a sideways scroller), but not to the page
+    // itself, whose clip at the screen edge is exactly what this looks for
+    const out = [...range.getClientRects()].some((raw) => {
+      let left = raw.left, right = raw.right;
+      for (let p = el; p && p !== document.body; p = p.parentElement) {
+        if (getComputedStyle(p).overflowX === "visible") continue;
+        const c = p.getBoundingClientRect();
+        left = Math.max(left, c.left);
+        right = Math.min(right, c.right);
+      }
+      return right - left > 0 && (right > innerWidth + 1 || left < -1);
+    });
+    if (out) found.push(`"${n.textContent.trim().slice(0, 50)}" runs past the screen edge at ${innerWidth}px`);
   }
   return [...new Set(found)];
 };

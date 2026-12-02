@@ -5,7 +5,7 @@
 /** Properties not yet open, each with a "coming soon" page of its own route (app/stays/<slug>/page.tsx), not a stay page. */
 export const comingSoonSlugs = ["anubhav-resort-munnar"];
 
-export const stayPageSlugs = ["vanya-nelliampathi", "lotus-desaru-beach-resort"];
+export const stayPageSlugs = ["vanya-nelliampathi", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"];
 
 /**
  * Every page that exists (app/ routes and the stay pages above). Navigation that must never 404, such as the footer, is
