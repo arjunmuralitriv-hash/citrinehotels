@@ -91,17 +91,7 @@ export const features: FeatureEntry[] = [feature, ...featureEntries];
 
 export const proof = {
   heading: "Why guests come back",
-  award: {
-    title: "Awarded in the forest",
-    text: "Vanya Holiday Resort: SATA Award and Metro Expedition Award, Best Jungle Resort/Lodge, 2022. SATA Award again in 2023.",
-    // the same facts as a plaque (the redesigned band, user 2026-12-03): the category, then each award with its years
-    category: "Best Jungle Resort / Lodge",
-    awards: [
-      { name: "SATA Award", years: "2022 · 2023" },
-      { name: "Metro Expedition Award", years: "2022" },
-    ],
-    property: { label: "Vanya Holiday Resort, Nelliampathi", href: "/stays/vanya-nelliampathi" },
-  },
+  // no awards in this band (user, 2026-12-03); one review per open property, up to three, side by side
   quotesTitle: "In our guests' words",
   // Reproduced as captured (copy/pages/home.md). The client is asked for permission to show these names.
   // `rating` (1–5) shows as stars: only a rating the review itself carried, never assumed (CLAUDE.md "Reviews"); the old
@@ -112,10 +102,13 @@ export const proof = {
       name: "Sofia, traveller",
       property: "Vishram Village",
     },
+    // Anubhav is not open yet (coming soon), so its review is not shown here (user, 2026-12-03)
+    // the old site publishes this review cut off mid-word ("…stunning mountain sce", checked on citrinehotels.com,
+    // 2026-12-03); shown as its first sentence, word for word, until the client sends the full text [B-09]
     {
-      text: "My stay at Anubhav Resort was absolutely wonderful. The breathtaking hill views and peaceful atmosphere made our trip to Munnar truly memorable.",
-      name: "Ajmi",
-      property: "Anubhav Resort",
+      text: "Vanya Holiday Resort offers a wonderful experience in the middle of nature.",
+      name: "Vinod Pillai",
+      property: "Vanya Holiday Resort",
     },
   ] as { text: string; name: string; property: string; rating?: number }[],
 };

@@ -221,11 +221,6 @@ export function Feature() {
 }
 
 /* 6. Why guests come back (no motion; no counters) */
-/**
- * "Why guests come back", as an editorial graphite band (user, 2026-12-03: "more premium"): the award as a plaque (its
- * category large, each award and its years on a hairline row, then the place), and the guests' words as pull quotes.
- * The quotes stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
- */
 /** Five stars filled to a review's own rating, read as "Rated 4 out of 5". */
 function Stars({ value }: { value: number }) {
   return (
@@ -239,51 +234,34 @@ function Stars({ value }: { value: number }) {
   );
 }
 
+/**
+ * "Why guests come back": three guests, three places, side by side on a graphite band (user, 2026-12-03: no awards,
+ * "3 reviews of different properties"). Each is a pull quote with its guest and place; a review that carries a rating
+ * shows it as stars. The words stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
+ */
 export function Proof() {
-  const { award } = proof;
   return (
     <section aria-labelledby="proof-title" className="section proof-band">
       <div className="wrap">
         <Reveal>
           <Heading id="proof-title" title={proof.heading} />
         </Reveal>
-        <div className="proof-grid">
-          <div className="proof-award" {...vAttr("home:award")}>
-            <h3 className="eyebrow">{award.title}</h3>
-            <p className="proof-award-category">{award.category}</p>
-            <p className="sr-only">{award.text}</p>
-            <dl className="proof-award-list" aria-hidden="true">
-              {award.awards.map((x) => (
-                <div key={x.name}>
-                  <dt>{x.name}</dt>
-                  <dd>{x.years}</dd>
-                </div>
-              ))}
-            </dl>
-            <PageLink className="proof-award-link text-link" href={award.property.href}>
-              {award.property.label} <Arrow />
-            </PageLink>
-          </div>
-          <div className="proof-quotes">
-            <h3 className="eyebrow">{proof.quotesTitle}</h3>
-            <ul data-no-overlap {...vAttr("home:quotes")}>
-              {proof.quotes.map((q) => (
-                <li key={q.name}>
-                  <figure>
-                    {q.rating !== undefined && <Stars value={q.rating} />}
-                    <blockquote>
-                      <p>{q.text}</p>
-                    </blockquote>
-                    <figcaption>
-                      <span className="proof-quote-name">{q.name}</span>
-                      <span className="proof-quote-place">{q.property}</span>
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ul className="proof-quotes" data-no-overlap {...vAttr("home:quotes")}>
+          {proof.quotes.map((q) => (
+            <li key={q.name}>
+              <figure>
+                {q.rating !== undefined && <Stars value={q.rating} />}
+                <blockquote>
+                  <p>{q.text}</p>
+                </blockquote>
+                <figcaption>
+                  <span className="proof-quote-name">{q.name}</span>
+                  <span className="proof-quote-place">{q.property}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -12,7 +12,6 @@ export const verifyIds: Record<string, string[]> = {
   // B-05 (the legal name) closed by the client: Citrine Hospitality Ventures Private Limited (2026-12-01)
   "home:quotes": ["B-09"],
   "home:faq:How do I book a stay with Citrine?": ["B-01"],
-  "home:award": ["V-08"],
   "home:feature:award": ["V-08"],
   "home:feature:activities": ["V-09"],
   "home:ways:Family holidays": ["ML-02"],
