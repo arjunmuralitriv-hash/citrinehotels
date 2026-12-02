@@ -14,9 +14,9 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Infinity pool", "Spa", "Gym", "Edakkal Caves"],
     cta: "Enquire about Wave",
     image: {
-      src: "/images/wave/wave.jpg",
-      width: 1600,
-      height: 900,
+      src: "/images/wave/wave-aerial.webp",
+      width: 1674,
+      height: 940,
       alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
       position: "50% 50%",
     },

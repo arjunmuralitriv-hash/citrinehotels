@@ -48,7 +48,7 @@ Rooms: the brochure names five rooms but doesn't say which photo is which, so th
 
 | File | Category | Size | Alt | Source | Quality |
 |---|---|---|---|---|---|
-| `/images/wave/wave.jpg` | Exterior | 1600 × 900 | Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad | old site | ok |
+| `/images/wave/wave-aerial.webp` | Exterior | 1674 × 940 | Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad | old site | ok |
 | `/images/wave/wave-pool.jpg` | Pool & leisure | 1200 × 500 | The pool in front of a tiled cottage at Wave Water Front Resort | old site | soft |
 | `/images/wave/wave-pavilion.jpg` | Grounds & views | 1200 × 500 | A tiled pavilion on the lawn beside the lake at Wave Water Front Resort | old site | soft |
 

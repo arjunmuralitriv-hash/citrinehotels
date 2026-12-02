@@ -107,7 +107,7 @@ export const stayPages: StayPage[] = [
       "Wave Water Front Resort is set among palms and lawns on the banks of Karapuzha Lake in Ambalavayal. An infinity pool runs out towards the water, each of the 21 rooms has its own balcony, and the evenings end around a campfire. The Edakkal Caves are close by.",
       "The resort faces the lake. The infinity pool looks out over it, and there are lawns, a sun deck and a lounge to sit and watch it from. It suits family holidays, a quiet weekend and a trip for two.",
     ],
-    hero: img("/images/wave/wave.jpg", 1600, 900, "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", "50% 50%", "42% 50%"),
+    hero: img("/images/wave/wave-aerial.webp", 1674, 940, "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", "50% 50%", "42% 50%"),
     introImage: img("/images/wave/wave-infinity-pool.webp", 1457, 1080, "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", "50% 62%"),
     glance: {
       heading: "At a glance",

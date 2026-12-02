@@ -42,7 +42,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/amritha/amritha-courtyard-lanterns.jpg", width: 1700, height: 1275, alt: "A courtyard at Amritha Heritage set for an evening dinner under paper lanterns, string lights and yellow drapes", category: "Events" },
   ],
   "wave-water-front-resort-wayanad": [
-    { src: "/images/wave/wave.jpg", width: 1600, height: 900, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", category: "Exterior" },
+    { src: "/images/wave/wave-aerial.webp", width: 1674, height: 940, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", category: "Exterior" },
     { src: "/images/wave/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", category: "Pool & leisure" },
     { src: "/images/wave/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", category: "Grounds & views" },
     // client's fact sheet, 2026-12-02, upscaled by the user

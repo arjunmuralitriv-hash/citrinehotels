@@ -80,9 +80,9 @@ export const properties: Property[] = [
     locationNote: "Near Edakkal Caves.",
     coordinates: { lat: 11.7151292, lng: 76.1271185 },
     image: {
-      src: "/images/wave/wave.jpg",
-      width: 1600,
-      height: 900,
+      src: "/images/wave/wave-aerial.webp",
+      width: 1674,
+      height: 940,
       alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
       position: "50% 50%",
       positionMobile: "42% 50%",
