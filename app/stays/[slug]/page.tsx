@@ -75,6 +75,9 @@ function Table({ rows, caption }: { rows: Row[]; caption: string }) {
 
 /** An icon grid section (water park, things to do) in the "Included in every stay" style; any item may carry a register tag. */
 /** A section's one photo, full width above it (Lotus: the hall, the sea sports), with an optional caption. */
+/** What a room is called in its own name ("Deluxe Beach Bungalow" → "bungalow"), for "Enquire about this …"; else "room". */
+const roomKind = (name: string) => (name.match(/\b(suite|bungalow|villa)s?\b/gi)?.at(-1)?.replace(/s$/i, "") ?? "room").toLowerCase();
+
 function WideFigure({ image }: { image: WidePhoto }) {
   return (
     <figure className="grid gap-3 lg:col-span-12">
@@ -306,7 +309,7 @@ export default async function StayRoute({ params }: Props) {
               <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
             </div>
             {stay.rooms.image && (
-              <div className="mt-10">
+              <div className="rooms-figure mt-10">
                 <WideFigure image={stay.rooms.image} />
               </div>
             )}
@@ -355,7 +358,7 @@ export default async function StayRoute({ params }: Props) {
                       </dl>
                     )}
                     <EnquireLink property={stay.slug} room={r.name} className="text-link justify-self-start">
-                      Enquire about this suite<span className="sr-only">: {r.name}</span> <Arrow />
+                      Enquire about this {roomKind(r.name)}<span className="sr-only">: {r.name}</span> <Arrow />
                     </EnquireLink>
                   </li>
                 ))}

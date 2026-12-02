@@ -1084,6 +1084,9 @@ html:not([data-js]) .pause-btn { display: none; }
   .room-common { display: grid; gap: 16px; margin: -24px 0 64px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
   @media (min-width: 768px) { .room-amenities-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .room-common { margin: -48px 0 80px; } .room-amenities-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  /* the pull-up above tucks the block into the heading's gap; after a rooms photo there is no gap to tuck into, so it
+     sits below the caption instead (it ran over "A Superior Beach Bungalow" on the Maldives pages) */
+  .rooms-figure + .room-common { margin-top: 40px; }
 }
 
 /* ---------- stay pages without room photographs, and the larger resort's sections (data/stays.ts) ---------- */
