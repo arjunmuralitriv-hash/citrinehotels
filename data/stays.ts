@@ -7,6 +7,7 @@
  */
 import type { AmenityKey } from "./amenities.ts";
 import type { SiteImage } from "./properties.ts";
+import { maldivesStays } from "./stays-maldives.ts";
 
 /** `value` is optional: a list of places without distances shows the names alone. */
 export type Row = { label: string; value?: string };
@@ -15,7 +16,7 @@ export type Row = { label: string; value?: string };
 export type WidePhoto = SiteImage & { caption?: string };
 export type IconSection = { heading: string; intro?: string; image?: WidePhoto; items: { icon: AmenityKey; title: string; detail?: string }[]; note?: string };
 /** Icons for the "Before you travel" block (lib/travel-icons.ts). */
-export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire" | "beach";
+export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire" | "beach" | "plane" | "boat";
 /** `facts`: short label and value pairs, only from stated data (bed, view, size, guests); absent facts are not shown. */
 /** `amenities`: in-room amenities, only where stated (data/amenities.ts); none shows nothing. */
 /** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
@@ -75,7 +76,7 @@ export type StayPage = {
   alsoIn?: { heading: string; items: { slug: string; text: string }[] };
   faqs: { q: string; a: string }[];
   /** structured data facts that are not already in the copy above; `country` is the ISO code (default IN) */
-  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; country?: string; checkinTime?: string; numberOfRooms: number; petsAllowed: boolean; award?: string[]; amenities: string[] };
+  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; country?: string; checkinTime?: string; numberOfRooms: number; petsAllowed: boolean; award?: string[]; amenities: string[]; /** no parentOrganization: Citrine's role not yet stated (HF-01) */ noParent?: boolean };
 };
 
 const img = (src: string, width: number, height: number, alt: string, position = "50% 50%", positionMobile = position): SiteImage => ({ src, width, height, alt, position, positionMobile });
@@ -791,6 +792,7 @@ export const stayPages: StayPage[] = [
       amenities: ["Natural swimming pond", "Sauna", "Ayurveda treatment rooms", "Yoga and meditation room", "Vegetarian restaurant"],
     },
   },
+  ...maldivesStays,
 ];
 
 export const findStay = (slug: string) => stayPages.find((s) => s.slug === slug);

@@ -208,4 +208,57 @@ export const featureEntries: { slug: string; heading: string; title: string; par
       "Photo from the property's own site (downloaded 2026-12-02); the estate's written permission is still open [TS-03].",
     ],
   },
+  // the Maldives (user, 2026-12-03): copy from copy/pages/stays-<slug>.md; photos are the resorts' own, permission still to come
+  {
+    slug: "hondaafushi-island-resort",
+    heading: "One place, up close: Hondaafushi",
+    title: "Bungalows between island forest and white sand",
+    paragraphs: [
+      "Hondaafushi Island Resort sits on a long, green island in Haa Dhaalu Atoll, in the north of the Maldives. Dense island forest runs down to a white sand beach that ends in a spit, and the 59 bungalows are set back in the greenery for privacy.",
+      "There are dive sites close to the island, with instructors at the resort, a snorkelling safari, water sports and Veli Spa. From Malé it is a 50-minute flight and a 10-minute speedboat ride.",
+    ],
+    thingsToDo: ["Diving", "Snorkelling safari", "Water sports", "Veli Spa", "Dolphin watching"],
+    cta: "Enquire about Hondaafushi",
+    image: { src: "/images/hondaafushi/hondaafushi-beach-bungalows.webp", width: 1620, height: 1080, alt: "Bungalow roofs among palms behind a white beach and turquoise shallows at Hondaafushi", position: "50% 50%" },
+    unsure: ["Photo from the resort's own site; written permission still open [HF-05]."],
+  },
+  {
+    slug: "filitheyo-island-resort",
+    heading: "One place, up close: Filitheyo",
+    title: "Thatched villas inside a house reef",
+    paragraphs: [
+      "Filitheyo Island Resort fills a leafy island of about 21 hectares in Faafu Atoll, and a house reef runs all the way round it. The 125 villas have thatched roofs and sit in the shade of palms, or stand on stilts over the lagoon.",
+      "The Werner Lau Diving Centre teaches to SSI, CMAS and PADI standards, and the resort's map marks eight exits through the reef. You come for the reef, the white sand and the quiet.",
+    ],
+    thingsToDo: ["House reef", "Diving", "Sailing and canoeing", "Filitheyo Spa", "Island hopping"],
+    cta: "Enquire about Filitheyo",
+    image: { src: "/images/filitheyo/filitheyo-aerial-water-villas.webp", width: 1600, height: 957, alt: "An aerial view of the green island and its curving line of water villas at Filitheyo", position: "50% 50%" },
+    unsure: ["Photo from the resort's own site; written permission still open [FT-05]."],
+  },
+  {
+    slug: "medhufushi-island-resort",
+    heading: "One place, up close: Medhufushi",
+    title: "Water villas over a wide lagoon",
+    paragraphs: [
+      "Medhufushi Island Resort lies in the heart of Meemu Atoll, a narrow island of palms with a wide turquoise lagoon on every side. Two long rows of water villas reach out over the lagoon, and thatched beach villas line the sand.",
+      "Stay on half board, full board or all-inclusive. The spa stands over the lagoon at the end of its own jetty, and the Werner Lau Diving Centre is on the island. From Malé it is 40 minutes by seaplane.",
+    ],
+    thingsToDo: ["Diving", "Water sports", "Surfing", "Medhufushi Spa", "Weddings on the beach"],
+    cta: "Enquire about Medhufushi",
+    image: { src: "/images/medhufushi/medhufushi-water-villas.webp", width: 1600, height: 900, alt: "A row of water villas over turquoise shallows at Medhufushi", position: "50% 50%" },
+    unsure: ["Photo from the resort's own site; written permission still open [MF-04]."],
+  },
+  {
+    slug: "canareef-resort-maldives",
+    heading: "One place, up close: Canareef",
+    title: "A long island in the far south",
+    paragraphs: [
+      "Canareef Resort Maldives fills a narrow island 4.5 km long in Addu, the southernmost atoll of the Maldives. It has 271 villas, three large lakes, two pools and views of the Indian Ocean, and Gan airport is 10 minutes away by speedboat.",
+      "Addu has 25 dive sites, with giant manta rays, tiger sharks and the British Loyalty, the largest wreck in the Maldives.",
+    ],
+    thingsToDo: ["Diving with mantas", "Two pools", "Canareef Spa", "Island tours", "Kids club"],
+    cta: "Enquire about Canareef",
+    image: { src: "/images/canareef/canareef-pool.webp", width: 2560, height: 1702, alt: "A long pool with palm trees and a sloping thatched roof behind, at Canareef", position: "50% 50%" },
+    unsure: ["Photo from the resort's own site; written permission still open [CR-04]."],
+  },
 ];

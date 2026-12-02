@@ -157,7 +157,8 @@ function schema(stay: StayPage, property: Property) {
       url,
       description: s.description,
       image: `${siteUrl}${stay.hero.src}`,
-      address: { "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: s.country ?? "IN" },
+      // fields the sources leave blank (the Maldives islands have no street) are left out, not sent empty
+      address: Object.fromEntries(Object.entries({ "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: s.country ?? "IN" }).filter(([, v]) => v)),
       ...(coordinates && { geo: { "@type": "GeoCoordinates", latitude: coordinates.lat, longitude: coordinates.lng } }),
       telephone: "+91-73567-77860",
       email: contact.email,
@@ -168,7 +169,7 @@ function schema(stay: StayPage, property: Property) {
       amenityFeature: s.amenities.map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
       containsPlace: stay.rooms.items.map((r) => ({ "@type": "HotelRoom", name: r.name })),
       // an associated property is not part of Citrine's organisation (copy/pages/stays-lotus-desaru-beach-resort.md)
-      ...(!property.role?.startsWith("An associated") && { parentOrganization: { "@id": orgId } }),
+      ...(!property.role?.startsWith("An associated") && !s.noParent && { parentOrganization: { "@id": orgId } }),
     },
     {
       "@type": "BreadcrumbList",

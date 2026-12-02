@@ -46,6 +46,23 @@ export const verifyIds: Record<string, string[]> = {
   "wave-water-front-resort-wayanad:events": ["W-10"], // capacities and spaces
   "wave-water-front-resort-wayanad:address": ["W-11"], // postal address with PIN
 
+  // the Maldives pages: what the fact sheets leave open (copy/pages/stays-<slug>.md), and the photos' permission
+  "property:hondaafushi-island-resort": ["HF-05"],
+  "property:filitheyo-island-resort": ["FT-05"],
+  "property:medhufushi-island-resort": ["MF-04"],
+  "property:canareef-resort-maldives": ["CR-04"],
+  "hondaafushi-island-resort:rooms": ["HF-02", "HF-07"],
+  "hondaafushi-island-resort:address": ["HF-04"],
+  "filitheyo-island-resort:rooms": ["FT-02", "FT-06"],
+  "filitheyo-island-resort:address": ["FT-01"],
+  "medhufushi-island-resort:rooms": ["MF-05"],
+  "medhufushi-island-resort:events": ["MF-03"],
+  "medhufushi-island-resort:address": ["MF-01"],
+  "canareef-resort-maldives:rooms": ["CR-05", "CR-07"],
+  "canareef-resort-maldives:events": ["CR-02"],
+  "canareef-resort-maldives:address": ["CR-01"],
+  "canareef-resort-maldives:h1": ["CR-06"],
+
   // Lotus Desaru's page: items the client's fact sheet itself flags as unconfirmed or third-party (user, 2026-12-01)
   "lotus-desaru-beach-resort:lede": ["LD-16"],
   "lotus-desaru-beach-resort:item:Sauna and steam": ["LD-14"],

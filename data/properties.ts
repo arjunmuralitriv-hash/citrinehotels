@@ -260,8 +260,8 @@ export const properties: Property[] = [
       positionMobile: "60% 50%",
     },
   },
-  // Maldives, north to south. Facts: content/external/maldives.md (client fact sheets, 2026-12-02). No photographs or
-  // role yet (see that file's gaps), so the hero and the places grid show their plain panel.
+  // Maldives, north to south. Facts: content/external/maldives.md (client fact sheets, 2026-12-02). Photos: the resorts'
+  // own (content/external/<slug>-photos.md), permission still to come (HF-05, FT-05, MF-04, CR-04). No role yet (HF-01).
   {
     slug: "hondaafushi-island-resort",
     name: "Hondaafushi Island Resort",
@@ -275,6 +275,7 @@ export const properties: Property[] = [
     fact: "Fifty-nine bungalows set between the island's greenery and its white sand beach.",
     locationNote: "A 50-minute domestic flight from Malé, then a 10-minute speedboat ride.",
     coordinates: { lat: 6.777778, lng: 73.121667 },
+    image: { src: "/images/hondaafushi/hondaafushi-beach-lagoon.webp", width: 1620, height: 1080, alt: "A long white beach curving beside a bright turquoise lagoon at Hondaafushi Island Resort", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
     slug: "filitheyo-island-resort",
@@ -289,6 +290,7 @@ export const properties: Property[] = [
     fact: "Thatched villas on the beach and over the water, ringed by a house reef.",
     locationNote: "118 km from Malé International Airport.",
     coordinates: { lat: 3.207222, lng: 73.037222 },
+    image: { src: "/images/filitheyo/filitheyo-aerial-island.webp", width: 1600, height: 900, alt: "An aerial view of Filitheyo island ringed by its house reef, with a curved jetty of water villas", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
     slug: "medhufushi-island-resort",
@@ -302,6 +304,7 @@ export const properties: Property[] = [
     heroFact: "In the heart of Meemu Atoll",
     fact: "Villas beside a turquoise lagoon, with a restaurant at the infinity pool.",
     locationNote: "130 km from Malé: 40 minutes by seaplane or 2 hours 30 minutes by speedboat.",
+    image: { src: "/images/medhufushi/medhufushi-aerial-water-villas.webp", width: 1600, height: 900, alt: "An aerial view of two lines of water villas branching from a jetty at Medhufushi Island Resort", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
     slug: "canareef-resort-maldives",
@@ -315,6 +318,7 @@ export const properties: Property[] = [
     heroFact: "In Addu, the southernmost atoll",
     fact: "A 4.5 km island with three lakes, two pools and 25 dive sites in the atoll.",
     locationNote: "A 10-minute speedboat ride from Gan International Airport.",
+    image: { src: "/images/canareef/canareef-aerial-island.webp", width: 2560, height: 1858, alt: "An aerial view of Canareef's long, narrow island between ocean surf and a turquoise lagoon", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
     slug: "lotus-desaru-beach-resort",
