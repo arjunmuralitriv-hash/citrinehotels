@@ -175,7 +175,6 @@ export function Hero() {
 
     const sectionEl = section.current!;
     const copyEl = copyBox.current!;
-    const indexEl = index.current!;
     const cleanups: (() => void)[] = [];
 
     // ---- scroll, from Lenis's own scroll event (and native scroll under reduced motion): the photo drifts down at 12 % of
@@ -201,18 +200,23 @@ export function Hero() {
     });
     onScroll();
 
-    // ---- pause holds: pointer over the index, focus inside the hero
+    // ---- pause holds: the pointer over the place names, keyboard focus inside the hero. Not the Play/Pause button:
+    // clicking Play leaves the pointer on it and focus in it, and that must not hold the slideshow it just started.
+    const listEl = list.current!;
     const enter = (e: PointerEvent) => e.pointerType === "mouse" && hold("hover", true);
     const leave = () => hold("hover", false);
-    const focusIn = () => hold("focus", true);
+    const focusIn = (e: FocusEvent) => {
+      const el = e.target as Element;
+      hold("focus", el.matches(":focus-visible") && !el.closest(".pause-btn"));
+    };
     const focusOut = (e: FocusEvent) => !sectionEl.contains(e.relatedTarget as Node) && hold("focus", false);
-    indexEl.addEventListener("pointerenter", enter);
-    indexEl.addEventListener("pointerleave", leave);
+    listEl.addEventListener("pointerenter", enter);
+    listEl.addEventListener("pointerleave", leave);
     sectionEl.addEventListener("focusin", focusIn);
     sectionEl.addEventListener("focusout", focusOut);
     cleanups.push(() => {
-      indexEl.removeEventListener("pointerenter", enter);
-      indexEl.removeEventListener("pointerleave", leave);
+      listEl.removeEventListener("pointerenter", enter);
+      listEl.removeEventListener("pointerleave", leave);
       sectionEl.removeEventListener("focusin", focusIn);
       sectionEl.removeEventListener("focusout", focusOut);
     });
@@ -322,7 +326,11 @@ export function Hero() {
     tabs.current[i]?.focus();
   };
 
-  const togglePause = () => paused.set(!paused.get(), true);
+  // Play means play now: it also lets go of any hover or focus hold, which the button press itself may have set
+  const togglePause = () => {
+    if (paused.get()) ["hover", "focus"].forEach((k) => holds.current.delete(k));
+    paused.set(!paused.get(), true);
+  };
 
   return (
     <section id="hero" ref={section} className="hero on-photo" aria-label="Our places">
