@@ -387,4 +387,12 @@ export const placeGroups = (list = properties): PlaceGroup[] => {
 
 export const countries = [...new Set(properties.map((p) => p.country))];
 
+/** One group per country, labelled "Kerala, India" where the country has one region and "Maldives" where its places sit in
+ *  several (the atolls), so short lists (the hero index, the place filter) never carry a label per single place. */
+export const countryGroups = (list = properties) =>
+  countries.map((c) => {
+    const ps = list.filter((p) => p.country === c);
+    return { country: c, label: new Set(ps.map((p) => p.region)).size === 1 ? `${ps[0].region}, ${c}` : c, properties: ps };
+  });
+
 export const findProperty = (slug: string) => properties.find((p) => p.slug === slug);

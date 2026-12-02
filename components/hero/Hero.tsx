@@ -8,7 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { vAttr } from "@/data/verify";
 import Image from "@/components/Img";
 import { animate, utils, type JSAnimation } from "animejs";
-import { countries, pagePath, properties } from "@/data/properties";
+import { countryGroups, pagePath, properties } from "@/data/properties";
 import { hero as copy } from "@/data/home";
 import { setActiveProperty } from "@/lib/enquiry";
 import { ease, heroProgress, isCompact, onSmoothScroll, prefersReducedMotion, t } from "@/lib/motion";
@@ -18,12 +18,7 @@ const PAUSE_KEY = "citrine-hero-paused";
 const n = properties.length;
 const wrap = (i: number) => (i + n) % n;
 const SIZES = "100vw";
-// The index groups by country, naming the region too where the country has only one ("Kerala, India"); a country whose
-// places sit in several regions (the Maldives atolls) gets one label, so no label stands over a single short name.
-const groups = countries.map((c) => {
-  const list = properties.filter((p) => p.country === c);
-  return { label: new Set(list.map((p) => p.region)).size === 1 ? `${list[0].region}, ${c}` : c, properties: list };
-});
+const groups = countryGroups();
 
 /** Pause state: the visitor's Pause is remembered for the visit; choosing a place pauses without remembering. */
 const paused = {

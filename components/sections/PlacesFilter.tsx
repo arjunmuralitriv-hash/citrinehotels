@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { placeGroups, properties } from "@/data/properties";
+import { countryGroups, properties, type Property } from "@/data/properties";
 import { bentoMode, bentoStyles, type TileStyle } from "@/lib/bento";
 
-// "Where" (region and country) leads and "Landscape" refines, as in the prototype; both only list what the data holds.
-const groups = placeGroups();
+// "Where" (country, with its region where it has one) leads and "Landscape" refines; both only list what the data holds.
+const groups = countryGroups();
+const whereOf = (p: Property) => groups.find((g) => g.properties.includes(p))!.label;
 const kinds = [...new Set(properties.map((p) => p.group))];
 const ANY = "any";
 
@@ -25,9 +26,9 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
   const [kind, setKind] = useState(ANY);
   const list = useRef<HTMLUListElement>(null);
   const inWhere = (label: string) => where === ANY || label === where;
-  const hasKind = (k: string) => properties.some((p) => p.group === k && inWhere(`${p.region}, ${p.country}`));
+  const hasKind = (k: string) => properties.some((p) => p.group === k && inWhere(whereOf(p)));
   const activeKind = kind !== ANY && hasKind(kind) ? kind : ANY;
-  const shown = properties.filter((p) => inWhere(`${p.region}, ${p.country}`) && (activeKind === ANY || p.group === activeKind));
+  const shown = properties.filter((p) => inWhere(whereOf(p)) && (activeKind === ANY || p.group === activeKind));
   const all = where === ANY && activeKind === ANY;
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
 
   return (
     <>
-      <div className="section-head">
+      <div className="section-head" data-no-overlap>
         {heading}
         <div className="filters">
           <ul className="tabs" aria-label="Filter by place" data-no-overlap>

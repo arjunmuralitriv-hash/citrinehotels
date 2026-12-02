@@ -1,5 +1,6 @@
-// CLAUDE.md "No overlap": inside any element marked data-no-overlap (every list built from data), no two pieces of text
-// may overlap, at any width and for any number of entries. Runs in the page; docs/browser-checks-overlap.mjs drives it.
+// CLAUDE.md "No overlap": inside any element marked data-no-overlap (every list built from data, and the block that holds
+// it), no two pieces of text may overlap and no word may be squeezed across lines, at any width and for any number of
+// entries. Runs in the page; docs/browser-checks-overlap.mjs drives it.
 // noOverlap() checks the page as it is. noOverlap({ stress: true }) first doubles every marked list and gives one copied
 // entry a long name, standing in for places a CMS adds later. Returns one line per overlap; empty means it passed.
 window.noOverlap = ({ stress = false } = {}) => {
@@ -18,6 +19,14 @@ window.noOverlap = ({ stress = false } = {}) => {
     const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode()); ) {
       if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === "hidden") continue;
+      // squeezed: a column too narrow for one word breaks it across lines ("C / h / o / o / s / e")
+      for (const m of n.textContent.matchAll(/\S{2,}/g)) {
+        const w = document.createRange();
+        w.setStart(n, m.index);
+        w.setEnd(n, m.index + m[0].length);
+        const lines = new Set([...w.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+        if (lines.size > 1) found.push(`${box.getAttribute("aria-label") || box.className || box.tagName}: "${m[0]}" is broken across ${lines.size} lines (squeezed)`);
+      }
       const range = document.createRange();
       range.selectNodeContents(n);
       for (const raw of range.getClientRects()) {
