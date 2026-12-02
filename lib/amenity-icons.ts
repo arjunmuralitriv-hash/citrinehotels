@@ -78,6 +78,6 @@ export const amenityIcons: Record<AmenityKey, string[]> = {
   trails: ["M12 21V3", "M12 5.5h6.5l2 2-2 2H12", "M12 12H5.5l-2 2 2 2H12", "M8 21h8"],
   // an open book
   library: ["M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5", "M12 6.5C14 5 17 4.5 21 5v13c-4-.5-7 0-9 1.5", "M12 6.5v13"],
-  // a horse's head in profile: pointed ear, muzzle, jaw, and the mane as a second line behind the neck
-  horses: ["M18 21c0-5-1-9.5-4.5-13l.5-4.5-2.5 3C8.5 6.5 6 8.5 4 12c-.6 1.2 0 2.5 1.4 2.5h2.1c1.2 0 2.2-.6 2.8-1.6.4 2.8.2 5.3-.3 8.1", "M15 5.5c2 1.6 3.6 4.4 4.3 8", "M9.2 9.2h.01"],
+  // a barn (user, 2026-12-02, in place of a horse's head): gambrel roof, walls, braced double doors, hayloft window
+  horses: ["M2.5 11 5.5 6 12 3l6.5 3 3 5", "M4 9.5V21", "M20 9.5V21", "M2 21h20", "M8.5 21v-7h7v7", "M8.5 14l7 7", "M15.5 14l-7 7", "M10.5 8h3v2.5h-3Z"],
 };
