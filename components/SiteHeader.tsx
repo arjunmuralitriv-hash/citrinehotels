@@ -6,7 +6,7 @@ import { shownNav } from "@/data/home";
 import { pageExists } from "@/data/pages";
 import { contact, telHref } from "@/config/contact";
 import { openEnquiry } from "@/lib/enquiry";
-import { pagePath, placeGroups } from "@/data/properties";
+import { countryGroups, pagePath } from "@/data/properties";
 import { getLenis, onSmoothScroll, prefersReducedMotion } from "@/lib/motion";
 import { LogoFull } from "./Logo";
 import { ChevronIcon, CloseIcon, MenuIcon } from "./icons";
@@ -110,7 +110,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
         <Link href="/" className="flex flex-none items-center" aria-label="Citrine Hotels and Resorts, home">
           <LogoFull />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden lg:block">
+        <nav aria-label="Main" className="ml-auto hidden lg:block" data-no-overlap>
           <ul className="flex gap-8">
             {shownNav.map((l) => (
               <li key={l.label} className="relative flex items-center gap-2">
@@ -232,7 +232,6 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
 function StaysMenu() {
   const d = useRef<HTMLDetailsElement>(null);
   useMenuClose(d);
-  const countries = [...new Set(placeGroups().map((g) => g.country))];
   return (
     <details ref={d} className="nav-stays">
       <summary className="nav-link flex cursor-pointer list-none items-center gap-1.5">
@@ -240,26 +239,25 @@ function StaysMenu() {
       </summary>
       <div className="stays-panel" data-lenis-prevent>
         <div className="wrap stays-grid" data-no-overlap>
-          {countries.map((c) => (
-            <section key={c}>
-              <p className="eyebrow mb-3.5 text-fg-muted">{c}</p>
-              {placeGroups()
-                .filter((g) => g.country === c)
-                .map((g) => (
-                  <div key={g.label}>
-                    <p className="stays-region">{g.region}</p>
-                    <ul>
-                      {g.properties.map((p) => (
-                        <li key={p.slug}>
-                          {pagePath(p) ? <a href={pagePath(p)}>{p.name}</a> : p.name}
-                          <span>{p.short ?? p.place}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-            </section>
-          ))}
+          {/* Country, then the region where it has one ("Kerala"); each place sits on its own line under the name, so rows
+              line up however long a name is. Where a country spans several regions (the atolls), the region is the place line. */}
+          {countryGroups().map((g) => {
+            const oneRegion = g.label !== g.country;
+            return (
+              <section key={g.country}>
+                <p className="eyebrow mb-3.5 text-fg-muted">{g.country}</p>
+                {oneRegion && <p className="stays-region">{g.properties[0].region}</p>}
+                <ul>
+                  {g.properties.map((p) => (
+                    <li key={p.slug}>
+                      {pagePath(p) ? <a href={pagePath(p)}>{p.name}</a> : p.name}
+                      <span>{oneRegion ? (p.short ?? p.place) : p.region}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
           {pageExists("/stays") && (
             <div className="self-end">
               <Link className="text-link" href="/stays">

@@ -265,6 +265,7 @@
   .nav-link {
     position: relative; font-family: var(--font-ui); font-size: var(--type-ui-size); font-weight: 500;
     letter-spacing: 0.01em; color: var(--text-primary); text-decoration: none; padding-block: var(--space-2);
+    white-space: nowrap; /* a nav label never wraps ("Our / Story" at 1024 px) */
   }
   .nav-link::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor;
@@ -899,14 +900,23 @@ html:not([data-js]) .pause-btn { display: none; }
   .nav-stays summary::-webkit-details-marker { display: none; }
   .nav-stays summary svg { transition: transform var(--duration-base) var(--easing-standard); }
   .nav-stays[open] summary svg { transform: rotate(180deg); }
-  .stays-panel { position: fixed; left: 0; right: 0; top: var(--nav-height); background: #FFFFFF; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 24px 40px -24px rgb(27 27 27 / 0.18); padding: 36px 0 40px; }
-  .stays-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 48px; }
-  .stays-region { font: italic 400 18px/24px var(--font-heading); margin: 0 0 6px; color: var(--text-secondary); }
-  .stays-grid ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
-  .stays-grid li { display: flex; align-items: baseline; gap: 10px; font: 400 18px/24px var(--font-heading); }
+  /* scrolls inside itself when a long list of places is taller than the window */
+  .stays-panel { position: fixed; left: 0; right: 0; top: var(--nav-height); max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; background: #FFFFFF; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 24px 40px -24px rgb(27 27 27 / 0.18); padding: 36px 0 8px; }
+  .stays-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 48px; align-items: start; }
+  /* every country column shares three rows (country, region, places), so first places line up even where a country has
+     no region line (the Maldives, whose atolls are the place lines) */
+  .stays-grid section { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .stays-grid section > .eyebrow { grid-row: 1; }
+  .stays-grid section > .stays-region { grid-row: 2; }
+  /* packed at the top of the shared row (a short list must not stretch to Kerala's height); the margin spaces wrapped rows */
+  .stays-grid section > ul { grid-row: 3; align-self: start; align-content: start; margin-bottom: 32px; }
+  .stays-region { font: italic 400 18px/24px var(--font-heading); margin: 0 0 10px; color: var(--text-secondary); }
+  .stays-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  /* name, then its place underneath: one left edge for every row, and a place label never wraps */
+  .stays-grid li { display: grid; gap: 2px; font: 400 18px/24px var(--font-heading); text-wrap: balance; }
   .stays-grid li a { text-decoration: none; color: var(--text-primary); }
   .stays-grid li a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .stays-grid li span { font: 500 13px/18px var(--font-ui); color: var(--text-muted); }
+  .stays-grid li span { font: 500 13px/18px var(--font-ui); color: var(--text-muted); white-space: nowrap; }
 }
 
 /* ---------- property pages (/stays/<slug>) ---------- */
