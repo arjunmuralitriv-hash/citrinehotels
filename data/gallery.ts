@@ -55,6 +55,12 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   ],
   "neelagiri-heritage-calicut": [
     { src: "/images/neelagiri/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
+    // the client's brochure (2026-12-03)
+    { src: "/images/neelagiri/neelagiri-dusk.webp", width: 1280, height: 852, alt: "Neelagiri Heritage lit at dusk, with its sign and entrance", category: "Exterior" },
+    { src: "/images/neelagiri/neelagiri-day.webp", width: 1280, height: 852, alt: "Neelagiri Heritage by day, seen from below through flowering branches", category: "Exterior" },
+    { src: "/images/neelagiri/neelagiri-room-king.webp", width: 1200, height: 798, alt: "A room at Neelagiri Heritage with a king bed, a leather sofa, a desk and a wardrobe", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room-suite.webp", width: 882, height: 506, alt: "A room at Neelagiri Heritage with a king bed and a desk, a sitting room beyond", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-meeting-room.webp", width: 1134, height: 637, alt: "A meeting room at Neelagiri Heritage with a long table and chairs", category: "Events" },
   ],
   "anubhav-resort-munnar": [
     { src: "/images/anubhav/anubhav-munnar-valley.webp", width: 2560, height: 1703, alt: "Tea gardens above a winding reservoir in the Munnar hills at sunrise, with mist in the valley", category: "Surroundings" },
@@ -65,6 +71,9 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   ],
   "mango-lantern-kollam": [
     { src: "/images/mango/mango.jpg", width: 1200, height: 500, alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", category: "Grounds & views" },
+    // the client's brochure (2026-12-03)
+    { src: "/images/mango/mango-cottage.webp", width: 1151, height: 1059, alt: "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", category: "Rooms" },
+    { src: "/images/mango/mango-room.webp", width: 1071, height: 755, alt: "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", category: "Rooms" },
   ],
   "vishram-village-varkala": [
     { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village", category: "Grounds & views" },

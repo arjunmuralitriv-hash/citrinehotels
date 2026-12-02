@@ -8,6 +8,7 @@
 import type { AmenityKey } from "./amenities.ts";
 import type { SiteImage } from "./properties.ts";
 import { maldivesStays } from "./stays-maldives.ts";
+import { keralaStays } from "./stays-kerala.ts";
 
 /** `value` is optional: a list of places without distances shows the names alone. */
 export type Row = { label: string; value?: string };
@@ -76,7 +77,7 @@ export type StayPage = {
   alsoIn?: { heading: string; items: { slug: string; text: string }[] };
   faqs: { q: string; a: string }[];
   /** structured data facts that are not already in the copy above; `country` is the ISO code (default IN) */
-  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; country?: string; checkinTime?: string; numberOfRooms: number; petsAllowed: boolean; award?: string[]; amenities: string[]; /** no parentOrganization: Citrine's role not yet stated (HF-01) */ noParent?: boolean };
+  schema: { description: string; streetAddress: string; locality: string; region: string; postalCode: string; country?: string; checkinTime?: string; numberOfRooms?: number; petsAllowed: boolean; award?: string[]; amenities: string[]; /** no parentOrganization: Citrine's role not yet stated (HF-01) */ noParent?: boolean };
 };
 
 const img = (src: string, width: number, height: number, alt: string, position = "50% 50%", positionMobile = position): SiteImage => ({ src, width, height, alt, position, positionMobile });
@@ -792,6 +793,7 @@ export const stayPages: StayPage[] = [
       amenities: ["Natural swimming pond", "Sauna", "Ayurveda treatment rooms", "Yoga and meditation room", "Vegetarian restaurant"],
     },
   },
+  ...keralaStays,
   ...maldivesStays,
 ];
 

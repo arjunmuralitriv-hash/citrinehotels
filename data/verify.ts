@@ -45,6 +45,15 @@ export const verifyIds: Record<string, string[]> = {
   "wave-water-front-resort-wayanad:events": ["W-10"], // capacities and spaces
   "wave-water-front-resort-wayanad:address": ["W-11"], // postal address with PIN
 
+  // Le Crown, Mango Lantern, Neelagiri: what their sources leave open (copy/pages/stays-<slug>.md)
+  "le-crown-hotel-vagamon:rooms": ["LC-11"],
+  "le-crown-hotel-vagamon:events": ["LC-05"],
+  "le-crown-hotel-vagamon:address": ["LC-07", "LC-04"],
+  "mango-lantern-kollam:intro": ["ML-14"],
+  "mango-lantern-kollam:rooms": ["ML-05"],
+  "mango-lantern-kollam:address": ["ML-08"],
+  "neelagiri-heritage-calicut:rooms": ["N-06"],
+  "neelagiri-heritage-calicut:address": ["N-09"],
   // the Maldives pages: what the fact sheets leave open (copy/pages/stays-<slug>.md), and the photos' permission
   "property:hondaafushi-island-resort": ["HF-05"],
   "property:filitheyo-island-resort": ["FT-05"],

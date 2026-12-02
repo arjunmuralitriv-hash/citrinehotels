@@ -1,0 +1,325 @@
+/**
+ * Stay pages for Le Crown Hotel, Mango Lantern and Neelagiri Heritage (user, 2026-12-03: "build the stay pages for those
+ * three"), joined to data/stays.ts there. Copy: copy/pages/stays-<slug>.md, from the client's fact sheet or brochure and
+ * each property's own site (content/external/<short>-factsheet.md); every client-placeholder part is left out. Photos:
+ * the client's brochures (Mango Lantern, Neelagiri) and the ones already on the site (Le Crown). No prices, no role line.
+ */
+import type { SiteImage } from "./properties.ts";
+import type { StayPage, WidePhoto } from "./stays.ts";
+
+const img = (src: string, width: number, height: number, alt: string, position = "50% 50%", positionMobile = position): SiteImage => ({ src, width, height, alt, position, positionMobile });
+const wide = (i: SiteImage, caption?: string): WidePhoto => ({ ...i, caption });
+const READ = "Read these instructions before you start your journey.";
+
+export const keralaStays: StayPage[] = [
+  {
+    slug: "neelagiri-heritage-calicut",
+    seo: {
+      title: "Hotel Near Calicut Railway Station · Neelagiri Heritage",
+      description: "150 m from Calicut Railway Station, in the heart of the city: a hotel for business stays, corporate bookings and transit, with a spa and steam. Enquire now.",
+    },
+    h1: "Neelagiri Heritage",
+    lede: "A hotel in the heart of Calicut, 150 metres from the railway station.",
+    eyebrow: "Calicut (Kozhikode)",
+    intro: [
+      "Step off the train and you are almost there. Neelagiri Heritage is a hotel near Calicut Railway Station, 150 metres from the station, in the heart of the city.",
+      "It is made for business stays, corporate bookings and travellers passing through, with a spa and a steam room to undo the journey.",
+    ],
+    hero: img("/images/neelagiri/neelagiri-facade.webp", 1564, 1006, "Front of Neelagiri Heritage hotel in Calicut, lit at night", "50% 45%"),
+    introImage: img("/images/neelagiri/neelagiri-day.webp", 1280, 852, "Neelagiri Heritage by day, seen from below through flowering branches", "50% 40%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Calicut Railway Station", value: "150 m" },
+        { label: "Kozhikode bus station", value: "2 km" },
+        { label: "Calicut International Airport", value: "26 km" },
+        { label: "Spa", value: "With a steam room" },
+        { label: "Made for", value: "Business stays, corporate bookings and transit" },
+      ],
+    },
+    // the brochure's two kinds of stay, as a short list after the intro
+    programmes: {
+      heading: "For business and for leisure",
+      items: [
+        { name: "On business", concept: "A central address, 150 metres from the trains. Corporate bookings are welcome." },
+        { name: "On holiday", concept: "A base for Calicut's food, history and seafront, and the easy first night on the way to Wayanad." },
+        { name: "Calicut on your doorstep", concept: "The city's markets, food streets and seafront are close by." },
+      ],
+    },
+    rooms: {
+      heading: "Rooms",
+      intro: "Interconnecting rooms suit families and colleagues travelling together, and smoking rooms are available.",
+      image: wide(img("/images/neelagiri/neelagiri-room-king.webp", 1200, 798, "A room at Neelagiri Heritage with a king bed, a leather sofa, a desk and a wardrobe", "50% 55%"), "A room at Neelagiri Heritage"),
+      items: [],
+    },
+    nearby: {
+      heading: "Nearby",
+      rows: [
+        { label: "Pazhassi Raja Archaeological Museum", value: "6 km" },
+        { label: "Kadalundi Bird Sanctuary", value: "17 km" },
+      ],
+      note: "A concierge and multilingual staff look after arrivals and plans. There is in-room dining, a laundry, Wi-Fi and parking, and a doctor is on call.",
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "Kozhikode (Calicut) Railway Station", value: "150 m" },
+        { label: "Kozhikode bus station", value: "2 km" },
+        { label: "Calicut International Airport", value: "26 km" },
+      ],
+      note: "Tell us your train or flight when you enquire.",
+      address: "Kozhikode, Kerala",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: READ,
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "checkpost", title: "Train", chip: "150 m", text: "Leave Kozhikode Railway Station. Walk 150 metres to the hotel." },
+          { icon: "plane", title: "Airport", chip: "26 km", text: "Calicut International Airport is 26 km from the hotel. Tell us your flight when you enquire." },
+          { icon: "jeep", title: "Bus", chip: "2 km", text: "The Kozhikode bus station is 2 km from the hotel." },
+          { icon: "parking", title: "Parking", chip: "At the hotel", text: "Park your car at the hotel." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "id", title: "Health", text: "A doctor is on call. Tell the front desk if you need help." },
+          { icon: "child", title: "Rooms", text: "Ask for interconnecting rooms when you enquire." },
+          { icon: "campfire", title: "Smoking", text: "Ask for a smoking room when you enquire." },
+        ],
+      },
+    },
+    plan: { heading: "Plan your stay at Neelagiri", text: "Tell us your train or flight, your dates and how many guests. We'll confirm availability and the rate." },
+    alsoIn: { heading: "Going on from Calicut", items: [{ slug: "wave-water-front-resort-wayanad", text: "an infinity pool over Karapuzha Lake, up in Wayanad" }] },
+    faqs: [
+      { q: "How far is Neelagiri Heritage from Calicut Railway Station?", a: "150 metres: a short walk from the platform." },
+      { q: "How far is the airport?", a: "Calicut International Airport is 26 km away." },
+      { q: "Is Neelagiri Heritage good for business travellers?", a: "Yes. It is made for business stays and corporate bookings, with a concierge, multilingual staff and Wi-Fi, 150 metres from the station." },
+      { q: "Does the hotel have a spa?", a: "Yes. There is a spa and a steam room." },
+      { q: "Are there rooms for families or groups?", a: "Yes. Interconnecting rooms are available. Ask for them when you enquire." },
+      { q: "Can I stay here on the way to Wayanad?", a: "Yes. Many travellers arrive in Calicut by train before driving up to Wayanad. Our Wayanad resort, Wave Water Front Resort, overlooks Karapuzha Lake." },
+    ],
+    schema: { description: "A hotel in the heart of Calicut, 150 metres from Calicut Railway Station, for business stays, corporate bookings and transit guests, with a spa and steam room.", streetAddress: "", locality: "Kozhikode", region: "Kerala", postalCode: "", petsAllowed: false, amenities: ["Spa", "Steam room", "In-room dining", "Concierge", "Laundry", "Doctor on call", "Wi-Fi", "Parking"] },
+  },
+  {
+    slug: "le-crown-hotel-vagamon",
+    seo: {
+      title: "Hotel in Vagamon with a Rooftop Infinity Pool · Le Crown",
+      description: "A rooftop infinity pool, 30 rooms with balconies, a glass-walled restaurant and a banquet hall, just off the highway in Vagamon. Send us an enquiry.",
+    },
+    h1: "Le Crown Hotel",
+    lede: "A hotel in the Vagamon hills, with an infinity pool on the roof.",
+    eyebrow: "Vagamon, Idukki",
+    intro: [
+      "Le Crown is a business class hotel in Vagamon, just off the highway at the edge of town. The restaurant is walled in glass and looks out over the mountains, a stream and a reservoir. There is an infinity pool on the roof, and every one of the 30 rooms opens onto a balcony.",
+      "It suits a team offsite as well as a few quiet days in the hills. Vagamon's meadows, pine forest and paragliding slopes are a short drive away, and in the evenings, when the mist comes in, there is a campfire and a barbecue, weather permitting.",
+    ],
+    hero: img("/images/lecrown/lecrown-dusk.webp", 1930, 815, "Le Crown Hotel in Vagamon, lit at dusk", "50% 50%"),
+    introImage: img("/images/lecrown/lecrown.jpg", 1200, 500, "Le Crown Hotel by day, on a hillside above tea gardens, with green hills behind", "50% 50%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Rooms", value: "30, every one with a balcony" },
+        { label: "Pool", value: "An infinity pool on the roof" },
+        { label: "Meetings", value: "A banquet hall and a board room" },
+        { label: "Check-in", value: "From 1 pm; check-out by 11 am" },
+        { label: "Cochin airport", value: "About 3 hours by road" },
+      ],
+    },
+    rooms: {
+      heading: "Rooms",
+      tagline: "The Tiara collection.",
+      intro: "There are 30 rooms in five categories, and every room has a private balcony.",
+      items: [
+        { name: "Pearl Tiara", text: "A king bed and a wide balcony over a valley of tea plantations and hills." },
+        { name: "Emerald Tiara", text: "Wide windows, and balconies facing a stream that runs down into the lake." },
+        { name: "Sapphire Tiara", text: "Roomy and quiet, with a balcony and wide views. Our best-value room." },
+        { name: "Ruby Tiara", text: "A king room in calm tones of cream, brown and white." },
+        { name: "Diamond Tiara Suite", text: "A king bed, a separate living and dining area, a full bathroom, and balconies that wrap around the suite, with a view of the lake below the mountains." },
+      ],
+      common: { heading: "In every room", items: ["balcony", "air-conditioning", "tv", "minibar", "kettle", "safe", "wifi"], note: "Also mineral water and a telephone." },
+    },
+    dining: {
+      heading: "Food and drink",
+      items: [
+        { name: "Multi-cuisine restaurant", concept: "Chinese, Continental and pan-Indian, behind glass walls that look out over the hills" },
+        { name: "Coffee shop", concept: "For the hours in between" },
+        { name: "Executive bar", concept: "Quiet, in a corner of its own" },
+      ],
+    },
+    recreation: {
+      heading: "Things to do",
+      intro: "Kurisumala is about 4.6 km from the hotel, the Pine Forest about 5.4 km and the Adventure Park about 6.4 km. Ask us to arrange any of these when you enquire.",
+      items: [
+        { icon: "pool", title: "Rooftop infinity pool" },
+        { icon: "campfire", title: "Campfire and barbecue", detail: "In the evening, weather permitting" },
+        { icon: "target", title: "Paragliding", detail: "At Kolahalamedu" },
+        { icon: "trails", title: "Guided treks", detail: "Through forests and tea estates" },
+        { icon: "target", title: "Rock climbing and rappelling" },
+        { icon: "sea-sports", title: "Lake fishing", detail: "Bring your own tackle" },
+        { icon: "garden", title: "A picnic hamper", detail: "For a day by the water" },
+        { icon: "gym", title: "Gym" },
+      ],
+      note: "Activities are arranged locally, and depend on availability and the weather. Also worth a day: Vagamon Meadows, Vagamon Lake, Parunthumpara, Illikkal Kallu, Karikadu Viewpoint and the Ulipooni Wildlife Sanctuary.",
+    },
+    events: {
+      heading: "Made for working trips and offsites",
+      intro: "Le Crown has a banquet hall that also works as an auditorium, and a board room for meetings and conferences. There are high-speed lifts, the Wi-Fi is free, and the front desk is open around the clock.",
+      occasions: ["Meetings and conferences", "Team offsites", "Celebrations"],
+      note: "Tell us the size of the group and the agenda, and we'll plan the days with you, from the sessions to the campfire.",
+      link: { label: "Meetings, offsites and retreats with Citrine", href: "/weddings-and-events/meetings" },
+    },
+    nearby: {
+      heading: "Nearby",
+      rows: [
+        { label: "Kurisumala", value: "About 4.6 km" },
+        { label: "Pine Forest", value: "About 5.4 km" },
+        { label: "Adventure Park", value: "About 6.4 km" },
+      ],
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [{ label: "Cochin International Airport", value: "About 3 hours by road" }],
+      note: "Just off the highway at the edge of Vagamon town.",
+      address: "Le Crown Hotel, Vagamon, Idukki District, Kerala",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: READ,
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "plane", title: "Airport", chip: "About 3 hours", text: "Fly to Cochin International Airport. Then drive to Vagamon. The drive takes about 3 hours." },
+          { icon: "parking", title: "Parking", chip: "Free", text: "Park your car at the hotel. Parking is free." },
+          { icon: "check-in", title: "Check-in", chip: "From 1 pm", text: "Check-in starts at 1 pm." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "check-in", title: "Check-out", text: "Check out by 11 am." },
+          { icon: "child", title: "Children and extra beds", text: "Ask us about the child policy and extra mattresses when you enquire." },
+          { icon: "pet", title: "Pets", text: "Do not bring pets." },
+          { icon: "campfire", title: "Campfire", text: "The campfire and barbecue are in the evening, if the weather permits." },
+          { icon: "jeep", title: "Activities", text: "Activities depend on availability and the weather. Tell us your choices when you enquire." },
+        ],
+      },
+    },
+    plan: { heading: "Plan your stay at Le Crown", text: "Tell us your dates, how many adults and children, which Tiara room you'd like, and whether the trip is for work or rest. We'll confirm availability and the rate." },
+    alsoIn: { heading: "More hill country", items: [{ slug: "vanya-nelliampathi", text: "an award-winning forest retreat in the Nelliampathi hills" }] },
+    faqs: [
+      { q: "Where is Le Crown Hotel?", a: "In Vagamon, in Kerala's Idukki district, just off the highway at the edge of town." },
+      { q: "Does Le Crown have a swimming pool?", a: "Yes. An infinity pool on the roof, with views over the hills." },
+      { q: "What are the room types?", a: "Five Tiara categories: Pearl, Emerald, Sapphire and Ruby, and the Diamond Tiara Suite. All 30 rooms have a private balcony." },
+      { q: "What time is check-in?", a: "From 1 pm. Check-out is by 11 am." },
+      { q: "Can we hold a conference or offsite at Le Crown?", a: "Yes. There is a banquet hall and a board room for meetings and conferences. Send us your dates and the size of the group." },
+      { q: "How far is the airport?", a: "Cochin International Airport is about 3 hours by road." },
+    ],
+    schema: { description: "A business class hotel in Vagamon, Kerala, with 30 rooms with balconies, a rooftop infinity pool, a glass-walled multi-cuisine restaurant, a banquet hall and a board room.", streetAddress: "", locality: "Vagamon", region: "Kerala", postalCode: "", checkinTime: "13:00", numberOfRooms: 30, petsAllowed: false, amenities: ["Rooftop infinity pool", "Gym", "Children's play area", "Multi-cuisine restaurant", "Coffee shop", "Bar", "Banquet hall", "Board room", "Free Wi-Fi", "Free parking", "24-hour front desk"] },
+  },
+  {
+    slug: "mango-lantern-kollam",
+    seo: {
+      title: "Mango Lantern: A Family Resort in Kollam with Pool",
+      description: "Cottages and suites by the lake in Kollam, with a pool, a garden and breakfast every morning. Ashtamudi Lake 14 km, Munroe Island 22 km. Plan a family stay.",
+    },
+    h1: "Mango Lantern",
+    lede: "A small family resort in Kollam, with cottages among the trees and a pool.",
+    eyebrow: "Kollam",
+    intro: [
+      "Mango Lantern is a small family resort in Kollam, on the edge of a lake, with cottages set among the trees, a pool and a landscaped garden. Breakfast is included every morning, the Wi-Fi is free, and there is a charger for your electric car.",
+      "The lawns run down to the lakeside, with benches under the palms. It is a quiet, private place for families and for anyone who wants a few slow days, and Kollam's backwaters, islands and seafront are close when you want them.",
+    ],
+    hero: img("/images/mango/mango-cottage.webp", 1151, 1059, "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", "50% 45%"),
+    introImage: img("/images/mango/mango.jpg", 1200, 500, "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", "50% 50%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Stay", value: "Garden cottages and suites" },
+        { label: "Included", value: "Breakfast, a welcome drink, the pool" },
+        { label: "Check-in", value: "From 2 pm; check-out by 11 am" },
+        { label: "Kollam Railway Station", value: "8 km" },
+        { label: "Ashtamudi Lake", value: "14 km" },
+      ],
+    },
+    rooms: {
+      heading: "Rooms",
+      intro: "Two kinds of room, both air-conditioned, each with a private bathroom, a work desk, a flat-screen TV and free Wi-Fi.",
+      image: wide(img("/images/mango/mango-room.webp", 1071, 755, "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", "50% 55%"), "A room at Mango Lantern"),
+      items: [
+        { name: "Cottage", text: "A cottage in the garden, with tall glass doors under a pitched roof." },
+        { name: "Suite", text: "A larger room with a bathtub, and a balcony or terrace looking over the pool." },
+      ],
+      common: { heading: "In every room", items: ["air-conditioning", "bathroom", "desk", "tv", "wifi"] },
+    },
+    included: {
+      heading: "Included in every stay",
+      items: [
+        { icon: "welcome-drink", title: "Welcome drink", detail: "When you arrive" },
+        { icon: "breakfast", title: "Breakfast", detail: "Every day, at the restaurant" },
+        { icon: "pool", title: "Swimming pool", detail: "Open 7 am to 6 pm" },
+        { icon: "wifi", title: "Wi-Fi", detail: "Across the resort" },
+        { icon: "parking", title: "Parking", detail: "On site" },
+        { icon: "parking", title: "Electric-vehicle charging", detail: "At the resort" },
+      ],
+      note: { title: "Food", detail: "The multi-cuisine restaurant serves breakfast every day, and there is room service" },
+    },
+    nearby: {
+      heading: "Around Mango Lantern",
+      rows: [
+        { label: "Sambranikodi", value: "6 km" },
+        { label: "Thangassery Lighthouse", value: "8 km" },
+        { label: "Kollam Railway Station", value: "8 km" },
+        { label: "Ashtamudi Lake", value: "14 km" },
+        { label: "Munroe Island", value: "22 km" },
+        { label: "Thiruvananthapuram International Airport", value: "68 km" },
+      ],
+      note: "Sambranikodi is a string of small mangrove islands out in Ashtamudi Lake, reached by boat. Thangassery has the red-and-white lighthouse by the sea. Munroe Island, where the lake meets the Kallada river, is best seen from a canoe through its narrow canals.",
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "Kollam Railway Station", value: "8 km" },
+        { label: "Thiruvananthapuram International Airport", value: "68 km" },
+      ],
+      note: "You can charge an electric vehicle at the resort.",
+      address: "Kollam, Kerala",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: READ,
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "checkpost", title: "Train", chip: "8 km", text: "Kollam Railway Station is 8 km from the resort." },
+          { icon: "plane", title: "Airport", chip: "68 km", text: "Thiruvananthapuram International Airport is 68 km from the resort." },
+          { icon: "parking", title: "Parking", chip: "Free", text: "Park your car at the resort. Parking is free. You can charge an electric vehicle." },
+          { icon: "check-in", title: "Check-in", chip: "From 2 pm", text: "Check-in starts at 2 pm. Show a valid government photo ID for each guest." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "check-in", title: "Early arrival", text: "Ask for early check-in when you enquire. It depends on availability." },
+          { icon: "check-in", title: "Check-out", text: "Check out by 11 am. Ask for late check-out at the front desk. It depends on availability." },
+          { icon: "pool", title: "Pool", text: "Use the pool from 7 am to 6 pm. Wear swimwear in the pool." },
+          { icon: "food", title: "Food", text: "Do not bring food from outside." },
+          { icon: "pet", title: "Pets", text: "Do not bring pets." },
+        ],
+      },
+    },
+    plan: { heading: "Plan your family stay", text: "Tell us your dates, how many adults and children, and whether you'd like a Cottage or a Suite. We'll confirm availability and the rate." },
+    alsoIn: { heading: "Also on the south coast", items: [{ slug: "vishram-village-varkala", text: "bungalows above a lake, with an Ayurveda centre" }] },
+    faqs: [
+      { q: "Where is Mango Lantern?", a: "In Kollam, Kerala, by a lake. Ashtamudi Lake is 14 km away and Kollam Railway Station 8 km." },
+      { q: "Does Mango Lantern have a swimming pool?", a: "Yes. The pool is open from 7 am to 6 pm, and use of it is included in your stay." },
+      { q: "Is breakfast included?", a: "Yes. Breakfast at the restaurant is included every day, with a welcome drink when you arrive." },
+      { q: "What are the room types?", a: "Cottages, and Suites with a bathtub and a balcony or terrace over the pool. Both are air-conditioned, with a work desk, a TV and free Wi-Fi." },
+      { q: "What time is check-in?", a: "From 2 pm. Check-out is by 11 am. Early check-in and late check-out depend on availability." },
+      { q: "How far is it from the airport?", a: "Thiruvananthapuram International Airport is 68 km away." },
+    ],
+    schema: { description: "A lakeside family resort in Kollam, Kerala, with garden cottages, suites, a swimming pool and daily breakfast.", streetAddress: "", locality: "Kollam", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Swimming pool", "Landscaped garden", "Multi-cuisine restaurant", "Room service", "Free Wi-Fi", "Free parking", "EV charging", "24-hour front desk", "Breakfast included"] },
+  },
+];
