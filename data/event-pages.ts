@@ -46,7 +46,7 @@ export const empty = "No featured venue fits that yet. Send us the brief and we'
 export const hub: EventPage = {
   path: "/weddings-and-events",
   seo: {
-    title: "Event Venues in Kerala, Malaysia and Spain · Citrine",
+    title: "Event Venues in Kerala, the Maldives, Malaysia and Spain · Citrine",
     description: "Weddings, conferences, offsites and incentive trips, planned by one team. Featured venues in Kerala, Malaysia and Spain, or send a brief and we'll find one.",
   },
   label: "Weddings & Events",
@@ -179,12 +179,12 @@ export const meetings: EventPage = {
   path: "/weddings-and-events/meetings",
   seo: {
     title: "Meetings, Offsites and MICE in Kerala and Beyond · Citrine",
-    description: "Conferences, board meetings, team offsites and incentive trips across Kerala, Malaysia and Spain, with rooms, meals, transfers and one contact. Send a brief.",
+    description: "Conferences, board meetings, team offsites and incentive trips across Kerala, the Maldives, Malaysia and Spain, with rooms, meals, transfers and one contact. Send a brief.",
   },
   label: "Meetings",
   eyebrow: "Meetings, conferences and incentives",
-  h1: "Meetings, offsites and MICE in Kerala, Malaysia and Spain",
-  lede: "Your people should spend the time on the work, or on the reward, and not on the logistics. Citrine plans meetings, conferences, team offsites, retreats and incentive trips, and handles MICE in Kerala, Malaysia and Spain from one desk. A board meeting in the city, a conference by the sea, a leadership retreat in the mountains, or a trip that moves the group between them. You get one point of contact, one proposal and one coordinator on the ground.",
+  h1: "Meetings, offsites and MICE in Kerala, the Maldives, Malaysia and Spain",
+  lede: "Your people should spend the time on the work, or on the reward, and not on the logistics. Citrine plans meetings, conferences, team offsites, retreats and incentive trips, and handles MICE in Kerala, the Maldives, Malaysia and Spain from one desk. A board meeting in the city, a conference by the sea, a leadership retreat in the mountains, or a trip that moves the group between them. You get one point of contact, one proposal and one coordinator on the ground.",
   hero: {
     src: "/images/amritha-lawn-dining.webp",
     width: 1536,
@@ -211,7 +211,7 @@ export const meetings: EventPage = {
   },
   extra: {
     heading: "Incentive trips across countries",
-    text: "Reward a team with a trip that moves. Days on a beach in Desaru, Malaysia, then the hills of Kerala. Or a quiet week in the Catalan mountains for a leadership group. Citrine plans the whole journey across India, Malaysia and Spain as one trip, with one point of contact from the first flight to the last night.",
+    text: "Reward a team with a trip that moves. Days on a beach in Desaru, Malaysia, then the hills of Kerala. Or a quiet week in the Catalan mountains for a leadership group. Citrine plans the whole journey across India, the Maldives, Malaysia and Spain as one trip, with one point of contact from the first flight to the last night.",
   },
   finder: { heading: "Featured venues for MICE in Kerala, Malaysia and Spain" },
   steps: {
@@ -233,7 +233,7 @@ export const meetings: EventPage = {
     { q: "Can you plan a conference in a city where you have no featured venue?", a: "Yes. Send us the brief and we'll find the right venue and arrange it, with the same point of contact." },
     { q: "Do you have a boardroom in Thiruvananthapuram?", a: "Yes. Amritha Heritage in Thycaud has a boardroom for 10, with Wi-Fi, 1 km from the Central railway station." },
     { q: "Where can we hold a large conference?", a: "Lotus Desaru Beach Resort & Spa in Malaysia has 13 halls, including a ballroom with stage lighting, an LED screen and a PA system. Tell us your numbers and layout and we'll confirm the right hall, or find a larger venue." },
-    { q: "Can you plan an incentive trip across more than one country?", a: "Yes. We plan trips across India, Malaysia and Spain as one journey, with one point of contact." },
+    { q: "Can you plan an incentive trip across more than one country?", a: "Yes. We plan trips across India, the Maldives, Malaysia and Spain as one journey, with one point of contact." },
     { q: "Can we take a whole venue for a retreat?", a: "Yes. Torres de Selma in Catalonia can be taken whole by a group, with 8 bedrooms and a practice room. Ask us about the others." },
   ],
   serviceType: "Meetings, incentives, conferences and events (MICE)",
