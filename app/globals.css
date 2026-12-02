@@ -272,11 +272,11 @@
   @media (prefers-reduced-transparency: reduce) { .site-header::before { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
   @media (prefers-contrast: more) { .site-header { border-bottom: 1px solid var(--text-primary); } .site-header::before { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 
-  /* ---------- the header's menus (Stays, Our Story): the nav bar's own glass, at the bar's level (user, 2026-12-03), so a
-     menu reads as the bar coming down: the same white (the photo's measured veil over the hero, 86 % past it) and blur.
+  /* ---------- the header's menus (Stays, Our Story): the enquiry bar's glass, 78 % white with its blur (user, 2026-12-03:
+     "keep the menu same as the enquiry bar"). The Stays pane also covers the bar's strip, so bar and menu stay one pane.
      Solid white where transparency is turned down or blur is not supported ---------- */
   .stays-panel, .nav-more > ul {
-    background: rgb(255 255 255 / var(--nav-veil, 0.86));
+    background: rgb(var(--glass-light) / 0.78);
     -webkit-backdrop-filter: blur(22px) saturate(0.7); backdrop-filter: blur(22px) saturate(0.7);
     box-shadow: 0 24px 48px -20px rgb(27 27 27 / 0.22); /* no light line where the menu meets the bar (user) */
   }
