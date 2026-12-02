@@ -13,7 +13,7 @@ Client instruction (2026-12-01): "Just mark any and all info that is not sure, o
 
 **Where:** `pages/<file>:<lines>` is the line in `copy/pages` after tagging, then the site page. Mentions in `data/` and other files are named but not tagged: those files belong to the build.
 
-**Counts:** 221 items. By status: UNCONFIRMED 79, DISCREPANCY 11, OLD SITE ONLY 18, MISSING 101, RESOLVED 12. By group: B 60, V 18, AM 10, W 17, N 13, AN 9, LC 10, ML 12, VV 12, LD 17, TS 8, G 35.
+**Counts:** 239 items. By status: UNCONFIRMED 78, DISCREPANCY 13, OLD SITE ONLY 18, MISSING 114, RESOLVED 16. By group: B 60, V 18, AM 10, W 17, N 13, AN 9, LC 10, ML 12, VV 12, LD 17, TS 8, HF 5, FT 5, MF 4, CR 4, G 35.
 
 `client-questions.md` keeps the questions in prose; this register is the list to work through.
 
@@ -257,6 +257,31 @@ Client instruction (2026-12-01): "Just mark any and all info that is not sure, o
 | TS-06 | There are eight rooms. Three are on the first floor of the old building, and the others open straight onto the outside. Each is different in shape and view. All have natural materials, COCO-MAT mattresses, rain showers a… | `pages/stays-torres-de-selma-catalonia.md:55` (/stays/torres-de-selma-catalonia/) | MISSING | Placeholder in the copy: no source states this. | how many guests each room sleeps, and whether there are single rooms or a single-person price. |
 | TS-07 | Yoga teachers, coaches, therapists and organisations can take the whole estate for a group. It offers the rooms, the practice room above the restaurant, meals, treatments, the pond and the sauna, and help with transfers.… | `pages/stays-torres-de-selma-catalonia.md:63` (/stays/torres-de-selma-catalonia/) | MISSING | Placeholder in the copy: no source states this. | the largest group the estate can sleep and seat. |
 | TS-08 | The property's terms: a full refund more than 30 days before arrival, half between 30 and 10 days, and none in the last 10 days unless the place is resold. [CLIENT: confirm the same terms apply to enquiries made through … | `pages/stays-torres-de-selma-catalonia.md:118` (/stays/torres-de-selma-catalonia/) | UNCONFIRMED | Stated in the copy from a weak source; the placeholder asks for confirmation. | confirm the same terms apply to enquiries made through Citrine. |
+
+## Maldives (Hondaafushi, Filitheyo, Medhufushi, Canareef)
+
+Source for all four: the client's fact sheets of 2026-12-02, transcribed in `content/external/maldives.md`. Pages added 2026-12-02.
+
+| ID | Claim as it appears | Where | Status | Sources: what each says | What the client needs to answer |
+|---|---|---|---|---|---|
+| HF-01 | No role line, and no `parentOrganization`, on the four Maldives pages | `pages/stays-hondaafushi-island-resort.md`, `pages/stays-filitheyo-island-resort.md`, `pages/stays-medhufushi-island-resort.md`, `pages/stays-canareef-resort-maldives.md`; data/properties.ts (no role field) | MISSING | Sheets: none mentions Citrine. Medhufushi's cover says "AAA Hotels & Resorts"; Hondaafushi and Filitheyo contacts are on `aaa.com.mv`; Canareef names no group. | What is Citrine's role at each of the four? (Decides the structured data; no role line is shown either way.) |
+| HF-02 | Hondaafushi: guests per bungalow and bed types (not shown) | `pages/stays-hondaafushi-island-resort.md` (/stays/hondaafushi-island-resort/) | MISSING | Sheet gives types, numbers and sizes only. | How many guests each bungalow sleeps, and the bed types. |
+| HF-03 | Hondaafushi: check-in and check-out, meal plans, children's and cancellation policies (not shown) | `pages/stays-hondaafushi-island-resort.md` (/stays/hondaafushi-island-resort/) | MISSING | Not on the sheet. | Fill in the values. |
+| HF-04 | Hondaafushi map pin 6.777778, 73.121667 | `pages/stays-hondaafushi-island-resort.md` (Getting there, structured data); data/properties.ts (coordinates) | DISCREPANCY | Sheet prints `6°46'40'56" N, 73° 07' 18" E` (one value too many). The site uses 6°46'40". | Confirm the coordinates. |
+| HF-05 | Hondaafushi photographs | `pages/stays-hondaafushi-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The sheet is a scan; its photos are too small for the site. | Send the original photographs, with permission to use them. |
+| FT-01 | Filitheyo: how guests travel from Malé (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Sheet: "118 km from Male' International Airport" only. | Seaplane, domestic flight or boat, and how long it takes. |
+| FT-02 | Filitheyo: guests per villa and bed types (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Sheet gives types, numbers and sizes only. | How many guests each villa sleeps, and the bed types. |
+| FT-03 | Filitheyo: check-in and check-out, meal plans, children's and cancellation policies (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Not on the sheet. | Fill in the values. |
+| FT-04 | "Four-star" (left out of Filitheyo and Medhufushi copy) | `content/external/maldives.md` only | UNCONFIRMED | Filitheyo sheet (undated) and Medhufushi booklet (Jan 2023) say "four star"; no classification body is named. | Is the rating current and official? If yes, it can go on the pages. |
+| FT-05 | Filitheyo photographs | `pages/stays-filitheyo-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The sheet is a scan; its photos are too small for the site. | Send the original photographs, with permission to use them. |
+| MF-01 | Medhufushi map pin (none shown) | `pages/stays-medhufushi-island-resort.md` (Getting there); data/properties.ts (no coordinates) | DISCREPANCY | Booklet map prints `2° 53' 66" N, 73° 34' 31" E`; 66 seconds is not a valid value. | The correct coordinates. |
+| MF-02 | Medhufushi: check-in and check-out, children's and cancellation policies (not shown) | `pages/stays-medhufushi-island-resort.md` (/stays/medhufushi-island-resort/) | MISSING | Not in the booklet. | Fill in the values. |
+| MF-03 | Medhufushi: "wedding ceremonies and vow renewals on the beach" | `pages/stays-medhufushi-island-resort.md` (/stays/medhufushi-island-resort/) | UNCONFIRMED | Booklet (Jan 2023) offers both; no packages, guest numbers or legal status. | Legal or symbolic weddings, what is included, and how many guests. |
+| MF-04 | Medhufushi photographs | `pages/stays-medhufushi-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The booklet is a low-quality PDF (largest photo about 1,183 px). | Send the original photographs, with permission to use them. |
+| CR-01 | Canareef map pin (none shown) | `pages/stays-canareef-resort-maldives.md` (Getting there); data/properties.ts (no coordinates) | MISSING | Sheet gives the address (19060, Addu City) but no coordinates. | Coordinates for the resort. |
+| CR-02 | Canareef: "a conference hall for meetings and groups" and vow renewals | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) | UNCONFIRMED | Sheet (2023) lists both as facilities, with no capacities. | Conference hall capacity and set-ups; what a vow renewal includes. |
+| CR-03 | Canareef: children's and cancellation policies (not shown) | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) | MISSING | Not on the sheet, which lists a kids club. | Fill in the values. |
+| CR-04 | Canareef photographs | `pages/stays-canareef-resort-maldives.md` (alt text); data/properties.ts (no image) | MISSING | The sheet's photos are compressed. | Send the original photographs, with permission to use them. |
 
 ## Travel guides (place facts to check)
 

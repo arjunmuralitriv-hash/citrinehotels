@@ -38,7 +38,7 @@ All three are open in `verify-register.md`.
 
 Eyebrow: Aiguamúrcia, Catalonia
 
-Torres de Selma is an Ayurveda retreat in the mountains of Aiguamúrcia, in Catalonia, about an hour's drive from Barcelona and Reus airports. Two stone towers stand on a rock where the first walls went up around the year 945. Around them are 37 hectares of forest, gardens and lakes, and no mobile signal. You come for a programme of classical Ayurveda, planned for you by the estate's Ayurvedic doctor, and for the quiet that lets it work.
+Torres de Selma is an Ayurveda retreat in Catalonia, in the mountains of Aiguamúrcia, about an hour's drive from Barcelona and Reus airports. Two stone towers stand on a rock where the first walls went up around the year 945. Around them are 37 hectares of forest, gardens and lakes, and no mobile signal. You come for a programme of classical Ayurveda, planned for you by the estate's Ayurvedic doctor, and for the quiet that lets it work.
 
 **Plan your stay** · WhatsApp us
 
@@ -200,7 +200,7 @@ All Torres de Selma enquiries go to Citrine's form, never to the property's own 
 In the mountains of Aiguamúrcia, in Catalonia, Spain, near the village of El Pla de Manlleu in the province of Tarragona. It is about an hour's drive from Barcelona and Reus airports.
 
 **How do I get there?**
-By car. Set your GPS to El Pla de Manlleu, not to the retreat, and follow the signs from the bridge. The last 4 km is a forest track of about fifteen minutes; a standard car manages it.
+By car. Set your GPS to El Pla de Manlleu, not to the retreat, and follow the signs from the bridge. The last 4 km is a forest track of about fifteen minutes; a standard car copes with it.
 
 **Is there Wi-Fi?**
 No. There is no Wi-Fi and no mobile signal. Every room has a wired internet socket; bring your own adaptor.
