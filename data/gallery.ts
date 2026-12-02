@@ -43,7 +43,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   ],
   "wave-water-front-resort-wayanad": [
     { src: "/images/wave/wave-aerial.webp", width: 1674, height: 940, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", category: "Exterior" },
-    { src: "/images/wave/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", category: "Pool & leisure" },
+    { src: "/images/wave/wave-pool.webp", width: 1944, height: 809, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", category: "Pool & leisure" },
     { src: "/images/wave/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", category: "Grounds & views" },
     // client's fact sheet, 2026-12-02, upscaled by the user
     { src: "/images/wave/wave-infinity-pool.webp", width: 1457, height: 1080, alt: "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", category: "Pool & leisure" },
