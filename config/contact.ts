@@ -26,8 +26,10 @@ export const contact = {
   /** The team's reply time (client, 2026-12-01: "within 6 hours"); every reply promise uses it. */
   replyTime: "within 6 hours",
   social: [
-    // client, 2026-12-01 (content/external/client-answers.md). LinkedIn, Facebook and YouTube wait for the client's links.
+    // client, 2026-12-01 (content/external/client-answers.md); LinkedIn and Facebook from the user, 2026-12-02. YouTube waits.
     { label: "Instagram", href: "https://www.instagram.com/citrinehotels/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/citrinehotelsandresorts/" },
+    { label: "Facebook", href: "https://www.facebook.com/citrinehospitality/" },
   ],
 } as const;
 

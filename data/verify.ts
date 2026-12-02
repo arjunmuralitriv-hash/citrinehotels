@@ -19,7 +19,7 @@ export const verifyIds: Record<string, string[]> = {
   "home:ways:Ayurveda and quiet": ["VV-02"],
 
   // each property's card and hero line (the fact or photo a register row questions)
-  "property:wave-water-front-resort-wayanad": ["W-01"],
+  // W-01 closed by the client's fact sheet (2026-12-02)
   "property:neelagiri-heritage-calicut": ["N-02"], // N-01 closed by the client (2026-12-01)
   "property:vanya-nelliampathi": ["V-08", "V-12"],
   "property:anubhav-resort-munnar": ["AN-01"],
@@ -40,6 +40,12 @@ export const verifyIds: Record<string, string[]> = {
   "vanya-nelliampathi:directions": ["B-10"],
   "vanya-nelliampathi:cancellation": ["V-07"],
 
+  // Wave's page: what the client's fact sheet leaves open (copy/pages/stays-wave-water-front-resort-wayanad.md)
+  "wave-water-front-resort-wayanad:h1": ["W-04"], // which name is on the gate
+  "wave-water-front-resort-wayanad:rooms": ["W-07"], // room categories, sizes, which face the lake
+  "wave-water-front-resort-wayanad:events": ["W-10"], // capacities and spaces
+  "wave-water-front-resort-wayanad:address": ["W-11"], // postal address with PIN
+
   // Lotus Desaru's page: items the client's fact sheet itself flags as unconfirmed or third-party (user, 2026-12-01)
   "lotus-desaru-beach-resort:lede": ["LD-16"],
   "lotus-desaru-beach-resort:item:Sauna and steam": ["LD-14"],
@@ -53,7 +59,7 @@ export const verifyIds: Record<string, string[]> = {
   "torres-de-selma-catalonia:address": ["TS-02"], // no map pin until the client gives coordinates
 
   // events
-  "venue:wave-water-front-resort-wayanad": ["W-01", "W-03"],
+  "venue:wave-water-front-resort-wayanad": ["W-03"],
   "venue:amritha-heritage-thiruvananthapuram": ["AM-01"],
   // LD-06 (793 units) closed by the client's fact sheet (2026-12-01)
   "events:step:coordinator": ["B-11"],

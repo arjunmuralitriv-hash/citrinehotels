@@ -96,7 +96,7 @@ test("client answers: legal name, reply time, socials, enquiries for the associa
   assert.equal(contact.company, "Citrine Hospitality Ventures Private Limited");
   assert.equal(contact.replyTime, "within 6 hours");
   // only links the client gave: no guessed Facebook, LinkedIn or YouTube pages
-  assert.deepEqual(contact.social.map((s) => s.href), ["https://www.instagram.com/citrinehotels/"]);
+  assert.deepEqual(contact.social.map((s) => s.href), ["https://www.instagram.com/citrinehotels/", "https://www.linkedin.com/company/citrinehotelsandresorts/", "https://www.facebook.com/citrinehospitality/"]);
   // Lotus Desaru and Torres de Selma take enquiries through Citrine's own form, never their own booking sites
   for (const slug of ["lotus-desaru-beach-resort", "torres-de-selma-catalonia"]) {
     assert.ok(placeGroups().some((g) => g.properties.some((p) => p.slug === slug)), `${slug}: in the enquiry form's list`);

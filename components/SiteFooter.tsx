@@ -19,7 +19,6 @@ const InstagramIcon = () => (
     <path d="M17.5 6.5h.01" />
   </svg>
 );
-// Facebook and LinkedIn icons come back with the client's links (FacebookIcon was a line "f" in this style).
 const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" />
@@ -27,7 +26,12 @@ const LinkedInIcon = () => (
     <path d="M2 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0" />
   </svg>
 );
-const social: Record<string, () => React.JSX.Element> = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon };
+const FacebookIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3Z" />
+  </svg>
+);
+const social: Record<string, () => React.JSX.Element> = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon, Facebook: FacebookIcon };
 
 type Item = { label: string; href?: string; note?: string };
 /** A link group; `sections` splits it under small labels (stays by country). */

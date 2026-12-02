@@ -82,6 +82,8 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   // content/external/amritha-heritage.md: "At a glance" and "Event spaces" (the brochure, with the client's update)
   // content/external/lotus-desaru-factsheet.md: "General facilities" and the facilities sections
   "lotus-desaru-beach-resort": ["beach", "water-park", "pool", "kids-pool", "spa", "gym", "restaurant", "event-space", "wifi", "parking", "front-desk", "housekeeping", "laundry", "shuttle", "shop", "accessible", "doctor", "kids-play"],
+  // content/external/wave-factsheet.md: services (p. 2); the pool, spa and games are on the page's "At the resort" grid
+  "wave-water-front-resort-wayanad": ["air-conditioning", "restaurant", "wifi", "parking", "front-desk", "housekeeping", "laundry", "doctor", "event-space"],
   "amritha-heritage-thiruvananthapuram": ["air-conditioning", "wifi", "parking", "restaurant", "catering", "event-space", "boardroom", "garden", "lawn"],
 };
 

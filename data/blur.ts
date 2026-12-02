@@ -75,5 +75,11 @@ export const blurs: Record<string, string> = {
   "/images/vishram.jpg": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAcAA4BaJbACdH8AEMb+4VAA/uzDtkgC8dqZlMC8r40qzG2mHpUE9crlzzlT8UTolp5Zzi+MpRhlVOQNhQAA",
   "/images/wave-pavilion.jpg": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAcAA4BaJbACdADuKZpUrAD9o3X1PZ8F4SCt8pim3HviGJcx+Iert2r3xEMxMBSqs4Mb+beHNF2msWYXAPRsAeFJxAAA",
   "/images/wave-pool.jpg": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAcAA4BaJbACdAEfAneSADzgAP5FkNXsoqr2udIEIMtOF7Pn3dGwPFeOXaZL503IS/0eTPZaB38CvZBNmx4gjNV4M88ZtTrIxltFnmv/X7sJDgAAAA==",
-  "/images/wave.jpg": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkAA4BaJbACdADpLxX1mSgAAP68ZG6VuCfpmst3qU7BtUyusxNrTnsA/oi8CkVjQLPusNrKzk8Pjn9yvoPnlVC6SP4A"
+  "/images/wave.jpg": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkAA4BaJbACdADpLxX1mSgAAP68ZG6VuCfpmst3qU7BtUyusxNrTnsA/oi8CkVjQLPusNrKzk8Pjn9yvoPnlVC6SP4A",
+  "/images/wave/wave-campfire.webp": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoQABoAPu1kqU2ppaQiMAgBMB2JagAAW+0ip/daHzY6YDgAAP70IMgFspLDP9b4gY+VDvSlm3NYyJT4bSebflKtg9EjaF5Ss8gblReu8ETtWcow7qNY3CAZne2MTd6jLXUvEmigLFmI4M/FIDPK4LwAAAA=",
+  "/images/wave/wave-double-room.webp": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAkAA4BaJbACdADdKI88jEAAAP2zHBBTlKjo1zyu8Zjj7S3b6XuEOU9pzDJuRdVb9dJTYb4i55OFvZbjEdf6DG9x73r2QPRr+cHME+23ghPPdgAAAA==",
+  "/images/wave/wave-infinity-pool.webp": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAQCdASoQAAwAA4BaJbACdH8ACiMMAAD+Tmm+vU4M7uKRlRKJV8CWbp3FJie1bUooG6CI46iZpYwBTY7G08NgvsoGCRixuD/X2TRnfeSUcIMP8XHetnhTFwfrnCx1W9QbfOIUgJHmmoAA",
+  "/images/wave/wave-lake-palms.webp": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAwAA4BaJbACdAYvX2/7XFnU2qAAy/XGMmZzWsJV7cX+IY9WO3K2qyAnsSwkfWEUGvEnJmBteDGeNViYzVFl//R2YgkOr0XFxE5+5QAGLPgHXhVoD+DcsLuGIAAA",
+  "/images/wave/wave-restaurant.webp": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwAgCdASoQAA0AA4BaJbACdEfqi1r3hQ1lnAD4V3mm+DsxglKVlpnUc/YtQUbeJe0q+b+NXUKouiZ9ULj0gVPx15D9OUqyNLdOmXA+NM8uw64sXfY88qWIQEQb7cvTCu3V9Vu2q7vXqz5utFBSr553Knz/m5pYfhtow5XqnAAAAA==",
+  "/images/wave/wave-twin-room.webp": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwAgCdASoQAAwAA4BaJbACdAYu5yWv9gLmAAD+kagZT7fg/IrFB8iCnvqcbllYaBngV9bnME2R44iZsp0ny1RGckva20+BhHD2OcOgBaEivuVup2GJqD3mPDqhdPAeXLPjFixkQO0wrFiVwd0RabqLB8/AAA=="
 };

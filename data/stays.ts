@@ -92,6 +92,159 @@ const vanyaFromPhotos = {
 
 export const stayPages: StayPage[] = [
   {
+    // Copy: copy/pages/stays-wave-water-front-resort-wayanad.md. Facts: the client's fact sheet (content/external/wave-factsheet.md,
+    // 2026-12-02), which wins over the old site. Left out until the client answers: room categories and sizes (W-07), event
+    // capacities (W-10), postal address and distances (W-11, W-12), cancellation (W-19), "4-Star" (W-18).
+    slug: "wave-water-front-resort-wayanad",
+    seo: {
+      title: "Lake View Resort in Wayanad · Wave Water Front Resort",
+      description: "An infinity pool over Karapuzha Lake, 21 rooms with private balconies, a spa, a gym and a campfire in Ambalavayal, near the Edakkal Caves. Send an enquiry.",
+    },
+    h1: "Wave Water Front Resort",
+    lede: "A lake view resort in Wayanad, with an infinity pool above Karapuzha Lake.",
+    eyebrow: "Ambalavayal, Wayanad",
+    intro: [
+      "Wave Water Front Resort is set among palms and lawns on the banks of Karapuzha Lake in Ambalavayal. An infinity pool runs out towards the water, each of the 21 rooms has its own balcony, and the evenings end around a campfire. The Edakkal Caves are close by.",
+      "The resort faces the lake. The infinity pool looks out over it, and there are lawns, a sun deck and a lounge to sit and watch it from. It suits family holidays, a quiet weekend and a trip for two.",
+    ],
+    hero: img("/images/wave.jpg", 1600, 900, "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", "50% 50%", "42% 50%"),
+    introImage: img("/images/wave/wave-infinity-pool.webp", 1080, 800, "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", "50% 62%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Setting", value: "The banks of Karapuzha Lake" },
+        { label: "Rooms", value: "21, each with a private balcony" },
+        { label: "Beds", value: "Twin or double" },
+        { label: "Meal plans", value: "Breakfast, half board or full board" },
+        { label: "Check-in", value: "From 2 pm" },
+        { label: "Check-out", value: "By 11 am" },
+        { label: "Nearby", value: "The Edakkal Caves" },
+      ],
+    },
+    rooms: {
+      heading: "Rooms",
+      tagline: "Every room with its own balcony.",
+      intro: "There are 21 air-conditioned rooms, with twin or double beds, and every room has a private balcony.",
+      items: [
+        { name: "Double room", text: "A double bed, air-conditioning and a private balcony.", amenities: ["air-conditioning", "balcony"], image: img("/images/wave/wave-double-room.webp", 1024, 590, "Double room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", "40% 55%") },
+        { name: "Twin room", text: "Two beds, air-conditioning and a private balcony.", amenities: ["air-conditioning", "balcony", "bed-twin"], image: img("/images/wave/wave-twin-room.webp", 1022, 760, "Twin room at Wave Water Front Resort with two beds, a desk and table lamps") },
+      ],
+      together: {
+        heading: "Staying together",
+        text: "Travelling as a family or a group? Extra adults can share a room, with an extra mattress at a charge.",
+        items: [
+          { label: "Children under 6 years", value: "Complimentary stay" },
+          { label: "Children aged 6–12 years", value: "Child rate applicable" },
+          { label: "Guests over 12 years", value: "Adult rate applicable" },
+        ],
+      },
+    },
+    dining: {
+      heading: "Food",
+      intro: "A multi-cuisine restaurant, and a café for the hours in between.",
+      image: { ...img("/images/wave/wave-restaurant.webp", 1024, 830, "The multi-cuisine restaurant at Wave Water Front Resort, with long tables, cushioned benches and windows onto the trees", "50% 55%"), caption: "The restaurant" },
+      items: [
+        { name: "Restaurant", concept: "Multi-cuisine, with a menu for children" },
+        { name: "Café and coffee shop", concept: "For the hours between meals" },
+        { name: "Barbecue", concept: "Ask us when you enquire" },
+        { name: "Room service", concept: "In your room" },
+      ],
+      note: "Choose how much is included when you enquire: breakfast (CP), breakfast and one main meal (MAP), or breakfast, lunch and dinner (AP).",
+    },
+    recreation: {
+      image: { ...img("/images/wave/wave-lake-palms.webp", 1080, 780, "Karapuzha Lake through the palms from Wave Water Front Resort", "50% 65%"), caption: "Karapuzha Lake from the resort" },
+      heading: "At the resort",
+      intro: "The spa offers massages and other treatments, and the gym is there if you keep your routine on holiday. Then there is the pool, and the lake beyond it.",
+      items: [
+        { icon: "pool", title: "Infinity pool", detail: "Looking out over the lake" },
+        { icon: "spa", title: "Spa", detail: "Massages and treatments" },
+        { icon: "gym", title: "Gym" },
+        { icon: "paddle", title: "Badminton court" },
+        { icon: "games", title: "Game room", detail: "And indoor games" },
+        { icon: "kids-play", title: "Kids’ play area" },
+        { icon: "campfire", title: "Campfire", detail: "In the evening, weather permitting" },
+        { icon: "lawn", title: "Lawns, a sun deck and a lounge" },
+      ],
+      note: "Ask us to arrange boat rides, a jungle safari, water sports, cooking classes or Wayanad sightseeing when you enquire.",
+    },
+    events: {
+      heading: "Celebrations and meetings by the lake",
+      intro: "Wave has a conference room and a banquet, and hosts private parties and celebrations.",
+      occasions: ["Private parties and celebrations", "Meetings and conferences"],
+      note: "Tell us the occasion and the number of guests, and we’ll plan it with you.",
+      link: { label: "Meetings, offsites and retreats with Citrine", href: "/weddings-and-events/meetings" },
+    },
+    nearby: {
+      heading: "Nearby",
+      rows: [{ label: "The Edakkal Caves" }, { label: "Wayanad Heritage Museum, Ambalavayal" }],
+      note: "The Edakkal Caves are known for the ancient carvings on their rock walls.",
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [{ label: "Airport transfer", value: "On request, at a charge" }, { label: "Parking", value: "Free, at the resort" }],
+      note: "We can arrange your airport transfer when you enquire.",
+      address: "Ambalavayal, Wayanad, Kerala",
+    },
+    // ASD-STE100 Simplified Technical English, as on the Vanya page (copy note): one instruction per sentence, at most 20 words.
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: "Read these instructions before you start your journey.",
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "jeep", title: "Transfer", chip: "If you need one", text: "Ask for an airport transfer when you enquire. The transfer has a charge." },
+          { icon: "parking", title: "Parking", chip: "Free", text: "Park your car at the resort. Parking is free." },
+          { icon: "check-in", title: "Check-in", chip: "From 2 pm", text: "Check-in starts at 2 pm. Show a valid photo ID for each guest." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "id", title: "Photo ID", text: "Bring a valid photo ID: Aadhaar card, passport, driving licence or other government ID." },
+          { icon: "check-in", title: "Check-out", text: "Check out by 11 am." },
+          { icon: "child", title: "Children", text: "Children aged less than 6 stay free. Children aged 6 to 12 pay a charge. Children aged more than 12 pay the adult rate." },
+          { icon: "child", title: "Extra guests", text: "You can add an extra adult or an extra mattress. Both have a charge." },
+          { icon: "food", title: "Food", text: "Do not bring food from outside." },
+          { icon: "pet", title: "Pets", text: "Do not bring pets." },
+          { icon: "campfire", title: "Campfire", text: "The campfire is in the evening, if the weather permits." },
+          { icon: "id", title: "Health", text: "A doctor is on call. Tell the front desk if you need help." },
+          { icon: "id", title: "Access", text: "The resort is wheelchair accessible." },
+        ],
+      },
+    },
+    plan: {
+      heading: "Plan your stay at Wave",
+      text: "Tell us your dates, how many adults and children, twin or double, and your meal plan. We’ll confirm availability and the rate.",
+    },
+    alsoIn: {
+      heading: "Also in the hills",
+      items: [
+        { slug: "vanya-nelliampathi", text: "forest instead of lake, with awards to show for it" },
+        { slug: "neelagiri-heritage-calicut", text: "the easy night in town on the way up" },
+      ],
+    },
+    faqs: [
+      { q: "Where is Wave Water Front Resort?", a: "In Ambalavayal, Wayanad, Kerala, on the banks of Karapuzha Lake and close to the Edakkal Caves." },
+      { q: "Does Wave have a swimming pool?", a: "Yes. An infinity pool with views over Karapuzha Lake." },
+      { q: "How many rooms are there?", a: "21 air-conditioned rooms, each with a private balcony, with twin or double beds." },
+      { q: "What time is check-in?", a: "From 2 pm. Check-out is by 11 am." },
+      { q: "Are children charged?", a: "Children under 6 stay free. From 6 to 12 a child charge applies, and over 12 the adult rate. Ask us for the rates when you enquire." },
+      { q: "Which meal plans can I choose?", a: "Breakfast only (CP), breakfast and one main meal (MAP), or all meals (AP)." },
+      { q: "Can we hold a party or a meeting at Wave?", a: "Yes. Wave has a conference room and a banquet, and hosts private parties and celebrations. Send us your date and guest numbers." },
+    ],
+    schema: {
+      description: "A lake view resort in Ambalavayal, Wayanad, on the banks of Karapuzha Lake, with 21 rooms with balconies, an infinity pool, a spa and a gym.",
+      streetAddress: "Ambalavayal",
+      locality: "Ambalavayal",
+      region: "Kerala",
+      postalCode: "",
+      checkinTime: "14:00",
+      numberOfRooms: 21,
+      petsAllowed: false,
+      amenities: ["Infinity pool", "Spa", "Gym", "Restaurant", "Café", "Kids' play area", "Badminton court", "Free Wi-Fi", "Free parking", "Wheelchair accessible", "Air conditioning"],
+    },
+  },
+  {
     slug: "vanya-nelliampathi",
     seo: {
       title: "Vanya, Award-Winning Jungle Resort in Nelliyampathy",

@@ -45,6 +45,13 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/wave.jpg", width: 1600, height: 900, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", category: "Exterior" },
     { src: "/images/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", category: "Pool & leisure" },
     { src: "/images/wave-pavilion.jpg", width: 1200, height: 500, alt: "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", category: "Grounds & views" },
+    // client's fact sheet, 2026-12-02 (about 1,000 px wide; the originals are asked for)
+    { src: "/images/wave/wave-infinity-pool.webp", width: 1080, height: 800, alt: "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", category: "Pool & leisure" },
+    { src: "/images/wave/wave-lake-palms.webp", width: 1080, height: 780, alt: "Karapuzha Lake through the palms from Wave Water Front Resort", category: "Grounds & views" },
+    { src: "/images/wave/wave-double-room.webp", width: 1024, height: 590, alt: "Double room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", category: "Rooms" },
+    { src: "/images/wave/wave-twin-room.webp", width: 1022, height: 760, alt: "Twin room at Wave Water Front Resort with two beds, a desk and table lamps", category: "Rooms" },
+    { src: "/images/wave/wave-restaurant.webp", width: 1024, height: 830, alt: "The multi-cuisine restaurant at Wave Water Front Resort, with long tables and cushioned benches", category: "Dining" },
+    { src: "/images/wave/wave-campfire.webp", width: 846, height: 1400, alt: "Campfire at night at Wave Water Front Resort, Wayanad", category: "Grounds & views" },
   ],
   "neelagiri-heritage-calicut": [
     { src: "/images/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
