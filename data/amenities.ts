@@ -65,6 +65,12 @@ export const amenityLabels = {
   shop: "Retail shop",
   accessible: "Accessible parking and lifts",
   doctor: "Doctor on call",
+  // Torres de Selma (content/external/torres-de-selma.md)
+  pond: "Natural swimming pond",
+  estate: "Forest, gardens and lakes",
+  trails: "Walking and cycling routes",
+  library: "Library",
+  horses: "Horses and donkeys",
 } as const;
 export type AmenityKey = keyof typeof amenityLabels;
 export const amenityKeys = Object.keys(amenityLabels) as AmenityKey[];

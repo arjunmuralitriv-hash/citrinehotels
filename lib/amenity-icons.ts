@@ -70,4 +70,14 @@ export const amenityIcons: Record<AmenityKey, string[]> = {
   shop: ["M5 8h14l-1 13H6Z", "M9 8V6a3 3 0 0 1 6 0v2"],
   accessible: [c(10, 4, 1.6), "M10 7v6h6l2 6", "M10 9h5", "M7.5 11a6 6 0 1 0 8 7.5"],
   doctor: ["M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7Z"],
+  // Torres de Selma. A natural pond: bulrushes standing in water, not a pool's ladder.
+  pond: ["M15 14V9", "M14 4.5a1 1 0 0 1 2 0v3.5a1 1 0 0 1-2 0Z", "M18.5 14c0-2.5.5-4.5 2-6", "M11.5 14c0-2-.5-3.5-1.5-4.5", wave(17), wave(21)],
+  // the estate: two conifers on a rise above a lake
+  estate: ["M7 15V3.5l-3.5 7H7", "M7 3.5l3.5 7H7", "M15 15V7l-3 5.5h3", "M15 7l3 5.5h-3", "M2 15c4-1.5 16-1.5 20 0", wave(19.5)],
+  // a trail signpost with two arms (a winding path read as the digit 5 at 24px)
+  trails: ["M12 21V3", "M12 5.5h6.5l2 2-2 2H12", "M12 12H5.5l-2 2 2 2H12", "M8 21h8"],
+  // an open book
+  library: ["M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5", "M12 6.5C14 5 17 4.5 21 5v13c-4-.5-7 0-9 1.5", "M12 6.5v13"],
+  // a horse's head in profile: pointed ear, muzzle, jaw, and the mane as a second line behind the neck
+  horses: ["M18 21c0-5-1-9.5-4.5-13l.5-4.5-2.5 3C8.5 6.5 6 8.5 4 12c-.6 1.2 0 2.5 1.4 2.5h2.1c1.2 0 2.2-.6 2.8-1.6.4 2.8.2 5.3-.3 8.1", "M15 5.5c2 1.6 3.6 4.4 4.3 8", "M9.2 9.2h.01"],
 };
