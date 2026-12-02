@@ -18,6 +18,7 @@ Source keys:
 - **[V]**: `content/external/vanya-details.md`, the client sheet of 2026-11-30, with the corrections of 2026-12-01.
 - **[A]**: `content/external/amritha-heritage.md`, the client brochure of 2026-12-01, plus the client update block.
 - **[LD]**: `content/external/lotus-desaru.md`, from the resort's own site.
+- **[WF]**: `content/external/wave-factsheet.md`, the client's Wave fact sheet (2026-12-02).
 - **[TS]**: `content/external/torres-de-selma.md`, from the property's own site.
 - **[P§n]**: `content/properties.md`, section n, from the old Citrine site.
 
@@ -74,14 +75,26 @@ Room rows also carry these fields, where stated: `size` (sq ft for India, m² fo
 ## India · Kerala (north to south)
 
 ### Wave Water Front Resort, Wayanad
-- **Property-wide:**
-  - `infinity-pool` (lake view) [P§1]
-  - `spa` [P§1]
-  - `gym` [P§1]
-  - `restaurant` (multi-cuisine) [P§1]
-- **Every room:** `air-conditioning`, `balcony` [P§1]. Do not show `lake-view` yet: it comes only from an unlinked draft page, and the property page marks it for the client to confirm.
-- **Room types:** not stated.
-- **Open:** [CLIENT: room categories, and each one's in-room amenities; Wi-Fi; parking.]
+- **Property-wide** [WF] (client fact sheet, 2026-12-02, `content/external/wave-factsheet.md`):
+  - `infinity-pool` (lake view)
+  - `spa` (massages)
+  - `gym`
+  - `restaurant` (multi-cuisine; café, barbecue, kids' menu)
+  - `in-room-dining` (room service)
+  - `games` (game room, indoor games, badminton court)
+  - `kids-play-area`
+  - `campfire` (weather permitting)
+  - `lawn` (lawns, sun deck and lounge)
+  - `wifi` (free)
+  - `parking` (free)
+  - `housekeeping` (laundry and housekeeping)
+  - `boat-rides` (on request)
+  - `event-hall` (conference room and banquet; no capacity)
+  - `no-pets`
+- **Every room:** `air-conditioning`, `balcony`, `twin-option` [WF]. Do not show `lake-view`: the sheet does not say which rooms face the lake (W-07).
+- **Room types:** not stated (21 rooms, twin or double).
+- **Not iconised:** 24/7 front desk, doctor on call, CCTV, wheelchair access and paid airport transfers go in "Good to know" on the page, not in the icon panel.
+- **Open:** [CLIENT: room categories, and each one's in-room amenities (TV, kettle, minibar, view).]
 
 ### Neelagiri Heritage, Calicut
 - **Property-wide:** nothing stated.
