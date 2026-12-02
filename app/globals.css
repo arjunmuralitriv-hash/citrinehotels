@@ -897,36 +897,35 @@
   /* ---------- the featured package (components/offers/FeaturedOffer): a quiet invitation, not an ad. A large photo that
      settles slowly, the card lifting in on the house curve, its lines arriving one after another; the page dims and blurs
      behind. Stacks on phones; still under reduced motion; solid where transparency is turned down. ---------- */
-  .featured-pop { margin: auto; padding: 0; border: 0; background: transparent; width: min(1000px, calc(100vw - 32px)); max-width: none; max-height: calc(100svh - 32px); overflow: visible; color: var(--text-primary); }
+  /* small on every screen (user, 2026-12-03: "keep the pop-up small", then "make it small on PC as well"): one column,
+     a photo strip, the name and two lines, then the button; the inclusions wait on /offers */
+  .featured-pop { margin: auto; padding: 0; border: 0; background: transparent; width: min(400px, calc(100vw - 32px)); max-width: none; max-height: none; overflow: visible; color: var(--text-primary); }
   .featured-pop::backdrop { background: rgb(17 17 19 / 0.45); -webkit-backdrop-filter: blur(8px) saturate(0.7); backdrop-filter: blur(8px) saturate(0.7); }
   .featured-card {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(min(100%, 22rem), 1fr); max-height: calc(100svh - 32px); border-radius: 24px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; border-radius: 20px; overflow: hidden;
     background: rgb(var(--glass-light) / 0.92); -webkit-backdrop-filter: blur(30px) saturate(0.7); backdrop-filter: blur(30px) saturate(0.7);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 48px 120px -24px rgb(0 0 0 / 0.5);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 40px 100px -24px rgb(0 0 0 / 0.5);
   }
-  .featured-photo { position: relative; min-height: 540px; overflow: hidden; background: var(--surface-subtle, #f2f2f2); }
+  .featured-photo { position: relative; height: 180px; overflow: hidden; background: var(--surface-subtle, #f2f2f2); }
   .featured-photo img { transform-origin: 50% 60%; }
-  .featured-body { position: relative; display: grid; align-content: center; gap: 22px; padding: 64px 52px 52px; overflow-y: auto; overscroll-behavior: contain; }
-  .featured-close { position: absolute; top: 14px; right: 14px; }
-  .featured-includes { display: grid; gap: 12px; margin: 0; padding: 20px 0 0; list-style: none; border-top: 1px solid var(--border-subtle); font: 400 15px/22px var(--font-ui); color: var(--text-secondary); }
-  .featured-includes li { position: relative; padding-left: 28px; }
-  .featured-includes li::before { content: ""; position: absolute; left: 3px; top: 5px; width: 11px; height: 6px; border-left: 1.5px solid var(--text-primary); border-bottom: 1.5px solid var(--text-primary); transform: rotate(-45deg); }
-  .featured-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 10px; }
-  /* phones: a small card low on the screen, not a full sheet (user, 2026-12-03: "keep the pop-up small even in phone
-     screens"): a short photo strip, the name and two lines, then the button; the inclusions wait on /offers */
+  .featured-body { position: relative; display: grid; align-content: start; gap: 12px; padding: 22px 26px 26px; }
+  .featured-body .font-display { font-size: 1.75rem; line-height: 1.15; padding-right: 8px; }
+  #featured-summary { font-size: 16px; line-height: 24px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .featured-includes { display: none; }
+  .featured-close { position: absolute; top: calc(-180px + 12px); right: 12px; width: 36px; height: 36px; background: rgb(255 255 255 / 0.85); }
+  .featured-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 6px; }
+  .featured-actions .btn { height: 46px; padding-inline: 22px; font-size: 14px; }
+  .featured-actions .text-link { font-size: 14px; }
+  /* phones: lower on the screen, and a shorter photo */
   @media (max-width: 767px) {
-    .featured-pop { width: min(360px, calc(100vw - 32px)); max-height: none; margin: auto auto calc(16px + env(safe-area-inset-bottom)); }
-    .featured-card { grid-template-columns: 1fr; max-height: none; border-radius: 18px; }
-    .featured-photo { min-height: 0; aspect-ratio: auto; height: 132px; }
-    .featured-body { padding: 18px 20px 20px; gap: 10px; align-content: start; overflow: visible; }
-    .featured-body .font-display { font-size: 1.5rem; line-height: 1.15; padding-right: 8px; }
-    #featured-summary { font-size: 15px; line-height: 22px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-    .featured-includes { display: none; }
-    .featured-actions { gap: 10px 20px; margin-top: 6px; }
-    .featured-actions .btn { height: 44px; padding-inline: 20px; font-size: 14px; }
-    .featured-actions .text-link { font-size: 14px; }
-    .featured-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; background: rgb(255 255 255 / 0.85); }
-    .featured-body .featured-close { top: calc(-132px + 10px); }
+    .featured-pop { width: min(360px, calc(100vw - 32px)); margin: auto auto calc(16px + env(safe-area-inset-bottom)); }
+    .featured-card { border-radius: 18px; }
+    .featured-photo { height: 132px; }
+    .featured-body { padding: 18px 20px 20px; gap: 10px; }
+    .featured-body .font-display { font-size: 1.5rem; }
+    #featured-summary { font-size: 15px; line-height: 22px; }
+    .featured-close { top: calc(-132px + 10px); right: 10px; }
+    .featured-actions .btn { height: 44px; padding-inline: 20px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .featured-pop[open]::backdrop { animation: featured-fade 600ms var(--easing-standard) both; }
