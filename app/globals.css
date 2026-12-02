@@ -275,7 +275,7 @@
   .stays-panel, .nav-more > ul {
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
     -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 24px 48px -20px rgb(27 27 27 / 0.22);
+    box-shadow: 0 24px 48px -20px rgb(27 27 27 / 0.22); /* no light line where the menu meets the bar (user) */
   }
   .nav-more > ul { border-color: rgb(255 255 255 / 0.6); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .stays-panel, .nav-more > ul { background: #FFFFFF; } }
@@ -759,10 +759,12 @@
   .nav-stays::details-content, .nav-more::details-content { transition: content-visibility 180ms allow-discrete; }
   .nav-stays[open]::details-content, .nav-more[open]::details-content { transition-duration: 300ms; }
   .nav-stays .stays-panel, .nav-more > ul { opacity: 0; transform: translateY(-8px); transition: opacity 180ms var(--easing-standard), transform 180ms var(--easing-standard); }
+  .nav-stays .stays-panel { transform: none; transition-property: opacity; }
   .nav-stays[open] .stays-panel, .nav-more[open] > ul { opacity: 1; transform: none; transition-duration: 300ms; transition-timing-function: var(--easing-emphasized); }
-  @starting-style { .nav-stays[open] .stays-panel, .nav-more[open] > ul { opacity: 0; transform: translateY(-8px); } }
+  @starting-style { .nav-stays[open] .stays-panel { opacity: 0; } .nav-more[open] > ul { opacity: 0; transform: translateY(-8px); } }
   /* closing: useMenuClose (SiteHeader) sets data-closing, the panel fades out, then the menu closes */
   .nav-stays[data-closing] .stays-panel, .nav-more[data-closing] > ul { opacity: 0; transform: translateY(-8px); transition-duration: 180ms; transition-timing-function: var(--easing-standard); }
+  .nav-stays[data-closing] .stays-panel { transform: none; }
   .nav-stays[data-closing] summary svg, .nav-more[data-closing] summary svg { transform: none; }
   .nav-stays summary svg, .nav-more summary svg, .footer-fold summary svg { transition: transform 240ms var(--easing-standard); }
 
@@ -955,7 +957,13 @@ html:not([data-js]) .pause-btn { display: none; }
   .nav-stays summary svg { transition: transform var(--duration-base) var(--easing-standard); }
   .nav-stays[open] summary svg { transform: rotate(180deg); }
   /* scrolls inside itself when a long list of places is taller than the window */
-  .stays-panel { position: fixed; left: 0; right: 0; top: var(--nav-height); max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; border-bottom: 1px solid rgb(255 255 255 / 0.6); padding: 36px 0 8px; }
+  /* one pane of glass from the top of the screen down (user: "seamless"): the panel starts behind the bar's links (z-index
+     -1 inside the header) and the bar's own glass fades out while it is open, so bar and menu are a single blur with no
+     join. The list scrolls inside, below the bar, so a long list never runs under the links. */
+  .stays-panel { position: fixed; left: 0; right: 0; top: 0; z-index: -1; max-height: 100dvh; overflow: hidden; padding-top: var(--nav-height); }
+  .stays-panel > .stays-grid { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; overscroll-behavior: contain; padding-block: 36px 8px; }
+  .site-header::before { transition: background-color var(--duration-slower) var(--easing-standard), opacity 180ms var(--easing-standard); }
+  .site-header:has(.nav-stays[open]:not([data-closing]))::before { opacity: 0; transition-duration: var(--duration-slower), 300ms; }
   .stays-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 48px; align-items: start; }
   /* every country column shares three rows (country, region, places), so first places line up even where a country has
      no region line (the Maldives, whose atolls are the place lines) */
