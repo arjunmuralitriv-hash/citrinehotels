@@ -168,6 +168,7 @@ export const stayPages: StayPage[] = [
       note: "Ask us to arrange boat rides, a jungle safari, water sports, cooking classes or Wayanad sightseeing when you enquire.",
     },
     events: {
+      image: { ...img("/images/wave/wave-campfire.webp", 975, 1614, "Campfire at night on the lawn at Wave Water Front Resort, with a lit pavilion behind", "50% 52%"), caption: "The evening campfire" },
       heading: "Celebrations and meetings by the lake",
       intro: "Wave has a conference room and a banquet, and hosts private parties and celebrations.",
       occasions: ["Private parties and celebrations", "Meetings and conferences"],
