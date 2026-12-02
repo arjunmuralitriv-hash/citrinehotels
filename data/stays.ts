@@ -456,7 +456,7 @@ export const stayPages: StayPage[] = [
       description: "An Ayurveda retreat in a stone estate begun around 945, in the Catalan mountains an hour from Barcelona: eight rooms, plant-based food, no Wi-Fi, adults only.",
     },
     h1: "Torres de Selma: an Ayurveda retreat in Catalonia",
-    lede: "Two stone towers, 37 hectares of forest and no mobile signal, an hour from Barcelona.",
+    lede: "Two stone towers and 37 hectares of forest, an hour from Barcelona.",
     eyebrow: "Aiguamúrcia, Catalonia",
     intro: [
       "Torres de Selma is an Ayurveda retreat in the mountains of Aiguamúrcia, in Catalonia, about an hour’s drive from Barcelona and Reus airports. Two stone towers stand on a rock where the first walls went up around the year 945. Around them are 37 hectares of forest, gardens and lakes, and no mobile signal.",
