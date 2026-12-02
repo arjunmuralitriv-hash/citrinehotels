@@ -639,10 +639,17 @@
     .tile-ask .tile-name { margin: 0; }
   }
 
-  /* ---------- WhatsApp, routed by property (WhatsAppChat): a pill at the bottom right; phones use the phone bar's icon ---------- */
-  .wa-fab { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-sticky); height: 52px; gap: 10px; padding-inline: 22px 24px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
-  .wa-fab svg { width: 20px; height: 20px; }
-  /* phones and tablets: where the phone bar is on the page its chat icon opens the popup; elsewhere the pill stays */
+  /* ---------- WhatsApp (WhatsAppChat): the mark alone, then the label once the guest scrolls, gone near the footer ---------- */
+  .wa-fab { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-sticky); height: 56px; min-width: 56px; gap: 0; padding-inline: 16px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    transition: padding var(--duration-slow) var(--easing-standard), gap var(--duration-slow) var(--easing-standard), opacity var(--duration-slow) var(--easing-standard), transform var(--duration-slow) var(--easing-standard), visibility 0s; }
+  /* the real WhatsApp mark (user, 2026-12-03), in the button's own colour: the logo and photos are the only colour (CLAUDE.md) */
+  .wa-fab svg { width: 24px; height: 24px; flex: none; }
+  .wa-fab-label { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--duration-slow) var(--easing-standard), opacity var(--duration-fast) linear; }
+  .wa-fab[data-phase="full"] { gap: 10px; padding-inline: 18px 24px; }
+  .wa-fab[data-phase="full"] .wa-fab-label { max-width: 14rem; opacity: 1; }
+  .wa-fab[data-phase="hidden"] { opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none; transition-delay: 0s, 0s, 0s, 0s, 400ms; }
+  @media (prefers-reduced-motion: reduce) { .wa-fab, .wa-fab-label { transition: none; } }
+  /* phones and tablets: where the phone bar is on the page its WhatsApp icon opens the chat; elsewhere the button stays */
   @media (max-width: 1023px) {
     .wa-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
     html:has(.mbar) .wa-fab { display: none; }
@@ -661,7 +668,14 @@
   .wa-row:hover, .wa-row:focus-visible { background: rgb(0 0 0 / 0.05); }
   .wa-row:hover svg { transform: translate(2px, -2px); color: var(--text-primary); }
   .wa-row-here { background: rgb(0 0 0 / 0.04); margin-bottom: 4px; }
-  .wa-row-any { margin-top: 8px; border-top: 1px solid rgb(0 0 0 / 0.08); border-radius: 0 0 12px 12px; }
+  button.wa-row { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; }
+  button.wa-row:hover svg { transform: translateX(2px); }
+  .wa-back { justify-self: start; margin-bottom: 4px; font-size: 14px; }
+  .wa-body { display: grid; gap: 16px; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; }
+  .wa-body textarea.field-input { min-height: 64px; }
+  .wa-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
+  .wa-send { justify-self: stretch; gap: 10px; }
+  .wa-send svg { width: 20px; height: 20px; }
   @media (max-width: 1023px) { .wa-pop { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; width: auto; max-height: calc(100svh - 160px); } }
 
   /* ---------- Included in every stay: icon rows in two columns, hairlines between, the paid extra set apart ---------- */

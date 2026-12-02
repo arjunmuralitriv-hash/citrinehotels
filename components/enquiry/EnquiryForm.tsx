@@ -4,7 +4,7 @@ import { placeGroups } from "@/data/properties";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { submitEnquiry, type EnquiryPrefill, type SubmitResult } from "@/lib/enquiry";
 import { localDate, validateEnquiry, type EnquiryData, type EnquiryErrors, type EnquiryField } from "@/lib/enquiry-validation";
-import { AlertIcon, ChatIcon, InfoIcon, PhoneIcon } from "../icons";
+import { AlertIcon, WhatsAppIcon, InfoIcon, PhoneIcon } from "../icons";
 import { Listbox, type Options } from "../forms/Listbox";
 import { DateRange } from "../forms/DateRange";
 import { Guests } from "../forms/Guests";
@@ -290,7 +290,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
         </button>
         {whatsapp && (
           <a className="btn btn-secondary" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-            <ChatIcon /> WhatsApp
+            <WhatsAppIcon /> WhatsApp
           </a>
         )}
         <a className="btn btn-secondary" href={telHref(contact.tollFree)}>

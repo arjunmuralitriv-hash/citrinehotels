@@ -8,7 +8,7 @@ import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { Reveal } from "../Reveal";
 import { EnquireLink } from "../enquiry/EnquireLink";
 import { EnquiryForm } from "../enquiry/EnquiryForm";
-import { ChatIcon, MailIcon, PhoneIcon } from "../icons";
+import { WhatsAppIcon, MailIcon, PhoneIcon } from "../icons";
 import { PlacesFilter } from "./PlacesFilter";
 import { FeatureCarousel } from "./FeatureCarousel";
 import { PageLink } from "@/components/PageLink";
@@ -247,7 +247,7 @@ export function PlanYourStay() {
           <ul className="grid gap-4 font-ui text-ui">
             <li>
               <a className={row} href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                <ChatIcon className="size-5 flex-none" /> WhatsApp us: {contact.whatsapp.label}
+                <WhatsAppIcon className="size-5 flex-none" /> WhatsApp us: {contact.whatsapp.label}
               </a>
             </li>
             <li>

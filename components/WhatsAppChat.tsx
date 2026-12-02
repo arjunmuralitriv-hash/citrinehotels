@@ -1,86 +1,264 @@
 "use client";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { whatsappFor } from "@/config/contact";
-import { placeGroups } from "@/data/properties";
-import { ChatIcon } from "./icons";
+import { findProperty, placeGroups } from "@/data/properties";
+import { guestBands } from "@/data/events";
+import { localDate } from "@/lib/enquiry-validation";
+import { buildMessage, businessOccasions, emptyAnswers, pageContext, services, validate, weddingOccasions, type Answers, type Errors, type Service } from "@/lib/whatsapp-chat";
+import { AlertIcon, WhatsAppIcon } from "./icons";
 
-/** The popover's id: any button with popoverTarget={WHATSAPP_POPOVER} opens it (the phone bar's chat icon does). */
+/** The popover's id: any button with popoverTarget={WHATSAPP_POPOVER} opens it (the phone bar's WhatsApp icon does). */
 export const WHATSAPP_POPOVER = "whatsapp-chat";
 
+const placeName = (slug: string) => {
+  const p = findProperty(slug);
+  return p && `${p.name}, ${p.place}`;
+};
+
 /**
- * WhatsApp, routed by property (client, 2026-12-01; numbers in config/contact.ts): the guest picks the place and WhatsApp
- * opens on that place's line with the first message written. A native popover, so Esc and a click outside close it.
- * Desktop: a pill at the bottom right. Phones: the phone bar's chat icon opens it (EnquiryDock). On a stay page that
- * place comes first.
+ * WhatsApp (user, 2026-12-03). The button starts as the WhatsApp mark, grows to show its label once the guest scrolls,
+ * and fades out when the footer reaches the middle of the screen (the footer has its own contact links). Its label and
+ * first questions follow the page: a stay page asks about that stay, the weddings page about a wedding. The chat asks
+ * which service, a few questions for it and a name, then opens WhatsApp with the message written: a stay on that
+ * place's line, everything else on the main line. A native popover, so Esc and a click outside close it.
+ * Phones: the phone bar's WhatsApp icon opens it (EnquiryDock).
  */
 export function WhatsAppChat() {
   const path = usePathname();
-  const here = path.match(/^\/stays\/([^/]+)/)?.[1];
-  const groups = placeGroups();
-  const all = groups.flatMap((g) => g.properties);
-  const current = all.find((p) => p.slug === here);
-  const msg = (name?: string) => (name ? `Hello Citrine, I'd like to know about ${name}.` : "Hello Citrine, I'm planning a stay and would like some help.");
-  const row = "wa-row";
+  const ctx = pageContext(path, (s) => Boolean(findProperty(s)));
+  const [phase, setPhase] = useState<"icon" | "full" | "hidden">("icon");
+  const [service, setService] = useState<Service | null>(ctx.service ?? null);
+  const [a, setA] = useState<Answers>(emptyAnswers(ctx.place));
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState("");
+  const [today, setToday] = useState("");
+  const pop = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  // icon → label after a little scroll → gone once the footer is half way up the screen
+  useEffect(() => {
+    let nearFooter = false;
+    const update = () => setPhase(nearFooter ? "hidden" : scrollY > 160 ? "full" : "icon");
+    const footer = document.getElementById("site-footer");
+    const io = footer && new IntersectionObserver(([e]) => ((nearFooter = e.isIntersecting || e.boundingClientRect.top < 0), update()), { rootMargin: "0px 0px -50% 0px" });
+    if (footer) io!.observe(footer);
+    addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      io?.disconnect();
+      removeEventListener("scroll", update);
+    };
+  }, [path]);
+
+  // each time it opens, start from what this page is about (the name typed earlier is kept)
+  useEffect(() => {
+    const el = pop.current;
+    if (!el) return;
+    const onToggle = (e: Event) => {
+      if ((e as ToggleEvent).newState !== "open") return;
+      setToday(localDate(0));
+      setService(ctx.service ?? null);
+      setA((old) => ({ ...emptyAnswers(ctx.place), name: old.name }));
+      setErrors({});
+      setSent("");
+    };
+    el.addEventListener("toggle", onToggle);
+    return () => el.removeEventListener("toggle", onToggle);
+  }, [ctx.service, ctx.place]);
+
+  const set = (k: keyof Answers) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    setA((x) => ({ ...x, [k]: e.target.value }));
+    if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
+  const fid = (k: string) => `${id}-${k}`;
+  const field = (k: keyof Answers) => ({ id: fid(k), name: k, value: a[k], onChange: set(k), className: "field-input", "aria-invalid": errors[k] ? true : undefined, "aria-describedby": errors[k] ? `${fid(k)}-error` : undefined });
+  const label = (k: string, text: string) => (
+    <label className="field-label" htmlFor={fid(k)}>
+      {text}
+    </label>
+  );
+  const error = (k: keyof Answers) =>
+    errors[k] && (
+      <p className="field-error" id={`${fid(k)}-error`}>
+        <AlertIcon />
+        <span>{errors[k]}</span>
+      </p>
+    );
+  const places = (events: boolean) => (
+    <select {...field("place")}>
+      <option value="">{events ? "Not decided" : "Any of our places"}</option>
+      {events && <option value="suggest">Please suggest a venue</option>}
+      {placeGroups().map((g) => (
+        <optgroup key={g.label} label={g.label}>
+          {g.properties.map((p) => (
+            <option key={p.slug} value={p.slug}>
+              {p.name}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+      {events && <option value="elsewhere">Somewhere of my own choosing</option>}
+    </select>
+  );
+  const dates = (from: string, to: string) => (
+    <div className="wa-two">
+      <div className="field">
+        {label("from", from)}
+        <input type="date" min={today || undefined} {...field("from")} />
+      </div>
+      <div className="field">
+        {label("to", to)}
+        <input type="date" min={a.from || today || undefined} {...field("to")} />
+        {error("to")}
+      </div>
+    </div>
+  );
+  const count = (k: "adults" | "children", text: string, from: number) => (
+    <div className="field">
+      {label(k, text)}
+      <select {...field(k)}>
+        {Array.from({ length: 21 - from }, (_, i) => String(from + i)).map((n) => (
+          <option key={n}>{n}</option>
+        ))}
+      </select>
+    </div>
+  );
+  const choice = (k: "occasion" | "guests", text: string, options: string[]) => (
+    <div className="field">
+      {label(k, text)}
+      <select {...field(k)}>
+        <option value="">Not sure yet</option>
+        {options.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+    </div>
+  );
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!service) return;
+    const found = validate(service, a);
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) return document.getElementById(fid(first))?.focus();
+    const text = buildMessage(service, a, placeName, `citrinehotels.com${path}`);
+    const url = whatsappFor(service === "stay" ? a.place || undefined : undefined, text);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSent(url);
+  }
+
+  const title = sent ? "Your message is ready" : service ? services.find((s) => s.id === service)!.title : "How can we help?";
 
   return (
     <>
-      <button type="button" className="wa-fab btn btn-primary" popoverTarget={WHATSAPP_POPOVER} aria-label="Chat with us on WhatsApp">
-        <ChatIcon />
-        WhatsApp
+      <button type="button" className="wa-fab btn btn-primary" data-phase={phase} popoverTarget={WHATSAPP_POPOVER} aria-label={`${ctx.label} on WhatsApp`} tabIndex={phase === "hidden" ? -1 : undefined}>
+        <WhatsAppIcon />
+        <span className="wa-fab-label" aria-hidden>
+          {ctx.label}
+        </span>
       </button>
-      <div id={WHATSAPP_POPOVER} popover="auto" className="wa-pop glass" role="dialog" aria-labelledby="wa-title" data-lenis-prevent>
+      <div ref={pop} id={WHATSAPP_POPOVER} popover="auto" className="wa-pop glass" role="dialog" aria-labelledby="wa-title" data-lenis-prevent>
         <div className="wa-head">
+          {service && !sent && (
+            <button type="button" className="text-link wa-back" onClick={() => setService(null)}>
+              ← All services
+            </button>
+          )}
           <h2 id="wa-title" className="font-heading text-h4 text-fg-primary">
-            Chat with us on WhatsApp
+            {title}
           </h2>
-          <p className="text-fg-secondary">Which place is it about? We&apos;ll open the chat with the right team.</p>
+          <p className="text-fg-secondary">
+            {sent ? "WhatsApp has opened in a new tab with your message written. Send it there and we'll reply on WhatsApp." : service ? "A few details, and WhatsApp opens with your message written." : "Choose one, answer a few questions, and WhatsApp opens with your message written."}
+          </p>
           <button type="button" className="icon-btn icon-btn-plain wa-close" popoverTarget={WHATSAPP_POPOVER} popoverTargetAction="hide" aria-label="Close">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden focusable={false}>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
         </div>
-        <div className="wa-list" data-no-overlap>
-          {current && (
-            <a className={`${row} wa-row-here`} href={whatsappFor(current.slug, msg(current.name))} target="_blank" rel="noopener noreferrer">
-              <span>
-                {current.name}
-                <small>This place</small>
-              </span>
-              <Out />
+
+        {sent ? (
+          <div className="wa-body">
+            <a className="btn btn-primary wa-send" href={sent} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon /> Open WhatsApp again
             </a>
-          )}
-          {groups.map((g) => (
-            <div key={g.label} className="wa-group">
-              <p className="wa-group-label">{g.label}</p>
-              {g.properties
-                .filter((p) => p.slug !== current?.slug)
-                .map((p) => (
-                  <a key={p.slug} className={row} href={whatsappFor(p.slug, msg(p.name))} target="_blank" rel="noopener noreferrer">
-                    <span>
-                      {p.name}
-                      <small>{p.place}</small>
-                    </span>
-                    <Out />
-                  </a>
-                ))}
+            <button type="button" className="text-link justify-self-start" onClick={() => setSent("")}>
+              Change my answers
+            </button>
+          </div>
+        ) : !service ? (
+          <div className="wa-list" data-no-overlap>
+            {services.map((s) => (
+              <button key={s.id} type="button" className={`wa-row${s.id === ctx.service ? " wa-row-here" : ""}`} onClick={() => setService(s.id)}>
+                <span>
+                  {s.title}
+                  <small>{s.hint}</small>
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable={false}>
+                  <path d="m9 6 6 6-6 6" />
+                </svg>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <form className="wa-body" noValidate onSubmit={onSubmit}>
+            {service === "stay" && (
+              <>
+                <div className="field">
+                  {label("place", "Where would you like to stay?")}
+                  {places(false)}
+                </div>
+                {dates("Check-in", "Check-out")}
+                <div className="wa-two">
+                  {count("adults", "Adults", 1)}
+                  {count("children", "Children", 0)}
+                </div>
+              </>
+            )}
+            {service === "wedding" && (
+              <>
+                {choice("occasion", "What are you celebrating?", weddingOccasions)}
+                {dates("From", "To (optional)")}
+                {choice("guests", "How many guests?", guestBands.map((b) => b.label))}
+                <div className="field">
+                  {label("place", "Where?")}
+                  {places(true)}
+                </div>
+              </>
+            )}
+            {service === "business" && (
+              <>
+                {choice("occasion", "What kind of event?", businessOccasions)}
+                {dates("From", "To (optional)")}
+                {choice("guests", "How many people?", guestBands.map((b) => b.label))}
+                <div className="field">
+                  {label("place", "Where?")}
+                  {places(true)}
+                </div>
+                <div className="field">
+                  {label("company", "Company (optional)")}
+                  <input type="text" autoComplete="organization" maxLength={120} {...field("company")} />
+                </div>
+              </>
+            )}
+            <div className="field">
+              {label("name", "Your name")}
+              <input type="text" autoComplete="name" required maxLength={80} {...field("name")} />
+              {error("name")}
             </div>
-          ))}
-          <a className={`${row} wa-row-any`} href={whatsappFor(undefined, msg())} target="_blank" rel="noopener noreferrer">
-            <span>
-              Not sure yet
-              <small>Help me choose</small>
-            </span>
-            <Out />
-          </a>
-        </div>
+            <div className="field">
+              {label("note", service === "other" ? "Your question" : "Anything else? (optional)")}
+              <textarea rows={service === "other" ? 4 : 2} maxLength={600} required={service === "other"} {...field("note")} />
+              {error("note")}
+            </div>
+            <button type="submit" className="btn btn-primary wa-send">
+              <WhatsAppIcon /> Continue on WhatsApp
+            </button>
+          </form>
+        )}
       </div>
     </>
   );
 }
-
-const Out = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable={false}>
-    <path d="M7 17 17 7M9 7h8v8" />
-  </svg>
-);

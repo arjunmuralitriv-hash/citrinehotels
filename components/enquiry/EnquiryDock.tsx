@@ -6,7 +6,7 @@ import { WHATSAPP_POPOVER } from "../WhatsAppChat";
 import { openEnquiry } from "@/lib/enquiry";
 import { localDate } from "@/lib/enquiry-validation";
 import { ease, isCompact, onSmoothScroll, t } from "@/lib/motion";
-import { ChatIcon, PhoneIcon } from "../icons";
+import { WhatsAppIcon, PhoneIcon } from "../icons";
 import { GuestsFallback, placeOptions } from "./EnquiryForm";
 import { Listbox } from "../forms/Listbox";
 import { DateRange } from "../forms/DateRange";
@@ -186,7 +186,7 @@ export function EnquiryDock() {
           Plan your stay
         </button>
         <button type="button" className="icon-btn" popoverTarget={WHATSAPP_POPOVER} aria-label="Chat with us on WhatsApp">
-          <ChatIcon />
+          <WhatsAppIcon />
         </button>
         <a className="icon-btn" href={telHref(contact.tollFree)} aria-label={call}>
           <PhoneIcon />
