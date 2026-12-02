@@ -405,8 +405,37 @@ export default async function StayRoute({ params }: Props) {
           </div>
         </section>
 
-        {/* What's included, amenities */}
-        {stay.included && (
+        {/* What's included, without a photo beside it (Torres de Selma): an editorial list, as luxury hotel sites set it.
+            The heading and what is not included on the left; numbered items under hairlines, two columns, on the right. */}
+        {stay.included && !stay.amenities && (
+          <section className="section" aria-labelledby="included-title">
+            <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="grid content-start gap-8 lg:col-span-4">
+                <h2 id="included-title" className="font-heading text-h2 text-fg-primary">
+                  {stay.included.heading}
+                </h2>
+                <div className="included-aside">
+                  <p className="eyebrow text-fg-muted">{stay.included.note.title}</p>
+                  <p className="text-body text-fg-secondary">{stay.included.note.detail}.</p>
+                </div>
+              </div>
+              <ol className="included-list lg:col-span-8">
+                {stay.included.items.map((x, i) => (
+                  <li key={x.title}>
+                    <span className="included-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{x.title}</h3>
+                    <p>{x.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* What's included beside the property's photo (Vanya): icons, with what costs extra set apart */}
+        {stay.included && stay.amenities && (
         <section className="section" aria-labelledby="included-title">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className={`grid content-start gap-10 ${stay.amenities ? "lg:col-span-7" : "lg:col-span-12"}`}>
