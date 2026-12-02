@@ -9,7 +9,7 @@ Source: four PDFs supplied by the client on 2026-12-02, kept outside the repo in
 | [MF] | Medhufushi Island Resort | `Medhufushi Booklet - 2023 Jan -Low Q.pdf` | 20 | January 2023 (file name) |
 | [CR] | Canareef Resort Maldives | `Canareef Fact Sheet 2023.pdf` | 3 | 2023 (file name) |
 
-`[HF p2]` means the Hondaafushi sheet, page 2, and so on. Page copy is in `copy/pages/stays-<slug>.md`; open questions use the IDs HF-, FT-, MF- and CR- in `copy/verify-register.md`.
+`[HF p2]` means the Hondaafushi sheet, page 2, and so on. Each sheet is also transcribed on its own, page by page (re-read 2026-12-03), in `content/external/hondaafushi-factsheet.md`, `filitheyo-factsheet.md`, `medhufushi-factsheet.md` and `canareef-factsheet.md`; this file compares the four. Page copy is in `copy/pages/stays-<slug>.md`; open questions use the IDs HF-, FT-, MF- and CR- in `copy/verify-register.md`.
 
 **Who runs them (as the sheets show it).** The Medhufushi cover says "AAA Hotels & Resorts" [MF p1]. The Hondaafushi and Filitheyo contact emails are on `aaa.com.mv` [HF p2] [FT p2], and the Filitheyo cover footer shows an `aaaresorts.com.mv` web address, cut off by the scan [FT p1]. Canareef's sheet names no group. **No sheet mentions Citrine.**
 

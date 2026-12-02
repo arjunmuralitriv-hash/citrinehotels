@@ -1,6 +1,6 @@
 # Filitheyo Island Resort, Faafu Atoll
 
-**Sources.** The only source is the client's two-page fact sheet (`PDF Filitheyo Island Resort (1).pdf`, supplied 2026-12-02, undated), transcribed with page references in `content/external/maldives.md`. All copy is in Citrine's words, with no sentence copied from the sheet.
+**Sources.** The only source is the client's two-page fact sheet (`PDF Filitheyo Island Resort (1).pdf`, supplied 2026-12-02, undated), transcribed page by page in `content/external/filitheyo-factsheet.md` (re-read in full on 2026-12-03); the four Maldives resorts are compared in `content/external/maldives.md`. The source is undated, so room counts, venues and hours may have changed since [FT-06]. All copy is in Citrine's words, with no sentence copied from the sheet.
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
@@ -63,7 +63,7 @@ The Main Restaurant serves an international buffet at breakfast, lunch and dinne
 
 ## On and under the water
 
-The Werner Lau Diving Centre teaches courses to SSI, CMAS and PADI standards in several languages, and offers Nitrox. The house reef rings the island. On the surface, there is windsurfing, catamaran sailing and canoeing.
+The Werner Lau Diving Centre teaches courses to SSI, CMAS and PADI standards in several languages, and offers Nitrox. The house reef rings the island, and the resort's map marks eight exits through it for divers. On the surface, there is windsurfing, catamaran sailing and canoeing.
 
 ### Excursions
 - Night and morning fishing
@@ -77,7 +77,7 @@ Massages, beauty treatments, hand and foot care, and facials.
 
 ## At the resort
 
-Main Restaurant · Sunset Restaurant & Bar · Filitheyo Bar · Filitheyo Spa · Werner Lau Diving Centre · Gym · Small library · Volleyball · Table tennis · Billiards · Darts · Board games
+Main Restaurant · Sunset Restaurant & Bar · Filitheyo Bar · Pool · Filitheyo Spa · Werner Lau Diving Centre · Gym · Small library · Volleyball · Table tennis · Billiards · Darts · Board games
 
 ## Who it suits
 

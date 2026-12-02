@@ -20,6 +20,10 @@ Source keys:
 - **[LD]**: `content/external/lotus-desaru.md`, from the resort's own site.
 - **[WF]**: `content/external/wave-factsheet.md`, the client's Wave fact sheet (2026-12-02).
 - **[TS]**: `content/external/torres-de-selma.md`, from the property's own site.
+- **[HFS]**: `content/external/hondaafushi-factsheet.md`, the Hondaafushi fact sheet (undated, supplied 2026-12-02).
+- **[FTS]**: `content/external/filitheyo-factsheet.md`, the Filitheyo fact sheet (undated, supplied 2026-12-02).
+- **[MFS]**: `content/external/medhufushi-factsheet.md`, the Medhufushi booklet (January 2023, supplied 2026-12-02).
+- **[CRS]**: `content/external/canareef-factsheet.md`, the Canareef fact sheet (2023, supplied 2026-12-02).
 - **[P§n]**: `content/properties.md`, section n, from the old Citrine site.
 
 ## Key vocabulary
@@ -67,8 +71,18 @@ Keep keys short and generic, so one icon serves every property.
 | `organic-linen` | Organic cotton linen | `private-entrance` | Private entrance |
 | `family-room` | Family room | `kettle` | Kettle |
 | `bed-king` | King-size bed | | |
+| **Added for the Maldives** (2026-12-03; each needs an icon in `lib/amenity-icons.ts` and a key in `data/amenities.ts` when the pages are built) | | | |
+| `bar` | Bar | `diving` | Dive centre |
+| `house-reef` | House reef | `excursions` | Excursions |
+| `kids-club` | Kids club | `tennis` | Tennis court |
+| `bicycles` | Bicycles | `laundry` | Laundry |
+| `weddings` | Weddings | `vow-renewals` | Vow renewals |
+| `minibar` | Minibar | `hair-dryer` | Hair dryer |
+| `telephone` | Telephone | `extra-bed` | Extra bed possible |
+| `jacuzzi` | Jacuzzi | `open-air-bathroom` | Open-air bathroom |
+| `deck` | Private deck or patio | | |
 
-Room rows also carry these fields, where stated: `size` (sq ft for India, m² for Malaysia), `sleeps`, `beds`, `category`.
+Room rows also carry these fields, where stated: `size` (sq ft for India, m² for Malaysia and the Maldives), `sleeps`, `beds`, `category`.
 
 ---
 
@@ -261,8 +275,115 @@ Room rows also carry these fields, where stated: `size` (sq ft for India, m² fo
 - **Room rows:** the eight rooms are not named or typed. Five have a `private-entrance`; three are on the first floor of the old building.
 - **Open:** [CLIENT: how many guests each room sleeps.]
 
+## Maldives
+
+All four from the resorts' own sheets, supplied by the client on 2026-12-02. None mentions Citrine, and none is wired into `data/` yet (copy only, 2026-12-03).
+
+### Hondaafushi Island Resort, Haa Dhaalu Atoll
+- **Property-wide** [HFS]:
+  - `restaurant` (Main Restaurant, international buffet)
+  - `bar` (Thila Bar)
+  - `spa` (Veli Spa)
+  - `gym` (the sheet says "fitness room")
+  - `diving` (dive instructors; the sheet names no dive centre)
+  - `sea-sports` (motorised and non-motorised water sports)
+  - `excursions` (fishing, island hopping, dolphin watching, sandbank, snorkelling safari)
+- **Never, until confirmed:** `pool` (seen only in the cover photo, HF-06); `house-reef` (not stated).
+- **Every bungalow** [HFS]: `air-conditioning`, `minibar`, `kettle` (tea and coffee making), `tv` (satellite), `telephone`, `safe`, `hair-dryer`.
+- **Room rows** [HFS]:
+
+  | Bungalow | Size | Beds | Sleeps |
+  |---|---|---|---|
+  | Superior Beach Bungalow | 56 m² | not stated | not stated |
+  | Deluxe Beach Bungalow | 89 m² | not stated | not stated |
+  | Family Bungalow | 138 m² | not stated | not stated |
+
+- **Open:** [CLIENT: beds and guests per bungalow (HF-02).]
+
+### Filitheyo Island Resort, Faafu Atoll
+- **Property-wide** [FTS]:
+  - `house-reef` (the map marks eight reef exits)
+  - `diving` (Werner Lau Diving Centre: SSI, CMAS and PADI courses, Nitrox)
+  - `restaurant` (Main Restaurant; Sunset Restaurant & Bar)
+  - `bar` (Sunset Restaurant & Bar; Filitheyo Bar)
+  - `pool` (the map shows it; the sheet offers poolside dinners)
+  - `spa` (Filitheyo Spa)
+  - `gym`
+  - `sea-sports` (windsurfing, catamaran, canoeing, sailing)
+  - `games` (volleyball, table tennis, darts, billiards, board games)
+  - `library` (small)
+  - `excursions` (fishing, snorkelling trips, honeymoon excursions, island hopping)
+- **Every villa** [FTS]: `air-conditioning`, `tv` (satellite), `telephone`, `hair-dryer`, `kettle` (tea and coffee making), `minibar`, `deck` (wooden sundeck with seating), `safe`. The CD player has no icon; it goes in the room text if anywhere.
+- **Room rows** [FTS]:
+
+  | Villa | Size | Beds | Sleeps |
+  |---|---|---|---|
+  | Superior Villa | 56 m² | not stated | not stated |
+  | Deluxe Villa | 67 m² | not stated | not stated |
+  | Water Villa | 90 m² | not stated | not stated |
+
+- **Open:** [CLIENT: beds and guests per villa (FT-02).]
+
+### Medhufushi Island Resort, Meemu Atoll
+- **Property-wide** [MFS]:
+  - `infinity-pool` (beside the Malaafaiy Restaurant; the services icons say "outdoor pool")
+  - `restaurant` (Malaafaiy, buffet; Alfresco, à la carte)
+  - `bar` (The Vilu Bar, over the lagoon)
+  - `spa` (over the lagoon; twin treatment suite)
+  - `diving` (Werner Lau Diving Centre). **Never `house-reef`:** the booklet says there is none.
+  - `sea-sports` (jet ski, wakeboarding, tubes, banana ride, kayaks, paddle boards, windsurfing and sailing courses)
+  - `gym` (air-conditioned)
+  - `games` (beach volleyball, table tennis, billiards, board games)
+  - `excursions` (snorkelling, fishing, deep-sea fishing, island hopping, dolphin watching, honeymoon excursions)
+  - `shop` (souvenir shop)
+  - `laundry`
+  - `wifi` (the booklet does not say free; label it "Wi-Fi" only)
+  - `weddings`, `vow-renewals` (no capacities, MF-03)
+- **Every villa** [MFS]: `air-conditioning` (individually controlled), `fans`, `minibar`, `kettle` (tea and coffee making), `safe`, `hair-dryer`, `tv` (satellite), `telephone`.
+- **Room rows** [MFS]:
+
+  | Villa | Size | Beds | Sleeps | Extra keys |
+  |---|---|---|---|---|
+  | Semi Detached Beach Villa | 65 m² | king or double | 3 adults, or 2 adults and 1 child | `extra-bed` |
+  | Beach Villa | 65 m² | king or double | 3 adults, or 2 adults and 1 child | `extra-bed` |
+  | Beach Villa Suite | 178 m² | king or double | 4 adults, or 3 adults and 2 children | `extra-bed`, `bathtub` |
+  | Water Villa | 60 m² | king or double | 2 adults | `bathtub` |
+  | Lagoon Suite | 152 m² | king or double | 2 adults | `jacuzzi` (indoor) |
+
+  The `bathtub` label reads "Bath and shower"; every type has a shower.
+
+### Canareef Resort Maldives, Addu Atoll
+- **Property-wide** [CRS]:
+  - `pool` (two pools; one is Olympic-size)
+  - `restaurant` (Kilhi Restaurant, buffet; Dhoni Seafood & Bar)
+  - `bar` (Meera Bar; Beach Bar; Dhoni Seafood & Bar)
+  - `spa` (Canareef Spa)
+  - `diving` (dive centre; 25 sites in the atoll)
+  - `sea-sports` (water sports, snorkelling)
+  - `excursions` (island tours, dolphin cruise, fishing)
+  - `gym`
+  - `tennis` (tennis court)
+  - `games` (table tennis, volleyball court, pool tables)
+  - `kids-club`
+  - `shop` (gift shop)
+  - `event-hall` (one conference hall; no capacity, CR-02)
+  - `vow-renewals` (no weddings: the sheet lists vow renewals only)
+  - `bicycles`
+- **Every villa** [CRS]: `bed-king`, `open-air-bathroom`, `toiletries` (body-care products, bathrobes, slippers, towels), `wifi`, `minibar`, `tv` (smart TV), `safe`, `seating` (lounge sofa), `hair-dryer`, `air-conditioning`, `kettle` (coffee and tea), `telephone`, `deck` (patio with sun loungers).
+- **Room rows** [CRS]:
+
+  | Villa | Size | Setting | Sleeps |
+  |---|---|---|---|
+  | Sunrise Villa | 76 m² | Pebble beach | 1 to 4 |
+  | Sunset Beach Villa | 76 m² | Sandy beach | 1 to 4 |
+  | Jacuzzi Villa | 97 m² | Sandy beach | 1 to 5 |
+
+  Do not give the Jacuzzi Villa a `jacuzzi` key from its name alone until the client says where the Jacuzzi is (CR-07).
+- **Check-in and check-out:** check-in 14:00, check-out 12:00. These go in the policy line, not in the icons.
+
 ## Self-check for the build
 
 - Fail the build if a property's list contains a key not in the vocabulary.
 - Fail it if Vanya has `spa`, `event-hall` or `meeting-halls`.
 - Fail it if Torres de Selma has `wifi`.
+- Fail it if Medhufushi has `house-reef`.

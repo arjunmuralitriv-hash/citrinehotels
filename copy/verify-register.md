@@ -13,7 +13,7 @@ Client instruction (2026-12-01): "Just mark any and all info that is not sure, o
 
 **Where:** `pages/<file>:<lines>` is the line in `copy/pages` after tagging, then the site page. Mentions in `data/` and other files are named but not tagged: those files belong to the build.
 
-**Counts:** 241 items. By status: UNCONFIRMED 77, DISCREPANCY 13, OLD SITE ONLY 16, MISSING 115, RESOLVED 20. By group: B 60, V 18, AM 10, W 19, N 13, AN 9, LC 10, ML 12, VV 12, LD 17, TS 8, HF 5, FT 5, MF 4, CR 4, G 35.
+**Counts:** 248 items. By status: UNCONFIRMED 82, DISCREPANCY 14, OLD SITE ONLY 16, MISSING 116, RESOLVED 20. By group: B 60, V 18, AM 10, W 19, N 13, AN 9, LC 10, ML 12, VV 12, LD 17, TS 8, HF 7, FT 6, MF 5, CR 7, G 35.
 
 `client-questions.md` keeps the questions in prose; this register is the list to work through.
 
@@ -262,7 +262,7 @@ Client instruction (2026-12-01): "Just mark any and all info that is not sure, o
 
 ## Maldives (Hondaafushi, Filitheyo, Medhufushi, Canareef)
 
-Source for all four: the client's fact sheets of 2026-12-02, transcribed in `content/external/maldives.md`. Pages added 2026-12-02.
+Source for all four: the client's fact sheets of 2026-12-02, compared in `content/external/maldives.md` and transcribed page by page (2026-12-03) in `content/external/hondaafushi-factsheet.md`, `filitheyo-factsheet.md`, `medhufushi-factsheet.md` and `canareef-factsheet.md`. Copy added 2026-12-02 and completed 2026-12-03; the pages are not built yet.
 
 | ID | Claim as it appears | Where | Status | Sources: what each says | What the client needs to answer |
 |---|---|---|---|---|---|
@@ -271,19 +271,26 @@ Source for all four: the client's fact sheets of 2026-12-02, transcribed in `con
 | HF-03 | Hondaafushi: check-in and check-out, meal plans, children's and cancellation policies (not shown) | `pages/stays-hondaafushi-island-resort.md` (/stays/hondaafushi-island-resort/) | MISSING | Not on the sheet. | Fill in the values. |
 | HF-04 | Hondaafushi map pin 6.777778, 73.121667 | `pages/stays-hondaafushi-island-resort.md` (Getting there, structured data); data/properties.ts (coordinates) | DISCREPANCY | Sheet prints `6°46'40'56" N, 73° 07' 18" E` (one value too many). The site uses 6°46'40". | Confirm the coordinates. |
 | HF-05 | Hondaafushi photographs | `pages/stays-hondaafushi-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The sheet is a scan; its photos are too small for the site. | Send the original photographs, with permission to use them. |
+| HF-06 | Hondaafushi: no pool and no over-water venue on the page | `pages/stays-hondaafushi-island-resort.md` (/stays/hondaafushi-island-resort/) (Sources note); copy/amenities.md (`pool` held back) | UNCONFIRMED | Sheet p1: the cover photo shows a round pool by the beach; the text names no pool. Sheet p2: the map shows a long jetty to an over-water building, unnamed. | Does Hondaafushi have a pool? What is the over-water building (spa, bar, restaurant, arrival)? |
+| HF-07 | Hondaafushi: room counts, venues and services as on the sheet | `pages/stays-hondaafushi-island-resort.md` (/stays/hondaafushi-island-resort/) (Sources note) | UNCONFIRMED | The sheet is undated. | Is the sheet current? Any changes to the bungalows, restaurant, bar or spa? |
 | FT-01 | Filitheyo: how guests travel from Malé (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Sheet: "118 km from Male' International Airport" only. | Seaplane, domestic flight or boat, and how long it takes. |
 | FT-02 | Filitheyo: guests per villa and bed types (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Sheet gives types, numbers and sizes only. | How many guests each villa sleeps, and the bed types. |
 | FT-03 | Filitheyo: check-in and check-out, meal plans, children's and cancellation policies (not shown) | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) | MISSING | Not on the sheet. | Fill in the values. |
 | FT-04 | "Four-star" (left out of Filitheyo and Medhufushi copy) | `content/external/maldives.md` only | UNCONFIRMED | Filitheyo sheet (undated) and Medhufushi booklet (Jan 2023) say "four star"; no classification body is named. | Is the rating current and official? If yes, it can go on the pages. |
 | FT-05 | Filitheyo photographs | `pages/stays-filitheyo-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The sheet is a scan; its photos are too small for the site. | Send the original photographs, with permission to use them. |
+| FT-06 | Filitheyo: room counts, venues, the Werner Lau Diving Centre and the reef exits as on the sheet | `pages/stays-filitheyo-island-resort.md` (/stays/filitheyo-island-resort/) (Sources note, On and under the water) | UNCONFIRMED | The sheet is undated. | Is the sheet current? Is Werner Lau still the dive centre? |
 | MF-01 | Medhufushi map pin (none shown) | `pages/stays-medhufushi-island-resort.md` (Getting there); data/properties.ts (no coordinates) | DISCREPANCY | Booklet map prints `2° 53' 66" N, 73° 34' 31" E`; 66 seconds is not a valid value. | The correct coordinates. |
 | MF-02 | Medhufushi: check-in and check-out, children's and cancellation policies (not shown) | `pages/stays-medhufushi-island-resort.md` (/stays/medhufushi-island-resort/) | MISSING | Not in the booklet. | Fill in the values. |
 | MF-03 | Medhufushi: "wedding ceremonies and vow renewals on the beach" | `pages/stays-medhufushi-island-resort.md` (/stays/medhufushi-island-resort/) | UNCONFIRMED | Booklet (Jan 2023) offers both; no packages, guest numbers or legal status. | Legal or symbolic weddings, what is included, and how many guests. |
 | MF-04 | Medhufushi photographs | `pages/stays-medhufushi-island-resort.md` (alt text); data/properties.ts (no image) | MISSING | The booklet is a low-quality PDF (largest photo about 1,183 px). | Send the original photographs, with permission to use them. |
+| MF-05 | Medhufushi: room counts, venues, the Werner Lau Diving Centre and the seaplane time as in the booklet | `pages/stays-medhufushi-island-resort.md` (/stays/medhufushi-island-resort/) (Sources note) | UNCONFIRMED | Booklet dated January 2023. | Is the booklet current? Any changes since 2023? |
 | CR-01 | Canareef map pin (none shown) | `pages/stays-canareef-resort-maldives.md` (Getting there); data/properties.ts (no coordinates) | MISSING | Sheet gives the address (19060, Addu City) but no coordinates. | Coordinates for the resort. |
 | CR-02 | Canareef: "a conference hall for meetings and groups" and vow renewals | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) | UNCONFIRMED | Sheet (2023) lists both as facilities, with no capacities. | Conference hall capacity and set-ups; what a vow renewal includes. |
-| CR-03 | Canareef: children's and cancellation policies (not shown) | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) | MISSING | Not on the sheet, which lists a kids club. | Fill in the values. |
+| CR-03 | Canareef: meal plans, children's and cancellation policies (not shown) | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) | MISSING | Not on the sheet, which lists four restaurants and bars with hours and a kids club, but no meal plans. | Which meal plans are offered, and the children's and cancellation policies. |
 | CR-04 | Canareef photographs | `pages/stays-canareef-resort-maldives.md` (alt text); data/properties.ts (no image) | MISSING | The sheet's photos are compressed. | Send the original photographs, with permission to use them. |
+| CR-05 | Canareef: room counts, restaurant hours and facilities as on the sheet | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) (Sources note, Food and drink) | UNCONFIRMED | Sheet dated 2023. | Is the sheet current? Are the restaurant and bar hours still right? |
+| CR-06 | The name "Canareef Resort Maldives" | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) (title, H1, structured data); data/properties.ts (name) | DISCREPANCY | Sheet: "Canareef Resort Maldives" (logo "Canareef, Resort · Maldives"). The brief for the copy (2026-12-03) wrote "Canareef Resort". | Which name should the site use: "Canareef Resort Maldives" or "Canareef Resort"? |
+| CR-07 | Canareef: where the Jacuzzi is in a Jacuzzi Villa (not shown) | `pages/stays-canareef-resort-maldives.md` (/stays/canareef-resort-maldives/) (rooms); copy/amenities.md (no `jacuzzi` key) | MISSING | Sheet names the villa type only; the villa features list no Jacuzzi. | Is the Jacuzzi indoors, outdoors or on the patio? |
 
 ## Travel guides (place facts to check)
 

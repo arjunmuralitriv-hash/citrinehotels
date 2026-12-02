@@ -1,6 +1,6 @@
 # Hondaafushi Island Resort, Haa Dhaalu Atoll
 
-**Sources.** The only source is the client's two-page fact sheet (`PDF Hondaafushi Island Resort (1).pdf`, supplied 2026-12-02, undated), transcribed with page references in `content/external/maldives.md`. All copy is in Citrine's words, with no sentence copied from the sheet.
+**Sources.** The only source is the client's two-page fact sheet (`PDF Hondaafushi Island Resort (1).pdf`, supplied 2026-12-02, undated), transcribed page by page in `content/external/hondaafushi-factsheet.md` (re-read in full on 2026-12-03); the four Maldives resorts are compared in `content/external/maldives.md`. The source is undated, so room counts, venues and hours may have changed since [HF-07]. All copy is in Citrine's words, with no sentence copied from the sheet.
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
@@ -10,7 +10,7 @@
 - **Prices:** the sheet has none, and property pages carry none.
 - **The sheet's contacts:** enquiries go to Citrine.
 - **"World-class" diving and "pristine":** the sheet's words. The page says only that dive sites are close to the island.
-- **The over-water building on the map:** the sheet does not say what it is.
+- **The pool and the over-water building:** the pool is seen only in the cover photo, and the map does not say what the over-water building is, so neither is on the page [HF-06].
 
 **Not published:**
 - **Guests per bungalow and bed types** [HF-02].
@@ -39,7 +39,7 @@ Hondaafushi Island Resort sits on a long, green island of about 59 hectares in H
 
 ## Hondaafushi Island Resort: bungalows between the forest and the sand
 
-There are 59 bungalows in three sizes, all on the beach side of the island.
+There are 59 bungalows in three sizes.
 
 | Bungalow | How many | Size |
 |---|---|---|
@@ -58,7 +58,7 @@ In every bungalow:
 
 ## Food and drink
 
-The Main Restaurant serves an international buffet at breakfast, lunch and dinner. Thila Bar is for drinks through the day. For a special occasion, the kitchen can set a special menu, such as dinner on the beach.
+The Main Restaurant serves an international buffet at breakfast, lunch and dinner. Thila Bar serves drinks. For a special occasion, the kitchen can set a special menu, such as dinner on the beach.
 
 ## In the water
 

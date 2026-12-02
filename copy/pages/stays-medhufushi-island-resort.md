@@ -1,6 +1,6 @@
 # Medhufushi Island Resort, Meemu Atoll
 
-**Sources.** The only source is the client's 20-page booklet (`Medhufushi Booklet - 2023 Jan -Low Q.pdf`, supplied 2026-12-02, dated January 2023), transcribed with page references in `content/external/maldives.md`. All copy is in Citrine's words, with no sentence copied from the booklet.
+**Sources.** The only source is the client's 20-page booklet (`Medhufushi Booklet - 2023 Jan -Low Q.pdf`, supplied 2026-12-02, dated January 2023), transcribed page by page in `content/external/medhufushi-factsheet.md` (re-read in full on 2026-12-03); the four Maldives resorts are compared in `content/external/maldives.md`. The source is dated January 2023, so room counts, venues and hours may have changed since [MF-05]. All copy is in Citrine's words, with no sentence copied from the booklet.
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 

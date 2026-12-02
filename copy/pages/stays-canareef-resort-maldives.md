@@ -1,6 +1,6 @@
 # Canareef Resort Maldives, Addu Atoll
 
-**Sources.** The only source is the client's three-page fact sheet (`Canareef Fact Sheet 2023.pdf`, supplied 2026-12-02, dated 2023), transcribed with page references in `content/external/maldives.md`. All copy is in Citrine's words, with no sentence copied from the sheet.
+**Sources.** The only source is the client's three-page fact sheet (`Canareef Fact Sheet 2023.pdf`, supplied 2026-12-02, dated 2023), transcribed page by page in `content/external/canareef-factsheet.md` (re-read in full on 2026-12-03); the four Maldives resorts are compared in `content/external/maldives.md`. The source is dated 2023, so room counts, venues and hours may have changed since [CR-05]. All copy is in Citrine's words, with no sentence copied from the sheet.
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
@@ -17,7 +17,7 @@
 - **Map pin:** the sheet prints no coordinates [CR-01].
 - **Children's and cancellation policies:** not on the sheet, although it lists a kids club [CR-03].
 
-**Name:** "Canareef Resort Maldives" (the logo reads "Canareef, Resort · Maldives"). Atoll: Addu; town: Addu City. Islands named: Gan, Hithadhoo, Hulhumeedhoo. Villas: Sunrise, Sunset Beach, Jacuzzi.
+**Name:** "Canareef Resort Maldives" (the logo reads "Canareef, Resort · Maldives"); some briefs say "Canareef Resort" [CR-06]. Atoll: Addu; town: Addu City. Islands named: Gan, Hithadhoo, Hulhumeedhoo. Villas: Sunrise, Sunset Beach, Jacuzzi.
 
 | Field | Value |
 |---|---|
@@ -49,6 +49,8 @@ There are 271 villas in three types, spread over 42 hectares of greenery. Every 
 | Jacuzzi Villa | 120 | 97 m² | Sandy beach | 1 to 5 |
 
 **Enquire about a Sunrise Villa** · **Enquire about a Sunset Beach Villa** · **Enquire about a Jacuzzi Villa**
+
+[CR-07] [CLIENT: where the Jacuzzi is in a Jacuzzi Villa: indoors, outdoors or on the patio.]
 
 In every villa:
 - King-size bed and a lounge sofa
@@ -130,7 +132,7 @@ Read these instructions before you start your journey.
 - **Power:** The sockets are UK type G, 220–240 V. Bring an adaptor if you need one.
 - **Time:** The Maldives is GMT+5.
 
-[CR-03] [CLIENT: children's and cancellation policies.]
+[CR-03] [CLIENT: meal plans, and the children's and cancellation policies.]
 
 ## Plan your stay at Canareef
 
