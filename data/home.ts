@@ -42,7 +42,7 @@ export const waysToStay: WayToStay[] = [
     text: "Pools, gardens, space for children to run. Mango Lantern has a play area and picnic spots; Wave and Vanya have pools with a view.",
     cta: "Find a family stay",
     href: "/stays",
-    image: { src: "/images/wave/wave-pool.webp", width: 1944, height: 809, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", position: "50% 70%" },
+    image: { src: "/images/wave/wave-aerial.webp", width: 1674, height: 940, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", position: "50% 50%" },
   },
   {
     title: "Weddings and celebrations",

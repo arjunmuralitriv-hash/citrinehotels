@@ -22,7 +22,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     },
     unsure: [
       "All Wave facts (pool, balconies, spa, gym, Edakkal Caves) are OLD SITE ONLY [W-01]; not yet confirmed by the client.",
-      "Image wave-pool.webp comes from the old site's unlinked Wave draft page (/new/); the photo shows a pool by a building, not the lake. It is also the homepage 'Leisure and family' tile, so it may repeat on the page.",
+      "Image wave-pool.webp comes from the old site's unlinked Wave draft page (/new/); the photo shows a pool by a building, not the lake. (The homepage 'Family holidays' card now uses the aerial, 2026-12-03.)",
       "Left out on purpose: boating, nature walks, spa therapies and international dishes (W-02 draft-only, W-08/W-09 UNCONFIRMED).",
     ],
   },

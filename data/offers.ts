@@ -22,10 +22,13 @@ export type Offer = {
   image?: SiteImage;
   /** True only once the client has confirmed it. */
   live: boolean;
+  /** A sample, live until the client replaces it through the CMS (user, 2026-12-03). Generic: no place, no price. */
+  placeholder?: boolean;
 };
 
 /** A draft's slot for the client, in plain words: data files never carry the copy's client marker (lib/content.test.ts). */
 export const TO_FILL = "To fill in:";
+const SAMPLE_TERMS = "Ask us which places and dates it applies to when you enquire.";
 const ask = (what: string) => `${TO_FILL} ${what}`;
 const draft = (id: string, kind: Offer["kind"], title: string): Offer => ({
   id,
@@ -99,13 +102,75 @@ export const offers: Offer[] = [
     image: pic("/images/wave/wave-restaurant.webp", 1393, 1129, "The multi-cuisine restaurant at Wave Water Front Resort, with long tables and cushioned benches", "50% 55%"),
     live: true,
   },
-  // Drafts for the client to fill: hidden on the live site
-  draft("early-booking", "offer", "Early booking offer"),
-  draft("stay-longer", "offer", "Stay longer offer"),
-  draft("honeymoon", "package", "Honeymoon package"),
-  draft("family", "package", "Family holiday package"),
-  draft("wellness", "package", "Ayurveda and wellness package"),
-  draft("weekend", "package", "Weekend getaway"),
+  // Samples (user, 2026-12-03: "add placeholder offers and packages for now, the client can change them later through
+  // CMS"). Live, generic on purpose: they name no place, promise no figure and end in an enquiry. Replace each with the
+  // client's own offer, then drop `placeholder`.
+  {
+    id: "early-booking",
+    kind: "offer",
+    title: "Early booking offer",
+    summary: "Plan ahead, and enjoy more of your stay.",
+    includes: ["Our best terms for guests who book well ahead", "First choice of rooms and dates", "Help changing your dates, if your plans change"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/hondaafushi/hondaafushi-beach-lagoon.webp", 1620, 1080, "A long white beach curving beside a bright turquoise lagoon", "50% 55%"),
+    live: true,
+    placeholder: true,
+  },
+  {
+    id: "stay-longer",
+    kind: "offer",
+    title: "Stay longer offer",
+    summary: "The longer you stay, the more we include.",
+    includes: ["More included on longer stays", "Late check-out, where available", "Help planning a stay across more than one of our places"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/filitheyo/filitheyo-beach-palms.webp", 1620, 1080, "A white beach with palm trees and tall white clouds", "50% 55%"),
+    live: true,
+    placeholder: true,
+  },
+  {
+    id: "honeymoon",
+    kind: "package",
+    title: "Honeymoon package",
+    summary: "Time for two, by the sea or in the hills.",
+    includes: ["A room chosen for the occasion", "A special dinner arranged for you", "A few touches waiting on arrival"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/medhufushi/medhufushi-sunset-water-villa.webp", 1620, 1080, "A water villa silhouetted on a calm lagoon at sunset", "50% 55%"),
+    live: true,
+    placeholder: true,
+  },
+  {
+    id: "family",
+    kind: "package",
+    title: "Family holiday package",
+    summary: "Room for everyone, and plenty to do.",
+    includes: ["Rooms that fit the whole family", "Things to do for children", "A meal plan that suits everyone"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/canareef/canareef-pool-loungers.webp", 2560, 1707, "A pool edge lined with loungers and parasols under palms", "50% 55%"),
+    live: true,
+    placeholder: true,
+  },
+  {
+    id: "wellness",
+    kind: "package",
+    title: "Ayurveda and wellness package",
+    summary: "Slow down, with care shaped around you.",
+    includes: ["A consultation to begin", "Treatments chosen for you", "Time for yoga, rest and good food"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/torres/torres-rock-terrace.webp", 2560, 1707, "Two loungers on a rock terrace above a forested valley", "50% 55%"),
+    live: true,
+    placeholder: true,
+  },
+  {
+    id: "weekend",
+    kind: "package",
+    title: "Weekend getaway",
+    summary: "Two nights away, without going far.",
+    includes: ["Two nights in a room of your choice", "Breakfast each morning", "Late check-out on Sunday, where available"],
+    terms: SAMPLE_TERMS,
+    image: pic("/images/vanya/vanya-exterior.webp", 1536, 1024, "A resort building among tall forest trees, with stone steps up the slope", "55% 45%"),
+    live: true,
+    placeholder: true,
+  },
 ];
 
 export const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1";
