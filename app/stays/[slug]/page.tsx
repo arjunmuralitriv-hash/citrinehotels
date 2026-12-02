@@ -181,6 +181,11 @@ function schema(stay: StayPage, property: Property) {
   );
 }
 
+// Every stay page is prerendered per slug (generateStaticParams) and all of it depends on the slug, so a <Suspense>
+// fallback would only flash an empty page on navigation and move notFound() into a stream (a soft 404 for unknown URLs).
+// The route opts out of instant-navigation validation instead; it is still prerendered (Next.js docs: route-segment-config/instant).
+export const instant = false;
+
 export default async function StayRoute({ params }: Props) {
   const stay = findStay((await params).slug);
   const property = stay && findProperty(stay.slug);
