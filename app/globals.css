@@ -182,7 +182,7 @@
     --g-tint: var(--glass-light); --g-a: var(--glass-light-a); --g-blur: 14px;
     /* colourless glass (CLAUDE.md): light glass mutes the photo behind it rather than boosting it, so a turquoise lagoon
        (the Maldives pages) cannot tint it mint; ink glass keeps the plain colour (user, 2026-12-03) */
-    --g-sat: 0.5;
+    --g-sat: 0.7;
     position: relative; isolation: isolate; overflow: hidden;
     background: rgb(var(--g-tint) / var(--g-a));
     -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)); backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
@@ -262,7 +262,7 @@
   .site-header::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
-    -webkit-backdrop-filter: blur(22px) saturate(0.5); backdrop-filter: blur(22px) saturate(0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(0.7); backdrop-filter: blur(22px) saturate(0.7);
     transition: background-color var(--duration-slower) var(--easing-standard);
   }
   .site-header.is-solid { --nav-veil: 0.86; }
@@ -277,7 +277,7 @@
      Solid white where transparency is turned down or blur is not supported ---------- */
   .stays-panel, .nav-more > ul {
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
-    -webkit-backdrop-filter: blur(22px) saturate(0.5); backdrop-filter: blur(22px) saturate(0.5);
+    -webkit-backdrop-filter: blur(22px) saturate(0.7); backdrop-filter: blur(22px) saturate(0.7);
     box-shadow: 0 24px 48px -20px rgb(27 27 27 / 0.22); /* no light line where the menu meets the bar (user) */
   }
   .nav-more > ul { border-color: rgb(255 255 255 / 0.6); }
