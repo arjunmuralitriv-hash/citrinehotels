@@ -2,6 +2,7 @@ import Image from "@/components/Img";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { findProperty } from "@/data/properties";
 import type { Offer } from "@/data/offers";
+import { pageExists } from "@/data/pages";
 
 /**
  * One offer or package: its photo where it has one, what it is and where, what it gives, then an enquiry with the offer
@@ -31,7 +32,11 @@ export function OfferCard({ offer: o }: { offer: Offer }) {
           </ul>
         )}
         {o.terms && <p className="text-body-sm text-fg-muted">{o.terms}</p>}
-        <EnquireLink property={o.property ?? ""} note={`${o.kind === "offer" ? "Offer" : "Package"}: ${o.title}`} className="text-link mt-auto self-start pt-2">
+        <EnquireLink
+          property={o.property ?? ""}
+          // without JavaScript: the place's own "Plan your stay", or the homepage's
+          href={o.property && pageExists(`/stays/${o.property}`) ? `/stays/${o.property}#plan-your-stay` : "/#plan-your-stay"}
+          note={`${o.kind === "offer" ? "Offer" : "Package"}: ${o.title}`} className="text-link mt-auto self-start pt-2">
           Enquire about this {o.kind} <span aria-hidden="true">→</span>
         </EnquireLink>
       </div>

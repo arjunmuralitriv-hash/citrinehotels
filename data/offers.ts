@@ -1,6 +1,7 @@
 /**
  * Offers and packages (user, 2026-12-03): a page at /offers and a strip on the homepage. Shaped like CMS documents.
- * The client has sent none yet, so every entry below is a draft slot for them to fill: drafts never show on the live
+ * Live: the packages the client's own documents state (Torres de Selma's programmes, Vanya's jeep safari, the meal
+ * plans). The client has sent no offers yet, so the rest are draft slots for them to fill: drafts never show on the live
  * site. Set NEXT_PUBLIC_SHOW_DRAFTS=1 (locally, or on a Vercel preview) to see them, badged as drafts. While nothing is
  * live, the page and the strip are left out and nothing links to /offers (data/pages.ts).
  * No prices, ever (CLAUDE.md "Prices"): an offer says what it gives, never a figure; every one ends in an enquiry.
@@ -36,7 +37,69 @@ const draft = (id: string, kind: Offer["kind"], title: string): Offer => ({
   live: false,
 });
 
+const pic = (src: string, width: number, height: number, alt: string, position = "50% 50%"): SiteImage => ({ src, width, height, alt, position, positionMobile: position });
+
 export const offers: Offer[] = [
+  // Live: packages the client's own documents state (user, 2026-12-03: "build it and show it"). Facts only, no prices.
+  // Torres de Selma: content/external/torres-de-selma.md (programmes and what each includes)
+  {
+    id: "torres-weekend-retreat",
+    kind: "package",
+    title: "Weekend Wellness Retreat",
+    property: "torres-de-selma-catalonia",
+    summary: "Three days, Friday to Sunday: a first taste of Ayurveda in a stone estate in the mountains of Catalonia.",
+    includes: ["Your room for the weekend", "Consultations with the Ayurvedic doctor", "Treatments prescribed for you", "Yoga, pranayama and meditation each day", "All meals, with herbal teas"],
+    terms: "Runs on set dates through the year. Arrive on Friday between 15:00 and 16:00; it ends on Sunday at 17:00. Flights, transfers and travel insurance are not included.",
+    image: pic("/images/torres/torres-treatment-room.webp", 2560, 1707, "An Ayurvedic treatment room at Torres de Selma", "50% 55%"),
+    live: true,
+  },
+  {
+    id: "torres-panchakarma",
+    kind: "package",
+    title: "Panchakarma",
+    property: "torres-de-selma-catalonia",
+    summary: "Twelve days: the classic Ayurvedic cleanse, at a gentle pace, set by the resident doctor.",
+    includes: ["Your room for every night", "Consultations with the Ayurvedic doctor", "Prescribed treatments, with selected Panchakarma procedures", "Daily yoga and meditation", "All meals and prescribed herbal remedies"],
+    terms: "Runs on set dates through the year. Guests must be 18 or older. Flights, transfers and travel insurance are not included.",
+    image: pic("/images/torres/torres-steam-cabin.webp", 2560, 1707, "The cedar-wood steam cabin among the trees at Torres de Selma", "50% 55%"),
+    live: true,
+  },
+  // Vanya: content/external/vanya-details.md (the jeep safari, "2½-hour package")
+  {
+    id: "vanya-jeep-safari",
+    kind: "package",
+    title: "Jeep safari to Meenampara and Mattumala",
+    property: "vanya-nelliampathi",
+    summary: "Two and a half hours by jeep to two of Nelliampathi's viewpoints. Set out early, while the mist still fills the valley.",
+    includes: ["Two viewpoints: Meenampara and Mattumala", "About two and a half hours", "Room for up to seven in each jeep"],
+    terms: "Charged separately from your stay. Ask for it when you enquire.",
+    image: pic("/images/vanya/vanya-jeep.webp", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
+    live: true,
+  },
+  // Medhufushi and Wave: their fact sheets' meal plans
+  {
+    id: "medhufushi-all-inclusive",
+    kind: "package",
+    title: "Half board to all-inclusive",
+    property: "medhufushi-island-resort",
+    summary: "Choose how much is included at Medhufushi, in the heart of Meemu Atoll: half board, full board or all-inclusive.",
+    includes: ["Half board, full board or all-inclusive", "Buffet at the Malaafaiy Restaurant, beside the infinity pool", "Water villas over the lagoon, or beach villas among the palms"],
+    terms: "Tell us your meal plan when you enquire. We'll confirm the details with the resort.",
+    image: pic("/images/medhufushi/medhufushi-water-villa-deck.webp", 1600, 900, "A water villa's deck with a swing seat over the lagoon at Medhufushi", "50% 55%"),
+    live: true,
+  },
+  {
+    id: "wave-meal-plans",
+    kind: "package",
+    title: "Your meal plan at Wave",
+    property: "wave-water-front-resort-wayanad",
+    summary: "Stay by Karapuzha Lake with as much included as you like.",
+    includes: ["CP: breakfast", "MAP: breakfast and one main meal", "AP: breakfast, lunch and dinner"],
+    terms: "Choose your plan when you enquire. Children under 6 stay free.",
+    image: pic("/images/wave/wave-restaurant.webp", 1393, 1129, "The multi-cuisine restaurant at Wave Water Front Resort, with long tables and cushioned benches", "50% 55%"),
+    live: true,
+  },
+  // Drafts for the client to fill: hidden on the live site
   draft("early-booking", "offer", "Early booking offer"),
   draft("stay-longer", "offer", "Stay longer offer"),
   draft("honeymoon", "package", "Honeymoon package"),
