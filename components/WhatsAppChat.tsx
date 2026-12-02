@@ -8,6 +8,7 @@ import { localDate } from "@/lib/enquiry-validation";
 import { buildMessage, businessOccasions, emptyAnswers, pageContext, services, validate, weddingOccasions, type Answers, type Errors, type Service } from "@/lib/whatsapp-chat";
 import { AlertIcon, WhatsAppIcon } from "./icons";
 import { Listbox, type Options } from "./forms/Listbox";
+import { DateRange } from "./forms/DateRange";
 
 /** The popover's id: any button with popoverTarget={WHATSAPP_POPOVER} opens it (the phone bar's WhatsApp icon does). */
 export const WHATSAPP_POPOVER = "whatsapp-chat";
@@ -36,6 +37,8 @@ export function WhatsAppChat() {
   const [today, setToday] = useState("");
   const pop = useRef<HTMLDivElement>(null);
   const id = useId();
+
+  useEffect(() => setToday(localDate(0)), []);
 
   // icon → label after a little scroll → gone once the footer is half way up the screen
   useEffect(() => {
@@ -95,19 +98,44 @@ export function WhatsAppChat() {
       ...placeGroups().map((g) => ({ label: g.label, options: g.properties.map((p) => ({ value: p.slug, label: p.name })) })),
       ...(events ? [{ value: "elsewhere", label: "Somewhere of my own choosing" }] : []),
     ]);
-  const dates = (from: string, to: string) => (
-    <div className="wa-two">
-      <div className="field">
-        {label("from", from)}
-        <input type="date" min={today || undefined} {...field("from")} />
+  // the house date picker, as in the enquiry forms: a stay needs a check-out; an event may be one day. It needs today (the
+  // guest's own date, known only in the browser) to draw its first month, so until then the plain date fields stand in.
+  const dates = (text: string, single: boolean, placeholder: string) => {
+    const fallback = (
+      <div className="wa-two">
+        <input type="date" aria-label={single ? "From" : "Check-in"} min={today || undefined} {...field("from")} />
+        <input type="date" aria-label={single ? "To" : "Check-out"} min={a.from || today || undefined} {...field("to")} />
       </div>
+    );
+    return (
       <div className="field">
-        {label("to", to)}
-        <input type="date" min={a.from || today || undefined} {...field("to")} />
+        <span className="field-label" id={`${fid("from")}-label`}>
+          {text}
+        </span>
+        {today ? (
+          <DateRange
+            id={fid("from")}
+            labelId={`${fid("from")}-label`}
+            single={single}
+            min={today}
+            value={{ from: a.from, to: a.to }}
+            onChange={(r) => {
+              setA((x) => ({ ...x, from: r.from, to: r.to }));
+              if (errors.to) setErrors((x) => ({ ...x, to: undefined }));
+            }}
+            names={["from", "to"]}
+            placeholder={placeholder}
+            invalid={!!errors.to}
+            describedBy={errors.to ? `${fid("to")}-error` : undefined}
+            fallback={fallback}
+          />
+        ) : (
+          fallback
+        )}
         {error("to")}
       </div>
-    </div>
-  );
+    );
+  };
   const count = (k: "adults" | "children", text: string, from: number) => (
     <div className="field">
       {label(k, text)}
@@ -195,7 +223,7 @@ export function WhatsAppChat() {
                   {label("place", "Where would you like to stay?")}
                   {places(false)}
                 </div>
-                {dates("Check-in", "Check-out")}
+                {dates("When", false, "Check-in – check-out")}
                 <div className="wa-two">
                   {count("adults", "Adults", 1)}
                   {count("children", "Children", 0)}
@@ -205,7 +233,7 @@ export function WhatsAppChat() {
             {service === "wedding" && (
               <>
                 {choice("occasion", "What are you celebrating?", weddingOccasions)}
-                {dates("From", "To (optional)")}
+                {dates("When", true, "Choose a date, or a range")}
                 {choice("guests", "How many guests?", guestBands.map((b) => b.label))}
                 <div className="field">
                   {label("place", "Where?")}
@@ -216,7 +244,7 @@ export function WhatsAppChat() {
             {service === "business" && (
               <>
                 {choice("occasion", "What kind of event?", businessOccasions)}
-                {dates("From", "To (optional)")}
+                {dates("When", true, "Choose a date, or a range")}
                 {choice("guests", "How many people?", guestBands.map((b) => b.label))}
                 <div className="field">
                   {label("place", "Where?")}

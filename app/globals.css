@@ -673,11 +673,11 @@
   .wa-back { justify-self: start; margin-bottom: 4px; font-size: 14px; }
   .wa-body { display: grid; gap: 16px; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; }
   .wa-body textarea.field-input { min-height: 64px; }
-  /* dates read like the enquiry form's pickers (.lb-trigger, .dp-trigger): the UI face, not the serif; choices use the Listbox itself */
+  /* the no-JavaScript fallbacks read like the house pickers (.lb-trigger, .dp-trigger): the UI face, not the serif */
   .wa-body :is(select, input[type="date"]).field-input { font: 400 var(--type-body-size)/24px var(--font-ui); font-variant-numeric: lining-nums tabular-nums; }
   .wa-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 12px; }
-  /* a native date field will not shrink below its own width, so the pair ran past the chat's edge; let both columns give */
-  .wa-two > .field { min-width: 0; }
+  /* a native date field (the picker's no-JavaScript fallback) will not shrink below its own width: let both columns give */
+  .wa-two > * { min-width: 0; }
   .wa-body input[type="date"].field-input { width: 100%; min-width: 0; padding-inline: 12px; }
   .wa-send { justify-self: stretch; gap: 10px; }
   .wa-send svg { width: 20px; height: 20px; }
