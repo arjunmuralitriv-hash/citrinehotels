@@ -64,7 +64,7 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
       <div className="section-head">
         {heading}
         <div className="filters">
-          <ul className="tabs" aria-label="Filter by place">
+          <ul className="tabs" aria-label="Filter by place" data-no-overlap>
             <li>{tab(<>All places <span className="count">{properties.length}</span></>, where === ANY, () => setWhere(ANY))}</li>
             {groups.map((g) => (
               <li key={g.label}>
@@ -72,7 +72,7 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
               </li>
             ))}
           </ul>
-          <ul className="tabs tabs-kind" aria-label="Filter by landscape">
+          <ul className="tabs tabs-kind" aria-label="Filter by landscape" data-no-overlap>
             <li>{tab("Any landscape", activeKind === ANY, () => setKind(ANY))}</li>
             {kinds.map((k) => (
               <li key={k}>{tab(k, activeKind === k, () => setKind(k), !hasKind(k))}</li>
@@ -83,7 +83,7 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
       <p className="sr-only" aria-live="polite">
         {all ? "" : `Showing ${shown.length} ${shown.length === 1 ? "place" : "places"}`}
       </p>
-      <ul ref={list} className="bento">
+      <ul ref={list} className="bento" data-no-overlap>
         {children}
       </ul>
     </>

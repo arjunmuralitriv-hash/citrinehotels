@@ -1,0 +1,45 @@
+// CLAUDE.md "No overlap": inside any element marked data-no-overlap (every list built from data), no two pieces of text
+// may overlap, at any width and for any number of entries. Runs in the page; docs/browser-checks-overlap.mjs drives it.
+// noOverlap() checks the page as it is. noOverlap({ stress: true }) first doubles every marked list and gives one copied
+// entry a long name, standing in for places a CMS adds later. Returns one line per overlap; empty means it passed.
+window.noOverlap = ({ stress = false } = {}) => {
+  const LONG = "Thiruvananthapuram Heritage Retreat and Spa";
+  const found = [];
+  for (const box of document.querySelectorAll("[data-no-overlap]")) {
+    if (stress) {
+      const copies = [...box.children].map((c) => c.cloneNode(true));
+      copies.forEach((c) => box.append(c));
+      const leaf = copies.flatMap((c) => [...c.querySelectorAll("*")]).find((e) => e.children.length === 0 && e.textContent.trim().length > 2);
+      if (leaf) leaf.textContent = LONG;
+      // the hero index sizes its grid from --count (one column per place)
+      if (box.style.getPropertyValue("--count")) box.style.setProperty("--count", String(box.querySelectorAll("[role=tab]").length));
+    }
+    const runs = [];
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode()); ) {
+      if (!n.textContent.trim() || getComputedStyle(n.parentElement).visibility === "hidden") continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const raw of range.getClientRects()) {
+        // only the visible part counts: cut to every ancestor (up to the list) that hides its overflow (an ellipsis, a scroller)
+        let r = { left: raw.left, top: raw.top, right: raw.right, bottom: raw.bottom };
+        for (let p = n.parentElement; p && p !== box.parentElement; p = p.parentElement) {
+          if (getComputedStyle(p).overflow === "visible") continue;
+          const c = p.getBoundingClientRect();
+          r = { left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom) };
+        }
+        if (r.right - r.left > 0 && r.bottom - r.top > 0) runs.push({ n, r, text: n.textContent.trim() });
+      }
+    }
+    const name = box.getAttribute("aria-label") || box.className || box.tagName;
+    for (let i = 0; i < runs.length; i++)
+      for (let j = i + 1; j < runs.length; j++) {
+        const a = runs[i], b = runs[j];
+        if (a.n === b.n) continue;
+        const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (x > 1 && y > 1) found.push(`${name}: "${a.text}" overlaps "${b.text}"`);
+      }
+  }
+  return [...new Set(found)];
+};

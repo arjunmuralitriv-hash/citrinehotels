@@ -239,7 +239,7 @@ function StaysMenu() {
         Stays <ChevronIcon className="size-3" />
       </summary>
       <div className="stays-panel" data-lenis-prevent>
-        <div className="wrap stays-grid">
+        <div className="wrap stays-grid" data-no-overlap>
           {countries.map((c) => (
             <section key={c}>
               <p className="eyebrow mb-3.5 text-fg-muted">{c}</p>

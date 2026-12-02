@@ -323,7 +323,16 @@
   /* Place index: one shared two-row grid for every group (subgrid on both axes), labels in row 1, bottom-aligned, so a
      label that wraps grows the shared row instead of pushing its own rules and names down: rules and names share one
      top and one baseline across all groups, for any data. */
-  .places { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 16px; row-gap: 8px; flex: 1; margin: 0; padding: 0; list-style: none; }
+  /* Each column is at least its name's width, so names never overlap; when they don't all fit, the row scrolls sideways
+     (the active place is scrolled into view, Hero.tsx). The padding keeps the focus ring inside the scroll box. */
+  .places { display: grid; grid-template-columns: repeat(var(--count), minmax(max-content, 1fr)); grid-template-rows: auto auto; column-gap: 16px; row-gap: 8px; flex: 1; min-width: 0; margin: -8px -6px; padding: 8px 6px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .places::-webkit-scrollbar { display: none; }
+  @media (min-width: 1024px) {
+    .places[data-overflow] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 40px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 40px), transparent 100%);
+    }
+  }
   .place-group { grid-column: span var(--span); grid-row: 1 / span 2; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
   .group-label { grid-column: 1 / -1; grid-row: 1; align-self: end; font: 500 11px/16px var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; text-wrap: balance; }
   .group-items { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: subgrid; margin: 0; padding: 0; list-style: none; }

@@ -40,7 +40,7 @@ export function WhatsAppChat() {
             </svg>
           </button>
         </div>
-        <div className="wa-list">
+        <div className="wa-list" data-no-overlap>
           {current && (
             <a className={`${row} wa-row-here`} href={whatsappFor(current.slug, msg(current.name))} target="_blank" rel="noopener noreferrer">
               <span>

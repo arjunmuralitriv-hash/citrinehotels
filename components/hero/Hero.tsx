@@ -8,7 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { vAttr } from "@/data/verify";
 import Image from "@/components/Img";
 import { animate, utils, type JSAnimation } from "animejs";
-import { pagePath, placeGroups, properties } from "@/data/properties";
+import { countries, pagePath, properties } from "@/data/properties";
 import { hero as copy } from "@/data/home";
 import { setActiveProperty } from "@/lib/enquiry";
 import { ease, heroProgress, isCompact, onSmoothScroll, prefersReducedMotion, t } from "@/lib/motion";
@@ -18,7 +18,12 @@ const PAUSE_KEY = "citrine-hero-paused";
 const n = properties.length;
 const wrap = (i: number) => (i + n) % n;
 const SIZES = "100vw";
-const groups = placeGroups();
+// The index groups by country, naming the region too where the country has only one ("Kerala, India"); a country whose
+// places sit in several regions (the Maldives atolls) gets one label, so no label stands over a single short name.
+const groups = countries.map((c) => {
+  const list = properties.filter((p) => p.country === c);
+  return { label: new Set(list.map((p) => p.region)).size === 1 ? `${list[0].region}, ${c}` : c, properties: list };
+});
 
 /** Pause state: the visitor's Pause is remembered for the visit; choosing a place pauses without remembering. */
 const paused = {
@@ -104,6 +109,15 @@ export function Hero() {
   const index = useRef<HTMLDivElement>(null);
     const list = useRef<HTMLUListElement>(null);
     const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // When the names don't all fit, the row scrolls and its edges fade (globals.css), so a cut-off name reads as "more".
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => el.toggleAttribute("data-overflow", el.scrollWidth > el.clientWidth + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // Mutable state the timers read without re-rendering.
   const live = useRef({ current: 0, prev: 0, how: "manual" as "auto" | "manual", started: false, z: 1 });
@@ -292,7 +306,8 @@ export function Hero() {
     const prevFill = tabs.current[prev]?.querySelector<HTMLElement>(".place-fill");
     if (prevFill) animate(prevFill, { scaleX: 0, duration: t("--duration-fast"), ease: ease("standard") });
     if (live.current.started) startFill(current);
-    if (isCompact() && list.current) {
+    // phones always scroll the row; desktops only when the names don't all fit
+    if (list.current && (isCompact() || list.current.scrollWidth > list.current.clientWidth)) {
       const li = tabs.current[current]?.parentElement;
       // from the rects (the groups are display: contents, so offsetLeft isn't relative to the list); scrolls the row only
       if (li) {
@@ -378,7 +393,7 @@ export function Hero() {
             </button>
           )}
           {/* Grouped country → region: labels, rules and names share one line across groups (subgrid, globals.css). */}
-          <ul ref={list} className="places" role="tablist" data-lenis-prevent aria-label="Choose a place" onKeyDown={onKey} style={{ "--count": n } as React.CSSProperties}>
+          <ul ref={list} className="places" role="tablist" data-lenis-prevent data-no-overlap aria-label="Choose a place" onKeyDown={onKey} style={{ "--count": n } as React.CSSProperties}>
             {groups.map((g, gi) => (
               <li key={g.label} className="place-group" role="presentation" style={{ "--span": g.properties.length } as React.CSSProperties}>
                 <span className="group-label" aria-hidden="true" style={{ "--i": gi } as React.CSSProperties}>

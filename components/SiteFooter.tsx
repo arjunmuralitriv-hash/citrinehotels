@@ -146,7 +146,7 @@ export function SiteFooter() {
       <div className="footer-ink">
         {/* desktop and tablet: the grid */}
         {/* three balanced columns: stays (by country), the site's other pages, reservations */}
-        <div className="wrap footer-grid">
+        <div className="wrap footer-grid" data-no-overlap>
           {[groups.filter((g) => g.sections), groups.filter((g) => !g.sections), [reach]].map((col, i) => (
             <div key={i} className="footer-col">
               {col.map((g) => (
