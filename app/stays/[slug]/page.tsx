@@ -517,7 +517,8 @@ export default async function StayRoute({ params }: Props) {
         {stay.events && (
           <section className="section border-t border-line-subtle" aria-labelledby="events-title">
             <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
-              {stay.events.image && <WideFigure image={stay.events.image} />}
+              {/* with halls, the photo runs full width above them (Lotus); without, it sits beside the text (Torres de Selma) */}
+              {stay.events.image && stay.events.halls && <WideFigure image={stay.events.image} />}
               <div className="grid content-start gap-5 lg:col-span-5">
                 <h2 id="events-title" className="font-heading text-h2 text-fg-primary">
                   {stay.events.heading}
@@ -538,6 +539,7 @@ export default async function StayRoute({ params }: Props) {
                     Enquire about an event <Arrow />
                   </EnquireLink>
                 </div>
+                {!stay.events.halls && stay.events.image && <p className="text-body-sm text-fg-muted">{stay.events.note}</p>}
               </div>
               {stay.events.halls ? (
                 <div className="grid content-start gap-4 lg:col-span-6 lg:col-start-7" {...vAttr(`${stay.slug}:halls`)}>
@@ -545,6 +547,13 @@ export default async function StayRoute({ params }: Props) {
                   <Table rows={[...stay.events.halls].sort((a, b) => b.capacity - a.capacity).map((h) => ({ label: h.name, value: `Up to ${h.capacity.toLocaleString("en-GB")}` }))} caption="Halls and their published capacities" />
                   <p className="text-body-sm text-fg-muted">{stay.events.note}</p>
                 </div>
+              ) : stay.events.image ? (
+                <figure className="grid content-start gap-3 lg:col-span-6 lg:col-start-7 lg:sticky lg:top-28 lg:self-start">
+                  <div className="relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3" }}>
+                    <Image src={stay.events.image.src} alt={stay.events.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: stay.events.image.position }} />
+                  </div>
+                  {stay.events.image.caption && <figcaption className="text-body-sm text-fg-muted">{stay.events.image.caption}</figcaption>}
+                </figure>
               ) : (
                 <p className="text-body text-fg-secondary lg:col-span-5 lg:col-start-8 lg:self-end">{stay.events.note}</p>
               )}

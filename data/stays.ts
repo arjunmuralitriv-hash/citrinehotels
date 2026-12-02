@@ -556,7 +556,7 @@ export const stayPages: StayPage[] = [
     },
     events: {
       // guests on mats, faces small: their consent is still to be confirmed with the estate (content file, "Check before use")
-      image: { ...img("/images/torres/torres-practice-room.webp", 2560, 1707, "The practice room at Torres de Selma, with guests resting on mats", "50% 55%"), caption: "The practice room" },
+      image: { ...img("/images/torres/torres-practice-room.webp", 2560, 1707, "The practice room at Torres de Selma, with guests resting on mats", "50% 70%"), caption: "The practice room" },
       heading: "Host your own retreat",
       intro: "Yoga teachers, coaches, therapists and organisations can take the whole estate for a group. It offers the rooms, the practice room with forest on every side, vegetarian or Ayurvedic meals, treatments and massage, the pond and the sauna, and help with transfers. You lead your programme; the estate looks after everything around it.",
       occasions: ["Yoga retreats", "Coaching and leadership retreats", "Retreats for therapists", "Retreats for organisations"],
