@@ -7,6 +7,9 @@ import { EnquiryDock } from "@/components/enquiry/EnquiryDock";
 import { Feature, Intro, Journal, Offers, Places, PlanYourStay, Proof, Questions, WaysToStay } from "@/components/sections/Sections";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
+import { FeaturedOffer } from "@/components/offers/FeaturedOffer";
+import { featuredOffer } from "@/data/offers";
+import { findProperty } from "@/data/properties";
 import { properties } from "@/data/properties";
 import { faqs, seo } from "@/data/home";
 import { faqPage, graph, organization, website } from "@/lib/schema";
@@ -31,6 +34,8 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const featured = featuredOffer();
+  const featuredPlace = featured?.property ? findProperty(featured.property) : undefined;
   return (
     <>
       <SiteHeader />
@@ -50,6 +55,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <EnquirySheet />
+      {featured && <FeaturedOffer offer={featured} place={featuredPlace && `${featuredPlace.name}, ${featuredPlace.area}`} />}
       <JsonLd data={graph(organization, website, faqPage(faqs))} />
     </>
   );

@@ -24,6 +24,12 @@ export type Offer = {
   live: boolean;
   /** A sample, live until the client replaces it through the CMS (user, 2026-12-03). Generic: no place, no price. */
   placeholder?: boolean;
+  /**
+   * The homepage popup's package (components/offers/FeaturedOffer). One at a time: the first live one wins. `badge` is
+   * the small label above its name: "Featured package" until the client can stand behind a sales claim like
+   * "Bestseller". `featureImage` is a wider, stronger photo for the popup than the card's.
+   */
+  featured?: { badge: string; featureImage?: SiteImage };
 };
 
 /** A draft's slot for the client, in plain words: data files never carry the copy's client marker (lib/content.test.ts). */
@@ -82,6 +88,8 @@ export const offers: Offer[] = [
   // Medhufushi and Wave: their fact sheets' meal plans
   {
     id: "medhufushi-all-inclusive",
+    // the homepage popup (user, 2026-12-03: "a popup for the bestselling package"); no sales figures yet, so "Featured"
+    featured: { badge: "Featured package", featureImage: pic("/images/medhufushi/medhufushi-aerial-water-villas.webp", 1600, 900, "An aerial view of two lines of water villas branching from a jetty over the lagoon at Medhufushi Island Resort", "50% 50%") },
     kind: "package",
     title: "Half board to all-inclusive",
     property: "medhufushi-island-resort",
@@ -172,6 +180,9 @@ export const offers: Offer[] = [
     placeholder: true,
   },
 ];
+
+/** The package the homepage popup shows: the first live, featured one (none, no popup). */
+export const featuredOffer = (list = offers) => list.find((o) => o.live && o.featured);
 
 export const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1";
 /** What the site shows: the live entries, plus the drafts where drafts are switched on. */
