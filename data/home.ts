@@ -94,6 +94,13 @@ export const proof = {
   award: {
     title: "Awarded in the forest",
     text: "Vanya Holiday Resort: SATA Award and Metro Expedition Award, Best Jungle Resort/Lodge, 2022. SATA Award again in 2023.",
+    // the same facts as a plaque (the redesigned band, user 2026-12-03): the category, then each award with its years
+    category: "Best Jungle Resort / Lodge",
+    awards: [
+      { name: "SATA Award", years: "2022 · 2023" },
+      { name: "Metro Expedition Award", years: "2022" },
+    ],
+    property: { label: "Vanya Holiday Resort, Nelliampathi", href: "/stays/vanya-nelliampathi" },
   },
   quotesTitle: "In our guests' words",
   // Reproduced as captured (copy/pages/home.md). The client is asked for permission to show these names.

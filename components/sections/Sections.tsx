@@ -221,30 +221,48 @@ export function Feature() {
 }
 
 /* 6. Why guests come back (no motion; no counters) */
+/**
+ * "Why guests come back", as an editorial graphite band (user, 2026-12-03: "more premium"): the award as a plaque (its
+ * category large, each award and its years on a hairline row, then the place), and the guests' words as pull quotes.
+ * The quotes stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
+ */
 export function Proof() {
+  const { award } = proof;
   return (
-    <section aria-labelledby="proof-title" className="section bg-surface-subtle">
+    <section aria-labelledby="proof-title" className="section proof-band">
       <div className="wrap">
         <Reveal>
           <Heading id="proof-title" title={proof.heading} />
         </Reveal>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="grid content-start gap-4 lg:col-span-5">
-            <h3 className="eyebrow text-fg-muted">{proof.award.title}</h3>
-            <p className="balance font-heading text-h4 text-fg-primary" {...vAttr("home:award")}>
-              {proof.award.text}
-            </p>
+        <div className="proof-grid">
+          <div className="proof-award" {...vAttr("home:award")}>
+            <h3 className="eyebrow">{award.title}</h3>
+            <p className="proof-award-category">{award.category}</p>
+            <p className="sr-only">{award.text}</p>
+            <dl className="proof-award-list" aria-hidden="true">
+              {award.awards.map((x) => (
+                <div key={x.name}>
+                  <dt>{x.name}</dt>
+                  <dd>{x.years}</dd>
+                </div>
+              ))}
+            </dl>
+            <PageLink className="proof-award-link text-link" href={award.property.href}>
+              {award.property.label} <Arrow />
+            </PageLink>
           </div>
-          <div className="grid content-start gap-6 lg:col-span-6 lg:col-start-7">
-            <h3 className="eyebrow text-fg-muted">{proof.quotesTitle}</h3>
-            <ul className="grid gap-8 sm:grid-cols-2" {...vAttr("home:quotes")}>
+          <div className="proof-quotes">
+            <h3 className="eyebrow">{proof.quotesTitle}</h3>
+            <ul data-no-overlap {...vAttr("home:quotes")}>
               {proof.quotes.map((q) => (
                 <li key={q.name}>
-                  <figure className="grid gap-4 border-t-2 border-line-subtle pt-6">
-                    <blockquote className="text-body text-fg-secondary">&ldquo;{q.text}&rdquo;</blockquote>
-                    <figcaption className="font-ui text-label text-fg-primary">
-                      {q.name}
-                      <span className="block font-body text-caption font-normal text-fg-muted">{q.property}</span>
+                  <figure>
+                    <blockquote>
+                      <p>{q.text}</p>
+                    </blockquote>
+                    <figcaption>
+                      <span className="proof-quote-name">{q.name}</span>
+                      <span className="proof-quote-place">{q.property}</span>
                     </figcaption>
                   </figure>
                 </li>
