@@ -180,15 +180,18 @@
      guaranteed by the minimum tint opacity, not by the backdrop. */
   .glass, .btn-primary, .btn-secondary, .icon-btn:not(.icon-btn-plain) {
     --g-tint: var(--glass-light); --g-a: var(--glass-light-a); --g-blur: 14px;
+    /* colourless glass (CLAUDE.md): light glass mutes the photo behind it rather than boosting it, so a turquoise lagoon
+       (the Maldives pages) cannot tint it mint; ink glass keeps the plain colour (user, 2026-12-03) */
+    --g-sat: 0.5;
     position: relative; isolation: isolate; overflow: hidden;
     background: rgb(var(--g-tint) / var(--g-a));
-    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(1.6); backdrop-filter: blur(var(--g-blur)) saturate(1.6);
+    -webkit-backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat)); backdrop-filter: blur(var(--g-blur)) saturate(var(--g-sat));
     border: 1px solid rgb(255 255 255 / 0.55);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 0.5px rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.08);
   }
   .btn-secondary, .icon-btn:not(.icon-btn-plain) { border-color: rgb(0 0 0 / 0.14); }
-  .btn-primary, .glass-ink { --g-tint: var(--glass-ink); --g-a: var(--glass-ink-a); border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(0 0 0 / 0.12); }
-  .glass-dark { --g-tint: var(--glass-dark); --g-a: var(--glass-dark-a); border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28); }
+  .btn-primary, .glass-ink { --g-tint: var(--glass-ink); --g-a: var(--glass-ink-a); --g-sat: 1; border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(0 0 0 / 0.12); }
+  .glass-dark { --g-tint: var(--glass-dark); --g-a: var(--glass-dark-a); --g-sat: 1; border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28); }
   /* Primary: a subtle vertical graphite gradient (client: "a suitable gradient for the buttons") with the glass edge, specular
      line and pointer highlight. The stops are opaque, so the white label holds whatever is behind: 11:1 at the top stop,
      7.3:1 at the hovered top stop under the highlight. Hover lifts only the top stop. */
@@ -212,7 +215,7 @@
     background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.5), transparent 65%);
   }
   :is(.glass, .btn-secondary, .icon-btn):not(.glass-ink, .glass-dark, .icon-btn-plain):hover::after { opacity: 1; }
-  .lg-refract :is(.btn-primary, .btn-secondary, .icon-btn:not(.icon-btn-plain)) { backdrop-filter: url(#lg-refract) blur(var(--g-blur)) saturate(1.6); }
+  .lg-refract :is(.btn-primary, .btn-secondary, .icon-btn:not(.icon-btn-plain)) { backdrop-filter: url(#lg-refract) blur(var(--g-blur)) saturate(var(--g-sat)); }
   :is(a, button):is(.btn, .icon-btn:not(.icon-btn-plain)):hover { transform: translateY(-1px); }
   :is(a, button):is(.btn, .icon-btn:not(.icon-btn-plain)):active { transform: translateY(0) scale(0.985); box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.6); }
   :is(.btn, .icon-btn):focus-visible { outline-offset: 2px; }
@@ -259,7 +262,7 @@
   .site-header::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
-    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(0.5); backdrop-filter: blur(22px) saturate(0.5);
     transition: background-color var(--duration-slower) var(--easing-standard);
   }
   .site-header.is-solid { --nav-veil: 0.86; }
@@ -274,7 +277,7 @@
      Solid white where transparency is turned down or blur is not supported ---------- */
   .stays-panel, .nav-more > ul {
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
-    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(0.5); backdrop-filter: blur(22px) saturate(0.5);
     box-shadow: 0 24px 48px -20px rgb(27 27 27 / 0.22); /* no light line where the menu meets the bar (user) */
   }
   .nav-more > ul { border-color: rgb(255 255 255 / 0.6); }
