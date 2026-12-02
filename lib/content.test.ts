@@ -86,7 +86,7 @@ test("header and mobile-menu links never 404", () => {
   const hrefs = shownNav.flatMap((l) => [l.href, ...l.children.map((c) => c.href)]).filter((h): h is string => !!h);
   for (const h of hrefs) assert.ok(h.startsWith("#") || pageExists(h), `nav links to a missing page: ${h}`);
   // labels without a page stay as menu openers, and nothing the client asked for drops out
-  assert.deepEqual(shownNav.map((l) => l.label), ["Stays", "Weddings & Events", "Our Story", "Contact"]);
+  assert.deepEqual(shownNav.map((l) => l.label), ["Stays", "Weddings & Events", ...(pageExists("/offers") ? ["Offers & Packages"] : []), "Our Story", "Contact"]);
   assert.ok(hrefs.includes("/our-team"));
 });
 

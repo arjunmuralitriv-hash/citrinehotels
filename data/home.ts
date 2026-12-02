@@ -188,6 +188,8 @@ export type NavItem = { label: string; href: string; children?: { label: string;
 export const nav: NavItem[] = [
   { label: "Stays", href: "/stays" },
   { label: "Weddings & Events", href: "/weddings-and-events" },
+  // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
+  { label: "Offers & Packages", href: "/offers" },
   { label: "Our Story", href: "/our-story", children: [{ label: "Our Team", href: "/our-team" }] },
   { label: "Contact", href: "/contact" },
 ];
