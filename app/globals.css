@@ -756,15 +756,26 @@
   @starting-style { .sheet[open]::backdrop, .lightbox[open]::backdrop, .video-dialog[open]::backdrop { opacity: 0; } }
 
   /* header menus (<details>): the Stays panel and the Our Story list fade and settle in, and back out */
-  .nav-stays::details-content, .nav-more::details-content { transition: content-visibility 180ms allow-discrete; }
-  .nav-stays[open]::details-content, .nav-more[open]::details-content { transition-duration: 300ms; }
-  .nav-stays .stays-panel, .nav-more > ul { opacity: 0; transform: translateY(-8px); transition: opacity 180ms var(--easing-standard), transform 180ms var(--easing-standard); }
-  .nav-stays .stays-panel { transform: none; transition-property: opacity; }
-  .nav-stays[open] .stays-panel, .nav-more[open] > ul { opacity: 1; transform: none; transition-duration: 300ms; transition-timing-function: var(--easing-emphasized); }
-  @starting-style { .nav-stays[open] .stays-panel { opacity: 0; } .nav-more[open] > ul { opacity: 0; transform: translateY(-8px); } }
-  /* closing: useMenuClose (SiteHeader) sets data-closing, the panel fades out, then the menu closes */
-  .nav-stays[data-closing] .stays-panel, .nav-more[data-closing] > ul { opacity: 0; transform: translateY(-8px); transition-duration: 180ms; transition-timing-function: var(--easing-standard); }
-  .nav-stays[data-closing] .stays-panel { transform: none; }
+  /* The menus move on Lenis's own curve (its default easing, 1 − 2^−10t, as a bezier), so they feel like the scroll
+     (user, 2026-12-03). Stays: the pane unrolls down from the bar (it always shows the bar's strip, which matches the
+     bar's own glass, so there is no flash) and its columns rise in one after another; closing rolls it back up under
+     the bar, faster. Our Story: the small menu unrolls the same way. useMenuClose (SiteHeader) waits for the close. */
+  .nav-stays::details-content, .nav-more::details-content { transition: content-visibility 320ms allow-discrete; }
+  .nav-stays[open]::details-content, .nav-more[open]::details-content { transition-duration: 700ms; }
+  .nav-stays .stays-panel { --lenis-ease: cubic-bezier(0.19, 1, 0.22, 1); clip-path: inset(0 0 calc(100% - var(--nav-height)) 0); transition: clip-path 320ms cubic-bezier(0.55, 0, 0.75, 0.2); }
+  .nav-stays[open] .stays-panel { clip-path: inset(0 0 0 0); transition-duration: 700ms; transition-timing-function: var(--lenis-ease); }
+  .nav-stays .stays-grid > * { opacity: 0; transform: translateY(-10px); transition: opacity 200ms var(--easing-standard), transform 200ms var(--easing-standard); }
+  .nav-stays[open] .stays-grid > * { opacity: 1; transform: none; transition: opacity 500ms linear, transform 800ms var(--lenis-ease); transition-delay: calc(120ms + var(--i, 0) * 60ms); }
+  .nav-more > ul { opacity: 0; clip-path: inset(0 0 100% 0 round 8px); transform: translateY(-4px); transition: clip-path 240ms cubic-bezier(0.55, 0, 0.75, 0.2), opacity 240ms var(--easing-standard), transform 240ms var(--easing-standard); }
+  .nav-more[open] > ul { opacity: 1; clip-path: inset(0 0 0 0 round 8px); transform: none; transition-duration: 550ms, 200ms, 550ms; transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1), linear, cubic-bezier(0.19, 1, 0.22, 1); }
+  @starting-style {
+    .nav-stays[open] .stays-panel { clip-path: inset(0 0 calc(100% - var(--nav-height)) 0); }
+    .nav-stays[open] .stays-grid > * { opacity: 0; transform: translateY(-10px); }
+    .nav-more[open] > ul { opacity: 0; clip-path: inset(0 0 100% 0 round 8px); transform: translateY(-4px); }
+  }
+  .nav-stays[data-closing] .stays-panel { clip-path: inset(0 0 calc(100% - var(--nav-height)) 0); transition-duration: 320ms; transition-timing-function: cubic-bezier(0.55, 0, 0.75, 0.2); }
+  .nav-stays[data-closing] .stays-grid > * { opacity: 0; transform: translateY(-10px); transition-duration: 160ms; transition-delay: 0s; }
+  .nav-more[data-closing] > ul { opacity: 0; clip-path: inset(0 0 100% 0 round 8px); transform: translateY(-4px); transition-duration: 240ms; transition-timing-function: cubic-bezier(0.55, 0, 0.75, 0.2), var(--easing-standard), var(--easing-standard); }
   .nav-stays[data-closing] summary svg, .nav-more[data-closing] summary svg { transform: none; }
   .nav-stays summary svg, .nav-more summary svg, .footer-fold summary svg { transition: transform 240ms var(--easing-standard); }
 
@@ -775,7 +786,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sheet, .lightbox, .video-dialog, .wa-pop, .sheet::backdrop, .lightbox::backdrop, .video-dialog::backdrop,
-    .nav-stays .stays-panel, .nav-more > ul, .nav-stays::details-content, .nav-more::details-content,
+    .nav-stays .stays-panel, .nav-stays .stays-grid > *, .nav-more > ul, .nav-stays::details-content, .nav-more::details-content,
     :is(button, a)[aria-label^="Close"], :is(button, a)[aria-label^="Close"] svg { transition: none; }
     :is(button, a)[aria-label^="Close"]:hover svg { transform: none; }
   }
@@ -962,8 +973,8 @@ html:not([data-js]) .pause-btn { display: none; }
      join. The list scrolls inside, below the bar, so a long list never runs under the links. */
   .stays-panel { position: fixed; left: 0; right: 0; top: 0; z-index: -1; max-height: 100dvh; overflow: hidden; padding-top: var(--nav-height); }
   .stays-panel > .stays-grid { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; overscroll-behavior: contain; padding-block: 36px 8px; }
-  .site-header::before { transition: background-color var(--duration-slower) var(--easing-standard), opacity 180ms var(--easing-standard); }
-  .site-header:has(.nav-stays[open]:not([data-closing]))::before { opacity: 0; transition-duration: var(--duration-slower), 300ms; }
+  /* while the Stays pane is open, or rolling up, its own top strip is the bar's glass: the bar's layer steps aside at once */
+  .site-header:has(.nav-stays[open])::before { opacity: 0; }
   .stays-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 48px; align-items: start; }
   /* every country column shares three rows (country, region, places), so first places line up even where a country has
      no region line (the Maldives, whose atolls are the place lines) */
@@ -1253,3 +1264,8 @@ html:not([data-js]) .pause-btn { display: none; }
   .hero-slide::after { background: radial-gradient(ellipse 85% 30% at 50% 40%, rgb(0 0 0 / var(--shade-extra, 0)), transparent 100%); }
   .hero-scrim { background: radial-gradient(ellipse 85% 32% at 50% 40%, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.30) 0%, rgb(0 0 0 / 0.22) 30%, rgb(0 0 0 / 0.36) 62%, rgb(0 0 0 / 0.64) 100%); }
 }
+
+/* Lenis pauses the page under an open menu or sheet with overflow: clip, which drops the scrollbar and shifts the page
+   sideways; hidden keeps the reserved gutter, so nothing moves. Unlayered and as specific as lenis.css, so it wins. */
+html { scrollbar-gutter: stable; }
+html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }

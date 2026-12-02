@@ -241,10 +241,10 @@ function StaysMenu() {
         <div className="wrap stays-grid" data-no-overlap>
           {/* Country, then the region where it has one ("Kerala"); each place sits on its own line under the name, so rows
               line up however long a name is. Where a country spans several regions (the atolls), the region is the place line. */}
-          {countryGroups().map((g) => {
+          {countryGroups().map((g, i) => {
             const oneRegion = g.label !== g.country;
             return (
-              <section key={g.country}>
+              <section key={g.country} style={{ "--i": i } as React.CSSProperties}>
                 <p className="eyebrow mb-3.5 text-fg-muted">{g.country}</p>
                 {oneRegion && <p className="stays-region">{g.properties[0].region}</p>}
                 <ul>
@@ -290,7 +290,7 @@ function useMenuClose(ref: React.RefObject<HTMLDetailsElement | null>) {
       };
       if (prefersReducedMotion()) return done();
       el.dataset.closing = "";
-      timer = window.setTimeout(done, 180);
+      timer = window.setTimeout(done, 320); // the longest closing transition (globals.css, the Stays pane rolling up)
     };
     const outside = (e: Event) => !el.contains(e.target as Node) && close();
     const esc = (e: KeyboardEvent) => e.key === "Escape" && close(true);
@@ -299,6 +299,9 @@ function useMenuClose(ref: React.RefObject<HTMLDetailsElement | null>) {
       e.preventDefault(); // the native toggle would close it at once
       close();
     };
+    // the page's Lenis scroll rests while a menu is open, so the page does not slide on behind it
+    const toggle = () => (el.open ? getLenis()?.stop() : getLenis()?.start());
+    el.addEventListener("toggle", toggle);
     const summary = el.querySelector("summary");
     summary?.addEventListener("click", label);
     document.addEventListener("click", outside);
@@ -306,6 +309,8 @@ function useMenuClose(ref: React.RefObject<HTMLDetailsElement | null>) {
     document.addEventListener("keydown", esc);
     return () => {
       clearTimeout(timer);
+      el.removeEventListener("toggle", toggle);
+      if (el.open) getLenis()?.start();
       summary?.removeEventListener("click", label);
       document.removeEventListener("click", outside);
       document.removeEventListener("focusin", outside);
