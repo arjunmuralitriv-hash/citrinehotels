@@ -10,7 +10,7 @@
 - **Prices:** the sheet has none, and property pages carry none.
 - **The sheet's contacts:** enquiries go to Citrine.
 - **"World-class" diving and "pristine":** the sheet's words. The page says only that dive sites are close to the island.
-- **The pool and the over-water building:** the pool is seen only in the cover photo, and the map does not say what the over-water building is, so neither is on the page [HF-06].
+- **The over-water building:** the map does not say what it is, so it is not on the page [HF-06]. The infinity pool is on the page (user, 2026-12-03): the resort's own photos show it beside the beach.
 
 **Not published:**
 - **Guests per bungalow and bed types** [HF-02].

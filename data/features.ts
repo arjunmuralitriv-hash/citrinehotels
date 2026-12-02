@@ -217,7 +217,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
       "Hondaafushi Island Resort sits on a long, green island in Haa Dhaalu Atoll, in the north of the Maldives. Dense island forest runs down to a white sand beach that ends in a spit, and the 59 bungalows are set back in the greenery for privacy.",
       "There are dive sites close to the island, with instructors at the resort, a snorkelling safari, water sports and Veli Spa. From Malé it is a 50-minute flight and a 10-minute speedboat ride.",
     ],
-    thingsToDo: ["Diving", "Snorkelling safari", "Water sports", "Veli Spa", "Dolphin watching"],
+    thingsToDo: ["Infinity pool", "Diving", "Snorkelling safari", "Water sports", "Veli Spa"],
     cta: "Enquire about Hondaafushi",
     image: { src: "/images/hondaafushi/hondaafushi-beach-bungalows.webp", width: 1620, height: 1080, alt: "Bungalow roofs among palms behind a white beach and turquoise shallows at Hondaafushi", position: "50% 50%" },
     unsure: ["Photo from the resort's own site; written permission still open [HF-05]."],

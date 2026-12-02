@@ -288,7 +288,7 @@ All four from the resorts' own sheets, supplied by the client on 2026-12-02. Non
   - `diving` (dive instructors; the sheet names no dive centre)
   - `sea-sports` (motorised and non-motorised water sports)
   - `excursions` (fishing, island hopping, dolphin watching, sandbank, snorkelling safari)
-- **Never, until confirmed:** `pool` (seen only in the cover photo, HF-06); `house-reef` (not stated).
+- **Never, until confirmed:** `house-reef` (not stated). `pool` is shown (user, 2026-12-03; the resort's own photos show the infinity pool).
 - **Every bungalow** [HFS]: `air-conditioning`, `minibar`, `kettle` (tea and coffee making), `tv` (satellite), `telephone`, `safe`, `hair-dryer`.
 - **Room rows** [HFS]:
 

@@ -85,7 +85,7 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   // content/external/wave-factsheet.md: services (p. 2); the pool, spa and games are on the page's "At the resort" grid
   "wave-water-front-resort-wayanad": ["air-conditioning", "restaurant", "wifi", "parking", "front-desk", "housekeeping", "laundry", "doctor", "event-space"],
   // the four Maldives resorts: their fact sheets' facilities (content/external/<resort>-factsheet.md)
-  "hondaafushi-island-resort": ["beach", "restaurant", "spa", "gym", "sea-sports", "air-conditioning"],
+  "hondaafushi-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "air-conditioning"],
   "filitheyo-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "library", "games", "air-conditioning"],
   "medhufushi-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "games", "shop", "laundry", "wifi", "front-desk", "air-conditioning"],
   "canareef-resort-maldives": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "games", "kids-play", "shop", "event-space", "wifi", "air-conditioning"],

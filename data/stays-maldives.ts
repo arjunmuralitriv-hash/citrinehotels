@@ -40,6 +40,7 @@ export const maldivesStays: StayPage[] = [
         { label: "Island", value: "About 59 hectares, in Haa Dhaalu Atoll" },
         { label: "Bungalows", value: "59, in three sizes" },
         { label: "From Malé", value: "A 50-minute flight, then 10 minutes by speedboat" },
+        { label: "Pool", value: "An infinity pool by the beach" },
         { label: "Diving", value: "Dive sites close to the island" },
         { label: "Spa", value: "Veli Spa" },
       ],
@@ -67,12 +68,14 @@ export const maldivesStays: StayPage[] = [
     },
     recreation: {
       heading: "In the water",
-      intro: "Haa Dhaalu has rich marine life, and there are dive sites close to the island, with instructors at the resort. Snorkellers can go out on a snorkelling safari, and there are water sports with and without engines.",
+      intro: "Haa Dhaalu has rich marine life, and there are dive sites close to the island, with instructors at the resort. Snorkellers can go out on a snorkelling safari, and there are water sports with and without engines. On the island, an infinity pool looks out over the sea.",
       image: wide(H("aerial-sandbank", 1440, 962, "An aerial view of a white sandbank in turquoise water near Hondaafushi", "50% 50%"), "A sandbank trip"),
       items: [
         { icon: "sea-sports", title: "Diving", detail: "With instructors at the resort" },
         { icon: "beach", title: "Snorkelling safari" },
         { icon: "sea-sports", title: "Water sports", detail: "With and without engines" },
+        // the pool (user, 2026-12-03; the resort's own photos show it, HF-06)
+        { icon: "pool", title: "Infinity pool", detail: "By the beach, among the palms" },
         { icon: "spa", title: "Veli Spa", detail: "Asian massages and local treatments" },
         { icon: "gym", title: "Fitness room" },
         { icon: "beach", title: "Excursions", detail: "Fishing, island hopping, dolphins, a sandbank" },
@@ -114,9 +117,10 @@ export const maldivesStays: StayPage[] = [
       { q: "How do I get to Hondaafushi?", a: "Fly to Malé, take the 50-minute domestic flight, then a speedboat for about 10 minutes." },
       { q: "What kinds of rooms are there?", a: "Beach bungalows in three sizes: Superior (56 m²), Deluxe (89 m²) and two Family Bungalows (138 m²)." },
       { q: "Can I dive at Hondaafushi?", a: "Yes. There are dive sites close to the island, and the resort has dive instructors." },
+      { q: "Is there a pool?", a: "Yes. An infinity pool by the beach, among the palms." },
       { q: "Is there a spa?", a: "Yes. Veli Spa offers Asian massages and treatments drawn from local tradition." },
     ],
-    schema: { description: "Beach bungalows on a forested island in Haa Dhaalu Atoll, Maldives, with diving, water sports and a spa.", streetAddress: "", locality: "", region: "Haa Dhaalu Atoll", postalCode: "", country: "MV", numberOfRooms: 59, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Spa", "Fitness room", "Diving", "Water sports", "Air conditioning"] },
+    schema: { description: "Beach bungalows on a forested island in Haa Dhaalu Atoll, Maldives, with diving, water sports and a spa.", streetAddress: "", locality: "", region: "Haa Dhaalu Atoll", postalCode: "", country: "MV", numberOfRooms: 59, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Infinity pool", "Spa", "Fitness room", "Diving", "Water sports", "Air conditioning"] },
   },
   {
     slug: "filitheyo-island-resort",
