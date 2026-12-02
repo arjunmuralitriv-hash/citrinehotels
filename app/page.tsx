@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/hero/Hero";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquiryDock } from "@/components/enquiry/EnquiryDock";
-import { Feature, Intro, Journal, Places, PlanYourStay, Proof, Questions, WaysToStay } from "@/components/sections/Sections";
+import { Feature, Intro, Journal, Offers, Places, PlanYourStay, Proof, Questions, WaysToStay } from "@/components/sections/Sections";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
 import { properties } from "@/data/properties";
@@ -40,6 +40,7 @@ export default function Home() {
         <Intro />
         <Places />
         <WaysToStay />
+        <Offers />
         <Feature />
         <Proof />
         <Reviews slugs={properties.map((p) => p.slug)} heading="Films and reviews" />

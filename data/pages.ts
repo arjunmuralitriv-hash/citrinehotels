@@ -5,6 +5,8 @@
 /** Properties not yet open, each with a "coming soon" page of its own route (app/stays/<slug>/page.tsx), not a stay page. */
 export const comingSoonSlugs = ["anubhav-resort-munnar"];
 
+import { visibleOffers } from "./offers.ts";
+
 export const stayPageSlugs = ["wave-water-front-resort-wayanad", "vanya-nelliampathi", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"];
 
 /**
@@ -19,5 +21,7 @@ export const sitePages = [
   "/weddings-and-events/meetings",
   ...stayPageSlugs.map((s) => `/stays/${s}`),
   ...comingSoonSlugs.map((s) => `/stays/${s}`),
+  // only while something is on it: drafts stay off the live site (data/offers.ts)
+  ...(visibleOffers().length ? ["/offers"] : []),
 ];
 export const pageExists = (href: string) => sitePages.includes(href.replace(/[?#].*$/, ""));

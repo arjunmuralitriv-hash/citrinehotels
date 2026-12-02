@@ -174,6 +174,7 @@ export const footer = {
   ],
   // "For hotel owners" waits for the client to approve that page.
   company: [
+    { label: "Offers and packages", href: "/offers" },
     { label: "Our story", href: "/our-story" },
     { label: "Our team", href: "/our-team" },
     { label: "Journal", href: "/journal" },

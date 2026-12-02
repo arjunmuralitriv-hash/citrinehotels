@@ -12,6 +12,8 @@ import { WhatsAppIcon, MailIcon, PhoneIcon } from "../icons";
 import { PlacesFilter } from "./PlacesFilter";
 import { FeatureCarousel } from "./FeatureCarousel";
 import { PageLink } from "@/components/PageLink";
+import { OfferCard } from "@/components/offers/OfferCard";
+import { visibleOffers } from "@/data/offers";
 import { pageExists } from "@/data/pages";
 
 /**
@@ -184,6 +186,27 @@ export function WaysToStay() {
 }
 
 /* 5. One place, up close: every property in turn (FeatureCarousel) */
+/** Up to three offers or packages, then the page with all of them; absent while nothing is live (data/offers.ts). */
+export function Offers() {
+  const shown = visibleOffers();
+  if (!shown.length) return null;
+  return (
+    <section aria-labelledby="offers-title" className="section border-t border-line-subtle">
+      <div className="wrap">
+        <Heading id="offers-title" title="Offers and packages" />
+        <ul className="offer-grid" data-no-overlap>
+          {shown.slice(0, 3).map((o) => (
+            <OfferCard key={o.id} offer={o} />
+          ))}
+        </ul>
+        <PageLink className="text-link mt-8 inline-flex" href="/offers">
+          See all offers and packages <Arrow />
+        </PageLink>
+      </div>
+    </section>
+  );
+}
+
 export function Feature() {
   return (
     <section aria-labelledby="feature-title" className="section">
