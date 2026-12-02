@@ -104,6 +104,8 @@ export const proof = {
   },
   quotesTitle: "In our guests' words",
   // Reproduced as captured (copy/pages/home.md). The client is asked for permission to show these names.
+  // `rating` (1–5) shows as stars: only a rating the review itself carried, never assumed (CLAUDE.md "Reviews"); the old
+  // site showed none for these two, so they have none until the client gives the source and its rating [B-09].
   quotes: [
     {
       text: "My stay at Varkala Vishram Village was absolutely wonderful. The peaceful atmosphere, clean rooms, and friendly staff made it a perfect getaway. The excellent management by Citrine Hospitality Pvt Ltd truly reflects in the quality of service and overall experience.",
@@ -115,7 +117,7 @@ export const proof = {
       name: "Ajmi",
       property: "Anubhav Resort",
     },
-  ],
+  ] as { text: string; name: string; property: string; rating?: number }[],
 };
 
 export const plan = {

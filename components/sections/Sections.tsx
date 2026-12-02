@@ -226,6 +226,19 @@ export function Feature() {
  * category large, each award and its years on a hairline row, then the place), and the guests' words as pull quotes.
  * The quotes stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
  */
+/** Five stars filled to a review's own rating, read as "Rated 4 out of 5". */
+function Stars({ value }: { value: number }) {
+  return (
+    <p className="proof-stars" role="img" aria-label={`Rated ${value} out of 5`}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <svg key={i} viewBox="0 0 24 24" fill="currentColor" aria-hidden className={i <= Math.round(value) ? undefined : "off"}>
+          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8Z" />
+        </svg>
+      ))}
+    </p>
+  );
+}
+
 export function Proof() {
   const { award } = proof;
   return (
@@ -257,6 +270,7 @@ export function Proof() {
               {proof.quotes.map((q) => (
                 <li key={q.name}>
                   <figure>
+                    {q.rating !== undefined && <Stars value={q.rating} />}
                     <blockquote>
                       <p>{q.text}</p>
                     </blockquote>
