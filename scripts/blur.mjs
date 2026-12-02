@@ -5,7 +5,8 @@ import sharp from "sharp";
 
 const dir = "public/images";
 const out = {};
-for (const f of readdirSync(dir).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort()) {
+// subfolders too (public/images/torres/); keys use "/" on every OS
+for (const f of readdirSync(dir, { recursive: true }).map((f) => String(f).replaceAll("\\", "/")).filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)).sort()) {
   const buf = await sharp(`${dir}/${f}`).resize(16).webp({ quality: 40 }).toBuffer();
   out[`/images/${f}`] = `data:image/webp;base64,${buf.toString("base64")}`;
 }

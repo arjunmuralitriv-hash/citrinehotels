@@ -78,8 +78,22 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/lotus-penthouse.webp", width: 1535, height: 1025, alt: "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", category: "Rooms" },
     { src: "/images/lotus-parasailing.webp", width: 1600, height: 900, alt: "Parasailing off the beach at Lotus Desaru, above a speedboat on the South China Sea", category: "Pool & leisure" },
   ],
+  // the property's own photos (content/external/torres-de-selma.md, "Downloaded photographs"); no pools (user, 2026-12-02)
   "torres-de-selma-catalonia": [
-    { src: "/images/torres-de-selma.jpg", width: 2000, height: 1334, alt: "Aerial view of Torres de Selma, stone buildings among forested hills", category: "Exterior" },
+    { src: "/images/torres/torres-aerial-estate.webp", width: 2560, height: 1707, alt: "Aerial view of Torres de Selma, stone buildings on a rise among forested hills", category: "Exterior" },
+    { src: "/images/torres/torres-aerial-mountain.webp", width: 2560, height: 1707, alt: "The Torres de Selma estate on its terraces, with a forested mountain behind", category: "Exterior" },
+    { src: "/images/torres/torres-tower-house.webp", width: 2560, height: 1440, alt: "The old stone tower house of Torres de Selma among oak trees", category: "Exterior" },
+    { src: "/images/torres/torres-arched-window.webp", width: 1707, height: 2560, alt: "A small window set deep in a thick stone wall at Torres de Selma", category: "Exterior" },
+    { src: "/images/torres/torres-room-beams.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma under dark wooden beams", category: "Rooms" },
+    { src: "/images/torres/torres-room-warm-light.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma with a double bed and warm wall lighting", category: "Rooms" },
+    { src: "/images/torres/torres-room-forest-window.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma with a window onto the forest", category: "Rooms" },
+    { src: "/images/torres/torres-bathroom-rain-shower.webp", width: 2560, height: 1707, alt: "Bathroom with a glass rain shower in a guest room at Torres de Selma", category: "Rooms" },
+    { src: "/images/torres/torres-lounge-stone-arch.webp", width: 2048, height: 1365, alt: "A lounge at Torres de Selma under dark beams, opening through a stone arch", category: "Rooms" },
+    { src: "/images/torres/torres-nalu-long-table.webp", width: 2560, height: 1707, alt: "The long communal table at Nalú, with glass walls onto the garden", category: "Dining" },
+    { src: "/images/torres/torres-treatment-room.webp", width: 2560, height: 1707, alt: "An Ayurvedic treatment room at Torres de Selma", category: "Pool & leisure" },
+    { src: "/images/torres/torres-steam-cabin.webp", width: 2560, height: 1707, alt: "The cedar-wood steam cabin among the trees at Torres de Selma", category: "Pool & leisure" },
+    { src: "/images/torres/torres-rock-terrace.webp", width: 2560, height: 1707, alt: "Two loungers on a rock terrace above the valley at Torres de Selma", category: "Grounds & views" },
+    { src: "/images/torres/torres-practice-room.webp", width: 2560, height: 1707, alt: "The practice room at Torres de Selma, with guests resting on mats", category: "Events" },
   ],
 };
 

@@ -91,6 +91,7 @@ function ListBand({ id, data }: { id: string; data: ListBandData }) {
   return (
     <section className="section bg-surface-subtle" aria-labelledby={id}>
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
+        {data.image && <WideFigure image={data.image} />}
         <div className="grid content-start gap-4 lg:col-span-4">
           <h2 id={id} className="font-heading text-h2 text-fg-primary">
             {data.heading}
@@ -303,6 +304,11 @@ export default async function StayRoute({ params }: Props) {
               </h2>
               <p className="text-body-lg text-fg-secondary">{stay.rooms.intro}</p>
             </div>
+            {stay.rooms.image && (
+              <div className="mt-10">
+                <WideFigure image={stay.rooms.image} />
+              </div>
+            )}
             {stay.rooms.common && (
               <div className="room-common" {...vAttr(`${stay.slug}:roomsCommon`)}>
                 <h3 className="eyebrow text-fg-muted">{stay.rooms.common.heading}</h3>

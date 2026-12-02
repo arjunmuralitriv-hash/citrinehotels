@@ -361,10 +361,11 @@ export const properties: Property[] = [
     fact: "An Ayurveda retreat in a stone estate begun around 945.",
     locationNote: "About an hour by car from Barcelona and Reus airports.",
     image: {
-      src: "/images/torres-de-selma.jpg",
-      width: 2000,
-      height: 1334,
-      alt: "Aerial view of Torres de Selma, stone buildings among forested hills",
+      // the property's own photo at full size (content/external/torres-de-selma.md); permission still open [TS-03]
+      src: "/images/torres/torres-aerial-estate.webp",
+      width: 2560,
+      height: 1707,
+      alt: "Aerial view of Torres de Selma, stone buildings on a rise among forested hills",
       position: "50% 45%",
       positionMobile: "33% 50%",
       navVeil: 0.3,

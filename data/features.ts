@@ -196,16 +196,16 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Ayurveda programmes", "Yoga and meditation", "Forest walks", "Natural swimming pond", "Sauna"],
     cta: "Enquire about Torres de Selma",
     image: {
-      src: "/images/torres-de-selma.jpg",
-      width: 2000,
-      height: 1334,
-      alt: "Aerial view of Torres de Selma, stone buildings among forested hills",
-      position: "50% 45%",
+      src: "/images/torres/torres-aerial-mountain.webp",
+      width: 2560,
+      height: 1707,
+      alt: "The Torres de Selma estate on its terraces, with a forested mountain behind",
+      position: "50% 50%",
     },
     unsure: [
       "Location kept to the stays copy's wording (Aiguamúrcia near Tarragona, an hour from Barcelona and Reus); the old map pin is wrong [TS-02].",
       "Programme prices left out (no prices on the site; TS-04 also unconfirmed).",
-      "No second photo of Torres de Selma exists (property photos not downloaded, TS-03); the main image is reused.",
+      "Photo from the property's own site (downloaded 2026-12-02); the estate's written permission is still open [TS-03].",
     ],
   },
 ];

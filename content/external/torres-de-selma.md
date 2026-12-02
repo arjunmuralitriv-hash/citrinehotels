@@ -216,11 +216,49 @@ Viewed on the gallery page on 2026-12-02. Base URL `https://www.torresdeselma.co
 | 81 | Ayurveda | `2026/10/P1122333-683x1024.jpg` | Hands with dried spices and turmeric on a board | Programmes / food |
 | 85 | Ayurveda | `2026/09/IMGP1992-1024x683.jpg` | Oil being poured during a head treatment | Programmes |
 | 86 | Ayurveda | `2026/10/IMGP2247-1024x683.jpg` | Empty treatment room with wooden table and oil stand | Treatment rooms (no people) |
-| 92 | Sauna | `2026/10/IMGP2198-1024x683.jpg` | The barrel-shaped steam cabin / sauna outside, among trees | Facilities |
+| 92 | Sauna | `2026/10/IMGP2198-1024x683.jpg` | The barrel-shaped steam cabin among trees, a guest small in the doorway | Facilities |
 | 96 | Sauna | `2026/10/IMGP2200-1024x683.jpg` | Front of the cabin with its open door | Facilities |
 | 101 | Yoga | `2026/07/P1122834-Editar-1024x683.jpg` | Group practising on mats by one of the lakes | Grounds / practice |
-| 103 | Yoga | `2026/07/P1122163-Editar-Editar-1-1024x683.jpg` | The practice room set with mats, blankets and bolsters | Practice room (no people) |
+| 103 | Yoga | `2026/07/P1122163-Editar-Editar-1-1024x683.jpg` | The practice room with a group resting under blankets on mats (people, faces small) | Practice room (check consent) |
 | 110 | Yoga | `2026/10/IMG_20250819_180809_730-768x1024.jpg` | Class in the practice room, tall windows onto the forest | Practice room |
 | 112 | Narda and Luc | `2026/10/IMGP2288-scaled-e1794261469850-673x1024.jpg` | The two owners against a stone wall | Not for Citrine's page (names the owners) |
 
 Not candidates: 63, 65, 69 (palm trees and a formal pool that may be elsewhere; see 13), the logo file, and photos where a guest is the subject unless the client confirms consent.
+
+## Downloaded photographs (2026-12-02, local only)
+
+Downloaded at the user's go-ahead (2026-12-02) for review only. **Not for use on the site until the estate gives written permission** (TS-03; the property's terms §14 forbid reproduction without it). Not wired into `data/` or any page, and not committed.
+
+Each file is the largest size the site serves (its `-scaled` or full-size JPEG), converted to WebP at quality 80 with `sharp` (already installed), keeping the full pixel size. Folder: `public/images/torres/`, 16 files, 6.7 MB. Gallery numbers refer to the candidate table above. Source base: `https://www.torresdeselma.com/wp-content/uploads/`.
+
+| File | Gallery # | Source | Size (px) | Alt text | Suits |
+|---|---|---|---|---|---|
+| `torres-aerial-estate.webp` | 1 | `2026/07/DJI_20260527171018_0109_D-scaled.jpg` | 2560 × 1707 | Aerial view of Torres de Selma, stone buildings on a rise among forested hills | Hero, card |
+| `torres-aerial-mountain.webp` | 3 | `2026/07/DJI_20260527172549_0214_D-Editar-1-scaled.jpg` | 2560 × 1707 | The Torres de Selma estate on its terraces, with a forested mountain behind | Hero alternative, Getting there |
+| `torres-tower-house.webp` | 4 | `2026/07/DJI_20260528104157_0296_D-scaled.jpg` | 2560 × 1440 | The old stone tower house of Torres de Selma among oak trees | Thousand-year-old estate |
+| `torres-arched-window.webp` | 18 | `2026/07/P1156681-scaled.jpg` | 1707 × 2560 | A small window set deep in a thick stone wall at Torres de Selma | Thousand-year-old estate (portrait) |
+| `torres-lounge-stone-arch.webp` | 14 | `2026/07/66-P1156932-Editar.jpg` | 2048 × 1365 | A lounge at Torres de Selma under dark beams, opening through a stone arch | At the estate (lounges) |
+| `torres-room-beams.webp` | 20 | `2026/07/P1156733-Editar-1-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma under dark wooden beams | Rooms |
+| `torres-room-warm-light.webp` | 24 | `2026/07/P1156795-Editar-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma with a double bed and warm wall lighting | Rooms |
+| `torres-room-forest-window.webp` | 39 | `2026/07/P1157135-Editar-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma with a window onto the forest | Rooms |
+| `torres-bathroom-rain-shower.webp` | 32 | `2026/07/P1156998-scaled.jpg` | 2560 × 1707 | Bathroom with a glass rain shower in a guest room at Torres de Selma | Rooms |
+| `torres-nalu-long-table.webp` | 59 | `2026/07/P1167475-Editar-1-scaled.jpg` | 2560 × 1707 | The long communal table at Nalú, with glass walls onto the garden | Food at Nalú |
+| `torres-aerial-pond.webp` | 2 | `2026/07/DJI_20260527171539_0144_D-Editar-scaled.jpg` | 2560 × 1707 | The natural swimming pond at Torres de Selma, with loungers and forest behind | At the estate, Off the grid |
+| `torres-natural-pond.webp` | 67 | `2026/09/IMGP2193-scaled.jpg` | 2560 × 1707 | The natural swimming pond at Torres de Selma, edged with plants under a pergola | At the estate |
+| `torres-steam-cabin.webp` | 92 | `2026/10/IMGP2198-scaled.jpg` | 2560 × 1707 | The cedar-wood steam cabin among the trees at Torres de Selma | Ayurveda programmes, At the estate |
+| `torres-treatment-room.webp` | 86 | `2026/10/IMGP2247-scaled.jpg` | 2560 × 1707 | An Ayurvedic treatment room at Torres de Selma | Ayurveda programmes |
+| `torres-practice-room.webp` | 103 | `2026/07/P1122163-Editar-Editar-1-scaled.jpg` | 2560 × 1707 | The practice room at Torres de Selma, with guests resting on mats | Host your own retreat, Included in every programme |
+| `torres-rock-terrace.webp` | 5 | `2026/07/P1167393-scaled.jpg` | 2560 × 1707 | Two loungers on a rock terrace above the valley at Torres de Selma | At the estate, Who it suits |
+
+**Check before use:**
+- `torres-practice-room.webp` shows about ten guests lying on mats; faces are small but visible at full size. The gallery has no empty view of this room. Needs the guests' consent, or a new photo.
+- `torres-steam-cabin.webp` has one person standing small in the doorway. Crop it out, or check consent.
+- Every file still needs TS-03.
+
+**Skipped:**
+- Photos where a guest is the subject (library reader #7, horses with people #48, guests at table #56, most Ayurveda and yoga shots).
+- The "Pool" photos with palm trees and a Buddha (#63–70 except #66–67): they may not be at the estate (gap 13).
+- The owners (#112–114), the logo, the animals (not needed for the page).
+- Near-duplicates: #6 (the same pond from the terrace), #12 (another lounge), #34 (another room).
+- The bunk-bed and loft rooms (#33, #45): they suggest a room capacity the site does not state (gap 2).
+- None was under 1,400 px: the smallest kept is 2048 px wide (#14, whose full-size original is 2048 px).

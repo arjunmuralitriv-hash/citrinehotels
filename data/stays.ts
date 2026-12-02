@@ -21,7 +21,7 @@ export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | 
 /** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
 export type Room = { name: string; tagline?: string; text: string; image?: SiteImage; facts?: { label: string; value: string }[]; amenities?: AmenityKey[] };
 /** A titled list of named items with one line each, on a grey band: dining outlets, or a retreat's programmes. */
-export type ListBand = { heading: string; intro?: string; items: { name: string; concept: string }[]; note?: string };
+export type ListBand = { heading: string; intro?: string; image?: WidePhoto; items: { name: string; concept: string }[]; note?: string };
 
 export type StayPage = {
   slug: string;
@@ -37,7 +37,8 @@ export type StayPage = {
   glance?: { heading: string; rows: Row[] };
   /** `common`: in-room amenities shared by every room, shown once above the rooms. */
   /** `tagline`: the large line under the "Rooms" label; `together`: sharing a room, as a titled block (Vanya). */
-  rooms: { heading: string; tagline?: string; intro: string; items: Room[]; note?: string; together?: { heading: string; text: string; items: { label: string; value: string }[] }; common?: { heading: string; items: AmenityKey[]; note?: string } };
+  /** `image`: one wide photo under the heading, where rooms have no names and so no photo rows (Torres de Selma). */
+  rooms: { heading: string; tagline?: string; intro: string; image?: WidePhoto; items: Room[]; note?: string; together?: { heading: string; text: string; items: { label: string; value: string }[] }; common?: { heading: string; items: AmenityKey[]; note?: string } };
   /** Each item an icon (data/amenities.ts), a short title and its condition; the note is what costs extra. */
   included?: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
   /** Beside the intro: the "this is your view" photograph. */
@@ -462,7 +463,10 @@ export const stayPages: StayPage[] = [
       "You come for a programme of classical Ayurveda, planned for you by the estate’s Ayurvedic doctor, and for the quiet that lets it work. The tradition behind the treatments comes from Kerala, and the programmes sit alongside medical care, never in place of it.",
       "The guesthouse is the oldest part of the estate, restored between 2016 and 2023. The rounded walls and small windows set deep in thick stone were kept; glass doors were added to bring in the light.",
     ],
-    hero: img("/images/torres-de-selma.jpg", 2000, 1334, "Aerial view of Torres de Selma, stone buildings among forested hills", "50% 45%", "33% 50%"),
+    // Photos: the property's own site, downloaded at the user's go-ahead (2026-12-02; content/external/torres-de-selma.md,
+    // "Downloaded photographs"). The estate's written permission is still open [TS-03]. The two pool photos are not used (user).
+    hero: img("/images/torres/torres-aerial-estate.webp", 2560, 1707, "Aerial view of Torres de Selma, stone buildings on a rise among forested hills", "50% 45%", "40% 50%"),
+    introImage: img("/images/torres/torres-tower-house.webp", 2560, 1440, "The old stone tower house of Torres de Selma among oak trees", "50% 50%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -478,6 +482,7 @@ export const stayPages: StayPage[] = [
     programmes: {
       heading: "Ayurveda programmes",
       intro: "Every programme starts with the Ayurvedic doctor, who assesses you and sets your treatments, your practice and your meals. It ends with a last consultation and advice to take home.",
+      image: { ...img("/images/torres/torres-treatment-room.webp", 2560, 1707, "An Ayurvedic treatment room at Torres de Selma", "50% 55%"), caption: "An Ayurveda treatment room" },
       items: [
         { name: "Weekend Wellness Retreat", concept: "3 days, Friday to Sunday · A first taste of Ayurveda" },
         { name: "Poorva Karma", concept: "7 days · The preparation that comes before Panchakarma" },
@@ -494,6 +499,7 @@ export const stayPages: StayPage[] = [
     rooms: {
       heading: "Rooms",
       intro: "There are eight rooms, and no two are alike. Three are on the first floor of the old building; the others have their own door to the outside.",
+      image: { ...img("/images/torres/torres-room-beams.webp", 2560, 1707, "Guest room at Torres de Selma under dark wooden beams", "50% 55%"), caption: "A guest room under the old beams" },
       items: [],
       together: {
         heading: "In every room",
@@ -525,6 +531,7 @@ export const stayPages: StayPage[] = [
     dining: {
       heading: "Food at Nalú",
       intro: "Everyone eats together. Meals are vegetarian and largely plant-based, and cooked to suit your programme.",
+      image: { ...img("/images/torres/torres-nalu-long-table.webp", 2560, 1707, "The long communal table at Nalú, with glass walls onto the garden", "50% 55%"), caption: "The long table at Nalú" },
       items: [
         { name: "Nalú", concept: "One long table for twenty-two, built in 2022 inside the walls of an old ruin" },
         { name: "From the garden", concept: "Vegetables from the estate’s organic garden and nearby organic farms" },
@@ -532,6 +539,7 @@ export const stayPages: StayPage[] = [
       ],
     },
     recreation: {
+      image: { ...img("/images/torres/torres-rock-terrace.webp", 2560, 1707, "Two loungers on a rock terrace above the valley at Torres de Selma", "50% 55%"), caption: "A terrace above the valley" },
       heading: "At the estate",
       intro: "The estate makes its own power from the sun, heats with wood in winter and cleans its own water. There is no Wi-Fi, and no mobile signal reaches the valley, so a break from screens comes with the place.",
       items: [
@@ -547,6 +555,8 @@ export const stayPages: StayPage[] = [
       ],
     },
     events: {
+      // guests on mats, faces small: their consent is still to be confirmed with the estate (content file, "Check before use")
+      image: { ...img("/images/torres/torres-practice-room.webp", 2560, 1707, "The practice room at Torres de Selma, with guests resting on mats", "50% 55%"), caption: "The practice room" },
       heading: "Host your own retreat",
       intro: "Yoga teachers, coaches, therapists and organisations can take the whole estate for a group. It offers the rooms, the practice room with forest on every side, vegetarian or Ayurvedic meals, treatments and massage, the pond and the sauna, and help with transfers. You lead your programme; the estate looks after everything around it.",
       occasions: ["Yoga retreats", "Coaching and leadership retreats", "Retreats for therapists", "Retreats for organisations"],
