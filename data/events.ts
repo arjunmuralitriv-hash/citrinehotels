@@ -89,7 +89,7 @@ export const eventVenues: EventVenue[] = [
       },
     },
     image: {
-      src: "/images/amritha-lawn-wedding-night.webp",
+      src: "/images/amritha/amritha-lawn-wedding-night.webp",
       width: 1672,
       height: 941,
       alt: "The garden lawn at Amritha Heritage set for a wedding at night, with a floral stage and rows of gold chairs",

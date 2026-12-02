@@ -55,7 +55,7 @@ export const hub: EventPage = {
   lede: "A wedding on a garden lawn in the city. A conference by the sea. A leadership retreat in a stone estate in the hills. Citrine plans and arranges all of them, at one of our featured event venues or wherever your brief calls for. You tell us the occasion, the date and the numbers. One team finds the venue, the rooms, the food and the transfers, and one coordinator sees it through on the day.",
   hero: {
     // user, 2026-12-01: a Lotus Desaru hall laid for a banquet (which hall is not stated)
-    src: "/images/lotus-banquet-hall.webp",
+    src: "/images/lotus/lotus-banquet-hall.webp",
     width: 1672,
     height: 941,
     alt: "A banquet hall at Lotus Desaru Beach Resort & Spa, laid with round tables in red and white and a red carpet leading to a stage under a lit ceiling",
@@ -116,7 +116,7 @@ export const weddings: EventPage = {
   h1: "Wedding venues in Kerala and beyond, with one team for the whole celebration",
   lede: "Your wedding should feel like yours, not like the last one held in the same hall. Citrine plans ceremonies, receptions, engagements and family celebrations at our wedding venues in Kerala and beyond: a restored bungalow and garden in the middle of Thiruvananthapuram, a resort above a lake in Wayanad, a beach in Malaysia, or the place you already have in mind. We look after the setting, the food, the rooms for your family and the timing of the day, so you can be with your guests.",
   hero: {
-    src: "/images/amritha-lawn-wedding-night.webp",
+    src: "/images/amritha/amritha-lawn-wedding-night.webp",
     width: 1672,
     height: 941,
     alt: "The garden lawn at Amritha Heritage set for a wedding at night, with a floral stage and rows of gold chairs",
@@ -141,7 +141,7 @@ export const weddings: EventPage = {
     heading: "Not only the wedding",
     text: "Engagements, pre-wedding photo shoots, anniversaries, birthdays, baby showers and family get-togethers: a small dinner or a full house. Tell us what you're celebrating.",
     image: {
-      src: "/images/amritha-lawn-dining.webp",
+      src: "/images/amritha/amritha-lawn-dining.webp",
       width: 1536,
       height: 1024,
       alt: "Tables laid for dinner under green umbrellas on the Amritha Heritage lawn at dusk",
@@ -186,7 +186,7 @@ export const meetings: EventPage = {
   h1: "Meetings, offsites and MICE, wherever your people need to be",
   lede: "Your people should spend the time on the work, or on the reward, and not on the logistics. Citrine plans meetings, conferences, team offsites, retreats and incentive trips, and handles MICE from one desk, wherever it takes place. A board meeting in the city, a conference by the sea, a leadership retreat in the mountains, or a trip that moves the group between them. You get one point of contact, one proposal and one coordinator on the ground.",
   hero: {
-    src: "/images/amritha-lawn-dining.webp",
+    src: "/images/amritha/amritha-lawn-dining.webp",
     width: 1536,
     height: 1024,
     alt: "Tables laid for dinner under green umbrellas on the Amritha Heritage lawn at dusk",

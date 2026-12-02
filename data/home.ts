@@ -42,28 +42,28 @@ export const waysToStay: WayToStay[] = [
     text: "Pools, gardens, space for children to run. Mango Lantern has a play area and picnic spots; Wave and Vanya have pools with a view.",
     cta: "Find a family stay",
     href: "/stays",
-    image: { src: "/images/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", position: "50% 70%" },
+    image: { src: "/images/wave/wave-pool.jpg", width: 1200, height: 500, alt: "The pool in front of a tiled cottage at Wave Water Front Resort", position: "50% 70%" },
   },
   {
     title: "Weddings and celebrations",
     text: "Lakeside and hillside settings for the days that matter. Tell us the date and the guest list, and we'll tell you what fits.",
     cta: "Plan an event",
     href: "/weddings-and-events",
-    image: { src: "/images/amritha-lawn-wedding-night.webp", width: 1672, height: 941, alt: "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", position: "50% 55%" },
+    image: { src: "/images/amritha/amritha-lawn-wedding-night.webp", width: 1672, height: 941, alt: "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", position: "50% 55%" },
   },
   {
     title: "Teams and business",
     text: "Le Crown's business class rooms in Vagamon and Neelagiri Heritage by the station in Calicut, for a team that needs to think.",
     cta: "Plan an offsite",
     href: "/weddings-and-events/meetings",
-    image: { src: "/images/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", position: "48% 50%" },
+    image: { src: "/images/lecrown/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", position: "48% 50%" },
   },
   {
     title: "Ayurveda and quiet",
     text: "An Ayurveda centre and a yoga centre at Vishram Village, and a spa at Wave.",
     cta: "Find a quiet stay",
     href: "/stays",
-    image: { src: "/images/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path at Vishram Village", position: "50% 50%" },
+    image: { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path at Vishram Village", position: "50% 50%" },
   },
 ];
 
@@ -81,7 +81,7 @@ export const feature: FeatureEntry = {
   ],
   thingsToDo: ["Jungle safari", "Trekking", "Campfire nights", "Tea estate walk", "Bird watching", "Jeep ride"],
   cta: "Enquire about Vanya",
-  image: { src: "/images/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" },
+  image: { src: "/images/vanya/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" },
   verify: ["", "home:feature:activities", "home:feature:award"],
   verifyThings: "home:feature:activities",
 };

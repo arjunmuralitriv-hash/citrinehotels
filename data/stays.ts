@@ -107,7 +107,7 @@ export const stayPages: StayPage[] = [
       "Wave Water Front Resort is set among palms and lawns on the banks of Karapuzha Lake in Ambalavayal. An infinity pool runs out towards the water, each of the 21 rooms has its own balcony, and the evenings end around a campfire. The Edakkal Caves are close by.",
       "The resort faces the lake. The infinity pool looks out over it, and there are lawns, a sun deck and a lounge to sit and watch it from. It suits family holidays, a quiet weekend and a trip for two.",
     ],
-    hero: img("/images/wave.jpg", 1600, 900, "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", "50% 50%", "42% 50%"),
+    hero: img("/images/wave/wave.jpg", 1600, 900, "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", "50% 50%", "42% 50%"),
     introImage: img("/images/wave/wave-infinity-pool.webp", 1457, 1080, "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", "50% 62%"),
     glance: {
       heading: "At a glance",
@@ -261,8 +261,8 @@ export const stayPages: StayPage[] = [
       "Here, mornings unfold to the sound of birdsong, as mist drifts gently through the hills. Days invite you to slow down, explore the wilderness and take in the beauty of your surroundings. As evening falls, gather around the campfire and let the quiet of the forest take over.",
       "Nelliampathi (also spelt Nelliyampathy) is a destination that rewards those who seek a slower pace of life. At Vanya, that sense of tranquillity is not simply part of the experience. It is the essence of it.",
     ],
-    hero: img("/images/vanya-exterior.webp", 1536, 1024, "The main building at Vanya Holiday Resort among tall forest trees, with stone steps up the slope", "55% 40%", "52% 50%"),
-    introImage: img("/images/vanya-balcony-view.webp", 1536, 1024, "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", "60% 45%"),
+    hero: img("/images/vanya/vanya-exterior.webp", 1536, 1024, "The main building at Vanya Holiday Resort among tall forest trees, with stone steps up the slope", "55% 40%", "52% 50%"),
+    introImage: img("/images/vanya/vanya-balcony-view.webp", 1536, 1024, "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", "60% 45%"),
     awards: {
       heading: "Recognised among the best in jungle hospitality",
       label: "Best Jungle Resort/Lodge · SATA Awards, 2022 & 2023",
@@ -277,9 +277,9 @@ export const stayPages: StayPage[] = [
       tagline: "A stay shaped by the forest.",
       intro: "Fourteen thoughtfully appointed rooms across three distinct styles, each offering its own connection to the surrounding greenery. Every stay includes breakfast.",
       items: [
-        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a queen-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a queen-size bed", "45% 55%") },
-        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable queen-size bed, inviting cane chairs and a view of the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The view", value: "Over the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a queen-size bed and cane chairs", "55% 55%") },
-        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a queen-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a queen-size bed") },
+        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a queen-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a queen-size bed", "45% 55%") },
+        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable queen-size bed, inviting cane chairs and a view of the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The view", value: "Over the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a queen-size bed and cane chairs", "55% 55%") },
+        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a queen-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya/vanya-room-bulbul.jpg", 692, 426, "Bulbul room at Vanya Holiday Resort with a queen-size bed") },
       ],
       together: {
         heading: "Staying together",
@@ -306,12 +306,12 @@ export const stayPages: StayPage[] = [
     },
     amenities: {
       heading: "At the resort",
-      image: img("/images/vanya-hornbill-gazebo.jpg", 1920, 1080, "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch", "45% 45%"),
+      image: img("/images/vanya/vanya-hornbill-gazebo.jpg", 1920, 1080, "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch", "45% 45%"),
     },
     activity: {
       heading: "By jeep to Meenampara and Mattumala",
       text: "The resort’s jeep safari climbs to two of Nelliampathi’s viewpoints, Meenampara and Mattumala, in about two and a half hours, with room for up to seven in each jeep. Set out early, while the mist still fills the valley. The safari is charged separately; ask us about it when you enquire.",
-      image: img("/images/vanya-jeep.webp", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
+      image: img("/images/vanya/vanya-jeep.webp", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
     },
     nearby: {
       heading: "Nearby",
@@ -417,7 +417,7 @@ export const stayPages: StayPage[] = [
       "The suites give families and groups room to spread out, with living and dining areas, kitchenettes and up to four bedrooms. Between swims there is mini golf, pickleball, sea sports and a spa, and peacocks and parrots in the aviary.",
       "The resort also hosts conferences, team outings, annual dinners and weddings, in thirteen halls of every size.",
     ],
-    hero: img("/images/lotus-aerial-sea.webp", 1448, 1086, "Aerial view of Lotus Desaru Beach Resort & Spa, its pastel blocks with red roofs and white towers set among trees, with the South China Sea beyond", "50% 55%", "45% 50%"),
+    hero: img("/images/lotus/lotus-aerial-sea.webp", 1448, 1086, "Aerial view of Lotus Desaru Beach Resort & Spa, its pastel blocks with red roofs and white towers set among trees, with the South China Sea beyond", "50% 55%", "45% 50%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -439,19 +439,19 @@ export const stayPages: StayPage[] = [
         note: "Features vary by category. Ask us about the suite you have in mind.",
       },
       items: [
-        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }], image: img("/images/lotus-1-bedroom-duplex.webp", 1580, 995, "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and a railing over the room below", "50% 55%") },
-        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }], image: img("/images/lotus-premier-1-bedroom-duplex.webp", 952, 600, "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall, a dressing table and the bathroom beyond", "50% 55%") },
-        { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }], image: img("/images/lotus-2-bedroom-suite.webp", 1674, 940, "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", "50% 55%") },
-        { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }], image: img("/images/lotus-premier-2-bedroom-suite.webp", 1672, 941, "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", "50% 55%") },
-        { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus-3-bedroom-suite.webp", 1674, 940, "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", "50% 55%") },
+        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }], image: img("/images/lotus/lotus-1-bedroom-duplex.webp", 1580, 995, "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and a railing over the room below", "50% 55%") },
+        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }], image: img("/images/lotus/lotus-premier-1-bedroom-duplex.webp", 952, 600, "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall, a dressing table and the bathroom beyond", "50% 55%") },
+        { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }], image: img("/images/lotus/lotus-2-bedroom-suite.webp", 1674, 940, "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", "50% 55%") },
+        { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }], image: img("/images/lotus/lotus-premier-2-bedroom-suite.webp", 1672, 941, "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", "50% 55%") },
+        { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus/lotus-3-bedroom-suite.webp", 1674, 940, "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", "50% 55%") },
         { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite.", facts: [{ label: "Bedrooms", value: "Three" }] },
-        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus-family-suite-dining.webp", 1671, 941, "Dining area of a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a round table for six, a kitchenette with a fridge and microwave, and stairs up to the bedrooms", "50% 60%") },
-        { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }], image: img("/images/lotus-penthouse.webp", 1535, 1025, "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", "50% 55%") },
+        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus/lotus-family-suite-dining.webp", 1671, 941, "Dining area of a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a round table for six, a kitchenette with a fridge and microwave, and stairs up to the bedrooms", "50% 60%") },
+        { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }], image: img("/images/lotus/lotus-penthouse.webp", 1535, 1025, "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", "50% 55%") },
       ],
       note: "Tell us how many adults and children are travelling, and we will suggest the right suite.",
     },
     waterPark: {
-      image: { ...img("/images/lotus-pool-sunset.webp", 1672, 941, "The main pool at Lotus Desaru at sunset, with loungers, a children's play structure and the resort's towers beyond", "50% 60%"), caption: "The main pool at sunset" },
+      image: { ...img("/images/lotus/lotus-pool-sunset.webp", 1672, 941, "The main pool at Lotus Desaru at sunset, with loungers, a children's play structure and the resort's towers beyond", "50% 60%"), caption: "The main pool at sunset" },
       heading: "SPLASH Water Park and the pools",
       intro: "The water park is inside the resort grounds. It suits families, children, school groups and day outings.",
       items: [
@@ -484,7 +484,7 @@ export const stayPages: StayPage[] = [
       note: "Menus, opening hours and the outlets open can change. Ask us about them, and about dining packages, for your dates.",
     },
     recreation: {
-      image: { ...img("/images/lotus-parasailing.webp", 1600, 900, "Parasailing off the beach at Lotus Desaru, a rainbow canopy above a speedboat on the South China Sea, with small sailing boats on the horizon", "50% 45%"), caption: "Parasailing off Desaru beach" },
+      image: { ...img("/images/lotus/lotus-parasailing.webp", 1600, 900, "Parasailing off the beach at Lotus Desaru, a rainbow canopy above a speedboat on the South China Sea, with small sailing boats on the horizon", "50% 45%"), caption: "Parasailing off Desaru beach" },
       heading: "Beach, spa and things to do",
       intro: "The resort opens straight onto the beach, with sport, games and a spa in the grounds.",
       items: [
@@ -502,7 +502,7 @@ export const stayPages: StayPage[] = [
       ],
     },
     events: {
-      image: { ...img("/images/lotus-hall-lian-hua.webp", 1535, 1025, "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs, a lectern and a head table", "50% 55%"), caption: "Lian Hua, for up to 400 guests" },
+      image: { ...img("/images/lotus/lotus-hall-lian-hua.webp", 1535, 1025, "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs, a lectern and a head table", "50% 55%"), caption: "Lian Hua, for up to 400 guests" },
       heading: "Meetings and events",
       intro: "Thirteen halls, from rooms for thirty to the Seaview hall for up to a thousand. Tell us about your event and we will plan it with you.",
       halls: [

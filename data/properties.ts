@@ -80,7 +80,7 @@ export const properties: Property[] = [
     locationNote: "Near Edakkal Caves.",
     coordinates: { lat: 11.7151292, lng: 76.1271185 },
     image: {
-      src: "/images/wave.jpg",
+      src: "/images/wave/wave.jpg",
       width: 1600,
       height: 900,
       alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
@@ -103,7 +103,7 @@ export const properties: Property[] = [
     locationNote: "A short walk from Calicut Railway Station.",
     coordinates: { lat: 11.2452051, lng: 75.7820345 },
     image: {
-      src: "/images/neelagiri-facade.webp",
+      src: "/images/neelagiri/neelagiri-facade.webp",
       width: 1564,
       height: 1006,
       alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night",
@@ -127,7 +127,7 @@ export const properties: Property[] = [
     coordinates: { lat: 10.5165515, lng: 76.7135949 },
     image: {
       // The client's photograph (2026-12-01): the hornbills sit left of centre, the gazebo right.
-      src: "/images/vanya-hornbill-gazebo.jpg",
+      src: "/images/vanya/vanya-hornbill-gazebo.jpg",
       width: 1920,
       height: 1080,
       alt: "A garden gazebo among the trees at Vanya Holiday Resort, with painted hornbill figures on a timber arch",
@@ -150,7 +150,7 @@ export const properties: Property[] = [
     fact: "Valley-view rooms among the tea plantations.",
     coordinates: { lat: 10.1431807, lng: 77.0432542 },
     image: {
-      src: "/images/anubhav.jpg",
+      src: "/images/anubhav/anubhav.jpg",
       width: 1560,
       height: 660,
       alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar",
@@ -175,7 +175,7 @@ export const properties: Property[] = [
     coordinates: { lat: 9.6838897, lng: 76.9072775 },
     image: {
       // 2.4:1, so phones see only the middle fifth: centred on the lit sign.
-      src: "/images/lecrown-dusk.webp",
+      src: "/images/lecrown/lecrown-dusk.webp",
       width: 1930,
       height: 815,
       alt: "Le Crown Hotel in Vagamon, lit at dusk",
@@ -199,7 +199,7 @@ export const properties: Property[] = [
     locationNote: "Kollam Railway Station within 8 km; Thiruvananthapuram International Airport 68 km.",
     coordinates: { lat: 8.9358671, lng: 76.5980152 },
     image: {
-      src: "/images/mango.jpg",
+      src: "/images/mango/mango.jpg",
       width: 1200,
       height: 500,
       alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk",
@@ -223,7 +223,7 @@ export const properties: Property[] = [
     locationNote: "About four kilometres from Varkala; a 15-minute boat ride to Kappil beach.",
     coordinates: { lat: 8.779549, lng: 76.6978475 },
     image: {
-      src: "/images/vishram.jpg",
+      src: "/images/vishram/vishram.jpg",
       width: 1560,
       height: 660,
       alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village",
@@ -251,7 +251,7 @@ export const properties: Property[] = [
     role: "An associated property of Citrine Hotels and Resorts",
     image: {
       // The client's own photograph, 2026-12-01 (docs/image-sources.md).
-      src: "/images/amritha-heritage-dusk.webp",
+      src: "/images/amritha/amritha-heritage-dusk.webp",
       width: 1535,
       height: 1024,
       alt: "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front",
@@ -332,7 +332,7 @@ export const properties: Property[] = [
     coordinates: { lat: 1.563356, lng: 104.250578 },
     image: {
       // the aerial with the sea beyond (user, 2026-12-02), as on the stay page's hero
-      src: "/images/lotus-aerial-sea.webp",
+      src: "/images/lotus/lotus-aerial-sea.webp",
       width: 1448,
       height: 1086,
       alt: "Aerial view of Lotus Desaru Beach Resort & Spa, its pastel blocks with red roofs set among trees, with the South China Sea beyond",

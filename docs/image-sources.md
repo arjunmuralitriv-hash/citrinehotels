@@ -69,7 +69,7 @@ The room photos are small and soft (they were screenshots in the PDF); at three 
 
 Chosen over `p2-1` (the bungalow by day): the cover shows the same front, lit at dusk, and holds up as a full-screen hero. The logos (`p1-2`, `p1-3`, `p12-3`) are not used.
 
-- `public/images/amritha-heritage-dusk.webp` (1535×1024): Amritha Heritage front at dusk. Supplied by the user in chat, 2026-12-01. Replaces the interim brochure image.
+- `public/images/amritha/amritha-heritage-dusk.webp` (1535×1024): Amritha Heritage front at dusk. Supplied by the user in chat, 2026-12-01. Replaces the interim brochure image.
 
 ### Event pages (2026-12-01)
 
@@ -77,15 +77,15 @@ Homepage "Ways to stay" weddings card: `amritha-lawn-wedding-night.webp` (user, 
 
 The brochure conversions first used here (`amritha-lawn-table`, `amritha-wedding-lawn`, `amritha-lawn-dinner`) were removed once the client's photographs below arrived. Now: `/weddings-and-events` hero `amritha-garden-bungalow.webp`; `/weddings` hero and the Amritha venue card `amritha-lawn-wedding-night.webp`; `/meetings` hero and the weddings page's "Not only the wedding" block `amritha-lawn-dining.webp` (cropped left, 35% 55%). Vanya: homepage hero and tile `vanya-hornbill-gazebo.jpg`; stay page hero `vanya-exterior.webp`, intro `vanya-balcony-view.webp`, "At the resort" `vanya-hornbill-gazebo.jpg`, Woodpecker and Hornbill cards the new room photos (Bulbul still the brochure image).
 
-- `public/images/amritha-lawn-wedding-night.webp`: Amritha Heritage garden lawn set for a wedding ceremony at night (stage, gold chairs). Supplied by the user in chat, 2026-12-01.
-- `public/images/amritha-lawn-dining.webp`: Amritha Heritage lawn with dining tables under green umbrellas, dusk. Supplied by the user, 2026-12-01.
-- `public/images/amritha-garden-bungalow.webp`: table for two on the Amritha lawn with the bungalow behind. Supplied by the user, 2026-12-01.
-- `public/images/vanya-hornbill-gazebo.jpg`: Vanya Holiday Resort, garden gazebo with hornbill figures and forest hills behind. Supplied by the user in chat, 2026-12-01.
-- `public/images/vanya-hornbill-room.webp`: Vanya Hornbill room (forest-view glass wall, sitting area). Supplied by the user in chat, 2026-12-01. Replaces the brochure's p3-2 for the Hornbill card.
-- `public/images/vanya-woodpecker-room.webp`: Vanya Woodpecker room. Supplied by the user in chat, 2026-12-01. Replaces the brochure's p2-3 for the Woodpecker card.
-- `public/images/vanya-balcony-view.webp`: view from a Vanya room balcony over the forest grounds, gazebo and paths. Supplied by the user in chat, 2026-12-01.
-- `public/images/vanya-exterior.webp`: Vanya Holiday Resort main building among tall trees, daylight. Supplied by the user in chat, 2026-12-01.
-- `public/images/vanya-viewpoint.webp`: viewpoint on the Vanya grounds over the Nelliampathi hills, sun low on the horizon. Supplied by the user in chat, 2026-12-01; the client confirmed it is on the property.
+- `public/images/amritha/amritha-lawn-wedding-night.webp`: Amritha Heritage garden lawn set for a wedding ceremony at night (stage, gold chairs). Supplied by the user in chat, 2026-12-01.
+- `public/images/amritha/amritha-lawn-dining.webp`: Amritha Heritage lawn with dining tables under green umbrellas, dusk. Supplied by the user, 2026-12-01.
+- `public/images/amritha/amritha-garden-bungalow.webp`: table for two on the Amritha lawn with the bungalow behind. Supplied by the user, 2026-12-01.
+- `public/images/vanya/vanya-hornbill-gazebo.jpg`: Vanya Holiday Resort, garden gazebo with hornbill figures and forest hills behind. Supplied by the user in chat, 2026-12-01.
+- `public/images/vanya/vanya-hornbill-room.webp`: Vanya Hornbill room (forest-view glass wall, sitting area). Supplied by the user in chat, 2026-12-01. Replaces the brochure's p3-2 for the Hornbill card.
+- `public/images/vanya/vanya-woodpecker-room.webp`: Vanya Woodpecker room. Supplied by the user in chat, 2026-12-01. Replaces the brochure's p2-3 for the Woodpecker card.
+- `public/images/vanya/vanya-balcony-view.webp`: view from a Vanya room balcony over the forest grounds, gazebo and paths. Supplied by the user in chat, 2026-12-01.
+- `public/images/vanya/vanya-exterior.webp`: Vanya Holiday Resort main building among tall trees, daylight. Supplied by the user in chat, 2026-12-01.
+- `public/images/vanya/vanya-viewpoint.webp`: viewpoint on the Vanya grounds over the Nelliampathi hills, sun low on the horizon. Supplied by the user in chat, 2026-12-01; the client confirmed it is on the property.
 
 ### Photo swaps, 2026-12-01 (photo session)
 
@@ -110,18 +110,18 @@ Byte copies (no edit) of brochure images that show a subject no client photograp
 | `amritha-room-carved-bed.jpg` | `content/external/amritha-pdf/p11-1.jpeg` | 1700 × 1231 |
 | `amritha-room-arch.jpg` | `content/external/amritha-pdf/p11-2.jpeg` | 1700 × 956 |
 | `vanya-entrance-walkway.jpg` | `content/external/vanya-pdf/p1-4.jpeg` | 1280 × 852 |
-- `public/images/vanya-entrance-sign.webp`: Vanya Holiday Resort entrance sign ('Vanya Holiday Resort by Citrine') on a brick wall with a hornbill figure, pool beyond. Supplied by the user in chat, 2026-12-01.
-- `public/images/vanya-grounds-paths.webp`: Vanya grounds from above: paths, lawns, gazebo and hornbill arch among tall trees. Supplied by the user, 2026-12-01.
-- `public/images/vanya-grounds-hill.webp`: Vanya gazebo and hornbill arch with a green hill beyond. Supplied by the user, 2026-12-01.
-- `public/images/vanya-jeep.webp` (converted from the PNG, 2026-12-01, for load time): Vanya Holiday Resort jeep (white Mahindra, 'Vanya Holiday Resort by Citrine' on the windscreen) on a wet forest road. Supplied by the user in the build session, 2026-12-01.
+- `public/images/vanya/vanya-entrance-sign.webp`: Vanya Holiday Resort entrance sign ('Vanya Holiday Resort by Citrine') on a brick wall with a hornbill figure, pool beyond. Supplied by the user in chat, 2026-12-01.
+- `public/images/vanya/vanya-grounds-paths.webp`: Vanya grounds from above: paths, lawns, gazebo and hornbill arch among tall trees. Supplied by the user, 2026-12-01.
+- `public/images/vanya/vanya-grounds-hill.webp`: Vanya gazebo and hornbill arch with a green hill beyond. Supplied by the user, 2026-12-01.
+- `public/images/vanya/vanya-jeep.webp` (converted from the PNG, 2026-12-01, for load time): Vanya Holiday Resort jeep (white Mahindra, 'Vanya Holiday Resort by Citrine' on the windscreen) on a wet forest road. Supplied by the user in the build session, 2026-12-01.
 - Vanya jeep-safari block on the stay page: now `vanya-jeep.webp` (1672 × 941, client). `vanya-viewpoint.webp` moved to the Vanya gallery only (Surroundings, after the jeep). Photo session, 2026-12-01.
-- `public/images/lotus-1-bedroom-duplex.webp` (1580 × 995): Lotus Desaru, 1 Bedroom Suite (Duplex), the upstairs king bedroom. Supplied by the user in chat, 2026-12-01; re-saved as WebP.
-- `public/images/lotus-hall-lian-hua.webp` (1535 × 1025): Lotus Desaru, the Lian Hua hall set theatre-style. Supplied by the user in chat, 2026-12-01; re-saved as WebP. Used on the Lotus page (Meetings and events) and in its gallery.
-- `public/images/lotus-parasailing.webp` (1600 × 900): Lotus Desaru, parasailing off the beach. From lotusdesaru.com (content/external/lotus-photos/48-service-sea-sports.jpg; the user picked it in chat, 2026-12-01). Lotus page (Beach, spa and things to do) and gallery.
-- `public/images/lotus-premier-1-bedroom-duplex.webp` (952 × 600): Lotus Desaru, Premier 1 Bedroom Suite (Duplex) bedroom. Supplied by the user in chat, 2026-12-01; re-saved as WebP. Suite card and gallery.
-- `public/images/lotus-banquet-hall.webp` (1672 × 941): a Lotus Desaru hall laid for a banquet (hall not named). Supplied by the user in chat, 2026-12-01, as the /weddings-and-events hero (was `amritha-garden-bungalow.webp`). Also in the Lotus gallery.
+- `public/images/lotus/lotus-1-bedroom-duplex.webp` (1580 × 995): Lotus Desaru, 1 Bedroom Suite (Duplex), the upstairs king bedroom. Supplied by the user in chat, 2026-12-01; re-saved as WebP.
+- `public/images/lotus/lotus-hall-lian-hua.webp` (1535 × 1025): Lotus Desaru, the Lian Hua hall set theatre-style. Supplied by the user in chat, 2026-12-01; re-saved as WebP. Used on the Lotus page (Meetings and events) and in its gallery.
+- `public/images/lotus/lotus-parasailing.webp` (1600 × 900): Lotus Desaru, parasailing off the beach. From lotusdesaru.com (content/external/lotus-photos/48-service-sea-sports.jpg; the user picked it in chat, 2026-12-01). Lotus page (Beach, spa and things to do) and gallery.
+- `public/images/lotus/lotus-premier-1-bedroom-duplex.webp` (952 × 600): Lotus Desaru, Premier 1 Bedroom Suite (Duplex) bedroom. Supplied by the user in chat, 2026-12-01; re-saved as WebP. Suite card and gallery.
+- `public/images/lotus/lotus-banquet-hall.webp` (1672 × 941): a Lotus Desaru hall laid for a banquet (hall not named). Supplied by the user in chat, 2026-12-01, as the /weddings-and-events hero (was `amritha-garden-bungalow.webp`). Also in the Lotus gallery.
 - Lotus Desaru, supplied by the user in chat 2026-12-01, re-saved as WebP: `lotus-aerial-sea.webp` (1448 × 1086, the stay page hero; the earlier `lotus-desaru.webp` stays in the gallery, the cards and the tour), `lotus-family-suite-dining.webp` (1671 × 941, 4 Bedroom Family Suite card), `lotus-pool-sunset.webp` (1672 × 941, above SPLASH Water Park and the pools), `lotus-lawn-towers.webp` (1447 × 1087, gallery). A fifth photo (pastel blocks round a pool) is held back: it looks generated or heavily retouched.
-- `public/images/lotus-2-bedroom-suite.webp` (1674 × 940): Lotus Desaru, 2 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
-- `public/images/lotus-premier-2-bedroom-suite.webp` (1672 × 941): Lotus Desaru, Premier 2 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
-- `public/images/lotus-3-bedroom-suite.webp` (1674 × 940): Lotus Desaru, 3 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
-- `public/images/lotus-penthouse.webp` (1535 × 1025): Lotus Desaru, Penthouse. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
+- `public/images/lotus/lotus-2-bedroom-suite.webp` (1674 × 940): Lotus Desaru, 2 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
+- `public/images/lotus/lotus-premier-2-bedroom-suite.webp` (1672 × 941): Lotus Desaru, Premier 2 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
+- `public/images/lotus/lotus-3-bedroom-suite.webp` (1674 × 940): Lotus Desaru, 3 Bedroom Suite. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.
+- `public/images/lotus/lotus-penthouse.webp` (1535 × 1025): Lotus Desaru, Penthouse. Supplied by the user in chat, 2026-12-02; re-saved as WebP. Suite card and gallery.

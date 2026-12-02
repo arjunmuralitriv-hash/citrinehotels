@@ -14,7 +14,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Infinity pool", "Spa", "Gym", "Edakkal Caves"],
     cta: "Enquire about Wave",
     image: {
-      src: "/images/wave.jpg",
+      src: "/images/wave/wave.jpg",
       width: 1600,
       height: 900,
       alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad",
@@ -37,7 +37,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: [],
     cta: "Enquire about Neelagiri Heritage",
     image: {
-      src: "/images/neelagiri-facade.webp",
+      src: "/images/neelagiri/neelagiri-facade.webp",
       width: 1564,
       height: 1006,
       alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night",
@@ -61,7 +61,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: [],
     cta: "Enquire about Anubhav",
     image: {
-      src: "/images/anubhav.jpg",
+      src: "/images/anubhav/anubhav.jpg",
       width: 1560,
       height: 660,
       alt: "Tea plantation slopes and misty valley near Anubhav Resort, Munnar",
@@ -84,7 +84,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: [],
     cta: "Enquire about Le Crown",
     image: {
-      src: "/images/lecrown-dusk.webp",
+      src: "/images/lecrown/lecrown-dusk.webp",
       width: 1930,
       height: 815,
       alt: "Le Crown Hotel in Vagamon, lit at dusk",
@@ -107,7 +107,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Outdoor pool", "Children's play area", "Garden picnics", "Ashtamudi Lake", "Varkala Cliff"],
     cta: "Enquire about Mango Lantern",
     image: {
-      src: "/images/mango.jpg",
+      src: "/images/mango/mango.jpg",
       width: 1200,
       height: 500,
       alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk",
@@ -129,7 +129,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Ayurveda centre", "Yoga", "Country boat rides", "Kappil beach", "Varkala"],
     cta: "Enquire about Vishram Village",
     image: {
-      src: "/images/vishram.jpg",
+      src: "/images/vishram/vishram.jpg",
       width: 1560,
       height: 660,
       alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village",
@@ -151,7 +151,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Dinner at Kohinoor", "Weddings on the lawn", "Banana-leaf meal on request", "Boardroom meetings"],
     cta: "Enquire about Amritha Heritage",
     image: {
-      src: "/images/amritha-garden-bungalow.webp",
+      src: "/images/amritha/amritha-garden-bungalow.webp",
       width: 1536,
       height: 1024,
       alt: "A table for two under a green umbrella on the lawn at Amritha Heritage, with the tiled-roof bungalow behind",
@@ -173,7 +173,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["SPLASH Water Park", "Lotus Spa", "Mini golf", "Pickleball", "Sea sports", "Beach barbecue"],
     cta: "Enquire about Lotus Desaru",
     image: {
-      src: "/images/lotus-desaru.webp",
+      src: "/images/lotus/lotus-desaru.webp",
       width: 1536,
       height: 1024,
       alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa",
