@@ -24,6 +24,9 @@ Source keys:
 - **[FTS]**: `content/external/filitheyo-factsheet.md`, the Filitheyo fact sheet (undated, supplied 2026-12-02).
 - **[MFS]**: `content/external/medhufushi-factsheet.md`, the Medhufushi booklet (January 2023, supplied 2026-12-02).
 - **[CRS]**: `content/external/canareef-factsheet.md`, the Canareef fact sheet (2023, supplied 2026-12-02).
+- **[LCF]**: `content/external/le-crown-factsheet.md`, the client's Le Crown fact sheet (2026-12-03); **[LCW]** marks a fact from the hotel's own website (lecrownhotel.com) recorded in the same file.
+- **[MLF]**: `content/external/mango-lantern-factsheet.md`, the client's Mango Lantern brochure (2026-12-03).
+- **[NHF]**: `content/external/neelagiri-factsheet.md`, the client's Neelagiri Heritage brochure (2026-12-03).
 - **[P§n]**: `content/properties.md`, section n, from the old Citrine site.
 
 ## Key vocabulary
@@ -81,6 +84,9 @@ Keep keys short and generic, so one icon serves every property.
 | `telephone` | Telephone | `extra-bed` | Extra bed possible |
 | `jacuzzi` | Jacuzzi | `open-air-bathroom` | Open-air bathroom |
 | `deck` | Private deck or patio | | |
+| **Added for Le Crown, Mango Lantern and Neelagiri** (2026-12-03; same build note as above) | | | |
+| `ev-charging` | Electric vehicle charging | `steam-room` | Steam room |
+| `interconnecting` | Interconnecting rooms | | |
 
 Room rows also carry these fields, where stated: `size` (sq ft for India, m² for Malaysia and the Maldives), `sleeps`, `beds`, `category`.
 
@@ -111,9 +117,17 @@ Room rows also carry these fields, where stated: `size` (sq ft for India, m² fo
 - **Open:** [CLIENT: room categories, and each one's in-room amenities (TV, kettle, minibar, view).]
 
 ### Neelagiri Heritage, Calicut
-- **Property-wide:** nothing stated.
-- **Rooms:** nothing stated.
-- **Open:** [CLIENT: property and in-room amenities.]
+- **Property-wide** [NHF] (client brochure, 2026-12-03, amenity icons on p3), in this order:
+  - `spa`
+  - `steam-room`
+  - `in-room-dining`
+  - `laundry`
+  - `wifi` (the brochure does not say free; show the label "Wi-Fi" until confirmed, N-07)
+  - `parking` (free or paid not stated)
+  - `interconnecting`
+- **Rooms:** nothing stated per room. Smoking rooms exist (brochure); no `smoke-free` key.
+- **Not iconised:** concierge, multilingual staff, doctor on call and the "gathering area" go in the page copy, not the icon panel. The meeting room appears only in a photo (p5), so no `boardroom` key until the client confirms it (N-08).
+- **Open:** [CLIENT: room categories and their in-room amenities (air conditioning, TV, kettle, desk); restaurant and breakfast; whether Wi-Fi and parking are free.]
 
 ### Vanya Holiday Resort, Nelliampathi
 - **Property-wide** [V], in this order:
@@ -140,28 +154,47 @@ Room rows also carry these fields, where stated: `size` (sq ft for India, m² fo
 - **Open:** [CLIENT: property and in-room amenities.]
 
 ### Le Crown Hotel, Vagamon
-- **Property-wide:** nothing stated.
-- **Rooms:** nothing stated.
-- **Open:** [CLIENT: property and in-room amenities.]
+- **Property-wide** [LCF] (client fact sheet, 2026-12-03), in this order:
+  - `infinity-pool` (rooftop)
+  - `restaurant` (glass-walled; Chinese, Continental, pan-Indian; coffee shop)
+  - `bar` (executive bar)
+  - `gym`
+  - `kids-play-area`
+  - `garden` (landscaped)
+  - `campfire` (with barbecue; weather permitting)
+  - `event-hall` (auditorium and banquet hall; no capacity)
+  - `boardroom` (board meeting and conference room; no capacity)
+  - `wifi` (free)
+  - `parking` (free, on site)
+  - `no-pets`
+- **Every room** [LCF]: `balcony`.
+- **Room types** [LCF]; in-room list from [LCW] (stated on the Pearl Tiara and Diamond Tiara Suite pages only; LC-11):
+  - **Pearl Tiara:** `bed-king`, `balcony`, `valley-view` (tea plantations and hills); [LCW] `air-conditioning`, `tv`, `minibar`, `kettle`, `safe`, `telephone`, `housekeeping`
+  - **Emerald Tiara:** `balcony` (facing a stream that runs into the lake). Do not show `lake-view`: the sheet says the stream, not the lake.
+  - **Sapphire Tiara:** `balcony` (wide views)
+  - **Ruby Tiara:** `bed-king`, `balcony`
+  - **Diamond Tiara Suite:** `bed-king`, `living-area`, `balcony` (wrap-around, [LCW]), `lake-view` ([LCW]: "a lake beneath mountains"); [LCW] `air-conditioning`, `tv`, `minibar`, `kettle`, `safe`, `telephone`, `housekeeping`
+- **Not iconised:** 24-hour front desk, lifts, and the experiences on request (Crown Spa massages, paragliding, treks, rock climbing, lake fishing, picnic hampers) go in the page copy. No `spa` icon until the client says whether Crown Spa is at the hotel (LC-14).
+- **Open:** [CLIENT: in-room amenities for Emerald, Sapphire and Ruby; sizes and occupancy (LC-11).]
 
 ### Mango Lantern, Kollam
-- **Property-wide** [P§6]:
-  - `pool` (outdoor)
-  - `garden`
-  - `wifi`
-  - `restaurant` (continental and vegetarian breakfast)
-  - `in-room-dining`
-  - `shared-kitchen`
-  - `kids-play-area` (outdoor)
-  - `picnic`
-- **Every room** [P§6]:
-  - `family-room`
-  - `air-conditioning`
-  - `balcony`
-  - `desk`
-  - `tv`
-  - `toiletries`
-- **Room types:** not stated.
+- **Property-wide** [MLF] (client brochure, 2026-12-03), in this order:
+  - `pool` (open 7 am to 6 pm)
+  - `garden` (landscaped)
+  - `restaurant` (multi-cuisine)
+  - `breakfast` (daily, included)
+  - `in-room-dining` (room service)
+  - `wifi` (free, across the property)
+  - `parking` (free, on site)
+  - `ev-charging`
+  - `no-pets`
+- **Every room** [MLF]: `air-conditioning`, `desk`, `tv`.
+- **Room types** [MLF]:
+  - **Cottage:** `air-conditioning`, `desk`, `tv`
+  - **Suite:** `air-conditioning`, `desk`, `tv`, `bathtub`, `balcony` (balcony or terrace with a pool view)
+- **Removed** (old site [P§6] only, not in the brochure; ML-02): `shared-kitchen`, `kids-play-area`, `picnic`, `family-room`, `toiletries`, and `balcony` for every room.
+- **Not iconised:** 24-hour front desk and the welcome drink go in the page copy.
+- **Open:** [CLIENT: confirm or drop the shared kitchen, play area and picnic spots (ML-02); bed types and occupancy (ML-05).]
 
 ### Vishram Village, near Varkala
 - **Property-wide** [P§7]:
