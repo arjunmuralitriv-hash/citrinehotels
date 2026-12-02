@@ -79,7 +79,7 @@ function WideFigure({ image }: { image: WidePhoto }) {
   return (
     <figure className="grid gap-3 lg:col-span-12">
       <div className="relative overflow-hidden rounded-card" style={{ aspectRatio: "21 / 9" }}>
-        <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: image.position }} />
+        <Image src={image.src} alt={image.alt} fill quality={85} sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: image.position }} />
       </div>
       {image.caption && <figcaption className="text-body-sm text-fg-muted">{image.caption}</figcaption>}
     </figure>
@@ -284,7 +284,7 @@ export default async function StayRoute({ params }: Props) {
             )}
             {stay.introImage && (
               <div {...vAttr(`${stay.slug}:introImage`)} className="relative overflow-hidden rounded-card lg:col-span-12" style={{ aspectRatio: "21 / 9" }}>
-                <Image src={stay.introImage.src} alt={stay.introImage.alt} fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: stay.introImage.position }} />
+                <Image src={stay.introImage.src} alt={stay.introImage.alt} fill quality={85} sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: stay.introImage.position }} />
               </div>
             )}
           </div>
@@ -332,7 +332,7 @@ export default async function StayRoute({ params }: Props) {
                     {/* photos arrive one suite at a time: a card shows its photo as soon as it has one */}
                     {r.image && (
                       <div className="room-card-photo relative overflow-hidden rounded-card">
-                        <Image src={r.image.src} alt={r.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
+                        <Image src={r.image.src} alt={r.image.alt} fill quality={85} sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
                       </div>
                     )}
                     <p className="room-index" aria-hidden="true">
@@ -365,7 +365,7 @@ export default async function StayRoute({ params }: Props) {
                 <li key={r.name} className="room-row">
                   {/* a photo smaller than the column is shown no wider than its own pixels, so it never looks soft */}
                   <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3", maxWidth: r.image!.width < 1000 ? `${r.image!.width}px` : undefined }}>
-                    <Image src={r.image!.src} alt={r.image!.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image!.position }} />
+                    <Image src={r.image!.src} alt={r.image!.alt} fill quality={85} sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image!.position }} />
                   </div>
                   <div className="room-text">
                     <p className="room-index" aria-hidden="true">
@@ -481,7 +481,7 @@ export default async function StayRoute({ params }: Props) {
             </div>
             {stay.amenities && (
               <div className="relative overflow-hidden rounded-card lg:sticky lg:top-28 lg:col-span-5 lg:col-start-8 lg:self-start" style={{ aspectRatio: `${stay.amenities.image.width} / ${stay.amenities.image.height}` }}>
-                <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
+                <Image src={stay.amenities.image.src} alt={stay.amenities.image.alt} fill quality={85} sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: stay.amenities.image.position }} />
               </div>
             )}
           </div>
@@ -501,7 +501,7 @@ export default async function StayRoute({ params }: Props) {
         <section className="section pt-0 lg:pt-0" aria-labelledby="safari-title">
           <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div {...vAttr(`${stay.slug}:activityImage`)} className="relative overflow-hidden rounded-card lg:col-span-7" style={{ aspectRatio: `${stay.activity.image.width} / ${stay.activity.image.height}` }}>
-              <Image src={stay.activity.image.src} alt={stay.activity.image.alt} fill sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
+              <Image src={stay.activity.image.src} alt={stay.activity.image.alt} fill quality={85} sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" />
             </div>
             <div className="grid gap-4 lg:col-span-4 lg:col-start-9">
               <h2 id="safari-title" className="font-heading text-h2 text-fg-primary">
@@ -550,7 +550,7 @@ export default async function StayRoute({ params }: Props) {
               ) : stay.events.image ? (
                 <figure className="grid content-start gap-3 lg:col-span-6 lg:col-start-7 lg:sticky lg:top-28 lg:self-start">
                   <div className="relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3" }}>
-                    <Image src={stay.events.image.src} alt={stay.events.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: stay.events.image.position }} />
+                    <Image src={stay.events.image.src} alt={stay.events.image.alt} fill quality={85} sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: stay.events.image.position }} />
                   </div>
                   {stay.events.image.caption && <figcaption className="text-body-sm text-fg-muted">{stay.events.image.caption}</figcaption>}
                 </figure>
@@ -681,7 +681,7 @@ export default async function StayRoute({ params }: Props) {
                     <li key={o.slug} className="cs-other">
                       {o.image && (
                         <div className="relative aspect-3/2 overflow-hidden rounded-card">
-                          <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />
+                          <Image src={o.image.src} alt={o.image.alt} fill quality={85} sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />
                         </div>
                       )}
                       <p className="eyebrow text-fg-muted">{o.placeLine}</p>
