@@ -251,17 +251,36 @@
      Over the hero the veil is the active photo's measured navVeil (set by the hero), past it 86 % white glass. ---------- */
   .site-header {
     position: fixed; inset: 0 0 auto; z-index: var(--z-sticky); height: var(--nav-height-mobile);
+    border: 0; /* no white edge or highlight line (user) */
+    transition: transform var(--duration-slow) var(--easing-emphasized);
+  }
+  /* the glass sits on a layer behind the header, not on the header itself: an element with a backdrop filter stops its
+     children from blurring the page, and the menus inside it (Stays, Our Story) are glass of their own */
+  .site-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: rgb(255 255 255 / var(--nav-veil, 0.86));
     -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-    border: 0; /* no white edge or highlight line (user) */
-    transition: background-color var(--duration-slower) var(--easing-standard), transform var(--duration-slow) var(--easing-emphasized);
+    transition: background-color var(--duration-slower) var(--easing-standard);
   }
   .site-header.is-solid { --nav-veil: 0.86; }
   html.header-hidden .site-header { transform: translateY(-100%); }
   @media (min-width: 1024px) { .site-header { height: var(--nav-height); } }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: rgb(255 255 255 / 0.94); } }
-  @media (prefers-reduced-transparency: reduce) { .site-header { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
-  @media (prefers-contrast: more) { .site-header { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--text-primary); } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header::before { background: rgb(255 255 255 / 0.94); } }
+  @media (prefers-reduced-transparency: reduce) { .site-header::before { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+  @media (prefers-contrast: more) { .site-header { border-bottom: 1px solid var(--text-primary); } .site-header::before { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+  /* ---------- the header's menus (Stays, Our Story): the nav bar's own glass, at the bar's level (user, 2026-12-03), so a
+     menu reads as the bar coming down: the same white (the photo's measured veil over the hero, 86 % past it) and blur.
+     Solid white where transparency is turned down or blur is not supported ---------- */
+  .stays-panel, .nav-more > ul {
+    background: rgb(255 255 255 / var(--nav-veil, 0.86));
+    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 24px 48px -20px rgb(27 27 27 / 0.22);
+  }
+  .nav-more > ul { border-color: rgb(255 255 255 / 0.6); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .stays-panel, .nav-more > ul { background: #FFFFFF; } }
+  @media (prefers-reduced-transparency: reduce) { .stays-panel, .nav-more > ul { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+  @media (prefers-contrast: more) { .stays-panel, .nav-more > ul { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: var(--text-primary); } }
   .nav-link {
     position: relative; font-family: var(--font-ui); font-size: var(--type-ui-size); font-weight: 500;
     letter-spacing: 0.01em; color: var(--text-primary); text-decoration: none; padding-block: var(--space-2);
@@ -936,7 +955,7 @@ html:not([data-js]) .pause-btn { display: none; }
   .nav-stays summary svg { transition: transform var(--duration-base) var(--easing-standard); }
   .nav-stays[open] summary svg { transform: rotate(180deg); }
   /* scrolls inside itself when a long list of places is taller than the window */
-  .stays-panel { position: fixed; left: 0; right: 0; top: var(--nav-height); max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; background: #FFFFFF; border-bottom: 1px solid var(--border-subtle); box-shadow: 0 24px 40px -24px rgb(27 27 27 / 0.18); padding: 36px 0 8px; }
+  .stays-panel { position: fixed; left: 0; right: 0; top: var(--nav-height); max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; border-bottom: 1px solid rgb(255 255 255 / 0.6); padding: 36px 0 8px; }
   .stays-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 48px; align-items: start; }
   /* every country column shares three rows (country, region, places), so first places line up even where a country has
      no region line (the Maldives, whose atolls are the place lines) */

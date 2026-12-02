@@ -135,10 +135,10 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
                         {l.label} <ChevronIcon className="size-3" />
                       </summary>
                     )}
-                    <ul className="absolute right-0 top-full z-10 mt-4 min-w-48 rounded-md border border-line-subtle bg-surface-raised p-2 shadow-dropdown">
+                    <ul className="absolute right-0 top-full z-10 mt-4 min-w-48 rounded-md border p-2">
                       {l.children.map((c) => (
                         <li key={c.href}>
-                          <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-surface-subtle aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
+                          <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-black/5 aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
                             {c.label}
                           </a>
                         </li>
