@@ -8,6 +8,10 @@
  */
 import type { SiteImage } from "./properties.ts";
 
+/** The interests /offers filters by; the filter lists only those some visible offer carries. */
+export const themes = ["Wellness", "Couples", "Family", "Food", "Adventure", "Short breaks"] as const;
+export type Theme = (typeof themes)[number];
+
 export type Offer = {
   id: string;
   /** An offer runs for a while (early booking, stay longer); a package is a set stay (honeymoon, Ayurveda). */
@@ -19,6 +23,10 @@ export type Offer = {
   includes: string[];
   /** When it runs and its conditions, in words. */
   terms?: string;
+  /** How long it lasts, in words, where it is set ("12 days", "About 2½ hours"). */
+  length?: string;
+  /** What it is for, to filter by on /offers. Only what the offer itself says. */
+  themes?: Theme[];
   image?: SiteImage;
   /** True only once the client has confirmed it. */
   live: boolean;
@@ -53,6 +61,7 @@ export const offers: Offer[] = [
   // Torres de Selma: content/external/torres-de-selma.md (programmes and what each includes)
   {
     id: "torres-weekend-retreat",
+    length: "3 days", themes: ["Wellness", "Short breaks"],
     kind: "package",
     title: "Weekend Wellness Retreat",
     property: "torres-de-selma-catalonia",
@@ -64,6 +73,7 @@ export const offers: Offer[] = [
   },
   {
     id: "torres-panchakarma",
+    length: "12 days", themes: ["Wellness"],
     kind: "package",
     title: "Panchakarma",
     property: "torres-de-selma-catalonia",
@@ -76,6 +86,7 @@ export const offers: Offer[] = [
   // Vanya: content/external/vanya-details.md (the jeep safari, "2½-hour package")
   {
     id: "vanya-jeep-safari",
+    length: "About 2½ hours", themes: ["Adventure"],
     kind: "package",
     title: "Jeep safari to Meenampara and Mattumala",
     property: "vanya-nelliampathi",
@@ -88,6 +99,7 @@ export const offers: Offer[] = [
   // Medhufushi and Wave: their fact sheets' meal plans
   {
     id: "medhufushi-all-inclusive",
+    themes: ["Food", "Couples"],
     // the homepage popup (user, 2026-12-03: "a popup for the bestselling package"); no sales figures yet, so "Featured"
     featured: { badge: "Featured package", featureImage: pic("/images/medhufushi/medhufushi-aerial-water-villas.webp", 1600, 900, "An aerial view of two lines of water villas branching from a jetty over the lagoon at Medhufushi Island Resort", "50% 50%") },
     kind: "package",
@@ -101,6 +113,7 @@ export const offers: Offer[] = [
   },
   {
     id: "wave-meal-plans",
+    themes: ["Food", "Family"],
     kind: "package",
     title: "Your meal plan at Wave",
     property: "wave-water-front-resort-wayanad",
@@ -137,6 +150,7 @@ export const offers: Offer[] = [
   },
   {
     id: "honeymoon",
+    themes: ["Couples"],
     kind: "package",
     title: "Honeymoon package",
     summary: "Time for two, by the sea or in the hills.",
@@ -148,6 +162,7 @@ export const offers: Offer[] = [
   },
   {
     id: "family",
+    themes: ["Family"],
     kind: "package",
     title: "Family holiday package",
     summary: "Room for everyone, and plenty to do.",
@@ -159,6 +174,7 @@ export const offers: Offer[] = [
   },
   {
     id: "wellness",
+    themes: ["Wellness"],
     kind: "package",
     title: "Ayurveda and wellness package",
     summary: "Slow down, with care shaped around you.",
@@ -170,6 +186,7 @@ export const offers: Offer[] = [
   },
   {
     id: "weekend",
+    length: "Two nights", themes: ["Short breaks"],
     kind: "package",
     title: "Weekend getaway",
     summary: "Two nights away, without going far.",
@@ -193,4 +210,19 @@ export const offersPage = {
   description: "Current offers and packages at Citrine's places to stay. Send an enquiry and we'll confirm the details for your dates.",
   h1: "Offers and packages",
   intro: "What we're offering now, across our places. Send an enquiry for any of them and we'll confirm the details for your dates.",
+  steps: {
+    heading: "How it works",
+    items: [
+      { title: "Choose", text: "Pick an offer or a package, or tell us what you have in mind." },
+      { title: "Enquire", text: "Send us your dates and who is travelling. The offer's name goes with your enquiry." },
+      { title: "We confirm", text: "We check with the place, then confirm what is included and the rate for your dates." },
+    ],
+  },
+  ask: { heading: "Not sure which suits you?", text: "Tell us where and when, and we'll suggest the right stay.", cta: "Plan your stay" },
+  // only what the page itself does: no promises on combining offers, refunds or availability
+  faqs: [
+    { q: "Why are there no prices?", a: "Rates depend on your dates, your room and how many are travelling. Send an enquiry and we'll confirm the rate for you." },
+    { q: "How do I take up an offer?", a: "Choose Enquire on the offer. Its name goes with your enquiry, and we'll confirm the details for your dates." },
+    { q: "Do offers apply at every place?", a: "Each offer says where it applies. Some are for one place; others can apply at any of our places. Ask us which suits you." },
+  ],
 };
