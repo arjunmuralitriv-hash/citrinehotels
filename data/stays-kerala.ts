@@ -259,10 +259,10 @@ export const keralaStays: StayPage[] = [
     rooms: {
       heading: "Rooms",
       intro: "Two kinds of room, both air-conditioned, each with a private bathroom, a work desk, a flat-screen TV and free Wi-Fi.",
-      image: wide(img("/images/mango/mango-room.webp", 1071, 755, "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", "50% 55%"), "A room at Mango Lantern"),
+      // one editorial row per kind (user, 2026-12-03); the Suite photo is the brochure's room shot, its kind to confirm [ML-05]
       items: [
-        { name: "Cottage", text: "A cottage in the garden, with tall glass doors under a pitched roof." },
-        { name: "Suite", text: "A larger room with a bathtub, and a balcony or terrace looking over the pool." },
+        { name: "Cottage", text: "A cottage in the garden, with tall glass doors under a pitched roof.", image: img("/images/mango/mango-cottage.webp", 1151, 1059, "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", "50% 45%") },
+        { name: "Suite", text: "A larger room with a bathtub, and a balcony or terrace looking over the pool.", image: img("/images/mango/mango-room.webp", 1071, 755, "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", "50% 55%") },
       ],
       common: { heading: "In every room", items: ["air-conditioning", "bathroom", "desk", "tv", "wifi"] },
     },
