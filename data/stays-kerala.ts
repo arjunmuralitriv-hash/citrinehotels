@@ -238,7 +238,8 @@ export const keralaStays: StayPage[] = [
       "The lawns run down to the lakeside, with benches under the palms. It is a quiet, private place for families and for anyone who wants a few slow days, and Kollam's backwaters, islands and seafront are close when you want them.",
     ],
     hero: img("/images/mango/mango-cottage.webp", 1151, 1059, "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", "50% 45%"),
-    introImage: img("/images/mango/mango.jpg", 1200, 500, "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", "50% 50%"),
+    // the old Citrine site's listing (2026-12-03): the lakeside the copy describes [ML-14]
+    introImage: img("/images/mango/mango-lakeside-boat.webp", 1200, 500, "The water's edge at Mango Lantern, with a small boat moored below lamp posts and a railing", "50% 55%"),
     glance: {
       heading: "At a glance",
       rows: [

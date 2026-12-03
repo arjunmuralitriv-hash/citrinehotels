@@ -94,6 +94,13 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     // the client's brochure (2026-12-03)
     { src: "/images/mango/mango-cottage.webp", width: 1151, height: 1059, alt: "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", category: "Rooms" },
     { src: "/images/mango/mango-room.webp", width: 1071, height: 755, alt: "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", category: "Rooms" },
+    // the old Citrine site's listing (2026-12-03)
+    { src: "/images/mango/mango-pool-night.webp", width: 1200, height: 500, alt: "The swimming pool at Mango Lantern lit at night, edged by flowering shrubs", category: "Pool & leisure" },
+    { src: "/images/mango/mango-lakeside-boat.webp", width: 1200, height: 500, alt: "The water's edge at Mango Lantern, with a small boat moored below lamp posts and a railing", category: "Grounds & views" },
+    { src: "/images/mango/mango-cottages-garden.webp", width: 1200, height: 500, alt: "Cottages at Mango Lantern behind banana plants and tropical leaves", category: "Grounds & views" },
+    { src: "/images/mango/mango-garden-path.webp", width: 1200, height: 500, alt: "A view through open wooden doors down a green garden path at Mango Lantern", category: "Grounds & views" },
+    { src: "/images/mango/mango-veranda.webp", width: 1200, height: 500, alt: "A tiled veranda with carved wooden pillars and a clay urn at Mango Lantern", category: "Grounds & views" },
+    { src: "/images/mango/mango-garden-pavilion.webp", width: 1200, height: 500, alt: "A table laid in an open garden pavilion at Mango Lantern, among flowering shrubs", category: "Dining" },
   ],
   "vishram-village-varkala": [
     { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village", category: "Grounds & views" },
