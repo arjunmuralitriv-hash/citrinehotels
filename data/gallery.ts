@@ -65,8 +65,8 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/neelagiri/neelagiri-room.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed, a desk and a mirrored wardrobe", category: "Rooms" },
     { src: "/images/neelagiri/neelagiri-room-desk.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed and a writing desk by the wardrobe", category: "Rooms" },
     { src: "/images/neelagiri/neelagiri-room-twin-view.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed, a wall-mounted TV and a tea tray", category: "Rooms" },
-    { src: "/images/neelagiri/neelagiri-room-wide.webp", width: 2560, height: 1786, alt: "A wide view of a room at Neelagiri Heritage, the bed set against a stone feature wall", category: "Rooms" },
-    { src: "/images/neelagiri/neelagiri-sitting-corner.webp", width: 2560, height: 1707, alt: "A sitting corner at Neelagiri Heritage with two armchairs and a lamp, on a wooden floor", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room-wide.webp", width: 2560, height: 1786, alt: "The Premium Suite at Neelagiri Heritage, its bed set against a stone feature wall", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-sitting-corner.webp", width: 2560, height: 1707, alt: "The sitting area of the Premium Suite at Neelagiri Heritage, two armchairs and a lamp on a wooden floor", category: "Rooms" },
     { src: "/images/neelagiri/neelagiri-bathroom.webp", width: 2560, height: 1645, alt: "A bathroom at Neelagiri Heritage with a sculpted basin and a rain shower in grey stone", category: "Rooms" },
     // the client's brochure
     { src: "/images/neelagiri/neelagiri-day.webp", width: 1280, height: 852, alt: "Neelagiri Heritage by day, seen from below through flowering branches", category: "Exterior" },
