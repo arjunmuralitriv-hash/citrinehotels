@@ -56,7 +56,6 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   "neelagiri-heritage-calicut": [
     { src: "/images/neelagiri/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
     // the client's Neelagiri shoot (2026-12-01)
-    { src: "/images/neelagiri/neelagiri-night.webp", width: 2560, height: 1648, alt: "Neelagiri Heritage lit at night, its sign above the entrance", category: "Exterior" },
     { src: "/images/neelagiri/neelagiri-station-dusk.webp", width: 2560, height: 1707, alt: "Calicut Railway Station at dusk, seen from Neelagiri Heritage: the platforms and footbridge lit below the trees", category: "Grounds & views" },
     { src: "/images/neelagiri/neelagiri-balcony-sunset.webp", width: 2560, height: 1707, alt: "A balcony at Neelagiri Heritage at sunset, looking over the trees to the railway station", category: "Grounds & views" },
     { src: "/images/neelagiri/neelagiri-reception.webp", width: 2560, height: 1707, alt: "The reception at Neelagiri Heritage, a wooden desk under warm lights", category: "Grounds & views" },
