@@ -241,6 +241,7 @@ Each file is the largest size the site serves (its `-scaled` or full-size JPEG),
 | `torres-room-beams.webp` | 20 | `2026/07/P1156733-Editar-1-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma under dark wooden beams | Rooms |
 | `torres-room-warm-light.webp` | 24 | `2026/07/P1156795-Editar-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma with a double bed and warm wall lighting | Rooms |
 | `torres-room-forest-window.webp` | 39 | `2026/07/P1157135-Editar-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma with a window onto the forest | Rooms |
+| `torres-room-own-entrance.webp` | 31 | `2026/07/P1156988-Editar-scaled.jpg` | 2560 × 1707 | Guest room at Torres de Selma with twin beds and a glass door onto a terrace | Rooms: "Rooms with Their Own Entrance" row (2026-12-04) |
 | `torres-bathroom-rain-shower.webp` | 32 | `2026/07/P1156998-scaled.jpg` | 2560 × 1707 | Bathroom with a glass rain shower in a guest room at Torres de Selma | Rooms |
 | `torres-nalu-long-table.webp` | 59 | `2026/07/P1167475-Editar-1-scaled.jpg` | 2560 × 1707 | The long communal table at Nalú, with glass walls onto the garden | Food at Nalú |
 | `torres-aerial-pond.webp` | 2 | `2026/07/DJI_20260527171539_0144_D-Editar-scaled.jpg` | 2560 × 1707 | The natural swimming pond at Torres de Selma, with loungers and forest behind | At the estate, Off the grid |
@@ -262,3 +263,5 @@ Each file is the largest size the site serves (its `-scaled` or full-size JPEG),
 - Near-duplicates: #6 (the same pond from the terrace), #12 (another lounge), #34 (another room).
 - The bunk-bed and loft rooms (#33, #45): they suggest a room capacity the site does not state (gap 2).
 - None was under 1,400 px: the smallest kept is 2048 px wide (#14, whose full-size original is 2048 px).
+
+**Room rows (2026-12-04).** The stay page shows two group rows, "Rooms in the Old Building" (3, first floor; photo 20, `torres-room-beams`) and "Rooms with Their Own Entrance" (5; photo 31, `torres-room-own-entrance`). The site does not say which photo is which room: the match is read from the photos (beams under the roof; a door straight onto a terrace). Ask the client to confirm [T-rooms].

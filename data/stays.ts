@@ -655,8 +655,12 @@ export const stayPages: StayPage[] = [
     rooms: {
       heading: "Rooms",
       intro: "There are eight rooms, and no two are alike. Three are on the first floor of the old building; the others have their own door to the outside.",
-      image: { ...img("/images/torres/torres-room-beams.webp", 2560, 1707, "Guest room at Torres de Selma under dark wooden beams", "50% 55%"), caption: "A guest room under the old beams" },
-      items: [],
+      // two group rows (user, 2026-12-04): the site names no room types, only where the rooms are. Which photo shows which
+      // group is read from the photos (beams under the roof; a door straight onto a terrace): ask the client to confirm [T-rooms]
+      items: [
+        { name: "Rooms in the Old Building", text: "Three, on the first floor of the old farmhouse, under dark wooden beams, with a deep-set window.", facts: [{ label: "Rooms", value: "3" }, { label: "Where", value: "First floor" }], image: img("/images/torres/torres-room-beams.webp", 2560, 1707, "A guest room in the old building at Torres de Selma, its bed under dark wooden beams and a deep-set window", "50% 55%") },
+        { name: "Rooms with Their Own Entrance", text: "Five, each with a door of its own to the outside, here opening onto a terrace under the oaks.", facts: [{ label: "Rooms", value: "5" }, { label: "Entrance", value: "Their own, from outside" }], image: img("/images/torres/torres-room-own-entrance.webp", 2560, 1707, "A guest room at Torres de Selma with twin beds, a long wooden desk and a glass door open onto a terrace and oak trees", "50% 55%") },
+      ],
       together: {
         heading: "In every room",
         text: "Each room has its own shape and a view of its own.",

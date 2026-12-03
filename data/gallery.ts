@@ -148,6 +148,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/torres/torres-room-beams.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma under dark wooden beams", category: "Rooms" },
     { src: "/images/torres/torres-room-warm-light.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma with a double bed and warm wall lighting", category: "Rooms" },
     { src: "/images/torres/torres-room-forest-window.webp", width: 2560, height: 1707, alt: "Guest room at Torres de Selma with a window onto the forest", category: "Rooms" },
+    { src: "/images/torres/torres-room-own-entrance.webp", width: 2560, height: 1707, alt: "A guest room at Torres de Selma with twin beds and a glass door open onto a terrace and oak trees", category: "Rooms" },
     { src: "/images/torres/torres-bathroom-rain-shower.webp", width: 2560, height: 1707, alt: "Bathroom with a glass rain shower in a guest room at Torres de Selma", category: "Rooms" },
     { src: "/images/torres/torres-lounge-stone-arch.webp", width: 2048, height: 1365, alt: "A lounge at Torres de Selma under dark beams, opening through a stone arch", category: "Rooms" },
     { src: "/images/torres/torres-nalu-long-table.webp", width: 2560, height: 1707, alt: "The long communal table at Nalú, with glass walls onto the garden", category: "Dining" },
