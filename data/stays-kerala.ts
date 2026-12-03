@@ -49,8 +49,9 @@ export const keralaStays: StayPage[] = [
     },
     rooms: {
       heading: "Rooms",
-      intro: "Interconnecting rooms suit families and colleagues travelling together, and smoking rooms are available.",
-      image: wide(img("/images/neelagiri/neelagiri-room-window.webp", 2560, 1707, "A room at Neelagiri Heritage with a king bed, a stone feature wall and a window onto the trees", "50% 55%"), "A room at Neelagiri Heritage"),
+      // the room names: the user, from the shoot (2026-12-03); sizes, beds and guests per room still open [N-06]
+      intro: "Rooms come in three kinds: Smart Rooms, Business Suites and the Premium Suite. Interconnecting rooms suit families and colleagues travelling together, and smoking rooms are available.",
+      image: wide(img("/images/neelagiri/neelagiri-room-window.webp", 2560, 1707, "A Business Suite at Neelagiri Heritage with a king bed, a stone feature wall and a window onto the trees", "50% 55%"), "A Business Suite"),
       items: [],
     },
     nearby: {
