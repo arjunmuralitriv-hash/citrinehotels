@@ -160,3 +160,25 @@ High-speed lifts · free Wi-Fi · free on-site parking · 24-hour front desk · 
 | `images/trekking.webp`, `images/paragliding.webp`, `images/lake-fishing.webp`, `images/campfire.webp` | Activities |
 
 Already on the site: `lecrown-dusk.webp` (1930 × 815, supplied by the user on 2026-11-30; see `docs/image-sources.md`).
+
+### Downloaded and on the site (2026-12-03, at the user's request: "get the Le Crown photos from their website")
+
+From https://lecrownhotel.com/images/, saved as WebP (quality 85, original size) in `public/images/lecrown/`. These are the hotel's own photographs; the client should confirm Citrine may use them (and any photographer credit).
+
+| File | Source (relative to /images/) | Size | Shows | Used on the page |
+|---|---|---|---|---|
+| `lecrown-dusk-lit.webp` | `banner/banner-02.webp` | 2000 × 1100 | The hotel lit at dusk | Hero |
+| `lecrown-terrace-dusk.webp` | `banner/banner-04.webp` | 2000 × 1100 | Open-air terrace tables at dusk | Under the intro |
+| `lecrown-lobby.webp` | `banner/banner-03.webp` | 2000 × 1100 | Lobby and reception | Gallery |
+| `lecrown-rooftop-pool.webp` | `swimming-pool.webp` | 981 × 664 | Rooftop infinity pool | Things to do |
+| `lecrown-pearl-tiara.webp` | `accommodation/thumbs/pearl-tiara-main-large.webp` | 1512 × 1009 | Pearl Tiara room | Rooms |
+| `lecrown-pearl-tiara-balcony.webp`, `-bathroom.webp` | `pearl-tiara-01.webp`, `-02.webp` | 1400 × 933 | Its balcony view and bathroom | Gallery |
+| `lecrown-diamond-tiara-bedroom.webp` | `diamond-tiara-suit-main-large.webp` | 1512 × 1009 | Diamond Tiara Suite bedroom | Gallery |
+| `lecrown-diamond-tiara-living/-balcony/-bathroom.webp` | `diamond-tiara-01/02/03.webp` | 1400 × 933 | Its living area, wraparound balcony, bathroom | Gallery |
+| `lecrown-restaurant.webp`, `-restaurant-buffet.webp` | `dining-1.webp`, `dining-2.webp` | 986 × 658 | The glass-walled restaurant | Food and drink; gallery |
+| `lecrown-terrace-from-above.webp` | `dining-4.webp` | 986 × 658 | The curved terrace from above | Gallery |
+| `lecrown-coffee-shop-terrace.webp` | `coffee-shop.webp` | 981 × 664 | Coffee shop terrace | Gallery |
+| `lecrown-banquet-hall.webp`, `-board-room.webp` | `banquet-hall.webp`, `conference-room.webp` | 981 × 664 | Banquet hall (theatre set-up); board room | Offsites; gallery |
+| `lecrown-play-area.webp`, `-gym.webp` | `childrens-play-area.webp`, `health-club.webp` | 981 × 664 | Play area; gym | Gallery |
+
+Left out: images with words over them (`hme-dining-image`, `home-vagamon-image`, `overview-img`), the 3D rendering (`welcome-image`), the two small duplicates (`about-image`, `about-image-2`, 702 px), and the activity pictures (`campfire`, `lake-fishing`, `paragliding`, `trekking`), which look like stock photos of people rather than the hotel.

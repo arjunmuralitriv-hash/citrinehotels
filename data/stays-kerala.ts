@@ -116,8 +116,9 @@ export const keralaStays: StayPage[] = [
       "Le Crown is a business class hotel in Vagamon, just off the highway at the edge of town. The restaurant is walled in glass and looks out over the mountains, a stream and a reservoir. There is an infinity pool on the roof, and every one of the 30 rooms opens onto a balcony.",
       "It suits a team offsite as well as a few quiet days in the hills. Vagamon's meadows, pine forest and paragliding slopes are a short drive away, and in the evenings, when the mist comes in, there is a campfire and a barbecue, weather permitting.",
     ],
-    hero: img("/images/lecrown/lecrown-dusk.webp", 1930, 815, "Le Crown Hotel in Vagamon, lit at dusk", "50% 50%"),
-    introImage: img("/images/lecrown/lecrown.jpg", 1200, 500, "Le Crown Hotel by day, on a hillside above tea gardens, with green hills behind", "50% 50%"),
+    // photos: the hotel's own site, lecrownhotel.com (2026-12-03; content/external/le-crown-factsheet.md)
+    hero: img("/images/lecrown/lecrown-dusk-lit.webp", 2000, 1100, "Le Crown Hotel in Vagamon lit up at dusk, its terraces glowing above the hills", "50% 55%"),
+    introImage: img("/images/lecrown/lecrown-terrace-dusk.webp", 2000, 1100, "The open-air terrace at Le Crown at dusk, tables set along the railing above the valley", "50% 60%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -132,6 +133,7 @@ export const keralaStays: StayPage[] = [
       heading: "Rooms",
       tagline: "The Tiara collection.",
       intro: "There are 30 rooms in five categories, and every room has a private balcony.",
+      image: wide(img("/images/lecrown/lecrown-pearl-tiara.webp", 1512, 1009, "A Pearl Tiara room at Le Crown with a king bed, an armchair and a wall of glass onto the balcony", "50% 55%"), "A Pearl Tiara room"),
       items: [
         { name: "Pearl Tiara", text: "A king bed and a wide balcony over a valley of tea plantations and hills." },
         { name: "Emerald Tiara", text: "Wide windows, and balconies facing a stream that runs down into the lake." },
@@ -143,6 +145,7 @@ export const keralaStays: StayPage[] = [
     },
     dining: {
       heading: "Food and drink",
+      image: wide(img("/images/lecrown/lecrown-restaurant.webp", 986, 658, "The glass-walled restaurant at Le Crown, tables set before windows onto the hills", "50% 55%"), "The restaurant, walled in glass"),
       items: [
         { name: "Multi-cuisine restaurant", concept: "Chinese, Continental and pan-Indian, behind glass walls that look out over the hills" },
         { name: "Coffee shop", concept: "For the hours in between" },
@@ -150,6 +153,7 @@ export const keralaStays: StayPage[] = [
       ],
     },
     recreation: {
+      image: wide(img("/images/lecrown/lecrown-rooftop-pool.webp", 981, 664, "The rooftop infinity pool at Le Crown, its edge meeting the green hills", "50% 60%"), "The rooftop infinity pool"),
       heading: "Things to do",
       intro: "Kurisumala is about 4.6 km from the hotel, the Pine Forest about 5.4 km and the Adventure Park about 6.4 km. Ask us to arrange any of these when you enquire.",
       items: [
@@ -165,6 +169,7 @@ export const keralaStays: StayPage[] = [
       note: "Activities are arranged locally, and depend on availability and the weather. Also worth a day: Vagamon Meadows, Vagamon Lake, Parunthumpara, Illikkal Kallu, Karikadu Viewpoint and the Ulipooni Wildlife Sanctuary.",
     },
     events: {
+      image: wide(img("/images/lecrown/lecrown-banquet-hall.webp", 981, 664, "The banquet hall at Le Crown, set theatre-style with rows of chairs facing a stage", "50% 55%"), "The banquet hall"),
       heading: "Made for working trips and offsites",
       intro: "Le Crown has a banquet hall that also works as an auditorium, and a board room for meetings and conferences. There are high-speed lifts, the Wi-Fi is free, and the front desk is open around the clock.",
       occasions: ["Meetings and conferences", "Team offsites", "Celebrations"],
