@@ -104,3 +104,7 @@ Sizes are the embedded image sizes. None was extracted. Logos, masks and colour 
 | p2 | 1024 × 682 | A hillside with a log bench (hidden under a mask on the page) | Not the property; do not use |
 
 The rights to the place photos are unknown; do not use them without the client's word.
+
+### The client's photo shoot (on the site, 2026-12-03)
+
+Supplied by the user as `Neelagiri Shoot-20261201T121815Z-1-001.zip` (22 edited HDR photographs, about 6000 × 4000 px). Twelve are on the site in `public/images/neelagiri/`, saved as WebP at quality 85 with the longest side 2,560 px: the night exterior (`NEH00432`), Calicut Railway Station at dusk from the hotel (`NEH00253`, under the intro), the balcony at sunset (`NEH00198`), the reception (`NEH00040`), the lounge (`NEH00292`), a sitting corner (`NEH00357`), five rooms (`NEH00105` in Rooms, `NEH00123`, `NEH00178`, `NEH00342`, `NEH00377`) and a bathroom (`NEH00148`). Left out: the corridors (`NEH00272`, `NEH00277`), near-duplicate rooms (`NEH00110`, `NEH00173`, `NEH00317`, `NEH00372`, `NEH00382`), and two with another brand's signage (`NEH00224`, an "AVVS" counter; `NEH00287`, an "AYUR" banner: ask the client what they are, since they may be the spa). The page's hero stays `neelagiri-facade.webp` (user, 2026-12-03). The brochure's two room photos and its dusk exterior were replaced by the shoot.

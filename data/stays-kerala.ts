@@ -26,7 +26,8 @@ export const keralaStays: StayPage[] = [
       "It is made for business stays, corporate bookings and travellers passing through, with a spa and a steam room to undo the journey.",
     ],
     hero: img("/images/neelagiri/neelagiri-facade.webp", 1564, 1006, "Front of Neelagiri Heritage hotel in Calicut, lit at night", "50% 45%"),
-    introImage: img("/images/neelagiri/neelagiri-day.webp", 1280, 852, "Neelagiri Heritage by day, seen from below through flowering branches", "50% 40%"),
+    // the client's Neelagiri shoot (2026-12-01); the hero stays the facade (user, 2026-12-03)
+    introImage: img("/images/neelagiri/neelagiri-station-dusk.webp", 2560, 1707, "Calicut Railway Station at dusk, seen from Neelagiri Heritage: the platforms and footbridge lit below the trees", "50% 55%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -49,7 +50,7 @@ export const keralaStays: StayPage[] = [
     rooms: {
       heading: "Rooms",
       intro: "Interconnecting rooms suit families and colleagues travelling together, and smoking rooms are available.",
-      image: wide(img("/images/neelagiri/neelagiri-room-king.webp", 1200, 798, "A room at Neelagiri Heritage with a king bed, a leather sofa, a desk and a wardrobe", "50% 55%"), "A room at Neelagiri Heritage"),
+      image: wide(img("/images/neelagiri/neelagiri-room-window.webp", 2560, 1707, "A room at Neelagiri Heritage with a king bed, a stone feature wall and a window onto the trees", "50% 55%"), "A room at Neelagiri Heritage"),
       items: [],
     },
     nearby: {

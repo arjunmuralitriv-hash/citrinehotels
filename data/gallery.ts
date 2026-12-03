@@ -55,11 +55,21 @@ export const galleries: Record<string, GalleryPhoto[]> = {
   ],
   "neelagiri-heritage-calicut": [
     { src: "/images/neelagiri/neelagiri-facade.webp", width: 1564, height: 1006, alt: "Front of Neelagiri Heritage hotel in Calicut, lit at night", category: "Exterior" },
-    // the client's brochure (2026-12-03)
-    { src: "/images/neelagiri/neelagiri-dusk.webp", width: 1280, height: 852, alt: "Neelagiri Heritage lit at dusk, with its sign and entrance", category: "Exterior" },
+    // the client's Neelagiri shoot (2026-12-01)
+    { src: "/images/neelagiri/neelagiri-night.webp", width: 2560, height: 1648, alt: "Neelagiri Heritage lit at night, its sign above the entrance", category: "Exterior" },
+    { src: "/images/neelagiri/neelagiri-station-dusk.webp", width: 2560, height: 1707, alt: "Calicut Railway Station at dusk, seen from Neelagiri Heritage: the platforms and footbridge lit below the trees", category: "Grounds & views" },
+    { src: "/images/neelagiri/neelagiri-balcony-sunset.webp", width: 2560, height: 1707, alt: "A balcony at Neelagiri Heritage at sunset, looking over the trees to the railway station", category: "Grounds & views" },
+    { src: "/images/neelagiri/neelagiri-reception.webp", width: 2560, height: 1707, alt: "The reception at Neelagiri Heritage, a wooden desk under warm lights", category: "Grounds & views" },
+    { src: "/images/neelagiri/neelagiri-lounge.webp", width: 2560, height: 1707, alt: "A lounge at Neelagiri Heritage with a deep red corner sofa and a round wooden table", category: "Grounds & views" },
+    { src: "/images/neelagiri/neelagiri-room-window.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed, a stone feature wall and a window onto the trees", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed, a desk and a mirrored wardrobe", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room-desk.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed and a writing desk by the wardrobe", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room-twin-view.webp", width: 2560, height: 1707, alt: "A room at Neelagiri Heritage with a king bed, a wall-mounted TV and a tea tray", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-room-wide.webp", width: 2560, height: 1786, alt: "A wide view of a room at Neelagiri Heritage, the bed set against a stone feature wall", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-sitting-corner.webp", width: 2560, height: 1707, alt: "A sitting corner at Neelagiri Heritage with two armchairs and a lamp, on a wooden floor", category: "Rooms" },
+    { src: "/images/neelagiri/neelagiri-bathroom.webp", width: 2560, height: 1645, alt: "A bathroom at Neelagiri Heritage with a sculpted basin and a rain shower in grey stone", category: "Rooms" },
+    // the client's brochure
     { src: "/images/neelagiri/neelagiri-day.webp", width: 1280, height: 852, alt: "Neelagiri Heritage by day, seen from below through flowering branches", category: "Exterior" },
-    { src: "/images/neelagiri/neelagiri-room-king.webp", width: 1200, height: 798, alt: "A room at Neelagiri Heritage with a king bed, a leather sofa, a desk and a wardrobe", category: "Rooms" },
-    { src: "/images/neelagiri/neelagiri-room-suite.webp", width: 882, height: 506, alt: "A room at Neelagiri Heritage with a king bed and a desk, a sitting room beyond", category: "Rooms" },
     { src: "/images/neelagiri/neelagiri-meeting-room.webp", width: 1134, height: 637, alt: "A meeting room at Neelagiri Heritage with a long table and chairs", category: "Events" },
   ],
   "anubhav-resort-munnar": [

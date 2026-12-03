@@ -124,3 +124,7 @@ Sizes are the embedded image sizes. None was extracted. Masks, colour washes and
 | p2 | 1024 × 682 | A hillside with a log bench (hidden under a mask on the page) | Not the property; do not use |
 
 The rights to the place photos (lighthouse, lake, islands) are unknown; do not use them without the client's word.
+
+### Photos from the old Citrine listing (on the site, 2026-12-03)
+
+No official website exists, so these come from Citrine's own old site (`/directory/business/mango-lantern/` slider, originals at https://citrinehotels.com/wp-content/uploads/2026/04/): `3-2.png` → `mango-veranda`, `4-1.png` → `mango-cottages-garden`, `5-1.png` → `mango-garden-path`, `7-1.png` → `mango-pool-night`, `8-1.png` → `mango-lakeside-boat` (under the intro), `9-1.png` → `mango-garden-pavilion`. All 1200 × 500 slider crops, soft on large screens: ask the client for the originals. Left out: `1-5.png` (the logo sign), `2-5.png` (same as `mango.jpg`), `6-1.png` (same as the brochure room photo). Travel-agency listings (hotels.com, Expedia and others) were not used.
