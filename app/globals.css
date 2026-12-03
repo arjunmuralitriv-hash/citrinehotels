@@ -1351,3 +1351,15 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 .proof-stars svg { width: 16px; height: 16px; }
 .proof-stars .off { color: rgb(255 255 255 / 0.22); }
 
+
+/* ---------- scrollbars (user, 2026-12-03: "make the scroll bar look good"): slim, neutral graphite on a clear track, rounded,
+   the same in every scroll area (page, menus, chat, gallery). Chrome, Edge and Firefox take the standard properties; Safari,
+   which does not support them yet, takes the -webkit- rules (Chrome ignores those once the standard ones are set). ---------- */
+:root { scrollbar-width: thin; scrollbar-color: rgb(29 29 31 / 0.32) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(29 29 31 / 0.28); border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(29 29 31 / 0.5); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* on dark ground (the graphite band, the footer) the thumb turns light so it stays visible */
+.proof-band, #site-footer { scrollbar-color: rgb(255 255 255 / 0.32) transparent; }
