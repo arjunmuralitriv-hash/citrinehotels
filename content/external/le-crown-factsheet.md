@@ -182,3 +182,5 @@ From https://lecrownhotel.com/images/, saved as WebP (quality 85, original size)
 | `lecrown-play-area.webp`, `-gym.webp` | `childrens-play-area.webp`, `health-club.webp` | 981 × 664 | Play area; gym | Gallery |
 
 Left out: images with words over them (`hme-dining-image`, `home-vagamon-image`, `overview-img`), the 3D rendering (`welcome-image`), the two small duplicates (`about-image`, `about-image-2`, 702 px), and the activity pictures (`campfire`, `lake-fishing`, `paragliding`, `trekking`), which look like stock photos of people rather than the hotel.
+
+Room categories (2026-12-03): `accommodation/thumbs/{emerald,sapphire,ruby}-tiara-main-large.webp` (1512 × 1009) → `lecrown-emerald-tiara`, `lecrown-sapphire-tiara`, `lecrown-ruby-tiara` (one editorial row each in Rooms); `emerald-tiara-01/02`, `sapphire-tiara-02`, `ruby-tiara-02` → the bed and balcony views in the gallery.
