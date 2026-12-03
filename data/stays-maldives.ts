@@ -49,11 +49,11 @@ export const maldivesStays: StayPage[] = [
       heading: "Bungalows",
       tagline: "Between the forest and the sand.",
       intro: "There are 59 bungalows in three sizes, set back in the greenery for privacy.",
-      image: wide(H("bungalow-garden", 1620, 1080, "A beach bungalow at the end of a sandy path through dense green vegetation at Hondaafushi", "50% 55%"), "A Superior Beach Bungalow"),
+      // one editorial row per bungalow, each photo from that bungalow's own page on the resort's site (user, 2026-12-03)
       items: [
-        { name: "Superior Beach Bungalow", text: "The resort's most common bungalow, among the greenery near the beach.", facts: [{ label: "Bungalows", value: "33" }, { label: "Size", value: "56 m²" }] },
-        { name: "Deluxe Beach Bungalow", text: "A larger bungalow, with a sandy path down to the sea.", facts: [{ label: "Bungalows", value: "24" }, { label: "Size", value: "89 m²" }] },
-        { name: "Family Bungalow", text: "The largest, and there are only two.", facts: [{ label: "Bungalows", value: "2" }, { label: "Size", value: "138 m²" }] },
+        { name: "Superior Beach Bungalow", text: "The resort's most common bungalow, its glass doors opening straight onto the sand and the lagoon.", facts: [{ label: "Bungalows", value: "33" }, { label: "Size", value: "56 m²" }], image: H("room-sea-view", 1620, 1080, "A Superior Beach Bungalow bedroom at Hondaafushi, its glass doors open onto white sand and a turquoise lagoon", "50% 55%") },
+        { name: "Deluxe Beach Bungalow", text: "A larger bungalow, with a writing desk, a sitting corner and doors onto the garden, and a sandy path down to the sea.", facts: [{ label: "Bungalows", value: "24" }, { label: "Size", value: "89 m²" }], image: H("deluxe-bedroom", 1620, 1080, "A Deluxe Beach Bungalow bedroom at Hondaafushi with a large bed, armchairs and glass doors onto the garden", "50% 55%") },
+        { name: "Family Bungalow", text: "The largest, and there are only two. A large bed in warm wood, under soft wall lamps.", facts: [{ label: "Bungalows", value: "2" }, { label: "Size", value: "138 m²" }], image: H("family-bedroom", 1600, 900, "A Family Bungalow bedroom at Hondaafushi with a large wooden bed, blue patterned cushions and bedside lamps", "50% 55%") },
       ],
       common: { heading: "In every bungalow", items: ["air-conditioning", "minibar", "kettle", "tv", "safe"], note: "Also a telephone and a hair dryer." },
     },

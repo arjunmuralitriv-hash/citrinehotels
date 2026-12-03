@@ -178,6 +178,8 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/hondaafushi/hondaafushi-pool-reflection.webp", width: 1620, height: 1080, alt: "Coconut palms reflected in a still infinity pool at sunset, Hondaafushi", category: "Pool & leisure" },
     { src: "/images/hondaafushi/hondaafushi-pool-through-trees.webp", width: 1600, height: 1066, alt: "The infinity pool and a red-roofed pavilion framed by overhanging branches, Hondaafushi", category: "Pool & leisure" },
     { src: "/images/hondaafushi/hondaafushi-room-sea-view.webp", width: 1620, height: 1080, alt: "A Hondaafushi bungalow bedroom with wooden floors, its glass doors open onto white sand and a turquoise lagoon", category: "Rooms" },
+    { src: "/images/hondaafushi/hondaafushi-deluxe-bedroom.webp", width: 1620, height: 1080, alt: "A Deluxe Beach Bungalow bedroom at Hondaafushi with a large bed, armchairs and glass doors onto the garden", category: "Rooms" },
+    { src: "/images/hondaafushi/hondaafushi-family-bedroom.webp", width: 1600, height: 900, alt: "A Family Bungalow bedroom at Hondaafushi with a large wooden bed, blue patterned cushions and bedside lamps", category: "Rooms" },
     { src: "/images/hondaafushi/hondaafushi-spa-room.webp", width: 1620, height: 1080, alt: "A spa treatment room with two massage tables laid with towels and orchids, Hondaafushi", category: "Pool & leisure" },
   ],
   // Filitheyo: the resort's own photographs (content/external/filitheyo-island-resort-photos.md); permission still to come
