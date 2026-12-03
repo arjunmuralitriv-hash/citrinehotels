@@ -33,7 +33,8 @@ export type Offer = {
   /** A sample, live until the client replaces it through the CMS (user, 2026-12-03). Generic: no place, no price. */
   placeholder?: boolean;
   /**
-   * The homepage popup's package (components/offers/FeaturedOffer). One at a time: the first live one wins. `badge` is
+   * A homepage popup package (components/offers/FeaturedOffer). With more than one, the popup takes them in turn, one
+   * per visit (user, 2026-12-04: "alternate between them"); /offers puts the first in its spotlight. `badge` is
    * the small label above its name: "Featured package" until the client can stand behind a sales claim like
    * "Bestseller". `featureImage` is a wider, stronger photo for the popup than the card's.
    */
@@ -61,6 +62,8 @@ export const offers: Offer[] = [
   // Torres de Selma: content/external/torres-de-selma.md (programmes and what each includes)
   {
     id: "torres-weekend-retreat",
+    // a second popup package, so the popup alternates (user, 2026-12-04); remove `featured` to take it out of turn
+    featured: { badge: "Featured package", featureImage: pic("/images/torres/torres-aerial-mountain.webp", 2560, 1707, "The Torres de Selma estate on its terraces, with a forested mountain behind", "50% 50%") },
     length: "3 days", themes: ["Wellness", "Short breaks"],
     kind: "package",
     title: "Weekend Wellness Retreat",
@@ -198,8 +201,12 @@ export const offers: Offer[] = [
   },
 ];
 
-/** The package the homepage popup shows: the first live, featured one (none, no popup). */
-export const featuredOffer = (list = offers) => list.find((o) => o.live && o.featured);
+/** The packages the homepage popup takes in turn: the live, featured ones, in order (none, no popup). */
+export const featuredOffers = (list = offers) => list.filter((o) => o.live && o.featured);
+/** The one /offers puts in its spotlight: the first featured. */
+export const featuredOffer = (list = offers) => featuredOffers(list)[0];
+/** Which featured package this visit shows: the one after last visit's (`last`, or none yet), round again at the end. */
+export const nextFeatured = (last: number | null, count: number) => (count ? (last === null || !Number.isInteger(last) || last < 0 ? 0 : (last + 1) % count) : -1);
 
 export const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1";
 /** What the site shows: the live entries, plus the drafts where drafts are switched on. */

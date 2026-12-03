@@ -1,33 +1,44 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "@/components/Img";
 import { openEnquiry } from "@/lib/enquiry";
 import { getLenis, prefersReducedMotion } from "@/lib/motion";
-import type { Offer } from "@/data/offers";
+import { nextFeatured, type Offer } from "@/data/offers";
 import { CloseIcon } from "../icons";
 
-const SEEN = (id: string) => `citrine-featured-${id}`;
+// every visit gets the popup again, even after closing it last time; closed, it rests for the rest of this visit (user,
+// 2026-12-04). sessionStorage ends with the browser tab, so a new visit starts fresh.
+const CLOSED = "citrine-featured-closed";
+// which featured package the last visit showed, so the next visit shows the one after it
+const TURN = "citrine-featured-turn";
 const DELAY = 20_000; // or sooner, once the visitor scrolls past the hero
 
 /**
  * The homepage's featured package (user, 2026-12-03), as a quiet invitation rather than an ad: it waits until the visitor
- * has scrolled past the hero or spent 20 seconds on the page, never opens over a menu, the chat or another dialog, and
- * once closed it does not come back for that package. A native modal <dialog>, so focus, Esc and inertness come from the
- * platform; the hero's slideshow holds and Lenis rests while it is open.
+ * has scrolled past the hero or spent 20 seconds on the page, and never opens over a menu, the chat or another dialog.
+ * It comes back on every visit, and with several featured packages each visit shows the next one in turn. A native
+ * modal <dialog>, so focus, Esc and inertness come from the platform; the hero's slideshow holds and Lenis rests while
+ * it is open.
  */
-export function FeaturedOffer({ offer, place }: { offer: Offer; place?: string }) {
+export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string }[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [turn, setTurn] = useState(0);
+  const { offer, place } = items[turn] ?? items[0];
   const photo = offer.featured?.featureImage ?? offer.image;
 
   useEffect(() => {
     const el = dialog.current;
-    if (!el || localStorage.getItem(SEEN(offer.id))) return;
+    if (!el || sessionStorage.getItem(CLOSED)) return;
+    const stored = localStorage.getItem(TURN);
+    const next = nextFeatured(stored === null ? null : Number(stored), items.length);
+    setTurn(next);
     let done = false;
     const busy = () => !!document.querySelector("dialog[open], :popover-open, .nav-stays[open], .nav-more[open]") || document.hidden;
     const show = () => {
       if (done || busy()) return;
       done = true;
       cleanup();
+      localStorage.setItem(TURN, String(next)); // counted once it is actually seen
       getLenis()?.stop();
       el.showModal();
     };
@@ -40,13 +51,13 @@ export function FeaturedOffer({ offer, place }: { offer: Offer; place?: string }
       removeEventListener("scroll", onScroll);
     };
     return cleanup;
-  }, [offer.id]);
+  }, [items.length]);
 
   /** Fade out, then close; remembered, so this package does not open again. */
   const close = (then?: () => void) => {
     const el = dialog.current;
     if (!el?.open) return then?.();
-    localStorage.setItem(SEEN(offer.id), "1");
+    sessionStorage.setItem(CLOSED, "1");
     const finish = () => {
       delete el.dataset.closing;
       el.close();
@@ -106,7 +117,7 @@ export function FeaturedOffer({ offer, place }: { offer: Offer; place?: string }
             >
               Enquire about this {offer.kind}
             </button>
-            <a className="text-link" href="/offers" onClick={() => localStorage.setItem(SEEN(offer.id), "1")}>
+            <a className="text-link" href="/offers" onClick={() => sessionStorage.setItem(CLOSED, "1")}>
               See all offers and packages <span aria-hidden="true">→</span>
             </a>
           </div>

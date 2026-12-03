@@ -8,7 +8,7 @@ import { Feature, Intro, Journal, Offers, Places, PlanYourStay, Proof, Questions
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
 import { FeaturedOffer } from "@/components/offers/FeaturedOffer";
-import { featuredOffer } from "@/data/offers";
+import { featuredOffers } from "@/data/offers";
 import { findProperty } from "@/data/properties";
 import { properties } from "@/data/properties";
 import { faqs, seo } from "@/data/home";
@@ -34,8 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featured = featuredOffer();
-  const featuredPlace = featured?.property ? findProperty(featured.property) : undefined;
+  const featured = featuredOffers().map((offer) => {
+    const p = offer.property ? findProperty(offer.property) : undefined;
+    return { offer, place: p && `${p.name}, ${p.area}` };
+  });
   return (
     <>
       <SiteHeader />
@@ -55,7 +57,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <EnquirySheet />
-      {featured && <FeaturedOffer offer={featured} place={featuredPlace && `${featuredPlace.name}, ${featuredPlace.area}`} />}
+      {featured.length > 0 && <FeaturedOffer items={featured} />}
       <JsonLd data={graph(organization, website, faqPage(faqs))} />
     </>
   );

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { TO_FILL, offers, visibleOffers, type Offer } from "../data/offers.ts";
+import { TO_FILL, featuredOffers, nextFeatured, offers, visibleOffers, type Offer } from "../data/offers.ts";
 import { sitePages } from "../data/pages.ts";
 import { properties } from "../data/properties.ts";
 
@@ -24,4 +24,13 @@ test("a live offer has no client placeholder and no price, and names a real plac
     if (o.property) assert.ok(properties.some((p) => p.slug === o.property), `${o.id}: ${o.property}`);
   }
   assert.equal(new Set(offers.map((o) => o.id)).size, offers.length, "ids are unique");
+});
+
+test("the popup takes the featured packages in turn, one per visit", () => {
+  assert.equal(nextFeatured(null, 3), 0, "a first visit starts at the first");
+  assert.deepEqual([0, 1, 2].map((last) => nextFeatured(last, 3)), [1, 2, 0], "then the next, and round again");
+  assert.equal(nextFeatured(5, 2), 0, "a stored turn past a shorter list starts over");
+  assert.equal(nextFeatured(Number.NaN, 2), 0, "a broken stored value starts over");
+  assert.equal(nextFeatured(null, 0), -1, "none featured, no popup");
+  assert.ok(featuredOffers().every((o) => o.live), "only live packages go in the popup");
 });
