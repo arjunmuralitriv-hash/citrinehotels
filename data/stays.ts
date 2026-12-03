@@ -126,10 +126,10 @@ export const stayPages: StayPage[] = [
     rooms: {
       heading: "Rooms",
       tagline: "Every room with its own balcony.",
-      intro: "There are 21 air-conditioned rooms, with twin or double beds, and every room has a private balcony.",
+      intro: "There are 21 air-conditioned rooms, all of one kind, and every room has a private balcony.",
+      // one room category only (user, 2026-12-04)
       items: [
-        { name: "Double room", text: "A double bed, air-conditioning and a private balcony.", amenities: ["air-conditioning", "balcony"], image: img("/images/wave/wave-double-room.webp", 1672, 941, "Double room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", "40% 55%") },
-        { name: "Twin room", text: "Two beds, air-conditioning and a private balcony.", amenities: ["air-conditioning", "balcony", "bed-twin"], image: img("/images/wave/wave-twin-room.webp", 1455, 1081, "Twin room at Wave Water Front Resort with two beds, a desk and table lamps") },
+        { name: "Wave Exotica", text: "A double or two twin beds, air-conditioning and a private balcony, with the door open onto the trees.", amenities: ["air-conditioning", "balcony"], image: img("/images/wave/wave-double-room.webp", 1672, 941, "A Wave Exotica room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", "40% 55%") },
       ],
       together: {
         heading: "Staying together",
@@ -447,8 +447,8 @@ export const stayPages: StayPage[] = [
         { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }], image: img("/images/lotus/lotus-2-bedroom-suite.webp", 1674, 940, "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", "50% 55%") },
         { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }], image: img("/images/lotus/lotus-premier-2-bedroom-suite.webp", 1672, 941, "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", "50% 55%") },
         { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus/lotus-3-bedroom-suite.webp", 1674, 940, "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", "50% 55%") },
-        { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite.", facts: [{ label: "Bedrooms", value: "Three" }] },
-        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus/lotus-family-suite-dining.webp", 1671, 941, "Dining area of a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a round table for six, a kitchenette with a fridge and microwave, and stairs up to the bedrooms", "50% 60%") },
+        { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite: a king-size master bedroom, a queen bedroom and a twin bedroom.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus/lotus-premier-3-bedroom-suite.webp", 1600, 900, "The master bedroom of a Premier 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and tall curtained windows", "50% 55%") },
+        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus/lotus-family-suite-bedroom.webp", 1000, 563, "A bedroom in a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a four-poster bed, parquet floor and tall curtained windows", "50% 55%") },
         { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }], image: img("/images/lotus/lotus-penthouse.webp", 1535, 1025, "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", "50% 55%") },
       ],
       note: "Tell us how many adults and children are travelling, and we will suggest the right suite.",

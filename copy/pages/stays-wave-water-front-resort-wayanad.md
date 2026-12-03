@@ -45,7 +45,7 @@ The resort faces the lake. The infinity pool looks out over it, and there are la
 
 ## Rooms
 
-There are 21 air-conditioned rooms, with twin or double beds, and every room has a private balcony. Extra adults can share a room, with an extra mattress at a charge.
+There are 21 air-conditioned rooms, all of one kind, Wave Exotica (user, 2026-12-04), with twin or double beds, and every room has a private balcony. Extra adults can share a room, with an extra mattress at a charge.
 
 [W-07] [CLIENT: room categories and sizes, and which rooms face the lake.]
 
@@ -146,8 +146,8 @@ Tell us your dates, how many adults and children, twin or double, and your meal 
 
 **IMAGE ALT TEXT SUGGESTIONS** (photos in the client's fact sheet are about 1,000 px wide; fine for cards, small for a hero; ask for the originals)
 - p1: "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond"
-- p1: "Double room at Wave Water Front Resort with a padded headboard and a sitting corner"
-- p1: "Twin room at Wave Water Front Resort with a desk and table lamps"
+- p1: "A Wave Exotica room (double) at Wave Water Front Resort with a padded headboard and a sitting corner"
+- p1: "A Wave Exotica room (twin) at Wave Water Front Resort with a desk and table lamps"
 - p2: "The multi-cuisine restaurant at Wave Water Front Resort, with long tables and cushioned benches"
 - p2: "Karapuzha Lake through the palms from Wave Water Front Resort"
 - p2: "Campfire at night at Wave Water Front Resort, Wayanad"

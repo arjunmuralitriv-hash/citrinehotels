@@ -339,9 +339,11 @@ export default async function StayRoute({ params }: Props) {
                         <Image src={r.image.src} alt={r.image.alt} fill quality={85} sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: r.image.position }} />
                       </div>
                     )}
-                    <p className="room-index" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
-                    </p>
+                    {stay.rooms.items.length > 1 && ( // a lone room needs no "01 / 01"
+                      <p className="room-index" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
+                      </p>
+                    )}
                     <h3 className="room-name">{r.name}</h3>
                     <p className="text-body text-fg-secondary" {...vAttr(`${stay.slug}:room:${r.name}`)}>
                       {r.text}
@@ -372,9 +374,11 @@ export default async function StayRoute({ params }: Props) {
                     <Image src={r.image!.src} alt={r.image!.alt} fill quality={85} sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image!.position }} />
                   </div>
                   <div className="room-text">
-                    <p className="room-index" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
-                    </p>
+                    {stay.rooms.items.length > 1 && ( // a lone room needs no "01 / 01"
+                      <p className="room-index" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")} / {String(stay.rooms.items.length).padStart(2, "0")}
+                      </p>
+                    )}
                     <h3 className="room-name">{r.name}</h3>
                     {r.tagline && <p className="room-tagline">{r.tagline}</p>}
                     <p className="text-body-lg text-fg-secondary" {...vAttr(`${stay.slug}:room:${r.name}`)}>

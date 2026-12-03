@@ -20,6 +20,7 @@ Source: `Wave_by_Citrine_Wayanad_Fact_Sheet.pdf`, two pages, supplied by the use
 | 21 air-conditioned rooms | [p1] |
 | Every room has a private balcony | [p1] |
 | Twin and double options; suited to families and groups | [p1] |
+| One room category only: Wave Exotica (twin or double beds) | user, 2026-12-04 |
 | Extra adults and extra mattresses are possible, at a charge | [p2] |
 | Photos: a double room with a padded headboard and a sitting corner by a balcony door; a twin room with two beds, a desk and table lamps | [p1] |
 | Not stated: room categories, sizes, which rooms face the lake, bed sizes | — |

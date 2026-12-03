@@ -48,8 +48,8 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     // client's fact sheet, 2026-12-02, upscaled by the user
     { src: "/images/wave/wave-infinity-pool.webp", width: 1457, height: 1080, alt: "Infinity pool at Wave Water Front Resort, with tiled roofs, palms and Karapuzha Lake beyond", category: "Pool & leisure" },
     { src: "/images/wave/wave-lake-palms.webp", width: 1476, height: 1066, alt: "Karapuzha Lake through the palms from Wave Water Front Resort", category: "Grounds & views" },
-    { src: "/images/wave/wave-double-room.webp", width: 1672, height: 941, alt: "Double room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", category: "Rooms" },
-    { src: "/images/wave/wave-twin-room.webp", width: 1455, height: 1081, alt: "Twin room at Wave Water Front Resort with two beds, a desk and table lamps", category: "Rooms" },
+    { src: "/images/wave/wave-double-room.webp", width: 1672, height: 941, alt: "A Wave Exotica room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", category: "Rooms" },
+    { src: "/images/wave/wave-twin-room.webp", width: 1455, height: 1081, alt: "A Wave Exotica room at Wave Water Front Resort with two twin beds, a desk and table lamps", category: "Rooms" },
     { src: "/images/wave/wave-restaurant.webp", width: 1393, height: 1129, alt: "The multi-cuisine restaurant at Wave Water Front Resort, with long tables and cushioned benches", category: "Dining" },
     { src: "/images/wave/wave-campfire.webp", width: 975, height: 1614, alt: "Campfire at night at Wave Water Front Resort, Wayanad", category: "Grounds & views" },
   ],
@@ -135,6 +135,8 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/lotus/lotus-premier-2-bedroom-suite.webp", width: 1672, height: 941, alt: "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", category: "Rooms" },
     { src: "/images/lotus/lotus-3-bedroom-suite.webp", width: 1674, height: 940, alt: "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", category: "Rooms" },
     { src: "/images/lotus/lotus-penthouse.webp", width: 1535, height: 1025, alt: "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", category: "Rooms" },
+    { src: "/images/lotus/lotus-premier-3-bedroom-suite.webp", width: 1600, height: 900, alt: "The master bedroom of a Premier 3 Bedroom Suite with a king-size bed and tall curtained windows, Lotus Desaru", category: "Rooms" },
+    { src: "/images/lotus/lotus-family-suite-bedroom.webp", width: 1000, height: 563, alt: "A bedroom in a 4 Bedroom Family Suite with a four-poster bed and parquet floor, Lotus Desaru", category: "Rooms" },
     { src: "/images/lotus/lotus-parasailing.webp", width: 1600, height: 900, alt: "Parasailing off the beach at Lotus Desaru, above a speedboat on the South China Sea", category: "Pool & leisure" },
   ],
   // the property's own photos (content/external/torres-de-selma.md, "Downloaded photographs"); no pools (user, 2026-12-02)
