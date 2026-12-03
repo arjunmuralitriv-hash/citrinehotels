@@ -151,11 +151,11 @@ export const maldivesStays: StayPage[] = [
       heading: "Villas",
       tagline: "Island huts, under thatch.",
       intro: "There are 125 villas, built of wood under thatch so that they look like island huts.",
-      image: wide(F("villa-bedroom", 1600, 1066, "A villa bedroom with a four-poster bed and doors open to the garden at Filitheyo", "50% 55%"), "A villa bedroom"),
+      // one editorial row per type, each photo from that type's own page on the resort's site (user, 2026-12-04)
       items: [
-        { name: "Superior Villa", text: "On the island, in the shade of the palms.", facts: [{ label: "Villas", value: "94" }, { label: "Size", value: "56 m²" }] },
-        { name: "Deluxe Villa", text: "A little larger, also on the island.", facts: [{ label: "Villas", value: "15" }, { label: "Size", value: "67 m²" }] },
-        { name: "Water Villa", text: "On stilts over the lagoon.", facts: [{ label: "Villas", value: "16" }, { label: "Size", value: "90 m²" }] },
+        { name: "Superior Villa", text: "On the island, in the shade of the palms: a four-poster bed under a netted canopy and a high timber roof.", facts: [{ label: "Villas", value: "94" }, { label: "Size", value: "56 m²" }], image: F("superior-villa-bedroom", 1620, 1080, "A Superior Villa bedroom at Filitheyo with a four-poster bed under a white net and a high timber roof", "50% 55%") },
+        { name: "Deluxe Villa", text: "A little larger, also on the island, with room for a day bed beside the four-poster.", facts: [{ label: "Villas", value: "15" }, { label: "Size", value: "67 m²" }], image: F("deluxe-villa-bedroom", 1620, 1080, "A Deluxe Villa bedroom at Filitheyo with a four-poster bed, a day bed and a sliding door to the bathroom", "50% 55%") },
+        { name: "Water Villa", text: "On stilts over the lagoon, with glass doors from the bedroom out to the sea.", facts: [{ label: "Villas", value: "16" }, { label: "Size", value: "90 m²" }], image: F("water-villa-bedroom", 1620, 1080, "A Water Villa bedroom at Filitheyo with a four-poster bed and a row of glass doors onto the sea", "50% 55%") },
       ],
       common: { heading: "In every villa", items: ["sitting-area", "air-conditioning", "minibar", "kettle", "tv", "safe"], note: "A wooden sundeck with seating, a CD player, a telephone and a hair dryer." },
     },
@@ -247,11 +247,12 @@ export const maldivesStays: StayPage[] = [
       heading: "Villas and suites",
       tagline: "On the beach, or over the lagoon.",
       intro: "There are 112 villas and suites in five types. Every one has a shower, air conditioning you control yourself, a ceiling fan, a minibar, tea and coffee making, a safe, a hair dryer, satellite TV and a telephone.",
+      // one editorial row per type, each photo from that type's own page on the resort's site (user, 2026-12-04)
       items: [
-        { name: "Beach Villas", text: "Thatched villas on the sand, among the palms: 44 Beach Villas and 14 Semi Detached Beach Villas. Both take an extra bed.", facts: [{ label: "Size", value: "65 m²" }, { label: "Sleeps", value: "3 adults, or 2 adults and a child" }], image: M("villa-exterior", 1620, 1080, "A red-tiled beach villa with a wooden veranda among palm trees at Medhufushi", "50% 55%") },
-        { name: "Beach Villa Suites", text: "The largest rooms on the island, with a bathtub and room for a family of five. There are eight, and an extra bed can be added.", facts: [{ label: "Size", value: "178 m²" }, { label: "Sleeps", value: "4 adults, or 3 adults and 2 children" }], image: M("beach-villa-suite", 1600, 1200, "A Beach Villa Suite's wooden deck with open doors, set among palm trees at Medhufushi", "50% 55%") },
-        { name: "Water Villas", text: "On stilts over the lagoon, for two, with a bathtub. There are 44.", facts: [{ label: "Size", value: "60 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("water-villa-deck", 1600, 900, "A water villa's deck with a swing seat over the lagoon at Medhufushi", "50% 55%") },
-        { name: "Lagoon Suites", text: "Just two of them, standing on their own in the lagoon, each with an indoor Jacuzzi.", facts: [{ label: "Size", value: "152 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("lagoon-suite-bathroom", 1620, 1080, "A Lagoon Suite bathroom with a Jacuzzi tub, twin basins and a window onto the sea at Medhufushi", "50% 55%") },
+        { name: "Beach Villas", text: "Thatched villas on the sand, among the palms: 44 Beach Villas and 14 Semi Detached Beach Villas. Both take an extra bed.", facts: [{ label: "Size", value: "65 m²" }, { label: "Sleeps", value: "3 adults, or 2 adults and a child" }], image: M("villa-bedroom", 1600, 900, "A Beach Villa bedroom at Medhufushi with a four-poster bed and glass doors onto the garden", "50% 55%") },
+        { name: "Beach Villa Suites", text: "The largest rooms on the island, with a bathtub and room for a family of five. There are eight, and an extra bed can be added.", facts: [{ label: "Size", value: "178 m²" }, { label: "Sleeps", value: "4 adults, or 3 adults and 2 children" }], image: M("beach-villa-suite-bedroom", 1620, 1080, "A Beach Villa Suite bedroom at Medhufushi with two four-poster beds and doors onto the deck", "50% 55%") },
+        { name: "Water Villas", text: "On stilts over the lagoon, for two, with a bathtub. There are 44.", facts: [{ label: "Size", value: "60 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("water-villa-bedroom", 1620, 1080, "A Water Villa bedroom at Medhufushi with a large bed, a day bed and dark wooden floors", "50% 55%") },
+        { name: "Lagoon Suites", text: "Just two of them, standing on their own in the lagoon, each with an indoor Jacuzzi.", facts: [{ label: "Size", value: "152 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("lagoon-suite-bedroom", 1620, 1080, "A Lagoon Suite bedroom at Medhufushi with a four-poster bed and windows onto the lagoon and the island", "50% 55%") },
       ],
     },
     dining: {
@@ -361,11 +362,11 @@ export const maldivesStays: StayPage[] = [
       heading: "Villas",
       tagline: "Along a 4.5 km island.",
       intro: "There are 271 villas in three types, spread over 42 hectares of greenery. Every villa has a king-size bed and an open-air bathroom.",
-      image: wide(C("villa-to-beach", 2560, 1704, "A view from inside a Canareef villa through open doors to a terrace and the beach", "50% 55%"), "From a villa to the beach"),
+      // one editorial row per type, each photo from that type's own page on the resort's site (user, 2026-12-04)
       items: [
-        { name: "Sunrise Villa", text: "On the pebble beach.", facts: [{ label: "Villas", value: "80" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }] },
-        { name: "Sunset Beach Villa", text: "On the sandy beach.", facts: [{ label: "Villas", value: "71" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }] },
-        { name: "Jacuzzi Villa", text: "The largest, on the sandy beach.", facts: [{ label: "Villas", value: "120" }, { label: "Size", value: "97 m²" }, { label: "Sleeps", value: "1 to 5" }] },
+        { name: "Sunrise Villa", text: "On the pebble beach, under a high timber roof.", facts: [{ label: "Villas", value: "80" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }], image: C("sunrise-villa-bedroom", 2560, 1705, "A Sunrise Villa bedroom at Canareef with a king bed, orange cushions and a high timber roof", "50% 55%") },
+        { name: "Sunset Beach Villa", text: "On the sandy beach, with a picture of the sea above the bed.", facts: [{ label: "Villas", value: "71" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }], image: C("villa-bedroom", 2560, 1705, "A Sunset Beach Villa bedroom at Canareef with a king bed, a picture of the sea above it and a day bed", "50% 55%") },
+        { name: "Jacuzzi Villa", text: "The largest, on the sandy beach: a four-poster bed, and the doors open straight onto the sand.", facts: [{ label: "Villas", value: "120" }, { label: "Size", value: "97 m²" }, { label: "Sleeps", value: "1 to 5" }], image: C("jacuzzi-villa-bedroom", 2560, 1704, "A Jacuzzi Villa bedroom at Canareef with a four-poster bed and doors open onto the beach", "50% 55%") },
       ],
       common: { heading: "In every villa", items: ["bed-king", "sitting-area", "bathroom", "wifi", "tv", "air-conditioning", "minibar", "kettle", "safe"], note: "An open-air bathroom with bathrobes, slippers and body-care products, a patio with sun loungers, a hair dryer and a telephone." },
     },
