@@ -247,7 +247,8 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
       </div>
 
       <p id={`${id}-note`} className="text-body-sm text-fg-muted">
-        Nothing is booked or charged. The team replies by phone or WhatsApp.
+        {/* the client's wording (2026-12-05) */}
+        Submitting an enquiry does not confirm a reservation or incur any charges. Our team will get in touch by phone or WhatsApp to assist you.
       </p>
 
       {result && (
