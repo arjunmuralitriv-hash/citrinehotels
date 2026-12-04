@@ -33,7 +33,8 @@ const COLOUR = /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/gi;
 
 test("no tinted colour in app/ or components/", () => {
   const hits: string[] = [];
-  for (const f of [...files("app"), ...files("components")]) {
+  // app/icon.svg is the logo's butterfly (design-system/logo/butterfly.svg): logo colour, not interface colour
+  for (const f of [...files("app"), ...files("components")].filter((f) => !/[\\/]icon\.svg$/.test(f))) {
     const src = readFileSync(f, "utf8");
     for (const m of src.matchAll(COLOUR)) {
       const c = m[0];
