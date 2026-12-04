@@ -240,7 +240,7 @@ function StaysMenu() {
       <div className="stays-panel" data-lenis-prevent>
         <div className="wrap stays-grid" data-no-overlap>
           {/* Country, then the region where it has one ("Kerala"); each place sits on its own line under the name, so rows
-              line up however long a name is. Where a country spans several regions (the atolls), the region is the place line. */}
+              line up however long a name is. The place line is always the place (for the Maldives, the island, not the atoll; user, 2026-12-04). */}
           {countryGroups().map((g, i) => {
             const oneRegion = g.label !== g.country;
             return (
@@ -251,7 +251,7 @@ function StaysMenu() {
                   {g.properties.map((p) => (
                     <li key={p.slug}>
                       {pagePath(p) ? <a href={pagePath(p)}>{p.name}</a> : p.name}
-                      <span>{oneRegion ? (p.short ?? p.place) : p.region}</span>
+                      <span>{p.short ?? p.place}</span>
                     </li>
                   ))}
                 </ul>
