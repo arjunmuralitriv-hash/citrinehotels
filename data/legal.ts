@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.1", updated: "5 December 2026", draft: true };
+export const legalMeta = { version: "0.2", updated: "5 December 2026", draft: true };
 
 const company = contact.company;
 const email = contact.email;
@@ -54,12 +54,14 @@ export const privacy: LegalDoc = {
               ["The kind of event and occasion, dates, guest numbers, rooms and nights, the venue or place you have in mind, your company, your requirements and an optional budget per person, your name, mobile number, email and notes", "You send a wedding or event enquiry", "To reply, plan the event and send a proposal"],
               ["Your phone number, WhatsApp number or email address, and what you tell us", "You call, message or email us", "To answer you and arrange what you ask for"],
               ["Your IP address, browser and device type, the pages you request and when", "You visit the website", "To deliver the website and keep it secure (recorded in our hosting provider’s server logs)"],
+              ["How you use the website: pages viewed, clicks, scrolling and time on page, how you arrived (for example a search or an ad), your approximate location from your IP address, and your device and browser", "You visit the website, only if you allow Analytics", "To understand what guests look for and improve the website (Google Analytics, Microsoft Clarity)"],
+              ["That you visited the website and sent an enquiry, linked to your Meta account if you have one", "You visit the website, only if you allow Marketing", "To show you our places in ads on Facebook and Instagram, and to measure those ads (Meta Pixel)"],
               ["Small settings stored in your browser", "You use the website", "See the Cookie Policy"],
             ],
           },
         },
         p("This website does not ask for payment details or identity documents. Please don’t put sensitive information in the notes unless we need it to prepare your stay, such as an accessibility or dietary need; we use it only for that."),
-        p("We do not use analytics or advertising trackers on this website, we do not build profiles of visitors, and we do not sell personal data."),
+        p("Analytics and marketing tools load only after you allow them in the cookie banner or in Cookie settings, and you can withdraw that at any time. Session recordings in Microsoft Clarity do not capture what you type into forms. We do not sell personal data."),
       ],
     },
     {
@@ -69,6 +71,7 @@ export const privacy: LegalDoc = {
         list(
           "To answer your enquiry and plan your stay or event. You give us these details yourself for that purpose. Where the GDPR applies, we use them to take the steps you ask for before a booking is made.",
           "To run and secure the website. Where the GDPR applies, this is our legitimate interest in a working, safe website. [[Legal basis under Indian law for server logs, to be confirmed by counsel]]",
+          "To understand how the website is used, and to show and measure our ads: only with your consent, which you give in the cookie banner or Cookie settings and can withdraw there at any time.",
           "To meet our legal obligations, for example tax and accounting records once a stay is booked, or a lawful request from an authority.",
         ),
         p("We do not send you marketing. If we ever offer it, we will ask for your consent separately, and you can withdraw it at any time."),
@@ -81,6 +84,7 @@ export const privacy: LegalDoc = {
         list(
           "The hotel or resort you enquire about, so it can confirm and prepare your stay or event.",
           "Companies that provide services to us, only for those services: our website host (Vercel Inc., [[the region where the site and its logs are hosted]]); [[the email or software service that receives enquiries from the website]]; and WhatsApp (Meta) when you message us there.",
+          "If you allow them: Google (Google Analytics and Google Maps), Microsoft (Clarity) and Meta Platforms (the Meta Pixel). Google and Meta may also use this data for their own purposes, as their privacy policies explain.",
           "Authorities, where the law requires it.",
         ),
         p("We do not sell or rent personal data to anyone."),
@@ -90,7 +94,7 @@ export const privacy: LegalDoc = {
       id: "transfers",
       heading: "Data sent to other countries",
       blocks: [
-        p("Our places are in several countries. If you enquire about a place outside your own country, we share your enquiry with that place, in that country. Our service providers may also process data outside your country."),
+        p("Our places are in several countries. If you enquire about a place outside your own country, we share your enquiry with that place, in that country. Our service providers, including Google, Microsoft and Meta, may process data outside your country, for example in the United States."),
         p("Where the GDPR applies, we protect these transfers with [[the safeguard used, for example the EU standard contractual clauses]]. Transfers from India follow any restrictions the Government of India sets."),
       ],
     },
@@ -102,6 +106,7 @@ export const privacy: LegalDoc = {
           "Enquiries that do not lead to a booking: [[retention period]], then deleted.",
           "Enquiries that lead to a booking: for as long as needed to provide the stay or event, then as long as the law requires us to keep booking and accounting records ([[period]]).",
           "Server logs: [[period, as set with our hosting provider]].",
+          "Analytics and advertising data: [[retention set in Google Analytics, Clarity and Meta]].",
         ),
         p("We delete personal data sooner if you ask us to and the law allows it."),
       ],
@@ -252,7 +257,7 @@ export const cookies: LegalDoc = {
   path: "/cookies",
   title: "Cookie Policy",
   description: "The small settings the Citrine Hotels and Resorts website stores in your browser, and the content it shows from Google.",
-  summary: "We do not use advertising or analytics cookies. This website stores a few small settings in your browser, and some pages show content from Google, which may set its own cookies.",
+  summary: "What this website stores in your browser, the analytics and marketing tools it uses with your consent, and how to change your choice.",
   sections: [
     {
       id: "ours",
@@ -269,11 +274,29 @@ export const cookies: LegalDoc = {
       ],
     },
     {
+      id: "with-consent",
+      heading: "Analytics and marketing, with your consent",
+      blocks: [
+        p("These load only if you allow their group in the cookie banner or in Cookie settings. Their cookies are set by the companies that provide them; how long they last is set by those companies and may change."),
+        {
+          table: {
+            caption: "Analytics and marketing cookies",
+            head: ["Tool", "Group", "What it does", "Cookies it sets"],
+            rows: [
+              ["Google Analytics", "Analytics", "Counts visits and shows how the website is used and how visitors found it", "_ga, _ga_<id>"],
+              ["Microsoft Clarity", "Analytics", "Heatmaps and recordings of how pages are used, without what you type into forms", "_clck, _clsk"],
+              ["Meta Pixel", "Marketing", "Shows our ads to visitors on Facebook and Instagram and measures them", "_fbp"],
+            ],
+          },
+        },
+      ],
+    },
+    {
       id: "others",
       heading: "Content from other companies",
       blocks: [
         list(
-          "Google Maps. Stay pages with a map show it from Google, which may set cookies and receives your IP address when the map loads. You can switch the maps off in Cookie settings; the page then shows a link to Google Maps instead.",
+          "Google Maps. Stay pages with a map load it from Google only if you allow Google Maps; Google may then set cookies and receives your IP address. Until then the page shows a link to Google Maps instead.",
           "YouTube. Video reviews show a preview image from YouTube’s image server. The video itself loads from youtube-nocookie.com only when you press play; once it plays, YouTube may store data in your browser.",
           "WhatsApp and social networks. Their links open their own apps or websites, which use their own cookies.",
         ),
@@ -292,11 +315,13 @@ export const cookieSettings = {
   path: "/cookie-settings",
   title: "Cookie settings",
   description: "Choose what the Citrine Hotels and Resorts website may store in your browser and load from Google.",
-  summary: "Choose what this website may store in your browser and what it may load from other companies. Your choice is saved in this browser and applies straight away.",
+  summary: "Choose what this website may store in your browser and what it may load from other companies. Nothing beyond the strictly necessary loads until you allow it. Your choice is saved in this browser and applies straight away.",
   options: [
     { key: "necessary", title: "Strictly necessary", text: "Remembers your choices here and things you ask for, such as pausing the slideshow. These are always on.", fixed: true },
-    { key: "prefs", title: "Preferences", text: "Shows a different featured offer on each visit.", fixed: false },
+    { key: "analytics", title: "Analytics", text: "Google Analytics and Microsoft Clarity: how the website is used, so we can improve it.", fixed: false },
+    { key: "marketing", title: "Marketing", text: "The Meta Pixel: shows our places to you in ads on Facebook and Instagram, and measures those ads.", fixed: false },
     { key: "maps", title: "Google Maps", text: "Shows the map on stay pages. Google may set cookies and receives your IP address when the map loads.", fixed: false },
+    { key: "prefs", title: "Preferences", text: "Shows a different featured offer on each visit.", fixed: false },
   ],
 } as const;
 

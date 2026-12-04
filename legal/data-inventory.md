@@ -11,7 +11,7 @@ Drafted 5 December 2026 from the code, for the legal pages in `data/legal.ts`. *
 | Phone, WhatsApp and email conversations | `tel:`, `wa.me`, `mailto:` links | Answer the guest | Same as above | WhatsApp (Meta) for WhatsApp | The team's phones and mailboxes | To confirm |
 | IP address, user agent, path, time | Every request | Deliver and secure the site | To confirm (India) / legitimate interests (Art. 6(1)(f)) | Vercel (host) | Vercel logs; region not configured in the repo | Vercel's log retention for the plan |
 
-No accounts, no payments, no analytics or advertising scripts, no profiling. Fonts are self-hosted by `next/font` (no request to Google Fonts). Google reviews are fetched on the server (`lib/google-reviews.ts`), so no visitor data goes to Google for them.
+No accounts and no payments. Analytics and marketing tags (below) load only with consent and only once their IDs are set. Fonts are self-hosted by `next/font` (no request to Google Fonts). Google reviews are fetched on the server (`lib/google-reviews.ts`), so no visitor data goes to Google for them.
 
 ## Browser storage (all listed on the Cookie Policy; `lib/legal.test.ts` keeps the list complete)
 
@@ -23,11 +23,20 @@ No accounts, no payments, no analytics or advertising scripts, no profiling. Fon
 | `citrine-featured-turn` | localStorage | `components/offers/FeaturedOffer.tsx` | Rotate the featured offer between visits | Preferences (switchable) | Until cleared |
 | `citrine-review` | cookie (session) | `components/ReviewMode.tsx` | Team review mode, only via a review link | Strictly necessary for that use | Browser session |
 
+## Analytics and marketing tags (`lib/trackers.ts`; IDs from Vercel env; off until set and consented)
+
+| Tool | Env var | Consent group | Receives | Cookies |
+|---|---|---|---|---|
+| Google Analytics 4 | `NEXT_PUBLIC_GA4_ID` | Analytics | Page views, events, IP-derived location, device; `generate_lead` on a sent enquiry (no personal data) | `_ga`, `_ga_<id>` |
+| Microsoft Clarity | `NEXT_PUBLIC_CLARITY_ID` | Analytics | Clicks, scrolls, session recordings with form input masked | `_clck`, `_clsk` |
+| Meta Pixel | `NEXT_PUBLIC_META_PIXEL_ID` | Marketing | Page views, `Lead` on a sent enquiry (no personal data) | `_fbp` |
+| Search Console, Bing Webmaster | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | none (a meta tag, no tracking) | nothing from visitors | none |
+
 ## Third-party content loaded in the browser
 
 | Service | Where | When it loads | What it receives or sets |
 |---|---|---|---|
-| Google Maps embed (`google.com/maps … output=embed`) | Stay pages with `gettingThere.mapQuery` (Vanya) | On page view, lazily; skipped if "Google Maps" is off in Cookie settings | IP, may set Google cookies |
+| Google Maps embed (`google.com/maps … output=embed`) | Stay pages with `gettingThere.mapQuery` (Vanya) | Only after the visitor allows Google Maps | IP, may set Google cookies |
 | YouTube poster images (`i.ytimg.com`) | Video reviews | On page view | IP |
 | YouTube video (`youtube-nocookie.com`) | Video reviews | Only when the visitor presses play | IP; storage once played |
 | WhatsApp, Instagram, LinkedIn, Facebook | Links | Only when clicked | Their own |

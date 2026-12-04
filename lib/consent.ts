@@ -1,24 +1,32 @@
 /**
- * The visitor's Cookie settings (data/legal.ts cookieSettings), kept in this browser only. Defaults follow the user's
- * design (maps always shown, 2026-12-02); see legal/compliance-gaps.md on opt-in for EU visitors.
+ * The visitor's cookie choices (data/legal.ts cookieSettings), kept in this browser with the time and version of the
+ * choice. Opt-in (user, 2026-12-05: analytics, marketing and maps only after consent): until the visitor chooses in the
+ * banner, everything but the strictly necessary stays off.
  */
-export type Consent = { prefs: boolean; maps: boolean };
+export type Consent = { analytics: boolean; marketing: boolean; maps: boolean; prefs: boolean };
+export type ConsentKey = keyof Consent;
 const KEY = "citrine-consent";
 const EVENT = "citrine:consent";
-export const defaultConsent: Consent = { prefs: true, maps: true };
+/** Bump when the choices offered change, so every visitor is asked again. */
+export const CONSENT_VERSION = 2;
+export const noConsent: Consent = { analytics: false, marketing: false, maps: false, prefs: false };
+export const allConsent: Consent = { analytics: true, marketing: true, maps: true, prefs: true };
 
-export function readConsent(): Consent {
+/** The saved choice, or null if the visitor has not chosen yet (or chose under an older version). */
+export function savedConsent(): Consent | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return { ...defaultConsent, ...(saved && typeof saved === "object" ? { prefs: saved.prefs !== false, maps: saved.maps !== false } : {}) };
+    const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    if (!s || typeof s !== "object" || s.v !== CONSENT_VERSION) return null;
+    return { analytics: s.analytics === true, marketing: s.marketing === true, maps: s.maps === true, prefs: s.prefs === true };
   } catch {
-    return defaultConsent;
+    return null;
   }
 }
 
-/** Saves the choice with its time and version (the record of consent this browser keeps), and tells open pages. */
+export const readConsent = (): Consent => savedConsent() ?? noConsent;
+
 export function saveConsent(c: Consent) {
-  localStorage.setItem(KEY, JSON.stringify({ ...c, v: 1, at: new Date().toISOString() }));
+  localStorage.setItem(KEY, JSON.stringify({ ...c, v: CONSENT_VERSION, at: new Date().toISOString() }));
   window.dispatchEvent(new CustomEvent(EVENT));
 }
 

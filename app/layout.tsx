@@ -8,6 +8,7 @@ import { Glass } from "@/components/Glass";
 import { ScrollMotion } from "@/components/ScrollMotion";
 import { ReviewMode } from "@/components/ReviewMode";
 import { WhatsAppChat } from "@/components/WhatsAppChat";
+import { ConsentBanner } from "@/components/ConsentBanner";
 
 // Self-hosted at build time (reference-direction.md §3.2): Newsreader for display and headings, Source Serif 4 for
 // reading, Outfit for UI. The hashed families plug into --font-display, --font-body and --font-ui (app/globals.css).
@@ -28,6 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Citrine Hotels and Resorts", template: "%s · Citrine Hotels and Resorts" },
   applicationName: "Citrine Hotels and Resorts",
+  // Search Console and Bing Webmaster Tools: their verification codes from Vercel's environment; no tag until set.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   // Icons: app/icon.svg and app/apple-icon.png, the butterfly from the client's vector logo (design-system/logo/butterfly.svg).
 };
 
@@ -48,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollMotion />
         <ReviewMode />
         <WhatsAppChat />
+        <ConsentBanner />
         <Glass />
       </body>
     </html>

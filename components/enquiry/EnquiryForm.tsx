@@ -1,4 +1,5 @@
 "use client";
+import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
 import { placeGroups } from "@/data/properties";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
@@ -125,6 +126,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
     const r = await submitEnquiry(data).catch((): SubmitResult => ({ status: "failed" }));
     setBusy(false);
     setResult(r);
+    if (r.status === "sent") trackLead("stay");
     requestAnimationFrame(() => resultBox.current?.focus());
   }
 

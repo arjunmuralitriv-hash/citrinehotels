@@ -1,4 +1,5 @@
 "use client";
+import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
 import { businessOccasions, finderVenues, guestBands, weddingOccasions } from "@/data/events";
 import { countries } from "@/data/properties";
@@ -95,6 +96,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     const r = await submitEnquiry(data).catch((): SubmitResult => ({ status: "failed" }));
     setBusy(false);
     setResult(r);
+    if (r.status === "sent") trackLead("event");
     requestAnimationFrame(() => resultBox.current?.focus());
   }
 

@@ -21,7 +21,7 @@ export function CookieSettings() {
       <ul data-no-overlap>
         {cookieSettings.options.map((o) => {
           const id = `consent-${o.key}`;
-          const on = o.fixed ? true : c ? c[o.key as keyof Consent] : true;
+          const on = o.fixed ? true : c ? c[o.key as keyof Consent] : false;
           return (
             <li key={o.key}>
               <div className="grid gap-1">

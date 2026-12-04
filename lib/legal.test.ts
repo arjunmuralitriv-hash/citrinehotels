@@ -25,3 +25,10 @@ test("every browser storage key in the code is listed in the Cookie Policy", () 
 test("the legal pages exist", () => {
   for (const l of legalLinks) assert.ok(pageExists(l.href), l.href);
 });
+
+test("cookie settings offer a switch for every consent group the site checks", async () => {
+  const { cookieSettings } = await import("../data/legal.ts");
+  const { noConsent } = await import("./consent.ts");
+  const offered = cookieSettings.options.filter((o) => !o.fixed).map((o) => o.key).sort();
+  assert.deepEqual(offered, Object.keys(noConsent).sort());
+});
