@@ -59,7 +59,7 @@ Read from computed styles on https://citrinehotels.com, 2026-11-30. The site run
 
 - Colours: gold `#C29D68` (buttons, accents), forest green `#22493A`, teal `#004040`, beige `rgba(239,229,220,.7)`, text `#272727`.
 - Fonts: Cormorant (headings), Lora (body), Roboto, STIX Two Text. Inter and Public Sans are also requested from Google Fonts.
-- Favicon: the butterfly, redrawn as a vector (`logo/butterfly.svg`, user 2026-12-04). No footer logo.
+- Favicon: the butterfly from the client's vector logo (`logo/butterfly.svg`, from `logo/citrine-logo.pdf`). No footer logo.
 
 None of those colours or fonts appear in the logo. They belong to the theme, which explains why the logo looks foreign on the current site. This system **replaces** them with values taken from the logo.
 
@@ -78,7 +78,7 @@ None of those colours or fonts appear in the logo. They belong to the theme, whi
 | **Allowed backgrounds** | Full lockup: white `ink-0`, blush `ink-25`/`ink-50`, `ink-100`, `amber-50`, and a white plate placed over photography. Wordmark-only crop: additionally a photo under the 62 % nav scrim (§9.1 B), and nowhere else. |
 | **Not allowed** | The full lockup on any dark surface (the tagline is #1B1B1B and would disappear). Pink, orange or gradient fills (the wordmark melts into them). Busy photos without a plate. |
 | **Misuse** | Do not recolour, outline or put the wordmark in a single colour. Do not separate or move the butterfly. Do not retypeset the tagline. Do not stretch it, add shadows or glows, rotate it, or animate the letterforms. Do not upscale the PNG past 2× its pixel size. Do not use the wordmark's gradient as live text to imitate the logo. |
-| **Limits of this file (final)** | **No vector:** sizes above 254 CSS px, print and large formats are out. **No reversed version:** the full lockup never sits on dark; only the wordmark crop goes on a photo, and only under the nav scrim. **Favicon and app icon:** the raster crop (39 × 20 px) blurred at 32 px (`screenshots/favicon-test-butterfly-crop.png`), so the user had the butterfly redrawn as a vector (2026-12-04): `logo/butterfly.svg`, shipped as `app/icon.svg` and `app/apple-icon.png`. |
+| **Limits of this file (final)** | **No vector:** sizes above 254 CSS px, print and large formats are out. **No reversed version:** the full lockup never sits on dark; only the wordmark crop goes on a photo, and only under the nav scrim. **Favicon and app icon:** the raster crop (39 × 20 px) blurred at 32 px (`screenshots/favicon-test-butterfly-crop.png`), so on 2026-12-04 the butterfly was taken from the client's vector logo (`logo/citrine-logo.pdf`) as `logo/butterfly.svg`, shipped as `app/icon.svg` and `app/apple-icon.png`. |
 
 CSS crop for the padded PNG (stack-neutral; the numbers come from the alpha bounding box 137,56 → 391,145):
 
@@ -362,7 +362,7 @@ So the direction describes light and treatment, not one region. Each property is
 - Sizes: 16 (inline with labels), 20 (inputs, buttons), 24 (nav, amenities).
 - Colour: `currentColor`, so icons take their text colour. Never amber or raw logo pink on white.
 - Amenity icons are always labelled with text. Icon-only buttons get an `aria-label` and a 44 × 44 px target.
-- The butterfly is redrawn as a vector (`logo/butterfly.svg`, user 2026-12-04) for the favicon and as a quiet design element on white pages. The wordmark is still never redrawn, and the logo itself stays the raster.
+- The butterfly comes unchanged from the client's vector logo (`logo/butterfly.svg`, 2026-12-04), for the favicon and as a quiet design element on white pages. It is never redrawn; the header logo is still the raster.
 
 ---
 
@@ -528,7 +528,7 @@ Put `font-body text-body text-fg-primary bg-surface-page` on `<body>`, and the `
 
 - **Raster-only logo (final, by decision).** It is 254 px of real lockup with uneven alpha. Every displayed size above 127 CSS px is upscaled on retina screens and looks slightly soft. There is no reversed version and no print use (§2).
 - **Logo typeface not identified.** Colours were sampled from anti-aliased pixels: the large flat areas (#FF0C62, #FF573D, #FF9A1F, #1B1B1B) are reliable, but the butterfly blue comes from fewer than 10 pixels, so #214CAB is approximate.
-- **No favicon can be made from this file.** The butterfly crop fails at 32 px (§2, `screenshots/favicon-test-butterfly-crop.png`).
+- **No favicon can be made from this file.** The butterfly crop fails at 32 px (§2, `screenshots/favicon-test-butterfly-crop.png`); the favicon comes from the vector logo instead (`logo/butterfly.svg`).
 - The hotel photography direction is based on a handful of the existing media-library images, not on a full photo audit.
 - **Hero images.** The preview uses the site's 1024 px card crops, which are visibly soft at full screen. Concept 1 needs the original files (2880 × 1800 desktop, 1080 × 1920 mobile) or a shoot (`research/hero-concepts.md`).
 - **The preview's hero motion is a CSS stand-in** for the anime.js choreography in §5.1 (the masked line reveal, the frame scrub and swipe are not built there). Its cycle, pause rules, tab keyboard handling and dock trigger are real and were tested at 1440 and 390 px.

@@ -1,9 +1,11 @@
 # Logo sources
 
-Files here are saved byte-for-byte as served. Nothing was traced, recoloured, trimmed or recreated.
+Files here are saved byte-for-byte as served or supplied, except `butterfly.svg`, which is cut from the PDF. Nothing was traced, recoloured or recreated.
 
 | File | Source URL | Format | Notes |
 |---|---|---|---|
+| `citrine-logo.pdf` | Supplied by the user, 2026-12-04 (client file "Citrine_hotels and resorts copy.pdf") | PDF 1.4, vector, Adobe InDesign CC 2015, A4, CMYK, no embedded images | The master logo: wordmark, butterfly and tagline as vectors. |
+| `butterfly.svg` | Lifted from `citrine-logo.pdf` (page clip x 278–387, y 274–331.5 pt) with PyMuPDF's SVG export; its four wing gradients, which the export rasterises, rebuilt as SVG gradients from the PDF's own shadings (CMYK → RGB by MuPDF) | SVG | Matches the PDF render at 720 dpi to a mean of 2 / 255 per channel. Hairlines inside the wings are in the PDF too. |
 | `header-logo.png` | https://citrinehotels.com/wp-content/uploads/2025/12/Untitled-design.png22.png | PNG, 531 × 212 px, RGBA | Header logo (desktop, class `logo_site-size`). Retrieved 2026-11-30. |
 
 ## Checked and not found

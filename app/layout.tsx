@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Citrine Hotels and Resorts", template: "%s · Citrine Hotels and Resorts" },
   applicationName: "Citrine Hotels and Resorts",
-  // Icons: app/icon.svg and app/apple-icon.png, the butterfly redrawn as a vector (design-system/logo/butterfly.svg).
+  // Icons: app/icon.svg and app/apple-icon.png, the butterfly from the client's vector logo (design-system/logo/butterfly.svg).
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
