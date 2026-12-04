@@ -1,20 +1,10 @@
-/* eslint-disable @next/next/no-img-element -- the raster logo is shown unoptimised and cropped with CSS; next/image would re-encode it. */
+/* eslint-disable @next/next/no-img-element -- the logo is shown as rendered from the client's PDF; next/image would re-encode it. */
 
 /**
- * The lockup: the raster wordmark and butterfly, cropped with CSS to exclude the tagline pixels (never redrawn), and the
- * tagline "HOTELS AND RESORTS PVT. LTD." as live Tinos text, sharp at any density (CLAUDE.md "Logo" exception). The box is
- * exactly the artwork, 254 × 89 file px; the tagline is sized in cqw of the logo's width, so it keeps the image's
- * position and span (measured in the PNG, app/globals.css .logo-tagline) at every logo size.
+ * The lockup from the client's vector logo (design-system/logo/citrine-logo.pdf), rendered at 1121 × 451, cropped to the
+ * artwork, transparent: 4× the widest it is shown (the 280 px footer logo), so it is sharp on every screen. Rendered on
+ * white and on black and the transparency taken from the pair, so its colours match the PDF exactly over any ground.
  */
 export function LogoFull({ alt = "" }: { alt?: string }) {
-  return (
-    <span className="logo">
-      <span className="logo-art">
-        <img src="/logo.png" alt={alt} width={531} height={212} decoding="async" />
-      </span>
-      <span className="logo-tagline" aria-hidden="true">
-        HOTELS AND RESORTS PVT. LTD.
-      </span>
-    </span>
-  );
+  return <img className="logo" src="/logo.png" alt={alt} width={1121} height={451} decoding="async" />;
 }

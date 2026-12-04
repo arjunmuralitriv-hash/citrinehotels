@@ -12,7 +12,7 @@ export type TeamMember = {
   title: string;
   role: string;
   bio?: string;
-  /** 1600 × 909 landscape head-and-shoulders files, shown uncropped (a portrait crop made them face close-ups). */
+  /** Shown in a 4 : 5 portrait frame on /our-team, anchored to the top (`position`). Today 1600 × 909 landscape files from the current site; portrait replacements are coming (user, 2026-12-04). */
   photo: SiteImage;
 };
 

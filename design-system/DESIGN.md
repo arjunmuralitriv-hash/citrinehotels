@@ -69,6 +69,8 @@ None of those colours or fonts appear in the logo. They belong to the theme, whi
 
 ## 2. Logo usage
 
+> **Update (user, 2026-12-04):** the client's vector logo now exists, `logo/citrine-logo.pdf`. The site shows the lockup rendered from it (`public/logo.png`, 1121 × 451, transparent) with the tagline as part of the artwork, and the favicon is the butterfly cut from it (`logo/butterfly.svg`). Where this section says the logo is raster only (no sizes above 254 px, the CSS crop, the live Tinos tagline, no favicon), the PDF supersedes it.
+
 | Rule | Spec |
 |---|---|
 | **File** | `logo/header-logo.png` is the final and only logo file. Decision of 2026-11-30: no vector, reversed or other version will be requested. Show only the visible lockup: crop it with CSS rather than editing the file (see the snippet below). |

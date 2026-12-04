@@ -83,8 +83,10 @@
   --type-ui-size: 15px; --type-ui-tracking: 0.02em;
   --type-eyebrow-size: 12px; --type-eyebrow-leading: 16px; --type-eyebrow-tracking: 0.14em; --type-eyebrow-weight: 500;
 
-  /* a slimmer bar (user): the 150 px logo, the design system's minimum, sets the height */
-  --nav-height: 68px; --nav-height-mobile: 64px; --nav-logo-width: 150px;
+  /* a slimmer bar (user): the logo sets the height */
+  --nav-height: 68px; --nav-height-mobile: 64px; --nav-logo-width: 140px;
+  /* the PDF lockup is 2.49 : 1, so these keep about 6 px of air above and below it in the bar */
+  --nav-logo-width-mobile: 132px;
   --layout-gutter-mobile: 20px; --layout-gutter-tablet: 40px; --layout-gutter-desktop: 80px;
   --button-height: 48px; --button-height-sm: 44px; --button-font-weight: 500;
   --hero-drift-scale: 1.04; --hero-settle-scale: 1.02; --hero-parallax: 0.12;
@@ -235,19 +237,8 @@
     :is(a, button):is(.btn, .icon-btn):hover { transform: none; }
   }
 
-  /* ---------- logo: the raster lockup, cropped with CSS only (never redrawn) ---------- */
-  /* The box is the artwork: file x 137–391, y 56–145 of public/logo.png (531 × 212). The image shows only the wordmark and
-     butterfly (y 56–128); the tagline (caps y 133–144, x 137–390) is live text placed from those measurements. */
-  .logo { position: relative; display: block; width: var(--nav-logo-width-mobile); aspect-ratio: 254 / 89; flex: none; container-type: inline-size; }
-  .logo-art { position: absolute; inset: 0 0 auto; height: 28.346cqw; overflow: hidden; }
-  .logo img { display: block; width: 209.06%; height: auto; max-width: none; margin: -22.05% 0 0 -53.94%; }
-  .logo-tagline {
-    /* calibrated against the PNG: size and tracking at 4× (edges within 0 px), top at the 150 px the logo is shown at, where
-       Chrome snaps the text baseline to whole pixels (docs/logo-overlay.mjs: all edges within 0 CSS px at 2× DPR) */
-    position: absolute; left: 0; top: 29.95cqw; white-space: nowrap; user-select: none; pointer-events: none;
-    font-family: var(--font-tinos), "Times New Roman", serif; font-weight: 400; font-size: 6.211cqw; line-height: 1;
-    letter-spacing: 0.0247em; color: #000000; text-rendering: geometricPrecision;
-  }
+  /* ---------- logo: the lockup rendered from the client's vector PDF (public/logo.png, components/Logo.tsx) ---------- */
+  .logo { display: block; width: var(--nav-logo-width-mobile); height: auto; max-width: none; flex: none; }
   @media (min-width: 1024px) { .logo { width: var(--nav-logo-width); } }
 
   /* ---------- header: one uniform, colourless frosted glass across the full width; no capsule behind the logo.
@@ -411,6 +402,27 @@
   html[data-motion] .pause-btn { animation: hero-fade var(--duration-slower) var(--easing-emphasized) 700ms backwards; }
   html[data-motion] .dock-wrap { animation: hero-rise var(--duration-reveal) var(--easing-emphasized) 820ms backwards; }
   /* Our Team: portraits lift (no fade, so LCP isn't held back), names fade up, 120 ms apart (--stagger-loose). */
+  /* ---------- Our Team: editorial header signed with the butterfly, portrait grid, facts strip ---------- */
+  .team-hero { padding: 72px 0 64px; }
+  @media (min-width: 1024px) { .team-hero { padding: 120px 0 96px; } }
+  .team-hero-grid { display: grid; gap: 28px; }
+  @media (min-width: 1024px) { .team-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(min(100%, 22rem), 4fr); gap: 64px; align-items: end; } }
+  .team-hero-intro { margin: 0; max-width: 34em; }
+  .team-hero-mark { display: block; width: 56px; height: auto; margin-bottom: 4px; }
+  .team-rule { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+  .team-rule > * { margin: 0; }
+  /* wraps from data: four across on a wide screen, then three, two, one; never squeezed (CLAUDE.md "No overlap") */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 56px 32px; list-style: none; margin: 0; padding: 0; }
+  .team-card { display: grid; align-content: start; gap: 20px; }
+  .team-card h3, .team-card p { margin: 0; }
+  .team-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--card-radius); background: var(--surface-subtle); }
+  .team-photo img { transition: transform var(--duration-slower) var(--easing-standard); }
+  .team-card:hover .team-photo img { transform: scale(1.025); }
+  @media (prefers-reduced-motion: reduce) { .team-card:hover .team-photo img { transform: none; } }
+  .team-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 32px; list-style: none; margin: 0; padding-top: 56px; padding-bottom: 56px; }
+  @media (min-width: 1024px) { .team-facts { padding-top: 72px; padding-bottom: 72px; } }
+  .team-facts li { display: grid; gap: 6px; align-content: start; }
+  @media (min-width: 1024px) { .team-facts li + li { padding-left: 32px; border-left: 1px solid var(--border-subtle); } }
   html[data-motion] .team-grid > li > :first-child { animation: hero-lift var(--duration-reveal) var(--easing-emphasized) calc(150ms + var(--i) * var(--stagger-loose)) backwards; }
   html[data-motion] .team-grid > li > :last-child { animation: hero-rise var(--duration-reveal) var(--easing-emphasized) calc(300ms + var(--i) * var(--stagger-loose)) backwards; }
   @media (prefers-reduced-motion: reduce) {

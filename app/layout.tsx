@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Outfit, Source_Serif_4, Tinos } from "next/font/google";
+import { Newsreader, Outfit, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -15,7 +15,6 @@ import { WhatsAppChat } from "@/components/WhatsAppChat";
 // files were 560 KB on a throttled phone, ahead of the hero photo.
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap", style: ["normal", "italic"] });
 // The logo tagline as live text (components/Logo.tsx).
-const tinos = Tinos({ subsets: ["latin"], weight: "400", variable: "--font-tinos", display: "swap" });
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
@@ -39,7 +38,7 @@ const motionScript = `document.documentElement.setAttribute("data-js","");if(!ma
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${newsreader.variable} ${outfit.variable} ${sourceSerif.variable} ${tinos.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${newsreader.variable} ${outfit.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
