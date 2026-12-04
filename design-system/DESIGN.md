@@ -59,7 +59,7 @@ Read from computed styles on https://citrinehotels.com, 2026-11-30. The site run
 
 - Colours: gold `#C29D68` (buttons, accents), forest green `#22493A`, teal `#004040`, beige `rgba(239,229,220,.7)`, text `#272727`.
 - Fonts: Cormorant (headings), Lora (body), Roboto, STIX Two Text. Inter and Public Sans are also requested from Google Fonts.
-- No favicon, and no footer logo.
+- Favicon: the butterfly, redrawn as a vector (`logo/butterfly.svg`, user 2026-12-04). No footer logo.
 
 None of those colours or fonts appear in the logo. They belong to the theme, which explains why the logo looks foreign on the current site. This system **replaces** them with values taken from the logo.
 
@@ -78,7 +78,7 @@ None of those colours or fonts appear in the logo. They belong to the theme, whi
 | **Allowed backgrounds** | Full lockup: white `ink-0`, blush `ink-25`/`ink-50`, `ink-100`, `amber-50`, and a white plate placed over photography. Wordmark-only crop: additionally a photo under the 62 % nav scrim (§9.1 B), and nowhere else. |
 | **Not allowed** | The full lockup on any dark surface (the tagline is #1B1B1B and would disappear). Pink, orange or gradient fills (the wordmark melts into them). Busy photos without a plate. |
 | **Misuse** | Do not recolour, outline or put the wordmark in a single colour. Do not separate or move the butterfly. Do not retypeset the tagline. Do not stretch it, add shadows or glows, rotate it, or animate the letterforms. Do not upscale the PNG past 2× its pixel size. Do not use the wordmark's gradient as live text to imitate the logo. |
-| **Limits of this file (final)** | **No vector:** sizes above 254 CSS px, print and large formats are out. **No reversed version:** the full lockup never sits on dark; only the wordmark crop goes on a photo, and only under the nav scrim. **No favicon or app icon:** the butterfly crop (39 × 20 px source) was tested at 16/32/48/180 px and is not sharp at 32 px. Its wing edges blur over 2–3 px, the lower wings dissolve, and the wide shape fills only half the square (`screenshots/favicon-test-butterfly-crop.png`). The site ships without a logo favicon; a substitute icon would be a new brand mark, which is outside this system. |
+| **Limits of this file (final)** | **No vector:** sizes above 254 CSS px, print and large formats are out. **No reversed version:** the full lockup never sits on dark; only the wordmark crop goes on a photo, and only under the nav scrim. **Favicon and app icon:** the raster crop (39 × 20 px) blurred at 32 px (`screenshots/favicon-test-butterfly-crop.png`), so the user had the butterfly redrawn as a vector (2026-12-04): `logo/butterfly.svg`, shipped as `app/icon.svg` and `app/apple-icon.png`. |
 
 CSS crop for the padded PNG (stack-neutral; the numbers come from the alpha bounding box 137,56 → 391,145):
 
@@ -362,7 +362,7 @@ So the direction describes light and treatment, not one region. Each property is
 - Sizes: 16 (inline with labels), 20 (inputs, buttons), 24 (nav, amenities).
 - Colour: `currentColor`, so icons take their text colour. Never amber or raw logo pink on white.
 - Amenity icons are always labelled with text. Icon-only buttons get an `aria-label` and a 44 × 44 px target.
-- The butterfly is **not** an icon and is not redrawn. It stays part of the logo.
+- The butterfly is redrawn as a vector (`logo/butterfly.svg`, user 2026-12-04) for the favicon and as a quiet design element on white pages. The wordmark is still never redrawn, and the logo itself stays the raster.
 
 ---
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -103 412 412">
+  <!-- Redrawn as a vector from the butterfly in header-logo.png (user, 2026-12-04); colours sampled from it -->
+  <defs>
+    <linearGradient id="ul" gradientUnits="userSpaceOnUse" x1="8" y1="40" x2="196" y2="130">
+      <stop offset="0" stop-color="#FF9A22"/>
+      <stop offset=".3" stop-color="#FF5240"/>
+      <stop offset=".62" stop-color="#FF0C62"/>
+    </linearGradient>
+    <linearGradient id="ur" gradientUnits="userSpaceOnUse" x1="388" y1="14" x2="206" y2="130">
+      <stop offset="0" stop-color="#FF8A2C"/>
+      <stop offset=".3" stop-color="#FF4A44"/>
+      <stop offset=".62" stop-color="#FF0C62"/>
+    </linearGradient>
+    <linearGradient id="ll" gradientUnits="userSpaceOnUse" x1="190" y1="148" x2="34" y2="190">
+      <stop offset="0" stop-color="#E81A74"/>
+      <stop offset=".22" stop-color="#224CAA"/>
+      <stop offset=".55" stop-color="#8A7270"/>
+      <stop offset="1" stop-color="#D99A3A"/>
+    </linearGradient>
+    <linearGradient id="lr" gradientUnits="userSpaceOnUse" x1="210" y1="146" x2="352" y2="182">
+      <stop offset="0" stop-color="#E81A74"/>
+      <stop offset=".22" stop-color="#224CAA"/>
+      <stop offset=".55" stop-color="#8A7270"/>
+      <stop offset="1" stop-color="#DB9A32"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ll)" d="M202 138C160 136 100 146 66 164C40 178 28 196 46 198C92 200 150 180 202 152Z"/>
+  <path fill="url(#lr)" d="M198 138C240 136 296 140 326 156C348 168 358 186 340 188C298 190 250 174 198 152Z"/>
+  <path fill="url(#ul)" d="M206 100C170 70 110 36 56 22C20 12 -4 26 2 50C12 76 110 112 206 144Z"/>
+  <path fill="url(#ur)" d="M194 100C230 70 290 22 346 6C376 -4 398 8 390 34C380 64 300 118 194 144Z"/>
+</svg>

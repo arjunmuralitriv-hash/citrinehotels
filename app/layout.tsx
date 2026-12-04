@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Citrine Hotels and Resorts", template: "%s · Citrine Hotels and Resorts" },
   applicationName: "Citrine Hotels and Resorts",
-  // No icons: none can be made from the raster logo (DESIGN.md §2), so the site ships without a favicon.
+  // Icons: app/icon.svg and app/apple-icon.png, the butterfly redrawn as a vector (design-system/logo/butterfly.svg).
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
@@ -42,8 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-IN" className={`${newsreader.variable} ${outfit.variable} ${sourceSerif.variable} ${tinos.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
-        {/* Declares "no icon" so browsers don't request a /favicon.ico that doesn't exist (DESIGN.md §2: no favicon can be made). */}
-        <link rel="icon" href="data:," />
       </head>
       <body className="bg-surface-page font-body text-body text-fg-primary">
         {children}
