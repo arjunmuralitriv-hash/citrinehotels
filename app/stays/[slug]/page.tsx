@@ -677,7 +677,7 @@ export default async function StayRoute({ params }: Props) {
                       )}
                       <p className="eyebrow text-fg-muted">{o.placeLine}</p>
                       <h3 className="font-heading text-h3 text-fg-primary">{o.name}</h3>
-                      <p className="text-body text-fg-secondary">{a.text.charAt(0).toUpperCase() + a.text.slice(1)}.</p>
+                      <p className="text-body text-fg-secondary">{a.text.charAt(0).toUpperCase() + a.text.slice(1)}{a.text.endsWith(".") ? "" : "."}</p>
                       {pagePath(o) ? (
                         <Link className="text-link justify-self-start" href={pagePath(o)!}>
                           Explore {o.name} <Arrow />
