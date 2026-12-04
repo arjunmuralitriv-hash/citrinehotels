@@ -1,4 +1,5 @@
 import { countries, pagePath, properties } from "@/data/properties";
+import { legalLinks } from "@/data/legal";
 import { footer } from "@/data/home";
 import { pageExists } from "@/data/pages";
 import { contact, mailHref, telHref } from "@/config/contact";
@@ -43,7 +44,7 @@ type Group = { id: string; title: string; items: Item[]; sections?: { label: str
  * Then deep ink: a disciplined link grid and a bottom bar. Links come only from pages that exist (data/pages.ts), so the
  * footer never points at a 404; stays are grouped by country from the data. Phones get the link groups as an accordion.
  * Left out until the client answers: +91 73567 77861 (its purpose is not stated anywhere), the office street address,
- * the Instagram handle, Privacy and Terms, "For hotel owners".
+ * the Instagram handle, "For hotel owners". The bottom bar links the legal pages (data/legal.ts).
  */
 export function SiteFooter() {
   const live = (xs: { label: string; href: string }[]) => xs.filter((x) => pageExists(x.href));
@@ -56,6 +57,7 @@ export function SiteFooter() {
       sections: countries.map((c) => ({ label: c, items: properties.filter((p) => p.country === c).map((p) => ({ label: p.name, href: pagePath(p) })) })),
     },
     { id: "footer-events", title: "Weddings & Events", items: live(footer.events) },
+    { id: "footer-offers", title: "Offers & Packages", items: live(footer.offers) },
     { id: "footer-company", title: "Company", items: live(footer.company) },
   ].filter((g) => g.items.length > 0 || g.sections?.length);
   const reach: Group = {
@@ -181,6 +183,13 @@ export function SiteFooter() {
           <p {...vAttr("company")}>
             © <Year /> {contact.company}
           </p>
+          <ul className="footer-legal" aria-label="Legal" data-no-overlap>
+            {legalLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
           <ul className="footer-social" aria-label="Citrine elsewhere">
             {contact.social.map((s) => {
               const Icon = social[s.label];

@@ -174,11 +174,13 @@ export const footer = {
     { label: "Meetings and offsites", href: "/weddings-and-events/meetings" },
     { label: "Travel trade", href: "/travel-trade" },
   ],
-  // "For hotel owners" waits for the client to approve that page.
+  // Partner with us: general content until the client answers (research/partner-with-us-plan.md §7)
+  /** Offers stand as their own group (user, 2026-12-05), not under Company. */
+  offers: [{ label: "Offers and packages", href: "/offers" }],
   company: [
-    { label: "Offers and packages", href: "/offers" },
     { label: "Our story", href: "/our-story" },
     { label: "Our team", href: "/our-team" },
+    { label: "Partner with us", href: "/partner-with-us" },
     { label: "Journal", href: "/journal" },
     { label: "Contact", href: "/contact" },
   ],
@@ -192,7 +194,7 @@ export const nav: NavItem[] = [
   { label: "Weddings & Events", href: "/weddings-and-events" },
   // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
   { label: "Offers & Packages", href: "/offers" },
-  { label: "Our Story", href: "/our-story", children: [{ label: "Our Team", href: "/our-team" }] },
+  { label: "Our Story", href: "/our-story", children: [{ label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }] },
   { label: "Contact", href: "/contact" },
 ];
 

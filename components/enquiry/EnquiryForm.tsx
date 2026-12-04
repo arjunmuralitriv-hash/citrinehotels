@@ -248,7 +248,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
 
       <p id={`${id}-note`} className="text-body-sm text-fg-muted">
         {/* the client's wording (2026-12-05) */}
-        Submitting an enquiry does not confirm a reservation or incur any charges. Our team will get in touch by phone or WhatsApp to assist you.
+        Submitting an enquiry does not confirm a reservation or incur any charges. Our team will get in touch by phone or WhatsApp to assist you. How we use your details: <a className="text-link" href="/privacy">Privacy Policy</a>.
       </p>
 
       {result && (

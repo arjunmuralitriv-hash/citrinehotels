@@ -16,9 +16,15 @@ export const stayPageSlugs = ["wave-water-front-resort-wayanad", "neelagiri-heri
 export const sitePages = [
   "/",
   "/our-team",
+  "/our-story",
+  "/partner-with-us",
   "/weddings-and-events",
   "/weddings-and-events/weddings",
   "/weddings-and-events/meetings",
+  "/privacy",
+  "/terms",
+  "/cookies",
+  "/cookie-settings",
   ...stayPageSlugs.map((s) => `/stays/${s}`),
   ...comingSoonSlugs.map((s) => `/stays/${s}`),
   // only while something is on it: drafts stay off the live site (data/offers.ts)

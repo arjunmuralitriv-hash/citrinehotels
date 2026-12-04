@@ -1,4 +1,5 @@
 "use client";
+import { readConsent } from "@/lib/consent";
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/Img";
 import { openEnquiry } from "@/lib/enquiry";
@@ -29,7 +30,8 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
   useEffect(() => {
     const el = dialog.current;
     if (!el || sessionStorage.getItem(CLOSED)) return;
-    const stored = localStorage.getItem(TURN);
+    const prefs = readConsent().prefs; // Cookie settings: without "Preferences", always the first offer
+    const stored = prefs ? localStorage.getItem(TURN) : null;
     const next = nextFeatured(stored === null ? null : Number(stored), items.length);
     setTurn(next);
     let done = false;
@@ -38,7 +40,7 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
       if (done || busy()) return;
       done = true;
       cleanup();
-      localStorage.setItem(TURN, String(next)); // counted once it is actually seen
+      if (prefs) localStorage.setItem(TURN, String(next)); // counted once it is actually seen
       getLenis()?.stop();
       el.showModal();
     };

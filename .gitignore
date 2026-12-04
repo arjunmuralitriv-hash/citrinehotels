@@ -47,3 +47,7 @@ next-env.d.ts
 
 # Lotus Desaru originals from lotusdesaru.com (2026-12-01): pick from here, convert into public/images; not committed
 content/external/lotus-photos/
+
+# local research, not for the public repo (2026-12-05)
+content/external/prasad-manjali-due-diligence.md
+content/external/team-originals/

@@ -154,7 +154,6 @@ export const stayPages: StayPage[] = [
         { name: "Barbecue", concept: "Barbecue arrangements can be requested when making an enquiry." },
         { name: "Room service", concept: "Dining options delivered to the comfort of your room." },
       ],
-      note: "Meal plans. CP: breakfast included. MAP: breakfast and one main meal. AP: breakfast, lunch and dinner.",
     },
     recreation: {
       image: { ...img("/images/wave/wave-lake-palms.webp", 1476, 1066, "Karapuzha Lake through the palms from Wave Water Front Resort", "50% 65%"), caption: "Karapuzha Lake from the resort" },

@@ -268,7 +268,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
       )}
 
       <p id={`${id}-note`} className="text-body-sm text-fg-muted">
-        Nothing is booked or charged. A person at Citrine replies with ideas and a proposal.
+        Nothing is booked or charged. A person at Citrine replies with ideas and a proposal. How we use your details: <a className="text-link" href="/privacy">Privacy Policy</a>.
       </p>
 
       {result && (
