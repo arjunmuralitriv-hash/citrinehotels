@@ -78,10 +78,17 @@ function Table({ rows, caption }: { rows: Row[]; caption: string }) {
 /** What a room is called in its own name ("Deluxe Beach Bungalow" → "bungalow"), for "Enquire about this …"; else "room". */
 const roomKind = (name: string) => (name.match(/\b(suite|bungalow|villa)s?\b/gi)?.at(-1)?.replace(/s$/i, "") ?? "room").toLowerCase();
 
+/** A full-width photo's frame: 21:9 when the photo is large enough to fill it, its own shape when it is already wider than
+ *  that, else 3:2; and never wider than its own pixels, so a small photo is not stretched soft. */
+const wideFrame = (i: { width: number; height: number }): React.CSSProperties => ({
+  aspectRatio: i.width / i.height >= 21 / 9 ? `${i.width} / ${i.height}` : i.width >= 1600 ? "21 / 9" : "3 / 2",
+  maxWidth: i.width < 1200 ? `${i.width}px` : undefined,
+});
+
 function WideFigure({ image }: { image: WidePhoto }) {
   return (
     <figure className="grid gap-3 lg:col-span-12">
-      <div className="relative overflow-hidden rounded-card" style={{ aspectRatio: "21 / 9" }}>
+      <div className="relative w-full overflow-hidden rounded-card" style={wideFrame(image)}>
         <Image src={image.src} alt={image.alt} fill quality={85} sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: image.position }} />
       </div>
       {image.caption && <figcaption className="text-body-sm text-fg-muted">{image.caption}</figcaption>}
@@ -127,7 +134,7 @@ function IconGrid({ id, data, slug }: { id: string; data: IconSection; slug: str
           {data.intro && <p className="text-body-lg text-fg-secondary">{data.intro}</p>}
           {data.note && <p className="text-body-sm text-fg-muted">{data.note}</p>}
         </div>
-        <ul className="included-grid lg:col-span-8">
+        <ul className="included-grid lg:col-span-8" data-no-overlap>
           {data.items.map((x) => (
             <li key={x.title} className="included-item" {...vAttr(`${slug}:item:${x.title}`)}>
               <span className="included-ring">
@@ -216,7 +223,7 @@ export default async function StayRoute({ params }: Props) {
           <div className="hero-scrim" />
           <div className="hero-copy">
             <p className="eyebrow" {...vAttr(`${stay.slug}:eyebrow`)}>
-              {stay.eyebrow}
+              {[stay.eyebrow, [...new Set([property.region, property.country])].filter((x) => x !== stay.eyebrow).join(", ")].join(" · ")}
             </p>
             <h1 id="stay-title" className="hero-title max-w-[14em]" {...vAttr(`${stay.slug}:h1`)}>
               {stay.h1}
@@ -287,7 +294,7 @@ export default async function StayRoute({ params }: Props) {
               </div>
             )}
             {stay.introImage && (
-              <div {...vAttr(`${stay.slug}:introImage`)} className="relative overflow-hidden rounded-card lg:col-span-12" style={{ aspectRatio: "21 / 9" }}>
+              <div {...vAttr(`${stay.slug}:introImage`)} className="relative w-full overflow-hidden rounded-card lg:col-span-12" style={wideFrame(stay.introImage)}>
                 <Image src={stay.introImage.src} alt={stay.introImage.alt} fill quality={85} sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" style={{ objectPosition: stay.introImage.position }} />
               </div>
             )}
@@ -370,7 +377,7 @@ export default async function StayRoute({ params }: Props) {
               {stay.rooms.items.map((r, i) => (
                 <li key={r.name} className="room-row">
                   {/* a photo smaller than the column is shown no wider than its own pixels, so it never looks soft */}
-                  <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: "4 / 3", maxWidth: r.image!.width < 1000 ? `${r.image!.width}px` : undefined }}>
+                  <div {...vAttr(`${stay.slug}:roomPhoto:${r.name}`)} className="room-photo relative overflow-hidden rounded-card" style={{ aspectRatio: r.image!.height > r.image!.width ? "4 / 5" : "4 / 3", maxWidth: r.image!.width < 1000 ? `${r.image!.width}px` : undefined }}>
                     <Image src={r.image!.src} alt={r.image!.alt} fill quality={85} sizes="(min-width: 1024px) 720px, 100vw" className="object-cover" style={{ objectPosition: r.image!.position }} />
                   </div>
                   <div className="room-text">
@@ -424,37 +431,8 @@ export default async function StayRoute({ params }: Props) {
           </div>
         </section>
 
-        {/* What's included, without a photo beside it (Torres de Selma): an editorial list, as luxury hotel sites set it.
-            The heading and what is not included on the left; numbered items under hairlines, two columns, on the right. */}
-        {stay.included && !stay.amenities && (
-          <section className="section" aria-labelledby="included-title">
-            <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
-              <div className="grid content-start gap-8 lg:col-span-4">
-                <h2 id="included-title" className="font-heading text-h2 text-fg-primary">
-                  {stay.included.heading}
-                </h2>
-                <div className="included-aside">
-                  <p className="eyebrow text-fg-muted">{stay.included.note.title}</p>
-                  <p className="text-body text-fg-secondary">{stay.included.note.detail}.</p>
-                </div>
-              </div>
-              <ol className="included-list lg:col-span-8">
-                {stay.included.items.map((x, i) => (
-                  <li key={x.title}>
-                    <span className="included-num" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{x.title}</h3>
-                    <p>{x.detail}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </section>
-        )}
-
-        {/* What's included beside the property's photo (Vanya): icons, with what costs extra set apart */}
-        {stay.included && stay.amenities && (
+        {/* What's included: icons, with what is not included set apart in the last cell; the property's photo beside it where it has one */}
+        {stay.included && (
         <section className="section" aria-labelledby="included-title">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className={`grid content-start gap-10 ${stay.amenities ? "lg:col-span-7" : "lg:col-span-12"}`}>
@@ -462,7 +440,7 @@ export default async function StayRoute({ params }: Props) {
                 <h2 id="included-title" className="font-heading text-h2 text-fg-primary">
                   {stay.included.heading}
                 </h2>
-                <ul className="included-grid">
+                <ul className="included-grid" data-no-overlap>
                   {stay.included.items.map((x) => (
                     <li key={x.title} className="included-item">
                       <span className="included-ring">
@@ -477,7 +455,7 @@ export default async function StayRoute({ params }: Props) {
                   {/* what costs extra fills the last cell, set apart */}
                   <li className="included-item included-extra">
                     <span className="included-ring">
-                      <AmenityIcon k="restaurant" />
+                      <AmenityIcon k={stay.included.note.icon ?? "restaurant"} />
                     </span>
                     <span>
                       <strong>{stay.included.note.title}</strong>
@@ -591,18 +569,23 @@ export default async function StayRoute({ params }: Props) {
               )}
             </div>
             )}
-            <div className="grid content-start gap-4">
-              <h2 id={stay.nearby ? undefined : "nearby-title"} className="font-heading text-h3 text-fg-primary">{stay.gettingThere.heading}</h2>
-              <Table rows={stay.gettingThere.rows} caption="Getting there" />
-              <p className="text-body text-fg-secondary">{stay.gettingThere.note}</p>
-              <address className="not-italic text-body text-fg-primary" {...vAttr(`${stay.slug}:address`)}>
-                {stay.gettingThere.address}
-              </address>
-              {directions && (
-                <a className="text-link justify-self-start" href={directions} target="_blank" rel="noopener noreferrer" {...vAttr(`${stay.slug}:directions`)}>
-                  Get directions <Arrow />
-                </a>
-              )}
+            {/* without "nearby", the table and the address share the row, so neither sits alone in half the page */}
+            <div className={stay.nearby ? "grid content-start gap-4" : "contents"}>
+              <div className="grid content-start gap-4">
+                <h2 id={stay.nearby ? undefined : "nearby-title"} className="font-heading text-h3 text-fg-primary">{stay.gettingThere.heading}</h2>
+                <Table rows={stay.gettingThere.rows} caption="Getting there" />
+              </div>
+              <div className={`grid content-start gap-4 ${stay.nearby ? "" : "lg:pt-14"}`}>
+                <p className="text-body text-fg-secondary">{stay.gettingThere.note}</p>
+                <address className="not-italic text-body text-fg-primary" {...vAttr(`${stay.slug}:address`)}>
+                  {stay.gettingThere.address}
+                </address>
+                {directions && (
+                  <a className="text-link justify-self-start" href={directions} target="_blank" rel="noopener noreferrer" {...vAttr(`${stay.slug}:directions`)}>
+                    Get directions <Arrow />
+                  </a>
+                )}
+              </div>
             </div>
             {stay.gettingThere.mapQuery && (
               <div className="lg:col-span-2">

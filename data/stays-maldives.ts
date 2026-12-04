@@ -27,7 +27,7 @@ export const maldivesStays: StayPage[] = [
     },
     h1: "Hondaafushi Island Resort",
     lede: "Beach bungalows between green island forest and white sand, in the north of the Maldives.",
-    eyebrow: "Haa Dhaalu Atoll, Maldives",
+    eyebrow: "Haa Dhaalu Atoll",
     intro: [
       "Hondaafushi Island Resort sits on a long, green island of about 59 hectares in Haa Dhaalu Atoll, in the north of the Maldives. Dense island forest runs down to a white sand beach that ends in a spit, and the bungalows are set back in the greenery for privacy.",
       "From Malé it is a 50-minute domestic flight and a 10-minute speedboat ride.",
@@ -130,7 +130,7 @@ export const maldivesStays: StayPage[] = [
     },
     h1: "Filitheyo Island Resort",
     lede: "Thatched villas on a leafy island, with a house reef all the way round.",
-    eyebrow: "Faafu Atoll, Maldives",
+    eyebrow: "Faafu Atoll",
     intro: [
       "Filitheyo Island Resort fills a leafy island of about 21 hectares in Faafu Atoll, 118 km south of Malé, and a house reef runs all the way round it. The villas have thatched roofs and sit in the shade of palms, or stand on stilts over the lagoon.",
       "You come for the reef, the white sand and the quiet.",
@@ -226,7 +226,7 @@ export const maldivesStays: StayPage[] = [
     },
     h1: "Medhufushi Island Resort",
     lede: "Water villas over a wide turquoise lagoon, in the heart of Meemu Atoll.",
-    eyebrow: "Meemu Atoll, Maldives",
+    eyebrow: "Meemu Atoll",
     intro: [
       "Medhufushi Island Resort lies in the heart of Meemu Atoll, a narrow island of coconut palms with a wide turquoise lagoon on every side. Two long rows of water villas reach out over the lagoon, and thatched beach villas line the sand.",
       "From Malé it is 40 minutes by seaplane or two and a half hours by speedboat.",
@@ -340,7 +340,7 @@ export const maldivesStays: StayPage[] = [
     },
     h1: "Canareef Resort Maldives",
     lede: "A long island of lakes and greenery in Addu, the southernmost atoll of the Maldives.",
-    eyebrow: "Addu Atoll, Maldives",
+    eyebrow: "Addu Atoll",
     intro: [
       "Canareef Resort Maldives fills a long, narrow island in Addu, the southernmost atoll of the Maldives, just south of the Equator. The island is 4.5 km from end to end and only 188 m across, with three large lakes, rich wildlife and views of the Indian Ocean.",
       "A bridge joins it to Hulhumeedhoo, a local island, and Gan International Airport is 10 minutes away by speedboat.",

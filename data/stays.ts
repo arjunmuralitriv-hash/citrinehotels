@@ -31,6 +31,7 @@ export type StayPage = {
   h1: string;
   /** The line under the name in the hero. */
   lede?: string;
+  /** The local place only ("Ambalavayal, Wayanad", "Desaru"); the page adds the region and country from the property. */
   eyebrow: string;
   intro: string[];
   hero: SiteImage;
@@ -42,7 +43,7 @@ export type StayPage = {
   /** `image`: one wide photo under the heading, where rooms have no names and so no photo rows (Torres de Selma). */
   rooms: { heading: string; tagline?: string; intro: string; image?: WidePhoto; items: Room[]; note?: string; together?: { heading: string; text: string; items: { label: string; value: string }[] }; common?: { heading: string; items: AmenityKey[]; note?: string } };
   /** Each item an icon (data/amenities.ts), a short title and its condition; the note is what costs extra. */
-  included?: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string } };
+  included?: { heading: string; items: { icon: AmenityKey; title: string; detail: string }[]; note: { title: string; detail: string; icon?: AmenityKey } };
   /** Beside the intro: the "this is your view" photograph. */
   introImage?: SiteImage;
   /** "At the resort": its photograph; the amenities themselves are data/amenities.ts (the icon panel). */
@@ -414,7 +415,7 @@ export const stayPages: StayPage[] = [
     },
     h1: "Lotus Desaru Beach Resort & Spa",
     lede: "Malaysia’s largest beach resort, with a water park and the South China Sea at the door.",
-    eyebrow: "Desaru, Johor, Malaysia",
+    eyebrow: "Desaru",
     intro: [
       "Lotus Desaru Beach Resort & Spa is on the eastern coast of Johor, looking out over the South China Sea. It is a large holiday resort made for families, with the beach at the door and a water park inside the grounds.",
       "The suites give families and groups room to spread out, with living and dining areas, kitchenettes and up to four bedrooms. Between swims there is mini golf, pickleball, sea sports and a spa, and peacocks and parrots in the aviary.",
@@ -611,9 +612,9 @@ export const stayPages: StayPage[] = [
       title: "Torres de Selma: Ayurveda Retreat in Catalonia · Citrine",
       description: "An Ayurveda retreat in a stone estate begun around 945, in the Catalan mountains an hour from Barcelona: eight rooms, plant-based food, no Wi-Fi, adults only.",
     },
-    h1: "Torres de Selma: an Ayurveda retreat in Catalonia",
-    lede: "Two stone towers and 37 hectares of forest, an hour from Barcelona.",
-    eyebrow: "Aiguamúrcia, Catalonia",
+    h1: "Torres de Selma",
+    lede: "An Ayurveda retreat in two stone towers and 37 hectares of forest, an hour from Barcelona.",
+    eyebrow: "Aiguamúrcia",
     intro: [
       "Torres de Selma is an Ayurveda retreat in the mountains of Aiguamúrcia, in Catalonia, about an hour’s drive from Barcelona and Reus airports. Two stone towers stand on a rock where the first walls went up around the year 945. Around them are 37 hectares of forest, gardens and lakes, and no mobile signal.",
       "You come for a programme of classical Ayurveda, planned for you by the estate’s Ayurvedic doctor, and for the quiet that lets it work. The tradition behind the treatments comes from Kerala, and the programmes sit alongside medical care, never in place of it.",
@@ -686,7 +687,7 @@ export const stayPages: StayPage[] = [
         { icon: "ayurveda", title: "Herbal remedies", detail: "Those prescribed during your stay" },
         { icon: "steam", title: "The pond and the sauna", detail: "As part of your treatment plan" },
       ],
-      note: { title: "Not included", detail: "Flights, airport transfers and travel insurance" },
+      note: { title: "Not included", detail: "Flights, airport transfers and travel insurance", icon: "shuttle" },
     },
     dining: {
       heading: "Food at Nalú",

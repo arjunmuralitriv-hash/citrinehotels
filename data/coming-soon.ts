@@ -19,7 +19,7 @@ export const comingSoon: ComingSoon[] = [
       title: "Anubhav Resort, Munnar: coming soon · Citrine Hotels and Resorts",
       description: "Anubhav Resort, a hill retreat among the tea gardens and misty valleys of Devikulam, Munnar, is coming soon to Citrine. Ask us to tell you first.",
     },
-    eyebrow: "Devikulam, Munnar · Kerala",
+    eyebrow: "Devikulam, Munnar · Kerala, India",
     lede: "A hill retreat among Munnar's tea gardens and misty valleys, coming soon to Citrine.",
     expect: {
       heading: "What waits in the hills",

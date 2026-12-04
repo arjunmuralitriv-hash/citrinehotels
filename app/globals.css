@@ -719,7 +719,7 @@
   @media (max-width: 1023px) { .wa-pop { inset: auto 12px calc(84px + env(safe-area-inset-bottom)) 12px; width: auto; max-height: calc(100svh - 160px); } }
 
   /* ---------- Included in every stay: icon rows in two columns, hairlines between, the paid extra set apart ---------- */
-  .included-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .included-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); column-gap: 32px; margin: 8px 0 0; padding: 0; list-style: none; }
   .included-item { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--border-subtle); }
   .included-ring { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid var(--border-default); color: var(--text-primary); background: #FFFFFF; }
   .included-ring svg { width: 22px; height: 22px; }
@@ -728,14 +728,6 @@
   .included-extra .included-ring { border-style: dashed; color: var(--text-muted); background: transparent; }
   .included-extra strong { color: var(--text-secondary); }
   @media (max-width: 639px) { .included-grid { grid-template-columns: minmax(0, 1fr); } }
-  /* The editorial variant (no photo beside it): serif titles, a quiet number, hairlines; two columns that become one when
-     a column would drop under 260px, so a long title wraps within its own column and never meets its neighbour. */
-  .included-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); column-gap: 56px; }
-  .included-list li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-content: start; padding: 26px 0 28px; border-top: 1px solid var(--border-subtle); }
-  .included-num { grid-row: span 2; font: 500 12px/30px var(--font-ui); letter-spacing: 0.08em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-  .included-list h3 { margin: 0; font: 400 24px/30px var(--font-heading); letter-spacing: -0.005em; color: var(--text-primary); text-wrap: balance; }
-  .included-list p { margin: 0; font: 400 15px/22px var(--font-ui); color: var(--text-secondary); text-wrap: pretty; }
-  .included-aside { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--border-subtle); max-width: 22rem; }
 
   /* ---------- a graphite ask card (Weddings & Events "No featured venue fits?"), the same ground as .tile-ask ---------- */
   .ask-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 36px 40px; border-radius: var(--card-radius); background: linear-gradient(135deg, #2C2C2E, #111113); color: #FFFFFF; }
