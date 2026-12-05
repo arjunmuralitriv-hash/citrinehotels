@@ -196,7 +196,7 @@ export const properties: Property[] = [
     area: "Kollam",
     group: "Garden",
     heroFact: "A garden resort for families",
-    fact: "Family rooms, a pool, and a play area for children.",
+    fact: "Garden cottages and suites, and a pool by a lake.",
     locationNote: "Kollam Railway Station within 8 km; Thiruvananthapuram International Airport 68 km.",
     coordinates: { lat: 8.9358671, lng: 76.5980152 },
     image: {
@@ -250,6 +250,8 @@ export const properties: Property[] = [
     locationNote: "1 km from Thiruvananthapuram Central station; 10 km from the airport.",
     // CLAUDE.md "Associated properties" (2026-12-01): the same line for Amritha, Lotus Desaru and Torres de Selma
     role: "An associated property of Citrine Hotels and Resorts",
+    // the property's own site schema (content/external/amritha-heritage-web.md)
+    coordinates: { lat: 8.489801, lng: 76.9581736 },
     image: {
       // The client's own photograph, 2026-12-01 (docs/image-sources.md).
       src: "/images/amritha/amritha-heritage-dusk.webp",

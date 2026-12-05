@@ -1,12 +1,12 @@
 # Stay pages: what each property is missing (for the client)
 
-Checked 2026-12-04. All eleven live stay pages use one layout and the same header. A section appears only when we have facts for it, so the pages differ in length where the facts differ. To make the pages match, we need the following from the client. Nothing here will be written without a source.
+Checked 2026-12-04. All twelve live stay pages use one layout and the same header. A section appears only when we have facts for it, so the pages differ in length where the facts differ. To make the pages match, we need the following from the client. Nothing here will be written without a source.
 
 | Property | Missing |
 |---|---|
 | Vanya Holiday Resort | Dining (restaurant name and what it serves); recreation beyond the jeep safari; events (does it host any?) |
 | Neelagiri Heritage | Dining; recreation; events; room photos for every room type |
-| Mango Lantern | Dining (restaurant name); recreation; events; a separate photo for the Cottage room (today it reuses the main photo); a larger photo of the pavilion (today 1200 × 500) |
+| Mango Lantern | Dining (restaurant name); recreation; events; a separate photo for the Cottage room (today it reuses the main photo); a larger photo of the pavilion (today 1200 × 500). From the web check of 2026-12-05 (`content/external/mango-lantern-web.md`, booking sites only): the street address (listings say Charumukku Road, Anchalumoodu, Kollam 691601); which lake it faces (likely Ashtamudi, yet the brochure puts Ashtamudi Lake 14 km away); how many rooms (listings say 3, 4 or 5) and their names (listings say Deluxe, Suite, King, not Cottage and Suite); whether the shared kitchen, children's play area and picnic spots exist; which phone guests call (listings add +91 94960 38125); pool hours (6 or 6:30 pm); child and extra-bed policy |
 | Le Crown Hotel | Larger restaurant, pool and banquet photos (today about 980 px wide, so they show smaller than the page width) |
 | Wave Water Front Resort | A landscape photo for the campfire (today portrait) |
 | Lotus Desaru Beach Resort & Spa | A photo for beside the intro; how guests arrive (airport, transfer, drive time) |
@@ -15,4 +15,5 @@ Checked 2026-12-04. All eleven live stay pages use one layout and the same heade
 | Medhufushi | What is nearby; map pin; more before-you-travel tips |
 | Canareef | Map pin; more before-you-travel tips |
 | Every property | YouTube review videos and the Google Business listing (place ID) so the Reviews section can show; whether the front-desk number takes WhatsApp |
-| Vishram Village, Amritha Heritage | Copy and photos for their own pages (today they have none, so Lotus and Mango link to Vishram as an enquiry only) |
+| Amritha Heritage | Page live 2026-12-05 from the brochure. Still: street address and map pin; which room each room photo shows; Central Hall capacity; AV and seating layouts; child, pet and cancellation policy |
+| Vishram Village | Copy and photos for its own page (today it has none, so Lotus, Mango and Amritha link to it as an enquiry only) |

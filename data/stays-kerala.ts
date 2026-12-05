@@ -334,4 +334,132 @@ export const keralaStays: StayPage[] = [
     ],
     schema: { description: "A lakeside family resort in Kollam, Kerala, with garden cottages, suites, a swimming pool and daily breakfast.", streetAddress: "", locality: "Kollam", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Swimming pool", "Landscaped garden", "Multi-cuisine restaurant", "Room service", "Free Wi-Fi", "Free parking", "EV charging", "24-hour front desk", "Breakfast included"] },
   },
+  {
+    // Facts: content/external/amritha-heritage.md (the client's brochure; its update block wins), then the property's own
+    // site (content/external/amritha-heritage-web.md: beds, verandas, TV, Kohinoor hours, temple by road, map pin). Copy plan:
+    // copy/pages/stays-amritha-heritage-thiruvananthapuram.md. No role line (CLAUDE.md "Role lines", 2026-12-02).
+    slug: "amritha-heritage-thiruvananthapuram",
+    seo: {
+      title: "Amritha Heritage: Heritage Hotel in Trivandrum",
+      description: "A restored early-1900s bungalow in Thycaud, 1 km from Trivandrum Central: five heritage rooms, Kohinoor restaurant and a garden lawn for 300. Enquire now.",
+    },
+    h1: "Amritha Heritage",
+    lede: "A restored early-1900s bungalow in a garden, in the middle of Trivandrum.",
+    eyebrow: "Thycaud, Thiruvananthapuram",
+    intro: [
+      "Amritha Heritage is a heritage hotel in Trivandrum, set in a garden in Thycaud, a kilometre from the Central railway station. The house was built in the early 1900s and has been restored: five guest rooms around a central hall, verandas and inner courtyards, teak and patterned floors.",
+      "People come here to celebrate a wedding on the lawn, host a dinner or a company day, eat at Kohinoor, or simply stay a night or two in the middle of the city.",
+    ],
+    hero: img("/images/amritha/amritha-heritage-dusk.webp", 1535, 1024, "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front", "55% 45%", "60% 50%"),
+    introImage: img("/images/amritha/amritha-front-day.jpg", 1700, 1132, "The front of Amritha Heritage by day, a tiled-roof bungalow behind a low white wall, with a patterned forecourt and lawn", "50% 55%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Stay", value: "Five heritage rooms" },
+        { label: "Dining", value: "Kohinoor Restaurant, 50 covers" },
+        { label: "Events", value: "Outdoor space for 300 covers; a boardroom for 10" },
+        { label: "Check-in", value: "From 12 noon; check-out by 11 am" },
+        { label: "Thiruvananthapuram Central", value: "1 km" },
+      ],
+    },
+    // the brochure's timeline (p2), as a short list after the intro
+    programmes: {
+      heading: "The story of the house",
+      intro: "It was built as Essenden Bungalow, the home of Eunice Gomez and her husband, T. Shivaramasethu Pillai, and mixes the lines of a colonial house with older Travancore ways of building.",
+      items: [
+        { name: "Early 1900s", concept: "Built as Essenden Bungalow." },
+        { name: "1950s", concept: "Becomes part of the Amritha Hotel." },
+        { name: "1970s", concept: "A regular table for the Malayalam film world." },
+        { name: "Today", concept: "Restored, as a place to stay, dine and celebrate." },
+      ],
+    },
+    rooms: {
+      heading: "Five heritage rooms",
+      intro: "Each room is styled on its own and opens onto its own veranda. They suit families in town for a wedding as well as anyone visiting the city.",
+      // which room each brochure photo shows is not stated [AM-05], so one wide photo and no per-room photos
+      image: { ...img("/images/amritha/amritha-room-gabled.jpg", 1700, 1486, "A room at Amritha Heritage under a sloping timber ceiling, with a four-poster bed, a writing desk and a patterned tiled floor", "50% 55%"), caption: "One of the five heritage rooms." },
+      items: [
+        { name: "The Magistrate's Chamber", text: "The largest room, with a four-poster bed, a lounge corner and a desk.", facts: [{ label: "Size", value: "287 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King, and a sofa bed" }] },
+        { name: "The Residency", text: "In a quiet wing, with a desk and a sitting area.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King" }] },
+        { name: "The Collector's Chamber", text: "Teak furniture and traditional art on the walls.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }] },
+        { name: "Royal's Chamber", text: "Twin beds, period furniture and plenty of daylight.", facts: [{ label: "Size", value: "194 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Beds", value: "Twin" }] },
+        { name: "The Plantation", text: "Looks out on the garden, in calm, quiet colours.", facts: [{ label: "Size", value: "146 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }] },
+      ],
+      common: { heading: "In every room", items: ["air-conditioning", "wifi", "tv", "bathroom"], note: "Room service is available." },
+    },
+    dining: {
+      heading: "Kohinoor Restaurant",
+      intro: "Kohinoor brings back the restaurant the Malayalam film world knew in the 1970s. It seats 50, for a family meal, a group or a business lunch.",
+      image: { ...img("/images/amritha/amritha-restaurant.jpg", 1700, 1275, "The restaurant at Amritha Heritage, with dining tables under a timber ceiling, white arches and a patterned floor", "50% 55%"), caption: "Kohinoor Restaurant." },
+      items: [
+        { name: "The menu", concept: "Kerala favourites, with Indian, Indo-Chinese and European dishes." },
+        { name: "On the lawn", concept: "Dinner outside, under the trees." },
+        { name: "On a banana leaf", concept: "A traditional Kerala meal, if you ask ahead." },
+        { name: "For your event", concept: "A menu written with you for a wedding, a party or a company day." },
+      ],
+      note: "Open from 11 am to 10:30 pm on weekdays and to 11 pm at weekends.",
+    },
+    events: {
+      image: { ...img("/images/amritha/amritha-lawn-wedding-night.webp", 1672, 941, "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", "50% 55%"), caption: "The Garden Lawn, set for a wedding." },
+      heading: "Weddings, celebrations and meetings",
+      intro: "The Garden Lawn under old trees, the Cobblestone Courtyard where guests arrive, the Central Hall indoors and Kohinoor for smaller groups. For a half day or a full day, inside, outside or both, with a decorated mandap, a room for the bride to get ready on request and catering by Kohinoor.",
+      // capacities the client has confirmed (2026-12-01); the Central Hall's is still open [AM-07]
+      halls: [
+        { name: "Outdoors: the Garden Lawn and the Courtyard", capacity: 300 },
+        { name: "Kohinoor Restaurant & Lounge", capacity: 50 },
+        { name: "The Boardroom", capacity: 10 },
+      ],
+      occasions: ["Weddings and receptions", "Engagements and pre-wedding shoots", "Birthdays, anniversaries and family gatherings", "Conferences, seminars and team dinners"],
+      note: "Tell us the date, the number of guests and the occasion, and we'll send availability and a proposal.",
+      link: { label: "Weddings with Citrine", href: "/weddings-and-events/weddings" },
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "Thiruvananthapuram Central railway station", value: "1 km" },
+        { label: "Thampanoor bus terminal", value: "1 km" },
+        { label: "Sree Padmanabhaswamy Temple", value: "2.2 km by road" },
+        { label: "Thiruvananthapuram International Airport", value: "10 km" },
+      ],
+      note: "There is secure parking on site. Tell us your train or flight when you enquire.",
+      address: "Thycaud, Thiruvananthapuram 695014, Kerala",
+      mapQuery: "Amritha Heritage, Thycaud, Thiruvananthapuram",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: READ,
+      route: {
+        heading: "Your arrival",
+        stops: [
+          { icon: "checkpost", title: "Train", chip: "1 km", text: "Thiruvananthapuram Central railway station is 1 km from the house." },
+          { icon: "plane", title: "Airport", chip: "10 km", text: "Thiruvananthapuram International Airport is 10 km away. Tell us your flight when you enquire." },
+          { icon: "parking", title: "Parking", chip: "Valet", text: "Valet parking at the house, in a secure car park." },
+          { icon: "check-in", title: "Check-in", chip: "From 12 noon", text: "Check-in starts at 12 noon. Check-out is by 11 am." },
+        ],
+      },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "food", title: "Banana-leaf meal", text: "Ask ahead for a traditional meal on a banana leaf." },
+          { icon: "child", title: "Wedding families", text: "Ask for the heritage rooms together when you plan your event." },
+        ],
+      },
+    },
+    plan: { heading: "Plan your stay or event", text: "Tell us the date, how many guests and what you are planning: a night or two, a wedding, a dinner or a meeting. We'll confirm availability and send options." },
+    alsoIn: {
+      heading: "Also in the south",
+      items: [
+        { slug: "vishram-village-varkala", text: "bungalows above a lake, with an Ayurveda centre" },
+        { slug: "mango-lantern-kollam", text: "garden cottages and a pool by a lake in Kollam" },
+      ],
+    },
+    faqs: [
+      { q: "Where is Amritha Heritage?", a: "In Thycaud, Thiruvananthapuram, a kilometre from the Central railway station and the Thampanoor bus terminal, and 10 km from the international airport." },
+      { q: "How many guests can it hold for a wedding or event?", a: "The outdoor space takes 300 covers. Kohinoor seats 50 and the boardroom 10. Tell us your numbers and we'll suggest how to use the lawn, the hall and the courtyard." },
+      { q: "Can we stay the night?", a: "Yes. There are five heritage rooms for two or three guests each. Check-in is from 12 noon and check-out by 11 am." },
+      { q: "Does the restaurant serve Kerala food?", a: "Yes. Kohinoor serves Kerala favourites with Indian, Indo-Chinese and European dishes. A banana-leaf meal can be arranged if you ask ahead." },
+      { q: "Can Amritha Heritage host a company meeting?", a: "Yes: conferences and seminars for a half or full day, a boardroom for 10, with Wi-Fi, in-house catering and parking. Visiting colleagues can stay in the heritage rooms." },
+    ],
+    schema: { description: "A restored early-1900s bungalow in Thycaud, Thiruvananthapuram, with five heritage rooms, the Kohinoor restaurant, a boardroom for 10 and outdoor space for 300 covers.", streetAddress: "Thycaud", locality: "Thiruvananthapuram", region: "Kerala", postalCode: "695014", checkinTime: "12:00", numberOfRooms: 5, petsAllowed: false, amenities: ["Air conditioning", "Wi-Fi", "Parking", "Restaurant", "In-house catering", "Event venue", "Boardroom", "Garden"] },
+  },
 ];

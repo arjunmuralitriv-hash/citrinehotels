@@ -7,7 +7,7 @@ export const comingSoonSlugs = ["anubhav-resort-munnar"];
 
 import { visibleOffers } from "./offers.ts";
 
-export const stayPageSlugs = ["wave-water-front-resort-wayanad", "neelagiri-heritage-calicut", "vanya-nelliampathi", "le-crown-hotel-vagamon", "mango-lantern-kollam", "hondaafushi-island-resort", "filitheyo-island-resort", "medhufushi-island-resort", "canareef-resort-maldives", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"];
+export const stayPageSlugs = ["wave-water-front-resort-wayanad", "neelagiri-heritage-calicut", "vanya-nelliampathi", "le-crown-hotel-vagamon", "mango-lantern-kollam", "amritha-heritage-thiruvananthapuram", "hondaafushi-island-resort", "filitheyo-island-resort", "medhufushi-island-resort", "canareef-resort-maldives", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"];
 
 /**
  * Every page that exists (app/ routes and the stay pages above). Navigation that must never 404, such as the footer, is
