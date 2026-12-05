@@ -904,8 +904,8 @@
   .legal-table tbody th { font-weight: 500; color: var(--text-primary); }
   .legal-more ul { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-top: 32px; border-top: 1px solid var(--border-subtle); list-style: none; }
 
-  /* ---------- the cookie banner (components/ConsentBanner): a glass card at the foot of the screen ---------- */
-  .consent { inset: auto 16px 16px auto; margin: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; display: none; gap: 18px; padding: 22px 24px; border: 0; border-radius: 20px; --g-a: 0.92; --g-blur: 20px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); }
+  /* ---------- the cookie banner (components/ConsentBanner): a glass card pinned to the bottom-left of the screen (user, 2026-12-05) ---------- */
+  .consent { position: fixed; inset: auto auto 16px 16px; margin: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; display: none; gap: 18px; padding: 22px 24px; border: 0; border-radius: 20px; --g-a: 0.92; --g-blur: 20px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.18); }
   .consent:popover-open { display: grid; }
   .consent p { margin: 0; }
   .consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
