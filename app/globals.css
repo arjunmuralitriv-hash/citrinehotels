@@ -302,6 +302,8 @@
   /* ---------- hero: the photo runs full-bleed from the top edge under the glass header ---------- */
   .hero { position: relative; height: calc(100svh - var(--dock-overlap)); min-height: 560px; max-height: 900px; overflow: hidden; background: #2A2A2A; color: #FFFFFF; }
   @media (max-width: 1023px) { .hero { height: calc(100svh - 64px); min-height: 520px; } }
+  /* phones: a shorter hero, so each place shows wider (user, 2026-12-06); the words start below the header */
+  @media (max-width: 767px) { .hero:not(.stay-hero) { height: max(520px, min(calc(100svh - 64px), 140vw)); } .hero:not(.stay-hero) .hero-copy { padding-top: var(--nav-height-mobile); } }
   .hero-media { position: absolute; inset: 0; will-change: transform; }
   .hero-slide { position: absolute; inset: 0; }
   .hero-slide img { object-fit: cover; object-position: var(--pos-m, 50% 50%); }
@@ -1023,6 +1025,14 @@
   .offers-hero-text .eyebrow { color: rgb(255 255 255 / 0.8); }
   .offers-hero-text p:last-child { color: rgb(255 255 255 / 0.88); }
   @media (max-width: 767px) { .offers-hero { min-height: 64svh; } .offers-hero-text { padding-bottom: 40px; } }
+  /* phones (user, 2026-12-06: heroes "not that zoomed … more visible"): the photo sits above the words at 5 : 4, so most of a
+     landscape photo shows instead of a tall slice; the words follow on graphite, fading out of the photo */
+  @media (max-width: 767px) {
+    .offers-hero, .info-hero { display: block; min-height: 0; padding-top: 80vw; }
+    .offers-hero > img { bottom: auto !important; height: 80vw !important; }
+    .offers-hero::after, .info-hero::after { bottom: auto; height: 80vw; background: linear-gradient(180deg, rgb(17 17 19 / 0.4) 0%, rgb(17 17 19 / 0) 30%, rgb(17 17 19 / 0) 58%, #111113 100%); }
+    .offers-hero-text, .info-hero .offers-hero-text { margin-top: -20px; padding-top: 0; padding-bottom: 48px; }
+  }
 
   /* the spotlight: the featured package, photo and words side by side, stacking on narrow screens */
   .offer-spotlight { display: grid; gap: 32px 64px; align-items: center; }
@@ -1194,6 +1204,13 @@ html:not([data-js]) .pause-btn { display: none; }
   .stay-hero { height: min(calc(100svh - 40px), 820px); }
   .stay-hero .hero-copy { padding-bottom: 64px; gap: 20px; }
   .stay-hero .hero-title { font-size: var(--type-h1-size); line-height: var(--type-h1-leading); }
+  /* phones: as the brand pages, the photo above at 5 : 4 and the words below on graphite (user, 2026-12-06) */
+  @media (max-width: 767px) {
+    .stay-hero { height: auto; min-height: 0; max-height: none; padding-top: 80vw; background: #111113; }
+    .stay-hero .hero-media, .stay-hero .hero-scrim { bottom: auto; height: 80vw; }
+    .stay-hero .hero-scrim { background: linear-gradient(180deg, rgb(0 0 0 / 0.38) 0%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0) 58%, #111113 100%); }
+    .stay-hero .hero-copy { position: relative; inset: auto; margin-top: -20px; padding: 0 var(--layout-gutter-mobile) 48px; }
+  }
   /* the line under the property's name: a quieter serif, held to a readable measure */
   .hero-lede { max-width: 34em; margin: -4px 0 0; font-family: var(--font-body); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-wrap: balance; }
   html[data-motion] .hero-lede { animation: hero-lift var(--duration-slower) var(--easing-emphasized) 360ms backwards; }
@@ -1458,10 +1475,11 @@ html:not([data-js]) .pause-btn { display: none; }
   html.fx main section:not(#hero) :is(.tile, .card):hover img { transform: none; }
 }
 
-/* phones: the headline spans the full width, so the shade behind it is wider (same strengths) */
+/* phones: the headline spans the full width, so the shade behind it is wider (same strengths); stay pages put the words
+   below the photo on phones, so this is the homepage hero only */
 @media (max-width: 767px) {
-  .hero-slide::after { background: radial-gradient(ellipse 85% 30% at 50% 40%, rgb(0 0 0 / var(--shade-extra, 0)), transparent 100%); }
-  .hero-scrim { background: radial-gradient(ellipse 85% 32% at 50% 40%, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.30) 0%, rgb(0 0 0 / 0.22) 30%, rgb(0 0 0 / 0.36) 62%, rgb(0 0 0 / 0.64) 100%); }
+  .hero:not(.stay-hero) .hero-slide::after { background: radial-gradient(ellipse 85% 30% at 50% 40%, rgb(0 0 0 / var(--shade-extra, 0)), transparent 100%); }
+  .hero:not(.stay-hero) .hero-scrim { background: radial-gradient(ellipse 85% 32% at 50% 40%, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.30) 0%, rgb(0 0 0 / 0.22) 30%, rgb(0 0 0 / 0.36) 62%, rgb(0 0 0 / 0.64) 100%); }
 }
 
 /* Lenis pauses the page under an open menu or sheet with overflow: clip, which drops the scrollbar and shifts the page
