@@ -462,4 +462,102 @@ export const keralaStays: StayPage[] = [
     ],
     schema: { description: "A restored early-1900s bungalow in Thycaud, Thiruvananthapuram, with five heritage rooms, the Kohinoor restaurant, a boardroom for 10 and events for up to 200 guests.", streetAddress: "Thycaud", locality: "Thiruvananthapuram", region: "Kerala", postalCode: "695014", checkinTime: "12:00", numberOfRooms: 5, petsAllowed: false, amenities: ["Air conditioning", "Wi-Fi", "Parking", "Restaurant", "In-house catering", "Event venue", "Boardroom", "Garden"] },
   },
+  {
+    // Copy and facts: Citrine's own listing (content/pages/directory__business__vishram-village.md, content/properties.md §7);
+    // Vishram has no official website of its own (searched 2026-12-06), so nothing from booking sites. Address: its Google
+    // listing. Photos: the slideshow on that listing. Left out until the client answers (content/CLIENT-GAPS-stays.md):
+    // number of bungalows, sizes, check-in, the restaurant's hours, airport and station distances, policies.
+    slug: "vishram-village-varkala",
+    seo: {
+      title: "Vishram Village: Lakeside Bungalows near Varkala",
+      description: "Bungalows on a green hill above Hariharapuram Lake in Edava, near Varkala: Ayurveda, yoga, country boat rides and a multicuisine restaurant. Send an enquiry.",
+    },
+    h1: "Vishram Village",
+    lede: "Bungalows on a green hill that slopes down to Hariharapuram Lake.",
+    eyebrow: "Edava, near Varkala",
+    intro: [
+      "Vishram Village is in Edava, near Varkala, on a lush green hill that slopes gently down to the banks of Hariharapuram Lake. Kappil beach is a 15-minute boat ride across the water, and Varkala about four kilometres away.",
+      "It is a place for rest and well-being. The bungalows bring together Kerala Vastu and French comfort, with spacious rooms dressed in the colours of India's many traditions, and each veranda looks over a private garden to the lake.",
+    ],
+    hero: img("/images/vishram/vishram.jpg", 1560, 660, "A tiled bungalow and a stone path through the hillside garden at Vishram Village", "50% 50%", "50% 50%"),
+    introImage: img("/images/vishram/vishram-lake-garden.webp", 1200, 500, "Benches and a stone table on the lawn at Vishram Village, above Hariharapuram Lake", "50% 50%"),
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Setting", value: "A green hill above Hariharapuram Lake" },
+        { label: "Stay", value: "Bungalows with verandas and garden views of the lake" },
+        { label: "Wellness", value: "Ayurveda centre and yoga centre" },
+        { label: "Dining", value: "A multicuisine restaurant" },
+        { label: "Kappil beach", value: "15 minutes by boat" },
+        { label: "Varkala", value: "About 4 km" },
+      ],
+    },
+    rooms: {
+      heading: "The bungalows",
+      tagline: "Every veranda looks over a private garden to the lake.",
+      intro: "Spacious bungalows that pair Kerala Vastu with French comfort, decorated with the colours of India's many traditions.",
+      items: [
+        {
+          name: "Garden bungalow",
+          text: "Air-conditioned, with fans in the room and on the veranda. The king-size bed can be made up as a double or as twin beds, if you ask. Hot water round the clock and a television with satellite channels.",
+          image: img("/images/vishram/vishram-bedroom-garden-door.webp", 1200, 500, "A bungalow bedroom at Vishram Village with a padded headboard, a planter's chair, and the door open onto the garden", "50% 55%"),
+          facts: [{ label: "Bed", value: "King, or twin on request" }, { label: "View", value: "Private garden and the lake" }],
+          amenities: ["air-conditioning", "tv", "bed-king", "garden-view"],
+        },
+      ],
+    },
+    programmes: {
+      heading: "Ayurveda, yoga and the lake",
+      intro: "Rest is the point of Vishram. The resort has its own Ayurveda and yoga centres, and the lake is at the foot of the garden.",
+      image: { ...img("/images/vishram/vishram-yoga-class.webp", 1200, 500, "A yoga class in the open-sided yoga hall at Vishram Village, with mats on a red floor and the garden all round", "50% 50%"), caption: "The yoga hall, open to the garden." },
+      items: [
+        { name: "Ayurveda centre", concept: "Ayurvedic treatments at the resort's own centre." },
+        { name: "Yoga centre", concept: "Yoga in an open-sided hall among the trees." },
+        { name: "Country boat rides", concept: "Out on Hariharapuram Lake, below the bungalows." },
+        { name: "Travel desk", concept: "Help planning your days out." },
+      ],
+    },
+    activity: {
+      heading: "On the water",
+      text: "A floating deck sits out on Hariharapuram Lake, below the bungalows. Country boat rides on the lake can be arranged, and the sand at Kappil beach is a 15-minute boat ride away.",
+      image: img("/images/vishram/vishram-floating-deck.webp", 1200, 500, "A thatched floating deck on Hariharapuram Lake at Vishram Village, with palms on the far shore", "50% 50%"),
+    },
+    gettingThere: {
+      heading: "Getting there",
+      rows: [
+        { label: "Varkala", value: "About 4 km" },
+        { label: "Kappil beach", value: "15 minutes by boat" },
+        { label: "Janardanaswamy Temple, Varkala" },
+      ],
+      note: "Tell us how you are travelling when you enquire, and we'll send directions.",
+      address: "Kappil HS Road, Thottumugham, Edava, Kerala 695311",
+    },
+    beforeYouTravel: {
+      heading: "Before you travel",
+      intro: READ,
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "boat", title: "Country boat rides", text: "Country boat rides on Hariharapuram Lake can be arranged at the resort." },
+          { icon: "check-in", title: "Twin beds", text: "The king-size bed in each bungalow can be made up as twin beds. Ask when you enquire." },
+        ],
+      },
+    },
+    plan: { heading: "Plan your stay", text: "Tell us your dates and how many are travelling, and whether you'd like Ayurveda or yoga during your stay. We'll confirm availability and send options." },
+    alsoIn: {
+      heading: "Also in the south",
+      items: [
+        { slug: "amritha-heritage-thiruvananthapuram", text: "a restored early-1900s bungalow in the middle of Trivandrum" },
+        { slug: "mango-lantern-kollam", text: "garden cottages and a pool by a lake in Kollam" },
+      ],
+    },
+    faqs: [
+      { q: "Where is Vishram Village?", a: "In Edava, near Varkala, on a hill above Hariharapuram Lake. Varkala is about four kilometres away, and Kappil beach a 15-minute boat ride across the lake." },
+      { q: "What are the bungalows like?", a: "Spacious and air-conditioned, pairing Kerala Vastu with French comfort. Each has a veranda over a private garden with a view of the lake, a king-size bed that can be made up as twin beds, hot water round the clock and satellite television." },
+      { q: "Is there Ayurveda and yoga?", a: "Yes. The resort has its own Ayurveda centre and a yoga centre, in an open-sided hall in the garden." },
+      { q: "Can we go out on the lake?", a: "Yes. Country boat rides on Hariharapuram Lake can be arranged at the resort, and Kappil beach is a 15-minute boat ride away." },
+      { q: "Is there a restaurant?", a: "Yes, a multicuisine restaurant at the resort." },
+    ],
+    schema: { description: "Bungalows on a green hill above Hariharapuram Lake in Edava, near Varkala, with an Ayurveda centre, a yoga centre, country boat rides and a multicuisine restaurant.", streetAddress: "Kappil HS Road, Thottumugham", locality: "Edava", region: "Kerala", postalCode: "695311", petsAllowed: false, amenities: ["Air conditioning", "Restaurant", "Ayurveda centre", "Yoga", "Boat rides", "Travel desk", "24-hour security", "Garden"] },
+  },
 ];

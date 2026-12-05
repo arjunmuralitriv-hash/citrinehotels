@@ -118,8 +118,19 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/mango/mango-veranda.webp", width: 1200, height: 500, alt: "A tiled veranda with carved wooden pillars and a clay urn at Mango Lantern", category: "Grounds & views" },
     { src: "/images/mango/mango-garden-pavilion.webp", width: 1200, height: 500, alt: "A table laid in an open garden pavilion at Mango Lantern, among flowering shrubs", category: "Dining" },
   ],
+  // the slideshow on Citrine's own Vishram listing (2026-12-06)
   "vishram-village-varkala": [
-    { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village", category: "Grounds & views" },
+    { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village", category: "Exterior" },
+    { src: "/images/vishram/vishram-bedroom-garden-door.webp", width: 1200, height: 500, alt: "A bungalow bedroom at Vishram Village with a padded headboard, a planter's chair, and the door open onto the garden", category: "Rooms" },
+    { src: "/images/vishram/vishram-bungalow-bedroom.webp", width: 1200, height: 500, alt: "A bungalow bedroom at Vishram Village with a timber ceiling, red curtains and a bathroom beyond", category: "Rooms" },
+    { src: "/images/vishram/vishram-ayurveda-room.webp", width: 1200, height: 500, alt: "The Ayurveda treatment room at Vishram Village, with a wooden treatment table and a brass lamp", category: "Pool & leisure" },
+    { src: "/images/vishram/vishram-yoga-class.webp", width: 1200, height: 500, alt: "A yoga class in the open-sided yoga hall at Vishram Village", category: "Pool & leisure" },
+    { src: "/images/vishram/vishram-yoga-hall.webp", width: 1200, height: 500, alt: "Guests at yoga in the open hall at Vishram Village, with the garden all round", category: "Pool & leisure" },
+    { src: "/images/vishram/vishram-lake-garden.webp", width: 1200, height: 500, alt: "Benches and a stone table on the lawn at Vishram Village, above Hariharapuram Lake", category: "Grounds & views" },
+    { src: "/images/vishram/vishram-lakeside-seats.webp", width: 1200, height: 500, alt: "Guests sitting in the garden at Vishram Village, with the lake through the palms", category: "Grounds & views" },
+    { src: "/images/vishram/vishram-lake-walk.webp", width: 1200, height: 500, alt: "Guests walking along the lakeside lawn at Vishram Village", category: "Grounds & views" },
+    { src: "/images/vishram/vishram-floating-deck.webp", width: 1200, height: 500, alt: "A thatched floating deck on Hariharapuram Lake at Vishram Village", category: "Surroundings" },
+    { src: "/images/vishram/vishram-lake-deck.webp", width: 1200, height: 500, alt: "Guests on the railed lakeside deck at Vishram Village, looking out over Hariharapuram Lake", category: "Surroundings" },
   ],
   "lotus-desaru-beach-resort": [
     { src: "/images/lotus/lotus-desaru.webp", width: 1536, height: 1024, alt: "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", category: "Pool & leisure" },

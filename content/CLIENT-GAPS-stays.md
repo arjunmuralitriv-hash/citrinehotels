@@ -1,6 +1,6 @@
 # Stay pages: what each property is missing (for the client)
 
-Checked 2026-12-04. All twelve live stay pages use one layout and the same header. A section appears only when we have facts for it, so the pages differ in length where the facts differ. To make the pages match, we need the following from the client. Nothing here will be written without a source.
+Checked 2026-12-04. All thirteen live stay pages (Vishram Village added 2026-12-06) use one layout and the same header. A section appears only when we have facts for it, so the pages differ in length where the facts differ. To make the pages match, we need the following from the client. Nothing here will be written without a source.
 
 | Property | Missing |
 |---|---|
@@ -16,4 +16,4 @@ Checked 2026-12-04. All twelve live stay pages use one layout and the same heade
 | Canareef | Map pin; more before-you-travel tips |
 | Every property | YouTube review videos and the Google Business listing (place ID) so the Reviews section can show; whether the front-desk number takes WhatsApp |
 | Amritha Heritage | Page live 2026-12-05. Where the property's own site (amrithaheritage.com, `content/external/amritha-heritage-web.md`) and the client differ, the page follows the site (user, 2026-12-05): events up to 200 guests (the client said 300 outdoors); Padmanabhaswamy Temple 2.2 km by road (brochure: about 1 km); bridal suite, audio-visual support and green rooms (not in the brochure). Kohinoor's 50 covers and the boardroom for 10 are the client's (the site gives none). The weddings, meetings and home pages now say 200 too (user, 2026-12-05). Still open: street address (aggregators say 28, Thycaud, TC 28/736/1, Mettukkada); which room each room photo shows; Royal's Chamber beds (the site's list says king, its photo shows twin; the page says twin); Central Hall capacity and seating layouts; child, pet and cancellation policy; which phone to publish (the site's own line is +91 96335 55199) |
-| Vishram Village | Copy and photos for its own page (today it has none, so Lotus, Mango and Amritha link to it as an enquiry only) |
+| Vishram Village | Page live 2026-12-06, from Citrine's own listing copy and its photo slideshow; no official website exists, so nothing from booking sites (which disagree with each other). Address from its Google listing (Kappil HS Road, Thottumugham, Edava 695311): confirm. Still open: number of bungalows and their sizes; check-in and check-out times; restaurant hours and cuisine; distances to the airport and Varkala station; what "standard ECE power supply" means for guests; child, pet and cancellation policy; whether boat rides go to Kappil beach; higher-resolution photos (today 1200 × 500) |
