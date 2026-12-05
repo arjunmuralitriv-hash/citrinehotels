@@ -117,6 +117,7 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
       <SiteHeader plan={{ label: page.primary, href: FORM }} />
       <main id="main" tabIndex={-1}>
         <section id="hero" className="hero stay-hero on-photo" aria-labelledby="event-title">
+          <Image src={page.hero.src} alt="" aria-hidden fill sizes="100vw" quality={85} className="hero-backdrop" />
           <div className="hero-media">
             <div className="hero-slide">
               <Image src={page.hero.src} alt={page.hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ "--pos": page.hero.position, "--pos-m": page.hero.positionMobile } as React.CSSProperties} />

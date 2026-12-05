@@ -26,6 +26,7 @@ export async function ComingSoonPage({ page }: { page: ComingSoon }) {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <section id="hero" className="cs-hero on-photo" aria-labelledby="cs-title">
+          {hero && <Image src={hero.src} alt="" aria-hidden fill sizes="100vw" quality={85} className="hero-backdrop" />}
           <div className="cs-photo">
             {hero && <Image src={hero.src} alt={hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ objectPosition: hero.position }} />}
           </div>

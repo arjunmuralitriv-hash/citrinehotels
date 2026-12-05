@@ -235,6 +235,7 @@ export default async function StayRoute({ params }: Props) {
       <main id="main" tabIndex={-1}>
         {/* Full-bleed photo under the glass header, as on the homepage */}
         <section id="hero" className="hero stay-hero on-photo" aria-labelledby="stay-title">
+          <Image src={stay.hero.src} alt="" aria-hidden fill sizes="100vw" quality={85} className="hero-backdrop" />
           <div className="hero-media">
             <div className="hero-slide">
               <Image src={stay.hero.src} alt={stay.hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ "--pos": stay.hero.position, "--pos-m": stay.hero.positionMobile } as React.CSSProperties} />

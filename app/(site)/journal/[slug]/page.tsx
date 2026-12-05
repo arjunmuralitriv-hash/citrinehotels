@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "@/components/Img";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PhotoHero } from "@/components/PhotoHero";
+import { journalHero } from "@/data/content";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { JsonLd } from "@/components/JsonLd";
@@ -58,24 +59,23 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-(--nav-height-mobile) lg:pt-(--nav-height)">
-        <article className="section">
+      <main id="main" tabIndex={-1}>
+        <PhotoHero
+          id="article-title"
+          image={a.cover ?? journalHero}
+          eyebrow={
+            <>
+              <a className="underline-offset-4 hover:underline" href="/journal">
+                Journal
+              </a>{" "}
+              · <time dateTime={a.date}>{longDate(a.date)}</time>
+            </>
+          }
+          title={a.title}
+          intro={a.excerpt}
+        />
+        <article className="section" aria-labelledby="article-title">
           <div className="wrap legal">
-            <header className="grid gap-5">
-              <p className="eyebrow text-fg-muted">
-                <a className="underline-offset-4 hover:underline" href="/journal">
-                  Journal
-                </a>{" "}
-                · <time dateTime={a.date}>{longDate(a.date)}</time>
-              </p>
-              <h1 className="balance font-display text-h1 text-fg-primary">{a.title}</h1>
-              <p className="text-body-lg text-fg-secondary">{a.excerpt}</p>
-            </header>
-            {a.cover && (
-              <div className="relative aspect-3/2 w-full overflow-hidden rounded-card">
-                <Image src={a.cover.src} alt={a.cover.alt} fill preload quality={85} sizes="(min-width: 800px) 760px, 92vw" className="object-cover" style={{ objectPosition: a.cover.position }} />
-              </div>
-            )}
             <ArticleBody body={a.body} />
             <p>
               <a className="text-link" href="/journal">

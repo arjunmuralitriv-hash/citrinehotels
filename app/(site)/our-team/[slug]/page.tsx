@@ -6,7 +6,8 @@ import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { JsonLd } from "@/components/JsonLd";
 import { TeamCard, TeamPortrait } from "@/components/team/TeamCard";
-import type { TeamMember } from "@/data/team";
+import { teamPage, type TeamMember } from "@/data/team";
+import { PhotoHero } from "@/components/PhotoHero";
 import { getContent } from "@/lib/cms";
 import { contact } from "@/config/contact";
 import { siteUrl } from "@/config/site";
@@ -75,7 +76,8 @@ export default async function TeamProfile({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-(--nav-height-mobile) lg:pt-(--nav-height)">
+      <main id="main" tabIndex={-1}>
+        <PhotoHero id="profile-title" image={teamPage.hero} eyebrow="Our team" title={m.name} intro={m.title} />
         <nav aria-label="Breadcrumb" className="wrap pt-6">
           <ol className="flex flex-wrap gap-2 font-ui text-label text-fg-muted">
             {[
@@ -95,19 +97,12 @@ export default async function TeamProfile({ params }: Props) {
           </ol>
         </nav>
 
-        <section className="section" aria-labelledby="profile-title">
+        <section className="section" aria-label={`About ${m.name}`}>
           <div className="wrap profile-grid">
             <div className="profile-portrait">
               <TeamPortrait m={m} sizes="(min-width: 1024px) 420px, 92vw" />
             </div>
             <div className="grid content-start gap-6">
-              <div className="grid gap-3">
-                <p className="eyebrow text-fg-muted">Our team</p>
-                <h1 id="profile-title" className="balance font-display text-h1 text-fg-primary">
-                  {m.name}
-                </h1>
-                {m.title && <p className="font-heading text-h4 text-fg-secondary">{m.title}</p>}
-              </div>
               {m.role && <p className="max-w-narrow text-body-lg text-fg-secondary">{m.role}</p>}
               {m.bio?.map((p) => (
                 <p key={p} className="max-w-narrow text-body text-fg-secondary">

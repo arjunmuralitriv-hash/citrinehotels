@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TeamCard } from "@/components/team/TeamCard";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PhotoHero } from "@/components/PhotoHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
@@ -54,23 +55,10 @@ export default async function OurTeam() {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-(--nav-height-mobile) lg:pt-(--nav-height)">
-        <section className="team-hero" aria-labelledby="team-title">
-          <div className="wrap team-hero-grid">
-            <div className="grid content-start gap-5">
-              {/* the butterfly from the client's vector logo (design-system/logo/butterfly.svg), as a small signature */}
-              {/* eslint-disable-next-line @next/next/no-img-element -- a decorative vector, nothing for next/image to optimise */}
-              <img className="team-hero-mark" src="/images/butterfly.svg" alt="" width={109} height={58} />
-              <p className="eyebrow text-fg-muted">Our team</p>
-              <h1 id="team-title" className="balance font-display text-h1 text-fg-primary">
-                {teamPage.h1}
-              </h1>
-            </div>
-            <p className="team-hero-intro text-body-lg text-fg-secondary">{teamPage.intro}</p>
-          </div>
-        </section>
+      <main id="main" tabIndex={-1}>
+        <PhotoHero id="team-title" image={teamPage.hero} eyebrow="Our team" title={teamPage.h1} intro={teamPage.intro} />
 
-        <section aria-labelledby="team-heading" className="section pt-0">
+        <section aria-labelledby="team-heading" className="section">
           <div className="wrap grid gap-10 lg:gap-14">
             <div className="team-rule">
               <h2 id="team-heading" className="font-heading text-h3 text-fg-primary">

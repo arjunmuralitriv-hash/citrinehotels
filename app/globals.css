@@ -300,10 +300,18 @@
   @media (max-width: 1100px) { .header-tel { display: none; } }
 
   /* ---------- hero: the photo runs full-bleed from the top edge under the glass header ---------- */
-  .hero { position: relative; height: calc(100svh - var(--dock-overlap)); min-height: 560px; max-height: 900px; overflow: hidden; background: #2A2A2A; color: #FFFFFF; }
+  .hero { position: relative; height: calc(100svh - var(--dock-overlap)); min-height: 560px; overflow: hidden; background: #2A2A2A; color: #FFFFFF; }
   @media (max-width: 1023px) { .hero { height: calc(100svh - 64px); min-height: 520px; } }
-  /* phones: a shorter hero, so each place shows wider (user, 2026-12-06); the words start below the header */
-  @media (max-width: 767px) { .hero:not(.stay-hero) { height: max(520px, min(calc(100svh - 64px), 140vw)); } .hero:not(.stay-hero) .hero-copy { padding-top: var(--nav-height-mobile); } }
+  /* below 1024px every hero stays full-screen and shows its photo whole, not cropped to a tall slice (user, 2026-12-06:
+     "fit the photo within the frame as much as you could, and then maintain the full screen hero"); a blurred, darkened copy
+     of the same photo fills the rest of the screen, so there are no bars */
+  .hero-backdrop { display: none; }
+  @media (max-width: 1023px) {
+    .hero-backdrop { display: block; object-fit: cover; filter: blur(28px) brightness(0.5) saturate(1.1); transform: scale(1.2); pointer-events: none; }
+    .hero-slide img:not(.hero-backdrop) { object-fit: contain; object-position: 50% 18%; }
+    /* the homepage words sit low, under the photo and above the place tabs, so they never cover it */
+    .hero:not(.stay-hero) .hero-copy { place-content: end center; }
+  }
   .hero-media { position: absolute; inset: 0; will-change: transform; }
   .hero-slide { position: absolute; inset: 0; }
   .hero-slide img { object-fit: cover; object-position: var(--pos-m, 50% 50%); }
@@ -405,12 +413,6 @@
   html[data-motion] .dock-wrap { animation: hero-rise var(--duration-reveal) var(--easing-emphasized) 820ms backwards; }
   /* Our Team: portraits lift (no fade, so LCP isn't held back), names fade up, 120 ms apart (--stagger-loose). */
   /* ---------- Our Team: editorial header signed with the butterfly, portrait grid, facts strip ---------- */
-  .team-hero { padding: 72px 0 64px; }
-  @media (min-width: 1024px) { .team-hero { padding: 120px 0 96px; } }
-  .team-hero-grid { display: grid; gap: 28px; }
-  @media (min-width: 1024px) { .team-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(min(100%, 22rem), 4fr); gap: 64px; align-items: end; } }
-  .team-hero-intro { margin: 0; max-width: 34em; }
-  .team-hero-mark { display: block; width: 56px; height: auto; margin-bottom: 4px; }
   .team-rule { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
   .team-rule > * { margin: 0; }
   /* wraps from data: four across on a wide screen, then three, two, one; never squeezed (CLAUDE.md "No overlap") */
@@ -823,6 +825,8 @@
 
   /* ---------- "coming soon" page (components/stay/ComingSoonPage): one photograph, the name, a drawn mark ---------- */
   .cs-hero { position: relative; display: grid; place-items: center; min-height: 100svh; overflow: hidden; background: #111113; color: #FFFFFF; text-align: center; }
+  /* phones and tablets: the whole photo, a blurred copy behind (user, 2026-12-06) */
+  @media (max-width: 1023px) { .cs-photo img { object-fit: contain !important; object-position: 50% 40% !important; } }
   .cs-photo { position: absolute; inset: 0; }
   .cs-photo img { object-fit: cover; }
   .cs-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
@@ -888,7 +892,7 @@
   .steps.info-steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
   /* brand pages, premium pass (user, 2026-12-05: "more premium and more marketable … the fonts … the headings"): display
      headings, a taller hero with its button, figures counted from the places, numbered services and comparison panels */
-  .info-hero { min-height: min(92svh, 920px); }
+  .info-hero { min-height: 100svh; }
   .info-hero .offers-hero-text { gap: 22px; padding-bottom: clamp(48px, 8vh, 96px); }
   .info-hero .offers-hero-text p.text-body-lg { max-width: 34em; color: rgb(255 255 255 / 0.9); }
   /* the words sit on the left over a dark wash, so a bright photo never fights them */
@@ -1019,19 +1023,18 @@
   .offer-cta { flex: none; }
 
   /* the hero: the featured package's own photo under a graphite fall-off, white type at the foot */
-  .offers-hero { position: relative; display: flex; align-items: flex-end; min-height: min(78svh, 720px); overflow: hidden; background: #111113; color: #FFFFFF; isolation: isolate; }
+  .offers-hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; background: #111113; color: #FFFFFF; isolation: isolate; }
   .offers-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgb(17 17 19 / 0.35) 0%, rgb(17 17 19 / 0.05) 35%, rgb(17 17 19 / 0.72) 100%); }
   .offers-hero-text { position: relative; z-index: 1; display: grid; gap: 18px; padding-top: calc(var(--nav-height) + 48px); padding-bottom: 64px; }
   .offers-hero-text .eyebrow { color: rgb(255 255 255 / 0.8); }
   .offers-hero-text p:last-child { color: rgb(255 255 255 / 0.88); }
   @media (max-width: 767px) { .offers-hero { min-height: 64svh; } .offers-hero-text { padding-bottom: 40px; } }
-  /* phones (user, 2026-12-06: heroes "not that zoomed … more visible"): the photo sits above the words at 5 : 4, so most of a
-     landscape photo shows instead of a tall slice; the words follow on graphite, fading out of the photo */
-  @media (max-width: 767px) {
-    .offers-hero, .info-hero { display: block; min-height: 0; padding-top: 80vw; }
-    .offers-hero > img { bottom: auto !important; height: 80vw !important; }
-    .offers-hero::after, .info-hero::after { bottom: auto; height: 80vw; background: linear-gradient(180deg, rgb(17 17 19 / 0.4) 0%, rgb(17 17 19 / 0) 30%, rgb(17 17 19 / 0) 58%, #111113 100%); }
-    .offers-hero-text, .info-hero .offers-hero-text { margin-top: -20px; padding-top: 0; padding-bottom: 48px; }
+  /* phones and tablets: full-screen, the whole photo in the space above the words, a blurred copy behind (user, 2026-12-06) */
+  @media (max-width: 1023px) {
+    .offers-hero, .info-hero { display: grid; grid-template-rows: minmax(40vw, 1fr) auto; align-items: stretch; height: 100svh; min-height: 600px; padding-top: var(--nav-height-mobile); }
+    .offers-hero > img.hero-fg { position: relative !important; inset: auto !important; height: 100% !important; z-index: 1; object-fit: contain !important; object-position: 50% 50% !important; }
+    .offers-hero::after, .info-hero::after { z-index: 0; background: linear-gradient(180deg, rgb(17 17 19 / 0.3) 0%, rgb(17 17 19 / 0.1) 45%, rgb(17 17 19 / 0.6) 100%); }
+    .offers-hero-text, .info-hero .offers-hero-text { z-index: 2; padding-top: 24px; padding-bottom: 40px; }
   }
 
   /* the spotlight: the featured package, photo and words side by side, stacking on narrow screens */
@@ -1201,15 +1204,18 @@ html:not([data-js]) .pause-btn { display: none; }
 /* ---------- property pages (/stays/<slug>) ---------- */
 @layer components {
   /* the homepage hero's photo, scrim and centred copy, without the place index or the docked bar beneath it */
-  .stay-hero { height: min(calc(100svh - 40px), 820px); }
+  /* every hero is full-screen (user, 2026-12-06: "make sure all pages have full screen hero image") */
+  .stay-hero { height: 100svh; min-height: 600px; }
   .stay-hero .hero-copy { padding-bottom: 64px; gap: 20px; }
   .stay-hero .hero-title { font-size: var(--type-h1-size); line-height: var(--type-h1-leading); }
-  /* phones: as the brand pages, the photo above at 5 : 4 and the words below on graphite (user, 2026-12-06) */
-  @media (max-width: 767px) {
-    .stay-hero { height: auto; min-height: 0; max-height: none; padding-top: 80vw; background: #111113; }
-    .stay-hero .hero-media, .stay-hero .hero-scrim { bottom: auto; height: 80vw; }
-    .stay-hero .hero-scrim { background: linear-gradient(180deg, rgb(0 0 0 / 0.38) 0%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0) 58%, #111113 100%); }
-    .stay-hero .hero-copy { position: relative; inset: auto; margin-top: -20px; padding: 0 var(--layout-gutter-mobile) 48px; }
+  /* phones and tablets: full-screen, the whole photo above the words, a blurred copy behind (user, 2026-12-06) */
+  @media (max-width: 1023px) {
+    .stay-hero { display: flex; flex-direction: column; height: 100svh; min-height: 600px; max-height: none; padding-top: var(--nav-height-mobile); background: #111113; }
+    .stay-hero .hero-media { position: relative; inset: auto; flex: 1 1 0; min-height: 40vw; z-index: 1; }
+    .stay-hero .hero-slide img { object-fit: contain; object-position: 50% 50%; }
+    .stay-hero .hero-slide::after { display: none; }
+    .stay-hero .hero-scrim { z-index: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.1) 45%, rgb(0 0 0 / 0.55) 100%); }
+    .stay-hero .hero-copy { position: relative; inset: auto; z-index: 2; padding: 24px var(--layout-gutter-mobile) 40px; }
   }
   /* the line under the property's name: a quieter serif, held to a readable measure */
   .hero-lede { max-width: 34em; margin: -4px 0 0; font-family: var(--font-body); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: rgb(255 255 255 / 0.9); text-wrap: balance; }

@@ -1,4 +1,4 @@
-import Image from "@/components/Img";
+import { PhotoHero } from "@/components/PhotoHero";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
@@ -156,19 +156,13 @@ export function InfoPage({ page }: { page: Page }) {
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section className="offers-hero info-hero" aria-labelledby="info-title">
-          <Image src={page.hero.src} alt="" fill preload quality={85} sizes="100vw" className="object-cover" style={{ objectPosition: page.hero.position }} />
-          <div className="wrap offers-hero-text">
-            <p className="eyebrow">{page.eyebrow}</p>
-            <h1 id="info-title" className="info-title">{page.h1}</h1>
-            <p className="max-w-narrow text-body-lg">{page.intro}</p>
-            {page.heroCta && (
-              <a className="btn btn-secondary justify-self-start" href={page.heroCta.href}>
-                {page.heroCta.label}
-              </a>
-            )}
-          </div>
-        </section>
+        <PhotoHero id="info-title" image={page.hero} eyebrow={page.eyebrow} title={page.h1} intro={page.intro}>
+          {page.heroCta && (
+            <a className="btn btn-secondary justify-self-start" href={page.heroCta.href}>
+              {page.heroCta.label}
+            </a>
+          )}
+        </PhotoHero>
         {page.figures && <Figures />}
         {page.sections.map((s, i) => (
           <Section key={i} s={s} i={i} />

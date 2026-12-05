@@ -68,6 +68,9 @@ export const localContent: Content = {
 };
 
 /** Every page that exists. Navigation that must never 404 (the footer, the nav, cards) links only to these. */
+/** The journal's hero, and an article's where it has no cover: the Canareef deck at sunset (user, 2026-12-06). */
+export const journalHero = { src: "/images/canareef/canareef-sunset-deck.webp", position: "50% 50%" };
+
 export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon" | "offers" | "infoPages" | "articles">): string[] {
   return [
     "/",

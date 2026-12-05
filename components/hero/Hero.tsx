@@ -341,6 +341,7 @@ export function Hero() {
         {properties.map((place, i) =>
           mounted.has(i) ? (
             <div key={place.slug} data-slide={i} className="hero-slide" style={{ ...(i === 0 ? {} : { opacity: 0 }), "--shade-extra": place.image?.heroShade ?? 0 } as React.CSSProperties}>
+              {place.image && <Image src={place.image.src} alt="" aria-hidden fill sizes={SIZES} quality={85} className="hero-backdrop" />}
               {place.image ? (
                 <Image
                   src={place.image.src}

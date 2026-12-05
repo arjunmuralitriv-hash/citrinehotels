@@ -2,7 +2,8 @@ import { Fragment } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
-import { legalLinks, legalMeta, type LegalBlock } from "@/data/legal";
+import { legalHero, legalLinks, legalMeta, type LegalBlock } from "@/data/legal";
+import { PhotoHero } from "@/components/PhotoHero";
 
 /** `[[…]]` in the drafts: a fact Citrine or its lawyer must give, shown as "To confirm" until it is filled in. */
 function Text({ s }: { s: string }) {
@@ -61,13 +62,11 @@ export function LegalPage({ path, title, summary, sections = [], children }: { p
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-(--nav-height-mobile) lg:pt-(--nav-height)">
-        <article className="section">
+      <main id="main" tabIndex={-1}>
+        <PhotoHero id="legal-title" image={legalHero} eyebrow="Legal" title={title} intro={summary} />
+        <article className="section" aria-labelledby="legal-title">
           <div className="wrap legal">
             <header className="grid gap-5">
-              <p className="eyebrow text-fg-muted">Legal</p>
-              <h1 className="balance font-display text-h1 text-fg-primary">{title}</h1>
-              <p className="text-body-lg text-fg-secondary">{summary}</p>
               <p className="text-body-sm text-fg-muted">
                 Version {legalMeta.version} · Last updated {legalMeta.updated}
               </p>

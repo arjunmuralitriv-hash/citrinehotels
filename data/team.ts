@@ -23,6 +23,8 @@ export const teamPage = {
   description:
     "Meet the Citrine Hotels team in Trivandrum, led by Prasad Manjali, Smitha Prasad, Ashwadh Prasad and Samson Benedict.",
   h1: "The people behind Citrine Hotels",
+  // Le Crown's reception, where guests first meet the team (user, 2026-12-06: a full-screen hero on every page)
+  hero: { src: "/images/lecrown/lecrown-lobby.webp", position: "50% 55%" },
   intro:
     "The Citrine Hotels team works from Trivandrum: the directors, and hospitality professionals in hotel management, customer service, operations and accounts, who share one aim: that every guest is comfortable, well looked after, and wants to come back.",
   teamHeading: "Meet the team",

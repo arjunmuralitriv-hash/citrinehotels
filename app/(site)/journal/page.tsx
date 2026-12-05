@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { getContent } from "@/lib/cms";
 import { longDate } from "@/components/journal/ArticleBody";
+import { PhotoHero } from "@/components/PhotoHero";
+import { journalHero } from "@/data/content";
 
 export const metadata: Metadata = {
   title: { absolute: "Journal · Citrine Hotels and Resorts" },
@@ -20,15 +22,10 @@ export default async function Journal() {
   return (
     <>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="pt-(--nav-height-mobile) lg:pt-(--nav-height)">
+      <main id="main" tabIndex={-1}>
+        <PhotoHero id="journal-title" image={journalHero} eyebrow="Journal" title="From the journal" />
         <section className="section" aria-labelledby="journal-title">
           <div className="wrap grid gap-12">
-            <header className="grid max-w-narrow gap-4">
-              <p className="eyebrow text-fg-muted">Journal</p>
-              <h1 id="journal-title" className="balance font-display text-h1 text-fg-primary">
-                From the journal
-              </h1>
-            </header>
             <ul className="info-cards" data-no-overlap>
               {articles.map((a) => (
                 <li key={a.slug}>
