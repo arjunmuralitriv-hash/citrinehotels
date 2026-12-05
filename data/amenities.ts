@@ -94,7 +94,7 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   "medhufushi-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "games", "shop", "laundry", "wifi", "front-desk", "air-conditioning"],
   "canareef-resort-maldives": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "games", "kids-play", "shop", "event-space", "wifi", "air-conditioning"],
   // Citrine's own listing (2026-12-06)
-  "vishram-village-varkala": ["air-conditioning", "tv", "restaurant", "ayurveda", "yoga", "garden"],
+  "vishram-village-varkala": ["air-conditioning", "wifi", "restaurant", "ayurveda", "yoga", "garden"],
   "amritha-heritage-thiruvananthapuram": ["air-conditioning", "wifi", "parking", "restaurant", "catering", "event-space", "boardroom", "garden", "lawn"],
 };
 

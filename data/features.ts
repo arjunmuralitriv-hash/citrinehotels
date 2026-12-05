@@ -121,23 +121,22 @@ export const featureEntries: { slug: string; heading: string; title: string; par
   {
     slug: "vishram-village-varkala",
     heading: "One place, up close: Vishram Village",
-    title: "A veranda above Hariharapuram Lake",
+    title: "A quiet shore on Edava Lake",
     paragraphs: [
-      "Vishram Village is built on a green hill in Edava that slopes gently down to Hariharapuram Lake. Each bungalow has a veranda over a private garden, with the water beyond. The bungalows pair Kerala Vastu with French comfort, and they are spacious and air-conditioned.",
-      "There is an Ayurveda centre and a yoga centre on site. Drift across the lake in a country boat, or take the 15-minute boat ride to the sandy beach at Kappil. Varkala is about four kilometres away, close enough for an evening out.",
+      "Vishram Village has six wooden cottages, built to Vastu principles, in three acres of gardens on the shore of Edava Lake. Each has its own veranda over the water or the garden, and there are never more than fifteen guests.",
+      "Mornings start with yoga in the open shala by the lake; days are for Ayurvedic treatments, Satvik food from the kitchen and a kayak at sunset. Varkala Cliff is ten minutes away by car.",
     ],
-    thingsToDo: ["Ayurveda centre", "Yoga", "Country boat rides", "Kappil beach", "Varkala"],
+    thingsToDo: ["Ayurveda", "Yoga by the lake", "Kayaking", "Satvik food", "Varkala Cliff"],
     cta: "Enquire about Vishram Village",
     image: {
-      src: "/images/vishram/vishram.jpg",
-      width: 1560,
-      height: 660,
-      alt: "A tiled bungalow and a stone path through the hillside garden at Vishram Village",
-      position: "50% 50%",
+      src: "/images/vishram/vishram-dock-sunset.webp",
+      width: 2048,
+      height: 1363,
+      alt: "The floating dock at Vishram Village on Edava Lake at dusk, framed by palms",
+      position: "50% 55%",
     },
     unsure: [
-      "All Vishram facts are OLD SITE ONLY [VV-01, VV-02, VV-03]; whether the resort itself arranges the Kappil boat is unconfirmed [VV-03].",
-      "No second photo of Vishram Village exists; the main image is reused.",
+      "Facts from the property's own site (content/external/vishram-village-web.md, 2026-12-06)."
     ],
   },
   {

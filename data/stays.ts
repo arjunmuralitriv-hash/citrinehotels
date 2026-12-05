@@ -580,7 +580,7 @@ export const stayPages: StayPage[] = [
       heading: "Also by the water",
       items: [
         { slug: "wave-water-front-resort-wayanad", text: "a lake, and an infinity pool above it" },
-        { slug: "vishram-village-varkala", text: "bungalows on a hill above a lake" },
+        { slug: "vishram-village-varkala", text: "wooden cottages on a lake near Varkala, with Ayurveda and yoga" },
       ],
     },
     faqs: [

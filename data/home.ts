@@ -63,7 +63,7 @@ export const waysToStay: WayToStay[] = [
     text: "An Ayurveda centre and a yoga centre at Vishram Village, and a spa at Wave.",
     cta: "Find a quiet stay",
     href: "/stays",
-    image: { src: "/images/vishram/vishram.jpg", width: 1560, height: 660, alt: "A tiled bungalow and a stone path at Vishram Village", position: "50% 50%" },
+    image: { src: "/images/vishram/vishram-yoga-shala-class.webp", width: 2048, height: 1363, alt: "Guests at yoga in the open-sided shala at Vishram Village", position: "50% 55%" },
   },
 ];
 
