@@ -83,7 +83,7 @@ export const hub: EventPage = {
   faqs: [
     { q: "Can Citrine plan an event at a venue that isn't listed here?", a: "Yes. Send us the brief: the place, the date, the number of people and the occasion. We'll find the right venue and arrange it, with the same coordinator looking after you." },
     { q: "Which venues host weddings?", a: "Amritha Heritage in Thiruvananthapuram and Wave Water Front Resort in Wayanad host weddings, and Lotus Desaru Beach Resort & Spa in Malaysia welcomes weddings too. For anywhere else, send us the brief." },
-    { q: "How many guests can you host?", a: "Amritha Heritage has outdoor space for 300 covers. For the other venues, tell us your numbers and we'll confirm what fits." },
+    { q: "How many guests can you host?", a: "Amritha Heritage takes up to 200 guests, indoors or out. For the other venues, tell us your numbers and we'll confirm what fits." },
     { q: "Do you plan events outside India?", a: "Yes. Lotus Desaru in Malaysia has 13 halls for meetings, conferences and celebrations, and Torres de Selma in Spain can be taken whole for a retreat. For another country, send the brief." },
     { q: "What does an event cost?", a: "Every event is priced for its brief: the date, the numbers, the rooms and the menu. Send yours and we'll reply with a proposal." },
   ],
@@ -167,7 +167,7 @@ export const weddings: EventPage = {
   enquiry: { heading: "Plan your wedding" },
   faqs: [
     { q: "Where can we hold our wedding?", a: "Our featured wedding venues are Amritha Heritage in Thiruvananthapuram, Wave Water Front Resort in Wayanad and Lotus Desaru Beach Resort & Spa in Malaysia. If you want somewhere else, send us the brief and we'll find and arrange the venue." },
-    { q: "How many guests can Amritha Heritage take for a wedding?", a: "It has outdoor space for 300 covers, a central hall indoors, and Kohinoor Restaurant & Lounge for 50." },
+    { q: "How many guests can Amritha Heritage take for a wedding?", a: "Up to 200 guests, across the garden lawn, the courtyard and the central hall. Kohinoor Restaurant & Lounge seats 50." },
     { q: "Can our family stay at the venue?", a: "Amritha Heritage has 5 heritage rooms, and Lotus Desaru has suites of up to four bedrooms that sleep as many as 8. Tell us how many rooms you need and we'll hold them together, at the venue or nearby." },
     { q: "Do you arrange the mandap and the food?", a: "Yes. The mandap is decorated to your design, and the menu is written with you. At Amritha Heritage, Kohinoor caters, and a traditional banana-leaf meal can be arranged." },
     { q: "When is the best time for a wedding in Kerala?", a: "October to March is the usual choice for outdoor ceremonies, when it is drier and cooler. June to September brings the monsoon, so plan an indoor option." },

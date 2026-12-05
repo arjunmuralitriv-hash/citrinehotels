@@ -59,16 +59,17 @@ export const eventVenues: EventVenue[] = [
     slug: "amritha-heritage-thiruvananthapuram",
     occasions: ["wedding", "celebration", "meeting", "conference"],
     spaces: [
-      { name: "The Garden Lawn", note: "Under old trees; part of the 300 outdoor covers" },
-      { name: "The Cobblestone Courtyard", note: "The round forecourt; part of the 300 outdoor covers" },
+      { name: "The Garden Lawn", note: "Under old trees" },
+      { name: "The Cobblestone Courtyard", note: "The round forecourt" },
       { name: "The Central Hall", note: "Indoor, lit by courtyards" },
       { name: "Kohinoor Restaurant & Lounge", capacity: { label: "covers", value: 50 } },
       { name: "The Boardroom", capacity: { label: "people", value: 10 } },
     ],
-    largestConfirmed: { label: "outdoor covers", value: 300 },
+    // 200: the property's own site, which wins over the client's 300 (user, 2026-12-05)
+    largestConfirmed: { label: "guests", value: 200 },
     roomsOnSite: 5,
     facts: [
-      "Outdoor space for 300 covers",
+      "Events for up to 200 guests, indoors or out",
       "A boardroom for 10",
       "Kohinoor Restaurant & Lounge, 50 covers",
       "5 heritage rooms",
@@ -80,11 +81,11 @@ export const eventVenues: EventVenue[] = [
     glance: { weddings: "Yes", meetings: "Boardroom for 10; conferences" },
     blurb: {
       weddings: {
-        text: "A house built in the early 1900s as Essenden Bungalow, now restored, in a garden in Thycaud, 1 km from Thiruvananthapuram Central. Outdoor space for 300 covers across the Garden Lawn and the Cobblestone Courtyard, the Central Hall indoors, Kohinoor Restaurant & Lounge for 50, and 5 heritage rooms for the family. For a half day or a full day, inside, outside or both.",
+        text: "A house built in the early 1900s as Essenden Bungalow, now restored, in a garden in Thycaud, 1 km from Thiruvananthapuram Central. Events for up to 200 guests across the Garden Lawn, the Cobblestone Courtyard and the Central Hall, Kohinoor Restaurant & Lounge for 50, and 5 heritage rooms for the family. For a half day or a full day, inside, outside or both.",
         cta: "Plan your wedding here",
       },
       meetings: {
-        text: "A boardroom for 10, the Central Hall for conferences and seminars, and outdoor space for 300 covers for the dinner afterwards. Wi-Fi, air conditioning, parking and in-house catering. 5 heritage rooms for visiting guests. It is 1 km from Thiruvananthapuram Central and the bus terminal, and 10 km from the airport.",
+        text: "A boardroom for 10, the Central Hall for conferences and seminars, and room for up to 200 guests for the dinner afterwards. Wi-Fi, air conditioning, parking and in-house catering. 5 heritage rooms for visiting guests. It is 1 km from Thiruvananthapuram Central and the bus terminal, and 10 km from the airport.",
         cta: "Plan your meeting here",
       },
     },

@@ -146,7 +146,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     title: "A 1900s bungalow in the middle of the city",
     paragraphs: [
       "Amritha Heritage was built in the early 1900s as Essenden Bungalow, and now stands restored in a garden in Thycaud, a kilometre from Thiruvananthapuram Central station. Five guest rooms sit around a central hall, with verandas, inner courtyards, teak and patterned floors.",
-      "Kohinoor, the restaurant film people knew in the 1970s, is back, with seats for 50 and Kerala favourites alongside Indian, Indo-Chinese and European dishes. Outside, the garden lawn and courtyard take 300 covers for a wedding or a dinner under the trees, and a boardroom seats 10.",
+      "Kohinoor, the restaurant film people knew in the 1970s, is back, with seats for 50 and Kerala favourites alongside Indian, Indo-Chinese and European dishes. The house takes up to 200 guests for a wedding or a dinner under the trees, and a boardroom seats 10.",
     ],
     thingsToDo: ["Dinner at Kohinoor", "Weddings on the lawn", "Banana-leaf meal on request", "Boardroom meetings"],
     cta: "Enquire about Amritha Heritage",
@@ -158,7 +158,7 @@ export const featureEntries: { slug: string; heading: string; title: string; par
       position: "50% 50%",
     },
     unsure: [
-      "300 covers and 50 seats follow the client update in content/external/amritha-heritage.md (brochure said 200 and 46) [AM-01]; the 300 is stated for the outdoor space, not split between lawn and courtyard [AM-07], so the copy gives 300 for the lawn and courtyard together.",
+      "200 guests follows the property's own site, which wins over the client's 300 (user, 2026-12-05); 50 seats follow the client update in content/external/amritha-heritage.md [AM-01].",
       "'Back' for Kohinoor follows the stays copy ('brings back the restaurant film people knew in the 1970s').",
     ],
   },
