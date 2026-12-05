@@ -13,6 +13,8 @@ export type InfoSection =
   | { kind: "cards"; heading: string; intro?: string; style?: "numbered" | "panels"; items: { title: string; text: string; link?: { label: string; href: string } }[] }
   | { kind: "steps"; heading: string; items: { title: string; text: string }[] }
   | { kind: "places"; heading: string; intro: string }
+  /** The directors' cards from the team (every member whose title names a director), linking to their profiles. */
+  | { kind: "team"; heading: string; intro?: string; link?: { label: string; href: string } }
   | { kind: "ask"; heading: string; text: string; cta: { label: string; href: string } | "enquire" };
 
 export type InfoPage = {
@@ -110,13 +112,23 @@ export const storyPage: InfoPage = {
   h1: "Hospitality beyond borders",
   intro: "Citrine is a hospitality company from Thiruvananthapuram. We look after hotels and resorts, and welcome guests to places that each have a landscape of their own: lakes and forests, hills and tea country, city streets, beaches and islands.",
   hero: { src: "/images/vanya/vanya-exterior.webp", position: "55% 40%" },
+  figures: true,
   sections: [
     {
       kind: "text",
       heading: "Where it began",
       paragraphs: [
-        "Citrine Hospitality Ventures was founded in Thiruvananthapuram in 2018 by Prasad Manjali and Shamson Benedict.",
-        "From those beginnings, Citrine has grown into a company that looks after hotels and resorts for the people who own them: welcoming guests, running the day to day, and filling rooms through its own sales, marketing and central reservations.",
+        "Citrine began in Thiruvananthapuram in 2018, founded by Prasad Manjali, our CEO and Managing Director, and Samson Benedict, our COO and Director.",
+        // a statement of belief for the client to approve, not a historical claim (content/CLIENT-GAPS-story.md)
+        "We believe a hotel is at its best when the people looking after it care for it as its owners do. That shapes how we work, from the welcome at the door to the way each stay is planned.",
+      ],
+    },
+    {
+      kind: "text",
+      heading: "What we do",
+      paragraphs: [
+        "We look after hotels and resorts on behalf of the people who own them: welcoming guests, leading the teams, keeping the standards, and filling rooms through our own sales, marketing and central reservations.",
+        "Our home is Thiruvananthapuram. Our places reach further, from forest retreats and lakeside resorts to heritage houses and islands, in more than one country.",
       ],
     },
     {
@@ -130,11 +142,10 @@ export const storyPage: InfoPage = {
       ],
     },
     {
-      kind: "text",
-      heading: "Led from home, at home in the industry",
-      paragraphs: [
-        "Prasad Manjali leads Citrine as Managing Director and CEO. He is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
-      ],
+      kind: "team",
+      heading: "Our leadership",
+      intro: "Prasad Manjali, our CEO and Managing Director, is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
+      link: { label: "Meet the whole team", href: "/our-team" },
     },
     { kind: "places", heading: "Our places", intro: "Each with its own landscape." },
     { kind: "ask", heading: "Plan your stay", text: `Tell us where and when, and our team will reply ${contact.replyTime}.`, cta: "enquire" },

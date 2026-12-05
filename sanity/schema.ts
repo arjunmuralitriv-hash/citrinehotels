@@ -349,6 +349,7 @@ const infoPage = defineType({
         section("cards", "Cards", [str("heading", { required: true }), txt("intro"), pick("style", ["numbered", "panels"], { description: "Optional: numbered (a list of services) or panels (side by side, to compare options). Empty: plain cards." }, { numbered: "Numbered", panels: "Panels" }), arr("items", [str("title", { required: true }), txt("text", { required: true }), link("link")], { preview: "title" })]),
         section("steps", "Steps", [str("heading", { required: true }), arr("items", [str("title", { required: true }), txt("text", { required: true })], { preview: "title" })]),
         section("places", "Our places (from the properties)", [str("heading", { required: true }), txt("intro", { required: true })]),
+        section("team", "Leadership (the directors, from the team)", [str("heading", { required: true }), txt("intro"), link("link")]),
         section("ask", "Closing card", [str("heading", { required: true }), txt("text", { required: true }), obj("cta", [bool("enquire", { description: "Open the enquiry form (then label and link are not needed)." }), str("label"), str("href")], { required: true })]),
       ],
     }),

@@ -11,12 +11,15 @@ export function PhotoHero({ id, image, eyebrow, title, intro, children }: { id: 
       <Image src={image.src} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-backdrop" />
       <Image src={image.src} alt={image.alt ?? ""} fill preload quality={85} sizes="100vw" className="hero-fg object-cover" style={{ objectPosition: image.position }} />
       <div className="wrap offers-hero-text">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 id={id} className="info-title">
-          {title}
-        </h1>
-        {intro && <p className="max-w-narrow text-body-lg">{intro}</p>}
-        {children}
+        {/* a dark glass plate behind the words, so they read on any photo (user, 2026-12-06) */}
+        <div className="hero-plate">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 id={id} className="info-title">
+            {title}
+          </h1>
+          {intro && <p className="max-w-narrow text-body-lg">{intro}</p>}
+          {children}
+        </div>
       </div>
     </section>
   );

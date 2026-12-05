@@ -51,13 +51,15 @@ export default async function Offers() {
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section className="offers-hero" aria-labelledby="offers-title">
+        <section className="offers-hero info-hero" aria-labelledby="offers-title">
           {hero && <Image src={hero.src} alt="" aria-hidden fill quality={85} sizes="100vw" className="hero-backdrop" />}
           {hero && <Image src={hero.src} alt="" fill priority quality={85} sizes="100vw" className="hero-fg object-cover" style={{ objectPosition: hero.position }} />}
           <div className="wrap offers-hero-text">
-            <p className="eyebrow">{word(shown.length, "offer or package", "offers and packages")}{places > 0 && ` · ${word(places, "place", "places")}`}</p>
-            <h1 id="offers-title" className="balance font-display text-h1">{page.h1}</h1>
-            <p className="max-w-narrow text-body-lg">{page.intro}</p>
+            <div className="hero-plate">
+              <p className="eyebrow">{word(shown.length, "offer or package", "offers and packages")}{places > 0 && ` · ${word(places, "place", "places")}`}</p>
+              <h1 id="offers-title" className="info-title">{page.h1}</h1>
+              <p className="max-w-narrow text-body-lg">{page.intro}</p>
+            </div>
           </div>
         </section>
 

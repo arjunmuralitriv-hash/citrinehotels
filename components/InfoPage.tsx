@@ -1,4 +1,5 @@
 import { PhotoHero } from "@/components/PhotoHero";
+import { TeamCard } from "@/components/team/TeamCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
@@ -10,7 +11,7 @@ const Arrow = () => <span aria-hidden="true">→</span>;
 
 /** One section of a brand page (data/info-pages.ts). Lists from data wrap, never squeeze (data-no-overlap). */
 async function Section({ s, i }: { s: InfoSection; i: number }) {
-  const { countries, pagePath, properties, pageExists } = await getSite();
+  const { countries, pagePath, properties, pageExists, team } = await getSite();
   const id = `info-${i}`;
   const band = i % 2 ? "section bg-surface-subtle" : "section";
   switch (s.kind) {
@@ -103,6 +104,29 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
           </div>
         </section>
       );
+    case "team": {
+      const leaders = team.filter((m) => m.title?.includes("Director"));
+      return (
+        <section className={band} aria-labelledby={id}>
+          <div className="wrap grid gap-10">
+            <div className="grid max-w-narrow gap-4">
+              <h2 id={id} className="info-h2">{s.heading}</h2>
+              {s.intro && <p className="text-body-lg text-fg-secondary">{s.intro}</p>}
+            </div>
+            <ul className="team-grid" data-no-overlap>
+              {leaders.map((m, k) => (
+                <TeamCard key={m.slug} m={m} i={k} />
+              ))}
+            </ul>
+            {s.link && (
+              <a className="text-link justify-self-start" href={s.link.href}>
+                {s.link.label} <Arrow />
+              </a>
+            )}
+          </div>
+        </section>
+      );
+    }
     case "ask":
       return (
         <section className="section" aria-labelledby={id}>
