@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "@/components/Img";
-import { pagePath } from "@/data/properties";
+import { useSite } from "../SiteData";
 import { capacityLine, cardFacts, finderVenues, fitsBand, guestBands, occasionFilters, occasionLine, type Occasion } from "@/data/events";
 import { empty } from "@/data/event-pages";
 import { chooseVenue } from "@/lib/enquiry";
@@ -16,7 +16,9 @@ import { vAttr } from "@/data/verify";
  */
 export function VenueFinder({ choices, blurb, ctaHref }: { choices: Occasion[]; blurb?: "weddings" | "meetings"; ctaHref: string }) {
   const hydrated = useHydrated();
-  const all = finderVenues(choices);
+  const site = useSite();
+  const { pagePath } = site;
+  const all = finderVenues(site, choices);
   const filters = occasionFilters.filter((f) => f.of.some((o) => choices.includes(o)) && all.some((v) => v.venue.occasions.some((o) => f.of.includes(o))));
   const countries = [...new Set(all.map((f) => f.property.country))];
   const [occasion, setOccasion] = useState("");

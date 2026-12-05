@@ -976,6 +976,9 @@
   @media (prefers-reduced-transparency: reduce) { .offer-badge { background: #1D1D1F; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .offer-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .offer-place { display: flex; align-items: center; gap: 6px; margin: 0; font: 500 13px/18px var(--font-ui); letter-spacing: 0.02em; color: var(--text-muted); }
+  /* the price (offers only): ink, the UI face, wraps rather than overflows; its note sits under it */
+  .offer-price { display: grid; gap: 2px; margin: 0; font: 600 18px/24px var(--font-ui); color: var(--text-primary); overflow-wrap: anywhere; }
+  .offer-price small { font: 400 13px/18px var(--font-ui); color: var(--text-muted); }
   .offer-includes { display: grid; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; font: 400 15px/22px var(--font-ui); color: var(--text-secondary); }
   .offer-includes li { display: flex; gap: 10px; align-items: flex-start; }
   .offer-includes li svg { margin-top: 3px; color: var(--text-primary); }

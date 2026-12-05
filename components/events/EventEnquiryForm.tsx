@@ -2,7 +2,7 @@
 import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
 import { businessOccasions, finderVenues, guestBands, weddingOccasions } from "@/data/events";
-import { countries } from "@/data/properties";
+import { useSite } from "../SiteData";
 import { contact, mailHref, telHref } from "@/config/contact";
 import { onChooseVenue, submitEnquiry, type SubmitResult } from "@/lib/enquiry";
 import { localDate } from "@/lib/enquiry-validation";
@@ -51,6 +51,8 @@ const LABELS: Record<EventEnquiryField, string> = {
  * Submits through lib/enquiry.ts, which is not connected yet.
  */
 export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
+  const site = useSite();
+  const { countries } = site;
   const id = useId();
   const [data, setData] = useState<EventEnquiryData>(() => emptyEventEnquiry(fixed ?? ""));
   const [errors, setErrors] = useState<EventEnquiryErrors>({});
@@ -156,7 +158,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     </div>
   );
 
-  const venues = finderVenues(business ? businessOccasions : kind === "wedding" ? weddingOccasions : undefined).map(({ property: p }) => ({ value: p.slug, label: `${p.name}, ${p.place}` }));
+  const venues = finderVenues(site, business ? businessOccasions : kind === "wedding" ? weddingOccasions : undefined).map(({ property: p }) => ({ value: p.slug, label: `${p.name}, ${p.place}` }));
   const venueOptions: Options = [
     { value: "suggest", label: "Suggest one for me" },
     { label: "Featured venues", options: venues },

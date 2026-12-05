@@ -2,13 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Outfit, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { siteUrl } from "@/config/site";
-import { Glass } from "@/components/Glass";
-import { ScrollMotion } from "@/components/ScrollMotion";
-import { ReviewMode } from "@/components/ReviewMode";
-import { WhatsAppChat } from "@/components/WhatsAppChat";
-import { ConsentBanner } from "@/components/ConsentBanner";
 
 // Self-hosted at build time (reference-direction.md §3.2): Newsreader for display and headings, Source Serif 4 for
 // reading, Outfit for UI. The hashed families plug into --font-display, --font-body and --font-ui (app/globals.css).
@@ -49,13 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body className="bg-surface-page font-body text-body text-fg-primary">
+        {/* the site's chrome is app/(site)/layout.tsx; /studio (the CMS) has none */}
         {children}
-        <SmoothScroll />
-        <ScrollMotion />
-        <ReviewMode />
-        <WhatsAppChat />
-        <ConsentBanner />
-        <Glass />
       </body>
     </html>
   );

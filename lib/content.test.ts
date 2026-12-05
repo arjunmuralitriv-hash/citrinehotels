@@ -10,7 +10,7 @@ test("content files hold no [CLIENT: or [VERIFY: placeholder", () => {
 });
 
 // Brand scope (CLAUDE.md): brand-level copy names no state and no count; places and counts come from the data.
-import { faqs, footer, hero, intro, nav, places, seo } from "../data/home.ts";
+import { faqItems, footer, hero, homeFaqs, intro, nav, places, seo } from "../data/home.ts";
 import { teamPage } from "../data/team.ts";
 import { placeGroups, properties } from "../data/properties.ts";
 
@@ -26,6 +26,8 @@ test("brand-level copy names no state and no hard-coded count", () => {
     assert.doesNotMatch(s, /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b|\d/i, s);
   }
 });
+
+const faqs = homeFaqs(properties, faqItems);
 
 test("properties are grouped country, then region, each group once", () => {
   const labels = placeGroups().map((g) => g.label);
@@ -74,14 +76,18 @@ import { existsSync } from "node:fs";
 import { sitePages } from "../data/pages.ts";
 test("every listed page has a route", () => {
   for (const path of sitePages) {
-    const file = path.startsWith("/stays/") ? "app/stays/[slug]/page.tsx" : path.startsWith("/our-team/") ? "app/our-team/[slug]/page.tsx" : `app${path === "/" ? "" : path}/page.tsx`;
+    const dynamic = path.match(/^\/(stays|our-team|journal)\/[^/]+$/);
+    const own = `app/(site)${path === "/" ? "" : path}/page.tsx`;
+    // a brand page (data/info-pages.ts, or one added in the CMS) without a route of its own is served by app/(site)/[slug]
+    const file = dynamic ? `app/(site)/${dynamic[1]}/[slug]/page.tsx` : existsSync(own) ? own : "app/(site)/[slug]/page.tsx";
     assert.ok(existsSync(file), `${path}: no ${file}`);
   }
 });
 
 // The header and the mobile menu (shownNav) link only to pages that exist, or to an anchor on the same page.
-import { shownNav } from "../data/home.ts";
-import { pageExists } from "../data/pages.ts";
+import { shownNavFor } from "../data/home.ts";
+import { localSite, pageExists } from "../data/pages.ts";
+const shownNav = shownNavFor(localSite);
 test("header and mobile-menu links never 404", () => {
   const hrefs = shownNav.flatMap((l) => [l.href, ...l.children.map((c) => c.href)]).filter((h): h is string => !!h);
   for (const h of hrefs) assert.ok(h.startsWith("#") || pageExists(h), `nav links to a missing page: ${h}`);

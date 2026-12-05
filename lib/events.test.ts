@@ -23,11 +23,11 @@ test("no client question reaches a venue or a page", () => {
 });
 
 test("the finder lists only properties with events data, each once, in property order", () => {
-  const shown = finderVenues().map((f) => f.property.slug);
+  const shown = finderVenues({ properties, eventVenues }).map((f) => f.property.slug);
   assert.deepEqual([...shown].sort(), eventVenues.map((v) => v.slug).sort());
   assert.deepEqual(shown, properties.map((p) => p.slug).filter((s) => shown.includes(s)));
   for (const p of properties) if (!eventVenues.some((v) => v.slug === p.slug)) assert.ok(!shown.includes(p.slug), `${p.slug} has no events data`);
-  assert.deepEqual(finderVenues(weddingOccasions).map((f) => f.property.slug), ["wave-water-front-resort-wayanad", "amritha-heritage-thiruvananthapuram", "lotus-desaru-beach-resort"]);
+  assert.deepEqual(finderVenues({ properties, eventVenues }, weddingOccasions).map((f) => f.property.slug), ["wave-water-front-resort-wayanad", "amritha-heritage-thiruvananthapuram", "lotus-desaru-beach-resort"]);
 });
 
 test("a guest band hides a venue only when its confirmed capacity is below the band", () => {

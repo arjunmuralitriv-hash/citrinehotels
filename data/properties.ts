@@ -3,8 +3,6 @@
  * Nothing in the site assumes how many there are or where they are. Shaped like CMS documents (plain data, image as { src, width, height, alt }) so it can move to a CMS later.
  */
 
-import { comingSoonSlugs, stayPageSlugs } from "./pages.ts";
-
 export type Landscape = "Hills" | "Forest" | "Water" | "Garden" | "City" | "Beach";
 
 export type SiteImage = {
@@ -57,8 +55,7 @@ export type Property = {
 export const landscapes: Landscape[] = ["Hills", "Forest", "Water", "Garden", "City", "Beach"];
 
 export const propertyPath = (p: Property) => `/stays/${p.slug}`;
-/** The property's page, or undefined while it has none (data/pages.ts): nothing links to a page that would 404. */
-export const pagePath = (p: Property) => (stayPageSlugs.includes(p.slug) || comingSoonSlugs.includes(p.slug) ? propertyPath(p) : undefined);
+// Whether a property has a page: siteOf(...).pagePath (data/content.ts), which follows the CMS.
 
 /**
  * Copy: copy/pages/home.md (reviewed). Facts: content/properties.md. Kept grouped by country, then region
@@ -394,12 +391,11 @@ export const placeGroups = (list = properties): PlaceGroup[] => {
   return groups;
 };
 
-export const countries = [...new Set(properties.map((p) => p.country))];
 
 /** One group per country, labelled "Kerala, India" where the country has one region and "Maldives" where its places sit in
  *  several (the atolls), so short lists (the hero index, the place filter) never carry a label per single place. */
 export const countryGroups = (list = properties) =>
-  countries.map((c) => {
+  [...new Set(list.map((p) => p.country))].map((c) => {
     const ps = list.filter((p) => p.country === c);
     return { country: c, label: new Set(ps.map((p) => p.region)).size === 1 ? `${ps[0].region}, ${c}` : c, properties: ps };
   });

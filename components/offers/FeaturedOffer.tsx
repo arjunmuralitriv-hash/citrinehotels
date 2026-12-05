@@ -6,6 +6,7 @@ import { openEnquiry } from "@/lib/enquiry";
 import { getLenis, prefersReducedMotion } from "@/lib/motion";
 import { nextFeatured, type Offer } from "@/data/offers";
 import { CloseIcon } from "../icons";
+import { OfferPrice } from "./OfferPrice";
 
 // every visit gets the popup again, even after closing it last time; closed, it rests for the rest of this visit (user,
 // 2026-12-04). sessionStorage ends with the browser tab, so a new visit starts fresh.
@@ -101,6 +102,7 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
             </h2>
             {place && <p className="font-ui text-label text-fg-secondary">{place}</p>}
           </div>
+          <OfferPrice price={offer.price} />
           <p id="featured-summary" className="text-body-lg text-fg-secondary">
             {offer.summary}
           </p>

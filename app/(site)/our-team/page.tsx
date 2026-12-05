@@ -5,12 +5,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { JsonLd } from "@/components/JsonLd";
-import { team, teamFaqs, teamPage } from "@/data/team";
-import { countries, properties } from "@/data/properties";
+import { teamFaqs, teamPage, type TeamMember } from "@/data/team";
+import { getSite } from "@/lib/cms";
 import { contact } from "@/config/contact";
 import { siteUrl } from "@/config/site";
-import { faqPage, graph, orgId, organization } from "@/lib/schema";
-import { pageExists } from "@/data/pages";
+import { absUrl, faqPage, graph, orgId, organization } from "@/lib/schema";
 
 // Title, description and copy from copy/pages/our-team.md.
 export const metadata: Metadata = {
@@ -23,10 +22,10 @@ export const metadata: Metadata = {
 const Arrow = () => <span aria-hidden="true">→</span>;
 const word = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-const schema = graph(
+const schema = (team: TeamMember[]) => graph(
   organization,
   { "@type": "AboutPage", "@id": `${siteUrl}/our-team#page`, url: `${siteUrl}/our-team`, name: teamPage.h1, about: { "@id": orgId } },
-  ...team.map((m) => ({ "@type": "Person", name: m.name, url: `${siteUrl}/our-team/${m.slug}`, ...(m.title && { jobTitle: m.title }), ...(m.photo && { image: `${siteUrl}${m.photo.src}` }), worksFor: { "@id": orgId } })),
+  ...team.map((m) => ({ "@type": "Person", name: m.name, url: `${siteUrl}/our-team/${m.slug}`, ...(m.title && { jobTitle: m.title }), ...(m.photo && { image: absUrl(m.photo.src) }), worksFor: { "@id": orgId } })),
   {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -43,7 +42,8 @@ const schema = graph(
  * so it holds for any number of people), a strip of facts counted from the data, then where to go next and a closing
  * "Plan your stay" card. Copy from data/team.ts; no biographies until the client supplies them.
  */
-export default function OurTeam() {
+export default async function OurTeam() {
+  const { team, properties, countries, pageExists } = await getSite();
   const work = teamPage.work.map((w) => ({ ...w, links: w.links.filter((l) => pageExists(l.href)) })).filter((w) => w.links.length);
   const facts = [
     { value: word(team.filter((m) => m.title?.includes("Director")).length, "director", "directors"), label: "lead the company" },
@@ -158,7 +158,7 @@ export default function OurTeam() {
       </main>
       <SiteFooter />
       <EnquirySheet />
-      <JsonLd data={schema} />
+      <JsonLd data={schema(team)} />
     </>
   );
 }

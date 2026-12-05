@@ -6,8 +6,7 @@
  * No aggregateRating in JSON-LD from these: Google does not show review rich results for reviews a business publishes
  * about itself (self-serving reviews), and third-party Google ratings may not be marked up as the site's own.
  */
-import { findProperty } from "@/data/properties";
-import { reviewsFor } from "@/data/reviews";
+import { getSite } from "@/lib/cms";
 import { googleReviews } from "@/lib/google-reviews";
 import type { PlaceReviews } from "@/lib/google-places";
 import { VideoReviews, type VideoCard } from "./VideoReviews";
@@ -72,6 +71,8 @@ function GoogleBlock({ data, property }: { data: PlaceReviews; property?: string
 
 /** `slugs`: one property on a stay page; several on the homepage, where each card and block names its property. */
 export async function Reviews({ slugs, heading = "Reviews" }: { slugs: string[]; heading?: string }) {
+  const { findProperty, reviews } = await getSite();
+  const reviewsFor = (slug: string) => reviews[slug] ?? {};
   const mixed = slugs.length > 1;
   const videos: VideoCard[] = slugs.flatMap((slug) => (reviewsFor(slug).videos ?? []).map((v) => ({ ...v, property: mixed ? findProperty(slug)?.name : undefined })));
   const google = (await Promise.all(slugs.map(async (slug) => ({ slug, data: await googleReviews(reviewsFor(slug).googlePlaceId) })))).filter(

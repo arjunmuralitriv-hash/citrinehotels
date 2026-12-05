@@ -1,9 +1,10 @@
 /** Homepage sections after the hero (research/homepage-flow.md), copy from copy/pages/home.md. Server components unless noted. */
 import Image from "@/components/Img";
 import { vAttr } from "@/data/verify";
-import { pagePath, properties, type SiteImage } from "@/data/properties";
+import type { SiteImage } from "@/data/properties";
+import { getSite } from "@/lib/cms";
 import { bentoStyles } from "@/lib/bento";
-import { faqs, features, intro, journal, places, plan, proof, waysToStay } from "@/data/home";
+import { homeFaqs, journal as plannedGuides, proof as captured } from "@/data/home";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { Reveal } from "../Reveal";
 import { EnquireLink } from "../enquiry/EnquireLink";
@@ -14,7 +15,6 @@ import { FeatureCarousel } from "./FeatureCarousel";
 import { PageLink } from "@/components/PageLink";
 import { OfferCard } from "@/components/offers/OfferCard";
 import { visibleOffers } from "@/data/offers";
-import { pageExists } from "@/data/pages";
 
 /**
  * A section heading. Where the copy gives a section H2 and a headline H3, the H2 is set small (the eyebrow role)
@@ -58,7 +58,8 @@ function Photo({ image, sizes, className = "" }: { image: SiteImage; sizes: stri
 const Arrow = () => <span aria-hidden="true">→</span>;
 
 /* 1. About: centred, as in the prototype */
-export function Intro() {
+export async function Intro() {
+  const { intro } = (await getSite()).home;
   return (
     <section aria-labelledby="intro-title" className="section">
       <Reveal className="wrap grid max-w-[760px] justify-items-center gap-6 text-center">
@@ -83,10 +84,12 @@ export function Intro() {
 
 /* 2. Choose your landscape: the bento. Tile shapes follow each photo's own ratio, so every photo shows whole (lib/bento.ts);
    the closing "Not sure yet?" tile ends the last row. No entrance animation: the tiles are content. */
-const tileItems = properties.map((p) => ({ ar: p.image ? p.image.width / p.image.height : 1.5, w: p.image?.width }));
-const layout = bentoStyles(tileItems, 1280);
 
-export function Places() {
+export async function Places() {
+  const { properties, pagePath, home } = await getSite();
+  const places = home.places;
+  const tileItems = properties.map((p) => ({ ar: p.image ? p.image.width / p.image.height : 1.5, w: p.image?.width }));
+  const layout = bentoStyles(tileItems, 1280);
   return (
     <section id="stays" aria-labelledby="places-title" className="section pt-6 lg:pt-6">
       <div className="wrap">
@@ -132,11 +135,11 @@ export function Places() {
                   <div className="tile-actions">
                     {pagePath(p) && (
                       <span className="explore" aria-hidden="true">
-                        Explore
+                        {places.explore}
                       </span>
                     )}
                     <EnquireLink property={p.slug} className="enquire">
-                      Enquire<span className="sr-only"> about {p.name}</span>
+                      {places.enquire}<span className="sr-only"> about {p.name}</span>
                     </EnquireLink>
                   </div>
                 </div>
@@ -144,11 +147,11 @@ export function Places() {
             );
           })}
           <li data-ask className="tile tile-ask" style={{ flex: layout.ask.flex }}>
-            <h3 className="tile-name">Not sure yet? Tell us where and when. We&rsquo;ll do the rest.</h3>
+            <h3 className="tile-name">{places.ask.title}</h3>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               {/* not "Plan your stay": the docked bar's button says that, and only one may show at a time (client) */}
               <EnquireLink property="" className="btn btn-secondary">
-                Tell us your plans
+                {places.ask.cta}
               </EnquireLink>
             </div>
           </li>
@@ -159,15 +162,16 @@ export function Places() {
 }
 
 /* 4. Ways to stay (no motion: these are navigation) */
-export function WaysToStay() {
+export async function WaysToStay() {
+  const { ways } = (await getSite()).home;
   return (
     <section aria-labelledby="ways-title" className="section bg-surface-subtle">
       <div className="wrap">
         <Reveal>
-          <Heading id="ways-title" title="Ways to stay" />
+          <Heading id="ways-title" title={ways.heading} />
         </Reveal>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {waysToStay.map((w) => (
+          {ways.items.map((w) => (
             <li key={w.title} className="card" {...vAttr(`home:ways:${w.title}`)}>
               <Photo image={w.image} sizes="(min-width: 1024px) 300px, (min-width: 480px) 50vw, 100vw" className="card-media aspect-4/3" />
               <div className="flex flex-1 flex-col gap-2 p-5">
@@ -187,34 +191,36 @@ export function WaysToStay() {
 
 /* 5. One place, up close: every property in turn (FeatureCarousel) */
 /** Up to three offers or packages, then the page with all of them; absent while nothing is live (data/offers.ts). */
-export function Offers() {
-  const shown = visibleOffers();
+export async function Offers() {
+  const { offers, home } = await getSite();
+  const shown = visibleOffers(offers);
   if (!shown.length) return null;
   return (
     <section aria-labelledby="offers-title" className="section border-t border-line-subtle">
       <div className="wrap">
-        <Heading id="offers-title" title="Offers and packages" />
+        <Heading id="offers-title" title={home.offers.heading} />
         <ul className="offer-grid" data-no-overlap>
           {shown.slice(0, 3).map((o) => (
             <OfferCard key={o.id} offer={o} />
           ))}
         </ul>
         <PageLink className="text-link mt-8 inline-flex" href="/offers">
-          See all offers and packages <Arrow />
+          {home.offers.all} <Arrow />
         </PageLink>
       </div>
     </section>
   );
 }
 
-export function Feature() {
+export async function Feature() {
+  const { feature } = (await getSite()).home;
   return (
     <section aria-labelledby="feature-title" className="section">
       <h2 id="feature-title" className="sr-only">
-        One place, up close
+        {feature.heading}
       </h2>
       <div className="wrap">
-        <FeatureCarousel entries={features} />
+        <FeatureCarousel entries={feature.entries} />
       </div>
     </section>
   );
@@ -239,7 +245,8 @@ function Stars({ value }: { value: number }) {
  * "3 reviews of different properties"). Each is a pull quote with its guest and place; a review that carries a rating
  * shows it as stars. The words stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
  */
-export function Proof() {
+export async function Proof() {
+  const { proof } = (await getSite()).home;
   return (
     <section aria-labelledby="proof-title" className="section proof-band">
       <div className="wrap">
@@ -247,7 +254,7 @@ export function Proof() {
           <Heading id="proof-title" title={proof.heading} />
         </Reveal>
         <ul className="proof-quotes" data-no-overlap {...vAttr("home:quotes")}>
-          {proof.quotes.map((q) => (
+          {captured.quotes.map((q) => (
             <li key={q.name}>
               <figure>
                 {q.rating !== undefined && <Stars value={q.rating} />}
@@ -268,7 +275,8 @@ export function Proof() {
 }
 
 /* 7. Plan your stay: the full enquiry */
-export function PlanYourStay() {
+export async function PlanYourStay() {
+  const { plan } = (await getSite()).home;
   const row = "flex items-center gap-3 text-fg-primary underline-offset-4 hover:underline";
   return (
     <section id="plan-your-stay" aria-labelledby="plan-title" className="section bg-surface-subtle">
@@ -304,12 +312,14 @@ export function PlanYourStay() {
 }
 
 /* FAQ: native disclosures, so it works without JavaScript and keeps the screen short */
-export function Questions() {
+export async function Questions() {
+  const site = await getSite();
+  const faqs = homeFaqs(site.properties, site.faqs);
   return (
     <section aria-labelledby="faq-title" className="section">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
-          <Heading id="faq-title" title="Questions" />
+          <Heading id="faq-title" title={site.home.questions.heading} />
         </div>
         <div className="divide-y divide-line-subtle border-y border-line-subtle lg:col-span-7 lg:col-start-6">
           {faqs.map((f) => (
@@ -330,14 +340,17 @@ export function Questions() {
 }
 
 /* 8. From the journal (no motion; the guides are later routes) */
-export function Journal() {
-  // hidden until a journal page exists: a list of guides that all 404 helps nobody
-  const links = journal.links.filter((j) => pageExists(j.href));
+export async function Journal() {
+  const { articles, pageExists, home } = await getSite();
+  // the newest articles from the CMS, then the copy's planned guides once their pages exist; hidden while there are none
+  const links = [...articles.map((a) => ({ title: a.title, href: `/journal/${a.slug}` })), ...plannedGuides.links.filter((j) => pageExists(j.href))]
+    .filter((j, i, all) => all.findIndex((x) => x.href === j.href) === i)
+    .slice(0, 3);
   if (!links.length) return null;
   return (
     <section aria-labelledby="journal-title" className="section border-t border-line-subtle">
       <div className="wrap">
-        <Heading id="journal-title" title={journal.heading} />
+        <Heading id="journal-title" title={home.journal.heading} />
         <ul className="grid border-t border-line-subtle md:grid-cols-3 md:border-t-0 md:gap-8">
           {links.map((j) => (
             <li key={j.href} className="border-b border-line-subtle md:border-t md:border-b-0">

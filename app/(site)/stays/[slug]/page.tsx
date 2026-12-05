@@ -11,29 +11,43 @@ import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
 import { AmenitiesPanel, RoomAmenities, AmenityIcon } from "@/components/Amenities";
-import { amenitiesFor } from "@/data/amenities";
 import { Gallery } from "@/components/gallery/Gallery";
 import { galleryFor } from "@/data/gallery";
-import { findProperty, pagePath, type Property } from "@/data/properties";
-import { findStay, stayPages, type IconSection, type ListBand as ListBandData, type Row, type StayPage, type WidePhoto } from "@/data/stays";
+import type { Property } from "@/data/properties";
+import type { ServerSite } from "@/lib/cms";
+import { getContent, getSite } from "@/lib/cms";
+import { ComingSoonPage } from "@/components/stay/ComingSoonPage";
+import { type IconSection, type ListBand as ListBandData, type Row, type StayPage, type WidePhoto } from "@/data/stays";
 import { amenityLabels } from "@/data/amenities";
 import { contact, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
-import { faqPage, graph, orgId } from "@/lib/schema";
+import { absUrl, faqPage, graph, orgId } from "@/lib/schema";
 import { PhoneIcon } from "@/components/icons";
 import { PageLink } from "@/components/PageLink";
-import { pageExists } from "@/data/pages";
 import { BeforeYouTravel } from "@/components/stay/BeforeYouTravel";
 import { StayMap } from "@/components/stay/StayMap";
 
-/** Only properties with reviewed copy get a page (data/stays.ts): those are prerendered, and every other slug falls through
- * to notFound() until its copy is ready. (dynamicParams = false is not allowed with cacheComponents.) */
-export const generateStaticParams = () => stayPages.map((s) => ({ slug: s.slug }));
+/** A property gets a page once the CMS (or data/stays.ts) has its page, or its "coming soon" page: those are prerendered,
+ * a property added later renders on its first visit, and every other slug is a 404 (proxy.ts). (dynamicParams = false is
+ * not allowed with cacheComponents.) */
+export const generateStaticParams = async () => {
+  const c = await getContent();
+  return [...c.stayPages, ...c.comingSoon].map((s) => ({ slug: s.slug }));
+};
+
+/** The stay page for a slug, or its "coming soon" page, with its property. */
+async function pageFor(slug: string) {
+  const c = await getContent();
+  const property = c.properties.find((p) => p.slug === slug);
+  return { property, stay: c.stayPages.find((s) => s.slug === slug), soon: c.comingSoon.find((s) => s.slug === slug) };
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const stay = findStay((await params).slug);
+  const { stay: page, soon, property } = await pageFor((await params).slug);
+  const stay = page ?? soon;
+  const hero = page?.hero ?? property?.image;
   if (!stay) return {};
   const path = `/stays/${stay.slug}`;
   return {
@@ -47,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: stay.seo.title,
       description: stay.seo.description,
       url: path,
-      images: [{ url: stay.hero.src, width: stay.hero.width, height: stay.hero.height, alt: stay.hero.alt }],
+      ...(hero && { images: [{ url: hero.src, width: hero.width, height: hero.height, alt: hero.alt }] }),
     },
   };
 }
@@ -155,7 +169,7 @@ function IconGrid({ id, data, slug }: { id: string; data: IconSection; slug: str
 /** Region page path from the property's data (country, then region); breadcrumbs link it only once the page exists. */
 const regionCrumb = (p: Property) => [p.region, `/stays/${p.country.toLowerCase()}/${p.region.toLowerCase()}`];
 
-function schema(stay: StayPage, property: Property) {
+function schema(stay: StayPage, property: Property, { pageExists }: ServerSite) {
   const { name, coordinates } = property;
   const url = `${siteUrl}/stays/${stay.slug}`;
   const s = stay.schema;
@@ -166,7 +180,7 @@ function schema(stay: StayPage, property: Property) {
       name,
       url,
       description: s.description,
-      image: `${siteUrl}${stay.hero.src}`,
+      image: absUrl(stay.hero.src),
       // fields the sources leave blank (the Maldives islands have no street) are left out, not sent empty
       address: Object.fromEntries(Object.entries({ "@type": "PostalAddress", streetAddress: s.streetAddress, addressLocality: s.locality, addressRegion: s.region, postalCode: s.postalCode, addressCountry: s.country ?? "IN" }).filter(([, v]) => v)),
       ...(coordinates && { geo: { "@type": "GeoCoordinates", latitude: coordinates.lat, longitude: coordinates.lng } }),
@@ -199,9 +213,11 @@ function schema(stay: StayPage, property: Property) {
 export const instant = false;
 
 export default async function StayRoute({ params }: Props) {
-  const stay = findStay((await params).slug);
-  const property = stay && findProperty(stay.slug);
-  if (!stay || !property) notFound();
+  const { stay, soon, property } = await pageFor((await params).slug);
+  if (!property || !(stay || soon)) notFound();
+  if (!stay) return <ComingSoonPage page={soon!} />;
+  const site = await getSite();
+  const { findProperty, pagePath } = site;
   // WhatsApp is shown as Call only until the client confirms the number takes WhatsApp (copy note); this is the sheet's number.
   const desk = contact.mobiles[0];
   // the property's own listing where we have it; otherwise its coordinates
@@ -480,7 +496,7 @@ export default async function StayRoute({ params }: Props) {
 
         {stay.recreation && <IconGrid id="recreation-title" data={stay.recreation} slug={stay.slug} />}
 
-        <AmenitiesPanel items={amenitiesFor(stay.slug)} />
+        <AmenitiesPanel items={site.amenities[stay.slug] ?? []} />
 
         {/* Jeep safari (no price) */}
         {stay.activity && (
@@ -548,7 +564,7 @@ export default async function StayRoute({ params }: Props) {
         )}
 
         {/* one photo is already the hero: a gallery of it alone adds nothing */}
-        {galleryFor(stay.slug).length > 1 && <Gallery photos={galleryFor(stay.slug)} />}
+        {galleryFor(stay.slug, site.galleries, site.stayPages).length > 1 && <Gallery photos={galleryFor(stay.slug, site.galleries, site.stayPages)} />}
 
         <Reviews slugs={[stay.slug]} />
 
@@ -697,7 +713,7 @@ export default async function StayRoute({ params }: Props) {
       </main>
       <SiteFooter />
       <EnquirySheet whatsapp={false} />
-      <JsonLd data={schema(stay, property)} />
+      <JsonLd data={schema(stay, property, site)} />
     </>
   );
 }

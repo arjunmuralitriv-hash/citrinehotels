@@ -1,16 +1,17 @@
 import Image from "@/components/Img";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
-import { findProperty } from "@/data/properties";
+import { getSite } from "@/lib/cms";
 import type { Offer } from "@/data/offers";
-import { pageExists } from "@/data/pages";
 import { CheckIcon, PinIcon } from "../icons";
+import { OfferPrice } from "./OfferPrice";
 
 /**
  * One offer or package: its photo with what it is (and how long) on a glass label, where, what it gives, its terms folded
  * away, then an enquiry with the offer already named in the notes. A draft (data/offers.ts, shown only with drafts
  * switched on) says so on its face. `data-kind` and `data-themes` are for the filters on /offers.
  */
-export function OfferCard({ offer: o }: { offer: Offer }) {
+export async function OfferCard({ offer: o }: { offer: Offer }) {
+  const { findProperty, pageExists } = await getSite();
   const place = o.property ? findProperty(o.property) : undefined;
   const label = `${o.kind === "offer" ? "Offer" : "Package"}${o.length ? ` · ${o.length}` : ""}`;
   return (
@@ -26,6 +27,7 @@ export function OfferCard({ offer: o }: { offer: Offer }) {
         </p>
         {!o.live && <p className="offer-draft">Draft for the client: not shown on the live site</p>}
         <h3 className="balance font-display text-h3 text-fg-primary">{o.title}</h3>
+        <OfferPrice price={o.price} />
         <p className="text-body text-fg-secondary">{o.summary}</p>
         {o.includes.length > 0 && (
           <ul className="offer-includes" aria-label={`Included in ${o.title}`}>

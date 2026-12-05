@@ -2,7 +2,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { whatsappFor } from "@/config/contact";
-import { findProperty, placeGroups } from "@/data/properties";
+import { placeGroups } from "@/data/properties";
+import { useSite } from "./SiteData";
 import { guestBands } from "@/data/events";
 import { localDate } from "@/lib/enquiry-validation";
 import { buildMessage, businessOccasions, emptyAnswers, pageContext, services, validate, weddingOccasions, type Answers, type Errors, type Service } from "@/lib/whatsapp-chat";
@@ -12,11 +13,6 @@ import { DateRange } from "./forms/DateRange";
 
 /** The popover's id: any button with popoverTarget={WHATSAPP_POPOVER} opens it (the phone bar's WhatsApp icon does). */
 export const WHATSAPP_POPOVER = "whatsapp-chat";
-
-const placeName = (slug: string) => {
-  const p = findProperty(slug);
-  return p && `${p.name}, ${p.place}`;
-};
 
 /**
  * WhatsApp (user, 2026-12-03). The button starts as the WhatsApp mark, grows to show its label once the guest scrolls,
@@ -28,6 +24,11 @@ const placeName = (slug: string) => {
  */
 export function WhatsAppChat() {
   const path = usePathname();
+  const { properties, findProperty } = useSite();
+  const placeName = (slug: string) => {
+    const p = findProperty(slug);
+    return p && `${p.name}, ${p.place}`;
+  };
   const ctx = pageContext(path, (s) => Boolean(findProperty(s)));
   const [phase, setPhase] = useState<"icon" | "full" | "hidden">("icon");
   const [service, setService] = useState<Service | null>(ctx.service ?? null);
@@ -95,7 +96,7 @@ export function WhatsAppChat() {
     pick("place", [
       { value: "", label: events ? "Not decided" : "Any of our places" },
       ...(events ? [{ value: "suggest", label: "Please suggest a venue" }] : []),
-      ...placeGroups().map((g) => ({ label: g.label, options: g.properties.map((p) => ({ value: p.slug, label: p.name })) })),
+      ...placeGroups(properties).map((g) => ({ label: g.label, options: g.properties.map((p) => ({ value: p.slug, label: p.name })) })),
       ...(events ? [{ value: "elsewhere", label: "Somewhere of my own choosing" }] : []),
     ]);
   // the house date picker, as in the enquiry forms: a stay needs a check-out; an event may be one day. It needs today (the

@@ -6,24 +6,29 @@ import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { JsonLd } from "@/components/JsonLd";
 import { TeamCard, TeamPortrait } from "@/components/team/TeamCard";
-import { findMember, team } from "@/data/team";
+import type { TeamMember } from "@/data/team";
+import { getContent } from "@/lib/cms";
 import { contact } from "@/config/contact";
 import { siteUrl } from "@/config/site";
-import { graph, orgId, organization } from "@/lib/schema";
+import { absUrl, graph, orgId, organization } from "@/lib/schema";
 
 /**
  * A team member's profile: portrait, name, title and what the role covers, then any biography the site already states
  * (data/team.ts). Nothing is written for a member the client has not described; the page then shows who they are and
  * where they work, and leads on to the rest of the team.
  */
-export const generateStaticParams = () => team.map((m) => ({ slug: m.slug }));
+export const generateStaticParams = async () => (await getContent()).team.map((m) => ({ slug: m.slug }));
+// a profile published after the build renders on its first visit, as the stay pages (route-segment-config/instant)
+export const instant = false;
+
+const findMember = async (slug: string) => (await getContent()).team.find((m) => m.slug === slug);
 
 type Props = { params: Promise<{ slug: string }> };
 
-const heading = (m: NonNullable<ReturnType<typeof findMember>>) => (m.title ? `${m.name}, ${m.title}` : m.name);
+const heading = (m: TeamMember) => (m.title ? `${m.name}, ${m.title}` : m.name);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const m = findMember((await params).slug);
+  const m = await findMember((await params).slug);
   if (!m) return {};
   const title = `${heading(m)} · Citrine Hotels Team`;
   const description = m.bio?.[0] ?? `${heading(m)}, part of the Citrine Hotels and Resorts team in ${contact.office.split(",")[0]}.`;
@@ -37,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TeamProfile({ params }: Props) {
-  const m = findMember((await params).slug);
+  const { slug } = await params;
+  const team = (await getContent()).team;
+  const m = team.find((x) => x.slug === slug);
   if (!m) notFound();
   const others = team.filter((o) => o.slug !== m.slug);
   const url = `${siteUrl}/our-team/${m.slug}`;
@@ -53,7 +60,7 @@ export default async function TeamProfile({ params }: Props) {
       "@id": `${url}#page`,
       url,
       name: heading(m),
-      mainEntity: { "@type": "Person", name: m.name, ...(m.title && { jobTitle: m.title }), ...(m.photo && { image: `${siteUrl}${m.photo.src}` }), worksFor: { "@id": orgId } },
+      mainEntity: { "@type": "Person", name: m.name, ...(m.title && { jobTitle: m.title }), ...(m.photo && { image: absUrl(m.photo.src) }), worksFor: { "@id": orgId } },
     },
     {
       "@type": "BreadcrumbList",

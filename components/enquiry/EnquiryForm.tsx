@@ -1,7 +1,8 @@
 "use client";
 import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
-import { placeGroups } from "@/data/properties";
+import { placeGroups, type Property } from "@/data/properties";
+import { useSite } from "../SiteData";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { submitEnquiry, type EnquiryPrefill, type SubmitResult } from "@/lib/enquiry";
 import { localDate, validateEnquiry, type EnquiryData, type EnquiryErrors, type EnquiryField } from "@/lib/enquiry-validation";
@@ -24,9 +25,9 @@ const LABELS: Record<EnquiryField, string> = {
 };
 
 /** "Any of our places", then every property grouped country, then region ("India · Kerala"), from the data. */
-export const placeOptions = (): Options => [
+export const placeOptions = (properties: Property[]): Options => [
   { value: "", label: "Any of our places" },
-  ...placeGroups().map((g) => ({ label: `${g.country} · ${g.region}`, options: g.properties.map((p) => ({ value: p.slug, label: `${p.name}, ${p.place}` })) })),
+  ...placeGroups(properties).map((g) => ({ label: `${g.country} · ${g.region}`, options: g.properties.map((p) => ({ value: p.slug, label: `${p.name}, ${p.place}` })) })),
 ];
 
 /** The guests fields with JavaScript off: two native selects. */
@@ -57,6 +58,7 @@ export function GuestsFallback({ id, adults, kids, onAdults, onKids }: { id: str
  */
 /** `whatsapp={false}` where the copy offers Call only, until the client confirms the number takes WhatsApp. */
 export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { prefill?: EnquiryPrefill; layout?: "sheet" | "inline"; whatsapp?: boolean }) {
+  const { properties } = useSite();
   const id = useId();
   const hydrated = useHydrated();
   const [data, setData] = useState<EnquiryData>({ property: "", checkIn: "", checkOut: "", adults: "2", children: "0", name: "", mobile: "", notes: "" });
@@ -182,7 +184,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
 
       <div className="field">
         {label("property")}
-        <Listbox id={fid("property")} labelId={`${fid("property")}-label`} name="property" value={data.property} options={placeOptions()} onChange={(v) => setValue("property", v)} />
+        <Listbox id={fid("property")} labelId={`${fid("property")}-label`} name="property" value={data.property} options={placeOptions(properties)} onChange={(v) => setValue("property", v)} />
       </div>
       <div className="field">
         <span className="field-label" id={`${id}-when`}>

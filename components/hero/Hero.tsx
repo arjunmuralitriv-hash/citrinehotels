@@ -8,17 +8,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { vAttr } from "@/data/verify";
 import Image from "@/components/Img";
 import { animate, utils, type JSAnimation } from "animejs";
-import { countryGroups, pagePath, properties } from "@/data/properties";
-import { hero as copy } from "@/data/home";
+import { countryGroups } from "@/data/properties";
+import { useSite } from "@/components/SiteData";
 import { setActiveProperty } from "@/lib/enquiry";
 import { ease, heroProgress, isCompact, onSmoothScroll, prefersReducedMotion, t } from "@/lib/motion";
 import { PauseIcon, PlayIcon } from "../icons";
 
 const PAUSE_KEY = "citrine-hero-paused";
-const n = properties.length;
-const wrap = (i: number) => (i + n) % n;
 const SIZES = "100vw";
-const groups = countryGroups();
 
 /** Pause state: the visitor's Pause is remembered for the visit; choosing a place pauses without remembering. */
 const paused = {
@@ -88,6 +85,11 @@ function SwapText({ swapKey, children, className, live }: { swapKey: string; chi
 }
 
 export function Hero() {
+  // the places come from the CMS (useSite) and do not change while the page is open
+  const { properties, pagePath, hero: copy } = useSite();
+  const n = properties.length;
+  const wrap = (i: number) => (i + n) % n;
+  const groups = countryGroups(properties);
   // `target` is the place being faded in; `current` (caption, index, link) follows it at the crossfade's midpoint, so a
   // still frame never pairs one property's photo with another's name.
   const [target, setTarget] = useState(0);

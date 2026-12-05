@@ -8,6 +8,9 @@ import type { Faq } from "@/data/home";
 
 export const orgId = `${siteUrl}/#organization`;
 
+/** A photo's absolute URL: local files sit under the site, CMS photos on Sanity's CDN already. */
+export const absUrl = (src: string) => (/^https?:/.test(src) ? src : `${siteUrl}${src}`);
+
 export const organization = {
   "@type": "Organization",
   "@id": orgId,

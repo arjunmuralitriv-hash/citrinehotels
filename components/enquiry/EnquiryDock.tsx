@@ -8,6 +8,7 @@ import { localDate } from "@/lib/enquiry-validation";
 import { ease, isCompact, onSmoothScroll, t } from "@/lib/motion";
 import { WhatsAppIcon, PhoneIcon } from "../icons";
 import { GuestsFallback, placeOptions } from "./EnquiryForm";
+import { useSite } from "../SiteData";
 import { Listbox } from "../forms/Listbox";
 import { DateRange } from "../forms/DateRange";
 import { Guests } from "../forms/Guests";
@@ -41,6 +42,7 @@ function slide(el: HTMLElement | null, show: boolean) {
  * The bottom bar (phones, after 40 px) steps aside while the full "Plan your stay" form or the footer is on screen.
  */
 export function EnquiryDock() {
+  const { properties } = useSite();
   const wrap = useRef<HTMLDivElement>(null);
   const hydrated = useHydrated();
   const bar = useRef<HTMLDivElement>(null);
@@ -128,7 +130,7 @@ export function EnquiryDock() {
               <label className="field-label" htmlFor="dock-property" id="dock-property-label">
                 Where
               </label>
-              <Listbox id="dock-property" labelId="dock-property-label" value={property} onChange={setProperty} options={placeOptions()} />
+              <Listbox id="dock-property" labelId="dock-property-label" value={property} onChange={setProperty} options={placeOptions(properties)} />
             </div>
             <div className="dock-field">
               <span className="field-label" id="dock-when">

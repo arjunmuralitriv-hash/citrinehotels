@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { shownNav } from "@/data/home";
-import { pageExists } from "@/data/pages";
+import { shownNavFor } from "@/data/home";
+import { useSite } from "./SiteData";
 import { contact, telHref } from "@/config/contact";
 import { openEnquiry } from "@/lib/enquiry";
-import { countryGroups, pagePath } from "@/data/properties";
+import { countryGroups } from "@/data/properties";
 import { getLenis, onSmoothScroll, prefersReducedMotion } from "@/lib/motion";
 import { LogoFull } from "./Logo";
 import { ChevronIcon, CloseIcon, MenuIcon } from "./icons";
@@ -19,6 +19,7 @@ import { ChevronIcon, CloseIcon, MenuIcon } from "./icons";
  */
 /** `plan` replaces "Plan your stay" with a page's own primary action (the event pages' "Plan your event"), as a plain link. */
 export function SiteHeader({ plan }: { plan?: { label: string; href: string } } = {}) {
+  const shownNav = shownNavFor(useSite());
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
@@ -230,6 +231,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
  * JavaScript; closes on Escape and on a click or focus outside it.
  */
 function StaysMenu() {
+  const { properties, pagePath, pageExists } = useSite();
   const d = useRef<HTMLDetailsElement>(null);
   useMenuClose(d);
   return (
@@ -241,7 +243,7 @@ function StaysMenu() {
         <div className="wrap stays-grid" data-no-overlap>
           {/* Country, then the region where it has one ("Kerala"); each place sits on its own line under the name, so rows
               line up however long a name is. The place line is always the place (for the Maldives, the island, not the atoll; user, 2026-12-04). */}
-          {countryGroups().map((g, i) => {
+          {countryGroups(properties).map((g, i) => {
             const oneRegion = g.label !== g.country;
             return (
               <section key={g.country} style={{ "--i": i } as React.CSSProperties}>

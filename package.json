@@ -15,11 +15,15 @@
     "blur": "node scripts/blur.mjs"
   },
   "dependencies": {
+    "@sanity/client": "^8.18.0",
     "animejs": "^4.5.0",
     "lenis": "^1.3.29",
     "next": "16.4.6",
+    "next-sanity": "^13.5.2",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4.3.5",
@@ -28,6 +32,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "groq-js": "^2.0.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }

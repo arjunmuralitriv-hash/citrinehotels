@@ -5,7 +5,7 @@ import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
-import { findProperty, pagePath } from "@/data/properties";
+import { getSite } from "@/lib/cms";
 import { vAttr } from "@/data/verify";
 import type { ComingSoon } from "@/data/coming-soon";
 
@@ -16,17 +16,18 @@ const Arrow = () => <span aria-hidden="true">→</span>;
  * mark between two hairlines that draw in, three things to expect, a graphite "tell me first" card that opens the
  * enquiry with the property chosen, and the stays that are open now. Nothing here a guest could book or price.
  */
-export function ComingSoonPage({ page }: { page: ComingSoon }) {
+export async function ComingSoonPage({ page }: { page: ComingSoon }) {
+  const { findProperty, pagePath } = await getSite();
   const p = findProperty(page.slug)!;
-  const hero = p.image!;
-  const others = page.meanwhile.slugs.map((s) => findProperty(s)!);
+  const hero = p.image; // a place added in the CMS before its photo shows the plain panel
+  const others = page.meanwhile.slugs.flatMap((s) => findProperty(s) ?? []);
   return (
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <section id="hero" className="cs-hero on-photo" aria-labelledby="cs-title">
           <div className="cs-photo">
-            <Image src={hero.src} alt={hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ objectPosition: hero.position }} />
+            {hero && <Image src={hero.src} alt={hero.alt} fill sizes="100vw" quality={85} preload fetchPriority="high" style={{ objectPosition: hero.position }} />}
           </div>
           <div className="cs-scrim" />
           <div className="cs-copy">
@@ -75,7 +76,7 @@ export function ComingSoonPage({ page }: { page: ComingSoon }) {
         {/* the graphite card beside the form, which works without JavaScript (every "Tell me first" falls back here) */}
         <section id="plan-your-stay" className="section pt-0" aria-labelledby="cs-notify">
           <div className="wrap grid gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="cs-notify lg:col-span-5" style={{ "--cs-photo": `url(${hero.src})` } as React.CSSProperties}>
+            <div className="cs-notify lg:col-span-5" style={hero && ({ "--cs-photo": `url(${hero.src})` } as React.CSSProperties)}>
               <p className="cs-mark cs-mark-sm">
                 <span aria-hidden="true" className="cs-rule" />
                 Coming soon
@@ -86,7 +87,7 @@ export function ComingSoonPage({ page }: { page: ComingSoon }) {
               <p className="text-body-lg text-white/75">{page.notify.text}</p>
             </div>
             <div className="rounded-card border border-line-subtle bg-surface-raised p-6 md:p-8 lg:col-span-7">
-              <EnquiryForm layout="inline" prefill={{ property: p.slug, notes: "Please tell me when Anubhav Resort opens." }} whatsapp={false} />
+              <EnquiryForm layout="inline" prefill={{ property: p.slug, notes: `Please tell me when ${p.name} opens.` }} whatsapp={false} />
             </div>
           </div>
         </section>

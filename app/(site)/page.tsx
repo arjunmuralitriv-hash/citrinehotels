@@ -9,32 +9,33 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reviews } from "@/components/reviews/Reviews";
 import { FeaturedOffer } from "@/components/offers/FeaturedOffer";
 import { featuredOffers } from "@/data/offers";
-import { findProperty } from "@/data/properties";
-import { properties } from "@/data/properties";
-import { faqs, seo } from "@/data/home";
+import { homeFaqs } from "@/data/home";
+import { getSite } from "@/lib/cms";
 import { faqPage, graph, organization, website } from "@/lib/schema";
 
-// Title and description from copy/pages/home.md.
-const { title, description } = seo;
-const og = properties.find((p) => p.image)!.image!;
-
-export const metadata: Metadata = {
-  title: { absolute: title },
-  description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Citrine Hotels and Resorts",
-    title,
+export async function generateMetadata(): Promise<Metadata> {
+  const { properties, home } = await getSite();
+  const { title, description } = home.seo;
+  const og = properties.find((p) => p.image)?.image;
+  return {
+    title: { absolute: title },
     description,
-    url: "/",
-    images: [{ url: og.src, width: og.width, height: og.height, alt: og.alt }],
-  },
-};
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: "Citrine Hotels and Resorts",
+      title,
+      description,
+      url: "/",
+      ...(og && { images: [{ url: og.src, width: og.width, height: og.height, alt: og.alt }] }),
+    },
+  };
+}
 
-export default function Home() {
-  const featured = featuredOffers().map((offer) => {
+export default async function Home() {
+  const { properties, findProperty, offers, faqs } = await getSite();
+  const featured = featuredOffers(offers).map((offer) => {
     const p = offer.property ? findProperty(offer.property) : undefined;
     return { offer, place: p && `${p.name}, ${p.area}` };
   });
@@ -58,7 +59,7 @@ export default function Home() {
       <SiteFooter />
       <EnquirySheet />
       {featured.length > 0 && <FeaturedOffer items={featured} />}
-      <JsonLd data={graph(organization, website, faqPage(faqs))} />
+      <JsonLd data={graph(organization, website, faqPage(homeFaqs(properties, faqs)))} />
     </>
   );
 }

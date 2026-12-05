@@ -4,7 +4,7 @@
  * photographs its stay page already shows, so it is never empty. Only categories that have photos are offered.
  */
 import type { SiteImage } from "./properties.ts";
-import { findStay } from "./stays.ts";
+import { stayPages, type StayPage } from "./stays.ts";
 
 export const galleryCategories = ["Exterior", "Rooms", "Dining", "Pool & leisure", "Grounds & views", "Events", "Surroundings"] as const;
 export type GalleryCategory = (typeof galleryCategories)[number];
@@ -283,9 +283,9 @@ export const galleries: Record<string, GalleryPhoto[]> = {
 const photo = (i: SiteImage, category: GalleryCategory): GalleryPhoto => ({ src: i.src, width: i.width, height: i.height, alt: i.alt, category });
 
 /** The gallery for a stay page: its own list, or the page's photographs (hero, intro, rooms, "At the resort", activity). */
-export function galleryFor(slug: string): GalleryPhoto[] {
-  if (galleries[slug]?.length) return galleries[slug];
-  const s = findStay(slug);
+export function galleryFor(slug: string, own: Record<string, GalleryPhoto[]> = galleries, stays: StayPage[] = stayPages): GalleryPhoto[] {
+  if (own[slug]?.length) return own[slug];
+  const s = stays.find((x) => x.slug === slug);
   if (!s) return [];
   const seed = [
     photo(s.hero, "Exterior"),

@@ -4,8 +4,8 @@
  * Anything the copy marks as a CLIENT placeholder is left out, never rendered; lib/content.test.ts checks both.
  */
 import { featureEntries } from "./features.ts";
-import { countries, pagePath, placeGroups, properties, type SiteImage } from "./properties.ts";
-import { pageExists } from "./pages.ts";
+import { placeGroups, type Property, type SiteImage } from "./properties.ts";
+import type { Site } from "./content.ts";
 
 export const seo = {
   title: "Citrine Hotels and Resorts · Lake, Forest and Hill Stays",
@@ -124,20 +124,24 @@ export type Faq = { q: string; a: string };
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
 
 /** "In India, Malaysia and Spain. In India, Kerala: Wayanad, … and Varkala. In Malaysia, Johor: Lotus Desaru …", from the data. */
-function whereAnswer() {
-  const groups = placeGroups().map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => p.place) : g.properties.map((p) => p.name))}.`);
-  return [`In ${list(countries)}.`, ...groups].join(" ");
+function whereAnswer(properties: Property[]) {
+  const groups = placeGroups(properties).map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => p.place) : g.properties.map((p) => p.name))}.`);
+  return [`In ${list([...new Set(properties.map((p) => p.country))])}.`, ...groups].join(" ");
 }
 
-/** Every answer is a known fact; an answer still holding a placeholder would be left out. */
-export const faqs: Faq[] = [
+const whereQ = "Where are Citrine's hotels and resorts?";
+
+/** The homepage FAQs as shown: the editable ones, with "Where are …" second, its answer built from the properties. */
+export const homeFaqs = (properties: Property[], items: Faq[]): Faq[] => {
+  const rest = items.filter((f) => f.q !== whereQ);
+  return [...rest.slice(0, 1), { q: whereQ, a: whereAnswer(properties) }, ...rest.slice(1)];
+};
+
+/** The editable homepage FAQs (the CMS's starting set). Every answer is a known fact; an answer still holding a placeholder would be left out. */
+export const faqItems: Faq[] = [
   {
     q: "How do I book a stay with Citrine?",
     a: "Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A dedicated Citrine representative checks availability with the property and replies with the available options and their prices.",
-  },
-  {
-    q: "Where are Citrine's hotels and resorts?",
-    a: whereAnswer(),
   },
   {
     q: "Which Citrine stay is best for families?",
@@ -186,6 +190,32 @@ export const footer = {
   ],
 };
 
+/**
+ * Every text on the homepage that the CMS edits (one "Homepage" document; lib/cms falls back to this). Layout, styles
+ * and the order of sections stay in code. Not here: the guest quotes (reviews are never written or edited, so they stay
+ * as captured), the journal's planned guides (routes not built yet) and the navigation (its structure is the site's).
+ */
+export const homeCopy = {
+  seo,
+  hero,
+  intro,
+  places: {
+    heading: places.heading,
+    explore: "Explore",
+    enquire: "Enquire",
+    ask: { title: "Not sure yet? Tell us where and when. We’ll do the rest.", cta: "Tell us your plans" },
+  },
+  ways: { heading: "Ways to stay", items: waysToStay },
+  offers: { heading: "Offers and packages", all: "See all offers and packages" },
+  feature: { heading: "One place, up close", entries: features },
+  proof: { heading: proof.heading },
+  plan,
+  questions: { heading: "Questions" },
+  journal: { heading: journal.heading },
+  footer: { statement: footer.statement, events: footer.events, offers: footer.offers, company: footer.company, titles: { events: "Weddings & Events", offers: "Offers & Packages", company: "Company" } },
+};
+export type HomeCopy = typeof homeCopy;
+
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
 /** The four top-level labels (DESIGN.md §9.1). Our Team sits under Our Story. */
@@ -205,14 +235,15 @@ export type ShownNavItem = { label: string; href: string | null; children: { lab
  * exist yet. A missing page keeps its label (as the opener of its menu) but loses its link; missing children are left
  * out. Stays lists the properties that have a page; Contact points to the footer's contact band until /contact exists.
  */
-export const shownNav: ShownNavItem[] = nav
-  .map((l) => ({
-    label: l.label,
-    href: pageExists(l.href) ? l.href : l.label === "Contact" ? "#site-footer" : null,
-    children:
-      l.label === "Stays"
-        ? properties.flatMap((p) => (pagePath(p) ? [{ label: p.name, href: pagePath(p)! }] : []))
-        : (l.children ?? []).filter((c) => pageExists(c.href)),
-  }))
-  .filter((l) => l.href || l.children.length);
+export const shownNavFor = ({ properties, pageExists, pagePath }: Pick<Site, "properties" | "pageExists" | "pagePath">): ShownNavItem[] =>
+  nav
+    .map((l) => ({
+      label: l.label,
+      href: pageExists(l.href) ? l.href : l.label === "Contact" ? "#site-footer" : null,
+      children:
+        l.label === "Stays"
+          ? properties.flatMap((p) => (pagePath(p) ? [{ label: p.name, href: pagePath(p)! }] : []))
+          : (l.children ?? []).filter((c) => pageExists(c.href)),
+    }))
+    .filter((l) => l.href || l.children.length);
 

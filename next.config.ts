@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
     // photos never change under the same name (a new photo gets a new file), so browsers keep them a month, not 4 hours
     minimumCacheTTL: 2678400,
     // video posters (components/reviews): fetched by the optimiser, so the browser contacts no YouTube host before a play
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+    // photos uploaded in the CMS (lib/cms/normalize.ts), from the project's own folder only
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: `/images/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "unset"}/**` },
+    ],
   },
   turbopack: {
     // A stray package-lock.json in the home folder would otherwise be taken as the workspace root.

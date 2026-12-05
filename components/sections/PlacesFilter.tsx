@@ -1,12 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { countryGroups, properties, type Property } from "@/data/properties";
+import { countryGroups, type Property } from "@/data/properties";
+import { useSite } from "@/components/SiteData";
 import { bentoMode, bentoStyles, type TileStyle } from "@/lib/bento";
 
 // "Where" (country, with its region where it has one) leads and "Landscape" refines; both only list what the data holds.
-const groups = countryGroups();
-const whereOf = (p: Property) => groups.find((g) => g.properties.includes(p))!.label;
-const kinds = [...new Set(properties.map((p) => p.group))];
 const ANY = "any";
 
 /** Applies a layout's flex, ratio and size flags to a tile already in the page. */
@@ -22,6 +20,10 @@ function applyTile(li: HTMLElement, s: TileStyle) {
  * layout, re-partitions the visible tiles into justified rows; phones stack in CSS. Without JavaScript every tile shows.
  */
 export function PlacesFilter({ heading, children }: { heading: React.ReactNode; children: React.ReactNode }) {
+  const { properties } = useSite();
+  const groups = countryGroups(properties);
+  const whereOf = (p: Property) => groups.find((g) => g.properties.includes(p))!.label;
+  const kinds = [...new Set(properties.map((p) => p.group))];
   const [where, setWhere] = useState(ANY);
   const [kind, setKind] = useState(ANY);
   const list = useRef<HTMLUListElement>(null);

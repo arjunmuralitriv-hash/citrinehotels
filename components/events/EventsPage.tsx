@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { capacityLine, finderVenues } from "@/data/events";
 import { paths, type EventPage } from "@/data/event-pages";
-import { countries, pagePath } from "@/data/properties";
+import { getSite } from "@/lib/cms";
 import { contact, mailHref, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
 import { faqPage, graph, orgId } from "@/lib/schema";
@@ -24,8 +24,8 @@ const FORM = "#plan-your-event";
 const Arrow = () => <span aria-hidden="true">→</span>;
 
 /** "At a glance" (copy/pages/weddings-and-events.md): only confirmed facts; a blank is "Ask us", never a guess. */
-function Glance({ page }: { page: EventPage }) {
-  const list = finderVenues(page.choices);
+async function Glance({ page }: { page: EventPage }) {
+  const list = finderVenues(await getSite(), page.choices);
   const ask = (s?: string | number) => (s === undefined || s === "" ? <span className="text-fg-muted">Ask us</span> : s);
   return (
     <section className="section border-t border-line-subtle" aria-labelledby="glance-title">
@@ -106,10 +106,12 @@ function Brief({ page }: { page: EventPage }) {
   );
 }
 
-export function EventsPage({ page, hub = false }: { page: EventPage; hub?: boolean }) {
+export async function EventsPage({ page, hub = false }: { page: EventPage; hub?: boolean }) {
+  const site = await getSite();
+  const { countries, pagePath } = site;
   const url = `${siteUrl}${page.path}`;
   const crumbs: [string, string][] = hub ? [["Home", "/"]] : [["Home", "/"], ["Weddings & Events", "/weddings-and-events"]];
-  const venues = finderVenues(page.choices);
+  const venues = finderVenues(site, page.choices);
   return (
     <>
       <SiteHeader plan={{ label: page.primary, href: FORM }} />

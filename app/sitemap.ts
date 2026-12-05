@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/config/site";
-import { sitePages } from "@/data/pages";
+import { getSite } from "@/lib/cms";
 
-/** Every page that exists (data/pages.ts), so crawlers and AI search can find them all. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return sitePages.map((p) => ({ url: `${siteUrl}${p === "/" ? "/" : p}` }));
+/** Every page that exists (data/content.ts sitePagesOf, from the CMS), so crawlers and AI search can find them all. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return (await getSite()).sitePages.map((p) => ({ url: `${siteUrl}${p === "/" ? "/" : p}` }));
 }

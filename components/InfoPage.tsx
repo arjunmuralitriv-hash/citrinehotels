@@ -3,14 +3,14 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
-import { countries, pagePath, properties } from "@/data/properties";
-import { pageExists } from "@/data/pages";
+import { getSite } from "@/lib/cms";
 import type { InfoPage as Page, InfoSection } from "@/data/info-pages";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 
 /** One section of a brand page (data/info-pages.ts). Lists from data wrap, never squeeze (data-no-overlap). */
-function Section({ s, i }: { s: InfoSection; i: number }) {
+async function Section({ s, i }: { s: InfoSection; i: number }) {
+  const { countries, pagePath, properties, pageExists } = await getSite();
   const id = `info-${i}`;
   const band = i % 2 ? "section bg-surface-subtle" : "section";
   switch (s.kind) {

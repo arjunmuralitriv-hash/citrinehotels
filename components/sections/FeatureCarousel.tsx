@@ -2,7 +2,7 @@
 import Image from "@/components/Img";
 import { useEffect, useRef, useState } from "react";
 import type { FeatureEntry } from "@/data/home";
-import { pagePath, properties } from "@/data/properties";
+import { useSite } from "../SiteData";
 import { vAttr } from "@/data/verify";
 import { prefersReducedMotion } from "@/lib/motion";
 import { EnquireLink } from "../enquiry/EnquireLink";
@@ -23,7 +23,10 @@ const Step = ({ back }: { back?: boolean }) => (
  * the timer can never drift apart, and pausing is just its play state. WCAG 2.2.2: a pause button, and it also holds
  * while hovered, focused, off screen or in a hidden tab; reduced motion starts paused. Photos load as they come up.
  */
-export function FeatureCarousel({ entries }: { entries: FeatureEntry[] }) {
+export function FeatureCarousel({ entries: all }: { entries: FeatureEntry[] }) {
+  const { properties, pagePath } = useSite();
+  // a featured place taken out of the CMS drops out here too
+  const entries = all.filter((e) => properties.some((p) => p.slug === e.slug));
   const [i, setI] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const [held, setHeld] = useState(false); // hover or focus inside

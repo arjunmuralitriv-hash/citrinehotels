@@ -4,7 +4,7 @@
  * featured venue and never appears in the finder. Never work out a capacity from a floor area. No role line on a card.
  */
 import { contact } from "../config/contact.ts";
-import { properties, type Property, type SiteImage } from "./properties.ts";
+import type { Property, SiteImage } from "./properties.ts";
 
 export const occasions = {
   wedding: "Weddings",
@@ -165,7 +165,7 @@ export const eventVenues: EventVenue[] = [
 
 export type FinderVenue = { venue: EventVenue; property: Property };
 /** Featured venues in property order (country, region, north to south), optionally only those with one of `of`. */
-export const finderVenues = (of?: Occasion[]): FinderVenue[] =>
+export const finderVenues = ({ properties, eventVenues }: { properties: Property[]; eventVenues: EventVenue[] }, of?: Occasion[]): FinderVenue[] =>
   properties.flatMap((property) => {
     const venue = eventVenues.find((v) => v.slug === property.slug);
     return venue && (!of || venue.occasions.some((o) => of.includes(o))) ? [{ venue, property }] : [];

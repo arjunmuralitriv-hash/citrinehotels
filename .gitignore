@@ -51,3 +51,6 @@ content/external/lotus-photos/
 # local research, not for the public repo (2026-12-05)
 content/external/prasad-manjali-due-diligence.md
 content/external/team-originals/
+
+# Sanity: the first-import files (scripts/cms-seed.ts) and the CLI cache
+/.sanity/

@@ -5,6 +5,7 @@
 // entry a long name, standing in for places a CMS adds later. Returns one line per overlap; empty means it passed.
 window.noOverlap = ({ stress = false } = {}) => {
   const LONG = "Thiruvananthapuram Heritage Retreat and Spa";
+  const LONG_PRICE = "From ₹1,25,000 per couple for three nights, breakfast and dinner included";
   const found = [];
   for (const box of document.querySelectorAll("[data-no-overlap]")) {
     if (stress) {
@@ -12,6 +13,12 @@ window.noOverlap = ({ stress = false } = {}) => {
       copies.forEach((c) => box.append(c));
       const leaf = copies.flatMap((c) => [...c.querySelectorAll("*")]).find((e) => e.children.length === 0 && e.textContent.trim().length > 2);
       if (leaf) leaf.textContent = LONG;
+      // an offer's price is free text in the CMS: give a copied card the longest kind
+      const card = copies.find((c) => c.matches?.(".offer-card"));
+      if (card) {
+        const price = card.querySelector(".offer-price") ?? card.querySelector("h3")?.insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "offer-price" }));
+        if (price) price.textContent = LONG_PRICE;
+      }
       // the hero index sizes its grid from --count (one column per place)
       if (box.style.getPropertyValue("--count")) box.style.setProperty("--count", String(box.querySelectorAll("[role=tab]").length));
     }

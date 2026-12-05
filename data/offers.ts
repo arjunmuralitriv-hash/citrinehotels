@@ -4,7 +4,8 @@
  * plans). The client has sent no offers yet, so the rest are draft slots for them to fill: drafts never show on the live
  * site. Set NEXT_PUBLIC_SHOW_DRAFTS=1 (locally, or on a Vercel preview) to see them, badged as drafts. While nothing is
  * live, the page and the strip are left out and nothing links to /offers (data/pages.ts).
- * No prices, ever (CLAUDE.md "Prices"): an offer says what it gives, never a figure; every one ends in an enquiry.
+ * Prices: the only place the site may show one (user, 2026-12-05). An editor may give an offer a price as a percentage, a
+ * flat rate or free text (`price`); none is filled in from the rates in content/. Every offer still ends in an enquiry.
  */
 import type { SiteImage } from "./properties.ts";
 
@@ -39,7 +40,21 @@ export type Offer = {
    * "Bestseller". `featureImage` is a wider, stronger photo for the popup than the card's.
    */
   featured?: { badge: string; featureImage?: SiteImage };
+  /** Optional, as the editor wants it shown (user, 2026-12-05): offers and packages are the only things with a price. */
+  price?: OfferPrice;
 };
+
+/** A percentage off, a rate with its currency and unit, or the editor's own words ("Stay 3, pay 2"); `note` is a small line under it. */
+export type OfferPrice = { kind: "percent" | "flat" | "text"; value?: number; currency?: string; unit?: string; text?: string; note?: string };
+
+/** The price as one line, or nothing when the editor left out what its kind needs. */
+export function priceLabel(p?: OfferPrice): string | undefined {
+  if (!p) return undefined;
+  const unit = p.unit ? ` ${p.unit}` : "";
+  if (p.kind === "percent") return p.value != null ? `${p.value}% off${unit}` : undefined;
+  if (p.kind === "flat") return p.value != null ? `${p.currency ?? ""}${p.value.toLocaleString(p.currency === "₹" ? "en-IN" : "en-GB")}${unit}` : undefined;
+  return p.text?.trim() || undefined;
+}
 
 /** A draft's slot for the client, in plain words: data files never carry the copy's client marker (lib/content.test.ts). */
 export const TO_FILL = "To fill in:";
@@ -228,7 +243,7 @@ export const offersPage = {
   ask: { heading: "Not sure which suits you?", text: "Tell us where and when, and we'll suggest the right stay.", cta: "Plan your stay" },
   // only what the page itself does: no promises on combining offers, refunds or availability
   faqs: [
-    { q: "Why are there no prices?", a: "Rates depend on your dates, your room and how many are travelling. Send an enquiry and we'll confirm the rate for you." },
+    { q: "How is the rate confirmed?", a: "Rates depend on your dates, your room and how many are travelling. Send an enquiry and we'll confirm the rate for you." },
     { q: "How do I take up an offer?", a: "Choose Enquire on the offer. Its name goes with your enquiry, and we'll confirm the details for your dates." },
     { q: "Do offers apply at every place?", a: "Each offer says where it applies. Some are for one place; others can apply at any of our places. Ask us which suits you." },
   ],

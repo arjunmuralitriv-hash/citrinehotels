@@ -1,7 +1,5 @@
-import { countries, pagePath, properties } from "@/data/properties";
+import { getSite } from "@/lib/cms";
 import { legalLinks } from "@/data/legal";
-import { footer } from "@/data/home";
-import { pageExists } from "@/data/pages";
 import { contact, mailHref, telHref } from "@/config/contact";
 import { LogoFull } from "./Logo";
 import { vAttr } from "@/data/verify";
@@ -46,7 +44,9 @@ type Group = { id: string; title: string; items: Item[]; sections?: { label: str
  * Left out until the client answers: +91 73567 77861 (its purpose is not stated anywhere), the office street address,
  * the Instagram handle, "For hotel owners". The bottom bar links the legal pages (data/legal.ts).
  */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { countries, pagePath, properties, pageExists, home } = await getSite();
+  const footer = home.footer;
   const live = (xs: { label: string; href: string }[]) => xs.filter((x) => pageExists(x.href));
   const [reservations] = contact.mobiles;
   const groups: Group[] = [
@@ -56,9 +56,9 @@ export function SiteFooter() {
       items: [],
       sections: countries.map((c) => ({ label: c, items: properties.filter((p) => p.country === c).map((p) => ({ label: p.name, href: pagePath(p) })) })),
     },
-    { id: "footer-events", title: "Weddings & Events", items: live(footer.events) },
-    { id: "footer-offers", title: "Offers & Packages", items: live(footer.offers) },
-    { id: "footer-company", title: "Company", items: live(footer.company) },
+    { id: "footer-events", title: footer.titles.events, items: live(footer.events) },
+    { id: "footer-offers", title: footer.titles.offers, items: live(footer.offers) },
+    { id: "footer-company", title: footer.titles.company, items: live(footer.company) },
   ].filter((g) => g.items.length > 0 || g.sections?.length);
   const reach: Group = {
     id: "footer-reservations",

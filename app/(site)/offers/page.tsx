@@ -6,12 +6,12 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { OfferCard } from "@/components/offers/OfferCard";
+import { OfferPrice } from "@/components/offers/OfferPrice";
 import { OffersBrowser } from "@/components/offers/OffersBrowser";
 import { JsonLd } from "@/components/JsonLd";
 import { CheckIcon } from "@/components/icons";
 import { featuredOffer, offersPage as page, themes, visibleOffers } from "@/data/offers";
-import { findProperty } from "@/data/properties";
-import { pageExists } from "@/data/pages";
+import { getSite } from "@/lib/cms";
 import { siteUrl } from "@/config/site";
 import { faqPage, graph, organization } from "@/lib/schema";
 
@@ -34,8 +34,9 @@ const word = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : m
  * behind the kind and interest filters, how it works, a "not sure" card and questions. Counts come from the data.
  * With nothing to show (only drafts, drafts off) there is no page.
  */
-export default function Offers() {
-  const shown = visibleOffers();
+export default async function Offers() {
+  const { offers, findProperty, pageExists } = await getSite();
+  const shown = visibleOffers(offers);
   if (!shown.length) notFound();
   const star = featuredOffer(shown);
   const rest = shown.filter((o) => o !== star);
@@ -71,6 +72,7 @@ export default function Offers() {
                   <h2 id="spotlight-title" className="balance font-display text-h2 text-fg-primary">{star.title}</h2>
                   {starPlace && <p className="font-ui text-label text-fg-secondary">{starPlace.name}, {starPlace.place}</p>}
                 </div>
+                <OfferPrice price={star.price} />
                 <p className="text-body-lg text-fg-secondary">{star.summary}</p>
                 {star.includes.length > 0 && (
                   <ul className="offer-includes offer-includes-lg" aria-label={`Included in ${star.title}`}>
