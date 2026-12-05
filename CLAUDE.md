@@ -1,6 +1,6 @@
 # Citrine Hotels and Resorts website
 
-Tech stack (decided by the user): Next.js, TypeScript, Tailwind CSS, deployed on Vercel. Sanity CMS is planned for later but is not needed right now: do not install or configure it; keep content in typed local files so it can move to a CMS later.
+Tech stack (decided by the user): Next.js, TypeScript, Tailwind CSS, deployed on Vercel. Sanity CMS is connected (user, 2026-12-05): schemas in `sanity/schema.ts` with the content rules in `sanity/rules.ts`, Studio at `/studio`, publish webhook at `/api/revalidate`. Pages read content through `lib/cms` (`getSite()` on the server, `useSite()` in client components), never by importing content collections from `data/` (a test enforces it). `data/` stays as the typed contract, the seed for the first import and the fallback when no project is set. Setup: `docs/cms-setup.md`. The client creates the Sanity project and account; never commit tokens or secrets.
 
 Motion: Lenis for smooth scrolling, anime.js for animation.
 
@@ -32,7 +32,7 @@ Weddings, Events and MICE (user, 2026-12-01, go-ahead given; MICE is a major ver
 
 Reviews (user, 2026-12-01): each property gets a Reviews section with its own YouTube video reviews (played in a popover, loaded only on click from youtube-nocookie) and Google reviews pulled live via the Places API (key from the environment, never committed). Never write, invent or edit reviews.
 
-Prices (user, 2026-11-30): no prices anywhere on the site, even where the client has supplied rates (e.g. `content/external/vanya-details.md`). Rates stay in `content/` as source only.
+Prices (user, 2026-11-30; updated 2026-12-05): no prices anywhere on the site except on offers and packages, where editors may show a price as a percentage, a flat rate or free text. Elsewhere none, even where the client has supplied rates (e.g. `content/external/vanya-details.md`). Rates stay in `content/` as source only and never fill offer prices automatically; structured data carries no prices.
 
 Booking: there is no booking engine. Calls to action are enquiries (Plan your stay, Enquire, WhatsApp, Call); never "Check availability" or "Book now".
 
