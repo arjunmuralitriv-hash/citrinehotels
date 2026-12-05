@@ -9,7 +9,8 @@ import { contact } from "../config/contact.ts";
  */
 export type InfoSection =
   | { kind: "text"; heading: string; paragraphs: string[] }
-  | { kind: "cards"; heading: string; intro?: string; items: { title: string; text: string; link?: { label: string; href: string } }[] }
+  /** `style`: "numbered" (a numbered list of services) or "panels" (grey panels side by side, for options to compare). */
+  | { kind: "cards"; heading: string; intro?: string; style?: "numbered" | "panels"; items: { title: string; text: string; link?: { label: string; href: string } }[] }
   | { kind: "steps"; heading: string; items: { title: string; text: string }[] }
   | { kind: "places"; heading: string; intro: string }
   | { kind: "ask"; heading: string; text: string; cta: { label: string; href: string } | "enquire" };
@@ -21,6 +22,10 @@ export type InfoPage = {
   h1: string;
   intro: string;
   hero: { src: string; position?: string };
+  /** A button in the hero. */
+  heroCta?: { label: string; href: string };
+  /** A strip of figures under the hero, counted from the places (never typed in: CLAUDE.md). */
+  figures?: boolean;
   sections: InfoSection[];
 };
 
@@ -33,10 +38,13 @@ export const partnerPage: InfoPage = {
     title: "Partner with Citrine Hotels and Resorts · For hotel and resort owners",
     description: "Own a hotel or resort, or building one? Citrine looks after properties for their owners: guests, team, sales and the day to day. Start a conversation.",
   },
-  eyebrow: "For owners",
-  h1: "Partner with Citrine",
+  eyebrow: "Partner with Citrine · For owners",
+  h1: "Your hotel, in good hands",
   intro: "Own a hotel or resort, or building one? Citrine looks after properties on behalf of their owners: the guests, the team, the sales and the day to day, so your property is cared for and full.",
-  hero: { src: "/images/wave/wave-lake-palms.webp", position: "50% 60%" },
+  // Le Crown at dusk: a Citrine hotel at its best, for owners (user, 2026-12-05: "change the hero picture")
+  hero: { src: "/images/lecrown/lecrown-dusk-lit.webp", position: "60% 50%" },
+  heroCta: { label: "Start a conversation", href: ownerMail },
+  figures: true,
   sections: [
     {
       kind: "cards",
@@ -51,6 +59,7 @@ export const partnerPage: InfoPage = {
     {
       kind: "cards",
       heading: "What Citrine takes on",
+      style: "numbered",
       items: [
         { title: "Running the property", text: "The day-to-day: the team, the standards and the guest’s stay from arrival to departure." },
         { title: "Sales and marketing", text: "Bringing guests in through our own sales and marketing, and the places our guests already book." },
@@ -63,6 +72,7 @@ export const partnerPage: InfoPage = {
       kind: "cards",
       heading: "Ways to work together",
       intro: "Every property is different, so we agree the right arrangement with each owner. Most begin with one of these.",
+      style: "panels",
       items: [
         { title: "Full management", text: "Citrine runs the property day to day. You keep the ownership, and the decisions that are yours." },
         { title: "Sales and marketing", text: "You run the property; Citrine brings the guests and the events." },

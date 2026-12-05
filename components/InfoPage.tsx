@@ -18,7 +18,7 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
       return (
         <section className={band} aria-labelledby={id}>
           <div className="wrap grid gap-8 lg:grid-cols-12">
-            <h2 id={id} className="font-heading text-h2 text-fg-primary lg:col-span-5">{s.heading}</h2>
+            <h2 id={id} className="info-h2 lg:col-span-5">{s.heading}</h2>
             <div className="grid content-start gap-5 lg:col-span-7">
               {s.paragraphs.map((p) => (
                 <p key={p} className="text-body-lg text-fg-secondary">{p}</p>
@@ -31,16 +31,16 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
       return (
         <section className={band} aria-labelledby={id}>
           <div className="wrap grid gap-10">
-            <div className="grid max-w-narrow gap-3">
-              <h2 id={id} className="font-heading text-h2 text-fg-primary">{s.heading}</h2>
+            <div className="grid max-w-narrow gap-4">
+              <h2 id={id} className="info-h2">{s.heading}</h2>
               {s.intro && <p className="text-body-lg text-fg-secondary">{s.intro}</p>}
             </div>
-            <ul className="info-cards" data-no-overlap>
+            <ul className={s.style === "panels" ? "info-panels" : s.style === "numbered" ? "info-cards info-numbered" : "info-cards"} data-no-overlap>
               {s.items.map((c) => {
                 const link = c.link && (c.link.href.startsWith("#") || pageExists(c.link.href)) ? c.link : undefined;
                 return (
                   <li key={c.title}>
-                    <h3 className="font-heading text-h4 text-fg-primary">{c.title}</h3>
+                    <h3 className={s.style === "panels" ? undefined : "font-heading text-h4 text-fg-primary"}>{c.title}</h3>
                     <p className="text-body text-fg-secondary">{c.text}</p>
                     {link && (
                       <a className="text-link justify-self-start" href={link.href}>
@@ -58,7 +58,7 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
       return (
         <section className={band} aria-labelledby={id}>
           <div className="wrap grid gap-10">
-            <h2 id={id} className="font-heading text-h2 text-fg-primary">{s.heading}</h2>
+            <h2 id={id} className="info-h2">{s.heading}</h2>
             <ol className="steps info-steps" data-no-overlap>
               {s.items.map((x) => (
                 <li key={x.title} className="grid content-start gap-2">
@@ -76,7 +76,7 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
         <section id="places" className={band} aria-labelledby={id}>
           <div className="wrap grid gap-10">
             <div className="grid max-w-narrow gap-3">
-              <h2 id={id} className="font-heading text-h2 text-fg-primary">{s.heading}</h2>
+              <h2 id={id} className="info-h2">{s.heading}</h2>
               <p className="text-body-lg text-fg-secondary">{s.intro}</p>
             </div>
             <div className="info-places" data-no-overlap>
@@ -128,20 +128,48 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
   }
 }
 
+/** Figures counted from the places, so they hold as places are added (never typed into copy: CLAUDE.md). */
+async function Figures() {
+  const { countries, properties } = await getSite();
+  const figures = [
+    { value: properties.length, label: properties.length === 1 ? "place" : "places" },
+    { value: countries.length, label: countries.length === 1 ? "country" : "countries" },
+    { value: new Set(properties.map((p) => p.group)).size, label: "landscapes" },
+  ];
+  return (
+    <section className="info-figures-band" aria-label="Citrine in figures">
+      <dl className="wrap info-figures" data-no-overlap>
+        {figures.map((f) => (
+          <div key={f.label}>
+            <dt className="eyebrow text-fg-muted">{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 /** A brand page: a photo hero, then its sections (data/info-pages.ts). */
 export function InfoPage({ page }: { page: Page }) {
   return (
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section className="offers-hero" aria-labelledby="info-title">
+        <section className="offers-hero info-hero" aria-labelledby="info-title">
           <Image src={page.hero.src} alt="" fill preload quality={85} sizes="100vw" className="object-cover" style={{ objectPosition: page.hero.position }} />
           <div className="wrap offers-hero-text">
             <p className="eyebrow">{page.eyebrow}</p>
-            <h1 id="info-title" className="balance font-display text-h1">{page.h1}</h1>
+            <h1 id="info-title" className="info-title">{page.h1}</h1>
             <p className="max-w-narrow text-body-lg">{page.intro}</p>
+            {page.heroCta && (
+              <a className="btn btn-secondary justify-self-start" href={page.heroCta.href}>
+                {page.heroCta.label}
+              </a>
+            )}
           </div>
         </section>
+        {page.figures && <Figures />}
         {page.sections.map((s, i) => (
           <Section key={i} s={s} i={i} />
         ))}

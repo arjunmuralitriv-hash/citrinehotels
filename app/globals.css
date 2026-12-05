@@ -884,6 +884,29 @@
   .info-cards h3, .info-cards p { margin: 0; }
   /* steps that wrap instead of four fixed columns, so a long word never breaks */
   .steps.info-steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  /* brand pages, premium pass (user, 2026-12-05: "more premium and more marketable … the fonts … the headings"): display
+     headings, a taller hero with its button, figures counted from the places, numbered services and comparison panels */
+  .info-hero { min-height: min(92svh, 920px); }
+  .info-hero .offers-hero-text { gap: 22px; padding-bottom: clamp(48px, 8vh, 96px); }
+  .info-hero .offers-hero-text p.text-body-lg { max-width: 34em; color: rgb(255 255 255 / 0.9); }
+  /* the words sit on the left over a dark wash, so a bright photo never fights them */
+  .info-hero::after { background: linear-gradient(90deg, rgb(17 17 19 / 0.82) 0%, rgb(17 17 19 / 0.55) 38%, rgb(17 17 19 / 0.08) 72%), linear-gradient(180deg, rgb(17 17 19 / 0.4) 0%, rgb(17 17 19 / 0) 30%, rgb(17 17 19 / 0.55) 100%); }
+  .info-hero .btn-secondary { background-color: rgb(255 255 255 / 0.94); }
+  .info-title { margin: 0; max-width: 9em; font-family: var(--font-display); font-size: clamp(48px, 7.2vw, 108px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; font-variant-numeric: lining-nums; }
+  .info-h2 { margin: 0; font-family: var(--font-display); font-size: clamp(34px, 4.2vw, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.022em; color: var(--text-primary); text-wrap: balance; }
+  .info-figures-band { border-bottom: 1px solid var(--border-subtle); }
+  .info-figures { display: flex; flex-wrap: wrap; gap: 24px 16px; margin-block: 0; padding-block: clamp(40px, 6vw, 72px); }
+  .info-figures div { display: grid; gap: 8px; align-content: start; flex: 1 1 5.5rem; min-width: min(100%, max-content); }
+  .info-figures dt { order: 2; }
+  .info-figures dd { order: 1; margin: 0; font-family: var(--font-display); font-size: clamp(44px, 7vw, 104px); line-height: 0.9; font-weight: 400; letter-spacing: -0.03em; color: var(--text-primary); font-variant-numeric: lining-nums; }
+  .info-numbered { counter-reset: svc; gap: 48px 40px; }
+  .info-numbered li { counter-increment: svc; gap: 12px; padding-top: 24px; border-top-color: var(--text-primary); }
+  .info-numbered li::before { content: counter(svc, decimal-leading-zero); font: 400 15px/1 var(--font-eyebrow); letter-spacing: 0.08em; color: var(--text-muted); }
+  .info-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .info-panels li { display: grid; align-content: start; gap: 14px; padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: linear-gradient(160deg, #F5F5F5 0%, #E8E8E8 100%); }
+  .info-panels h3 { margin: 0; font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; font-weight: 500; letter-spacing: -0.015em; color: var(--text-primary); }
+  .info-panels p { margin: 0; }
+  @media (min-width: 768px) { .info-panels li { min-height: 240px; } }
   .info-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 40px 32px; }
   .info-places ul { list-style: none; margin: 0; padding: 0; }
 

@@ -7,6 +7,7 @@
 import { defineArrayMember, defineField, defineType, type FieldDefinition, type Rule } from "sanity";
 import { maxLength, textError, textWarning, type Mode } from "./rules";
 import { amenityKeys, amenityLabels } from "../data/amenities";
+import { mapsCid } from "../lib/maps";
 import { occasions } from "../data/events";
 import { galleryCategories } from "../data/gallery";
 import { priceLabel, themes, type OfferPrice } from "../data/offers";
@@ -206,6 +207,14 @@ const property = defineType({
     str("fact", { required: true, group: "card", description: "One line for the property card. No prices, no role line." }),
     str("locationNote", { group: "card" }),
     defineField({ name: "coordinates", type: "geopoint", group: "card", description: "Leave empty if the map pin is not certain." }),
+    defineField({
+      name: "googleMapsCid",
+      type: "string",
+      group: "card",
+      title: "Google Maps link",
+      description: "Gives the stay page its Google map and Get directions link. Search the property on google.com/maps, open its own listing, and paste the link from the browser's address bar (a short 'maps.app.goo.gl' share link won't work). Leave empty if unsure which listing is the property's.",
+      validation: (r) => r.custom((v) => !v || !!mapsCid(v) || "Paste the long link from the address bar of the property's Google Maps page."),
+    }),
     img("image", { group: "card", description: "Without one, the card shows a plain panel." }),
     str("role", { group: "card", description: "Never shown on the site (no 'managed by' or 'associated' tags). Start with 'An associated' to keep Citrine out of this property's structured data." }),
     picks("amenities", amenities, { group: "card", description: "Property-wide amenities, only where confirmed." }, amenityTitles),
@@ -330,12 +339,14 @@ const infoPage = defineType({
     str("eyebrow", { required: true }),
     txt("intro", { required: true }),
     img("hero", { required: true }),
+    obj("heroCta", [str("label", { required: true }), str("href", { required: true })], { title: "Hero button", description: "Optional. An enquiry action, never 'Book now'." }),
+    bool("figures", { description: "Show a strip of figures under the hero (places, countries, landscapes), counted from the properties." }),
     defineField({
       name: "sections",
       type: "array",
       of: [
         section("text", "Text", [str("heading", { required: true }), strs("paragraphs", { long: true })]),
-        section("cards", "Cards", [str("heading", { required: true }), txt("intro"), arr("items", [str("title", { required: true }), txt("text", { required: true }), link("link")], { preview: "title" })]),
+        section("cards", "Cards", [str("heading", { required: true }), txt("intro"), pick("style", ["numbered", "panels"], { description: "Optional: numbered (a list of services) or panels (side by side, to compare options). Empty: plain cards." }, { numbered: "Numbered", panels: "Panels" }), arr("items", [str("title", { required: true }), txt("text", { required: true }), link("link")], { preview: "title" })]),
         section("steps", "Steps", [str("heading", { required: true }), arr("items", [str("title", { required: true }), txt("text", { required: true })], { preview: "title" })]),
         section("places", "Our places (from the properties)", [str("heading", { required: true }), txt("intro", { required: true })]),
         section("ask", "Closing card", [str("heading", { required: true }), txt("text", { required: true }), obj("cta", [bool("enquire", { description: "Open the enquiry form (then label and link are not needed)." }), str("label"), str("href")], { required: true })]),
