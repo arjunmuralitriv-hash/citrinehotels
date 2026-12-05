@@ -109,3 +109,7 @@ Not found at all: Agoda, Goibibo, Tripadvisor pages for the property.
 - Which number to publish (77862, 77860 central reservations, or 94960 38125).
 - Cancellation policy; lunch and dinner hours; airport pickup (listings conflict).
 - Why the brochure puts Ashtamudi Lake at 14 km when the pin is on its shore.
+
+## Follow-up check (2026-12-05)
+
+A second search turned up `https://mirthresorts.com/mango-lantern-by-mirth/` (Mirth Hotels and Resorts Pvt Ltd, Kochi). The URL loads Mirth's home page; no page on mirthresorts.com names Mango Lantern, and its contact page lists only Balekuttira and Kanthalloor. So there is still no official website for Mango Lantern, and nothing ties Mirth to it beyond the booking-site name.

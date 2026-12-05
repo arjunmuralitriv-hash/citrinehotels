@@ -341,7 +341,7 @@ export const keralaStays: StayPage[] = [
     slug: "amritha-heritage-thiruvananthapuram",
     seo: {
       title: "Amritha Heritage: Heritage Hotel in Trivandrum",
-      description: "A restored early-1900s bungalow in Thycaud, 1 km from Trivandrum Central: five heritage rooms, Kohinoor restaurant and a garden lawn for 300. Enquire now.",
+      description: "A restored early-1900s bungalow in Thycaud, 1 km from Trivandrum Central: five heritage rooms, Kohinoor restaurant and events for up to 200 guests. Enquire now.",
     },
     h1: "Amritha Heritage",
     lede: "A restored early-1900s bungalow in a garden, in the middle of Trivandrum.",
@@ -357,7 +357,7 @@ export const keralaStays: StayPage[] = [
       rows: [
         { label: "Stay", value: "Five heritage rooms" },
         { label: "Dining", value: "Kohinoor Restaurant, 50 covers" },
-        { label: "Events", value: "Outdoor space for 300 covers; a boardroom for 10" },
+        { label: "Events", value: "Up to 200 guests; a boardroom for 10" },
         { label: "Check-in", value: "From 12 noon; check-out by 11 am" },
         { label: "Thiruvananthapuram Central", value: "1 km" },
       ],
@@ -402,10 +402,10 @@ export const keralaStays: StayPage[] = [
     events: {
       image: { ...img("/images/amritha/amritha-lawn-wedding-night.webp", 1672, 941, "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", "50% 55%"), caption: "The Garden Lawn, set for a wedding." },
       heading: "Weddings, celebrations and meetings",
-      intro: "The Garden Lawn under old trees, the Cobblestone Courtyard where guests arrive, the Central Hall indoors and Kohinoor for smaller groups. For a half day or a full day, inside, outside or both, with a decorated mandap, a room for the bride to get ready on request and catering by Kohinoor.",
-      // capacities the client has confirmed (2026-12-01); the Central Hall's is still open [AM-07]
+      intro: "The Garden Lawn under old trees, the Cobblestone Courtyard where guests arrive, the Central Hall indoors and Kohinoor for smaller groups. For up to 200 guests, for a half day or a full day, inside, outside or both, with a decorated mandap, a bridal suite, audio-visual support, green rooms for performers and catering by Kohinoor.",
+      // 200: the property's own site, which wins over the client's 300 (user, 2026-12-05); 50 and 10: the client (the site gives none)
       halls: [
-        { name: "Outdoors: the Garden Lawn and the Courtyard", capacity: 300 },
+        { name: "Any event, indoors or out", capacity: 200 },
         { name: "Kohinoor Restaurant & Lounge", capacity: 50 },
         { name: "The Boardroom", capacity: 10 },
       ],
@@ -455,11 +455,11 @@ export const keralaStays: StayPage[] = [
     },
     faqs: [
       { q: "Where is Amritha Heritage?", a: "In Thycaud, Thiruvananthapuram, a kilometre from the Central railway station and the Thampanoor bus terminal, and 10 km from the international airport." },
-      { q: "How many guests can it hold for a wedding or event?", a: "The outdoor space takes 300 covers. Kohinoor seats 50 and the boardroom 10. Tell us your numbers and we'll suggest how to use the lawn, the hall and the courtyard." },
+      { q: "How many guests can it hold for a wedding or event?", a: "Up to 200 guests, indoors or out. Kohinoor seats 50 and the boardroom 10. Tell us your numbers and we'll suggest how to use the lawn, the hall and the courtyard." },
       { q: "Can we stay the night?", a: "Yes. There are five heritage rooms for two or three guests each. Check-in is from 12 noon and check-out by 11 am." },
       { q: "Does the restaurant serve Kerala food?", a: "Yes. Kohinoor serves Kerala favourites with Indian, Indo-Chinese and European dishes. A banana-leaf meal can be arranged if you ask ahead." },
-      { q: "Can Amritha Heritage host a company meeting?", a: "Yes: conferences and seminars for a half or full day, a boardroom for 10, with Wi-Fi, in-house catering and parking. Visiting colleagues can stay in the heritage rooms." },
+      { q: "Can Amritha Heritage host a company meeting?", a: "Yes: conferences and seminars for a half or full day, a boardroom for 10, with Wi-Fi, audio-visual support, in-house catering and parking. Visiting colleagues can stay in the heritage rooms." },
     ],
-    schema: { description: "A restored early-1900s bungalow in Thycaud, Thiruvananthapuram, with five heritage rooms, the Kohinoor restaurant, a boardroom for 10 and outdoor space for 300 covers.", streetAddress: "Thycaud", locality: "Thiruvananthapuram", region: "Kerala", postalCode: "695014", checkinTime: "12:00", numberOfRooms: 5, petsAllowed: false, amenities: ["Air conditioning", "Wi-Fi", "Parking", "Restaurant", "In-house catering", "Event venue", "Boardroom", "Garden"] },
+    schema: { description: "A restored early-1900s bungalow in Thycaud, Thiruvananthapuram, with five heritage rooms, the Kohinoor restaurant, a boardroom for 10 and events for up to 200 guests.", streetAddress: "Thycaud", locality: "Thiruvananthapuram", region: "Kerala", postalCode: "695014", checkinTime: "12:00", numberOfRooms: 5, petsAllowed: false, amenities: ["Air conditioning", "Wi-Fi", "Parking", "Restaurant", "In-house catering", "Event venue", "Boardroom", "Garden"] },
   },
 ];
