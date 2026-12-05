@@ -1,7 +1,8 @@
 /**
- * Our Team, loaded from copy/pages/our-team.md (reviewed). Names and titles are the four listed under "Meet the Team"
- * on the current Our Story page; titles use "and" (copy/naming.md). The role lines describe the role, not the person.
- * The site states no biographies, so `bio` is empty until the client supplies text; it renders only when filled.
+ * Our Team. The first four are the directors listed under "Meet the Team" on the old Our Story page; the others, and the
+ * order, are the user's list (2026-12-05). Titles use "and" (copy/naming.md). A member with no `title` has no role from
+ * the client yet: the card and profile show none, and content/CLIENT-GAPS-team.md asks for it. `bio` holds only facts
+ * already on the site (data/info-pages.ts, Our Story); it renders only when filled.
  */
 import type { SiteImage } from "./properties";
 import type { Faq } from "./home";
@@ -9,20 +10,21 @@ import type { Faq } from "./home";
 export type TeamMember = {
   slug: string;
   name: string;
-  title: string;
-  role: string;
-  bio?: string;
-  /** Shown in a 4 : 5 portrait frame on /our-team, anchored to the top (`position`). Today 1600 × 909 landscape files from the current site; portrait replacements are coming (user, 2026-12-04). */
-  photo: SiteImage;
+  /** Left out until the client gives one (never guessed). */
+  title?: string;
+  role?: string;
+  bio?: string[];
+  /** Shown in a 4 : 5 portrait frame, anchored to the top (`position`). Today 1600 × 909 landscape files from the current site; portrait replacements are coming (user, 2026-12-04). Without one, the card shows the initials. */
+  photo?: SiteImage;
 };
 
 export const teamPage = {
-  title: "Citrine Hotels Leadership Team · Meet Our Directors",
+  title: "Citrine Hotels Team · Meet Our Directors and People",
   description:
-    "Meet the Citrine Hotels leadership team in Trivandrum: Prasad Manjali, Ashwadh Prasad, Smitha Prasad and Samson Benedict.",
-  h1: "The Citrine Hotels leadership team",
+    "Meet the Citrine Hotels team in Trivandrum, led by Prasad Manjali, Smitha Prasad, Ashwadh Prasad and Samson Benedict.",
+  h1: "The people behind Citrine Hotels",
   intro:
-    "The Citrine Hotels leadership team works from Trivandrum. Behind them is a team of hospitality professionals in hotel management, customer service and operations, who share one aim: that every guest is comfortable, well looked after, and wants to come back.",
+    "The Citrine Hotels team works from Trivandrum: the directors, and hospitality professionals in hotel management, customer service, operations and accounts, who share one aim: that every guest is comfortable, well looked after, and wants to come back.",
   teamHeading: "Meet the team",
   workHeading: "Work with the team",
   // "For hotel owners" waits for the client to approve that page.
@@ -51,14 +53,11 @@ export const team: TeamMember[] = [
     name: "Prasad Manjali",
     title: "CEO and Managing Director",
     role: "Leads Citrine Hospitality Ventures and sets the direction for every property it looks after.",
+    bio: [
+      "Prasad Manjali founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Samson Benedict, and leads it as CEO and Managing Director.",
+      "He is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
+    ],
     photo: photo("prasad-manjali", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"),
-  },
-  {
-    slug: "ashwadh-prasad",
-    name: "Ashwadh Prasad",
-    title: "Executive Director",
-    role: "Sits on the board and takes an executive role in running the company.",
-    photo: photo("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"),
   },
   {
     slug: "smitha-prasad",
@@ -68,10 +67,31 @@ export const team: TeamMember[] = [
     photo: photo("smitha-prasad", "Smitha Prasad, Director, Citrine Hotels and Resorts"),
   },
   {
+    slug: "ashwadh-prasad",
+    name: "Ashwadh Prasad",
+    title: "Executive Director",
+    role: "Sits on the board and takes an executive role in running the company.",
+    photo: photo("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"),
+  },
+  {
     slug: "samson-benedict",
     name: "Samson Benedict",
     title: "COO and Director",
     role: "Responsible for operations: how the hotels and resorts are run day to day.",
+    bio: ["Samson Benedict founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Prasad Manjali, and runs its operations as Chief Operating Officer."],
     photo: photo("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"),
   },
+  // the user's list (2026-12-05); "CGM" kept as given, its expansion is for the client [TM-02]
+  { slug: "rajeev-vr", name: "Rajeev VR", title: "CGM" },
+  { slug: "anu", name: "Anu", title: "Accounts" },
+  // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
+  { slug: "anju", name: "Anju" },
+  // Reservations Executives (user, 2026-12-05; "Anaswar" is the spelling)
+  { slug: "anaswar", name: "Anaswar", title: "Reservations Executive" },
+  { slug: "shivapriya", name: "Shivapriya", title: "Reservations Executive" },
+  { slug: "rajeev-mr", name: "Rajeev MR" },
 ];
+
+export const findMember = (slug: string) => team.find((m) => m.slug === slug);
+/** "Rajeev VR" → "RV": the first letter of the first and last word, for a card without a photograph. */
+export const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("").toUpperCase();

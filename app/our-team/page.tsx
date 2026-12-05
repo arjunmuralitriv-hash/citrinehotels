@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "@/components/Img";
+import { TeamCard } from "@/components/team/TeamCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
@@ -26,7 +26,7 @@ const word = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : m
 const schema = graph(
   organization,
   { "@type": "AboutPage", "@id": `${siteUrl}/our-team#page`, url: `${siteUrl}/our-team`, name: teamPage.h1, about: { "@id": orgId } },
-  ...team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.title, image: `${siteUrl}${m.photo.src}`, worksFor: { "@id": orgId } })),
+  ...team.map((m) => ({ "@type": "Person", name: m.name, url: `${siteUrl}/our-team/${m.slug}`, ...(m.title && { jobTitle: m.title }), ...(m.photo && { image: `${siteUrl}${m.photo.src}` }), worksFor: { "@id": orgId } })),
   {
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -38,14 +38,15 @@ const schema = graph(
 );
 
 /**
- * Our Team: an editorial header signed with the logo's butterfly, the leadership as a portrait grid (it wraps,
+ * Our Team: an editorial header signed with the logo's butterfly, the team as a portrait grid of cards that each open a
+ * profile (app/our-team/[slug]) (it wraps,
  * so it holds for any number of people), a strip of facts counted from the data, then where to go next and a closing
  * "Plan your stay" card. Copy from data/team.ts; no biographies until the client supplies them.
  */
 export default function OurTeam() {
   const work = teamPage.work.map((w) => ({ ...w, links: w.links.filter((l) => pageExists(l.href)) })).filter((w) => w.links.length);
   const facts = [
-    { value: word(team.length, "director", "directors"), label: "lead the company" },
+    { value: word(team.filter((m) => m.title?.includes("Director")).length, "director", "directors"), label: "lead the company" },
     { value: word(properties.length, "place", "places"), label: `in ${word(countries.length, "country", "countries")}` },
     { value: contact.office.split(",")[0], label: "is where the team works from" },
   ];
@@ -80,17 +81,7 @@ export default function OurTeam() {
             {/* One calm reveal, in CSS from first paint (globals.css .team-grid), so the portraits never wait for JavaScript. */}
             <ul className="team-grid" data-no-overlap>
               {team.map((m, i) => (
-                <li key={m.slug} className="team-card" style={{ "--i": i } as React.CSSProperties}>
-                  <div className="team-photo">
-                    <Image src={m.photo.src} alt={m.photo.alt} fill sizes="(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw" className="object-cover" style={{ objectPosition: m.photo.position }} />
-                  </div>
-                  <div className="grid gap-2">
-                    <h3 className="font-display text-h4 text-fg-primary">{m.name}</h3>
-                    <p className="eyebrow text-fg-muted">{m.title}</p>
-                    <p className="mt-2 text-body-sm text-fg-secondary">{m.role}</p>
-                    {m.bio && <p className="mt-1 text-body-sm text-fg-secondary">{m.bio}</p>}
-                  </div>
-                </li>
+                <TeamCard key={m.slug} m={m} i={i} />
               ))}
             </ul>
           </div>

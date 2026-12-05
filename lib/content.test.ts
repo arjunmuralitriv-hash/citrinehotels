@@ -74,7 +74,7 @@ import { existsSync } from "node:fs";
 import { sitePages } from "../data/pages.ts";
 test("every listed page has a route", () => {
   for (const path of sitePages) {
-    const file = path.startsWith("/stays/") ? "app/stays/[slug]/page.tsx" : `app${path === "/" ? "" : path}/page.tsx`;
+    const file = path.startsWith("/stays/") ? "app/stays/[slug]/page.tsx" : path.startsWith("/our-team/") ? "app/our-team/[slug]/page.tsx" : `app${path === "/" ? "" : path}/page.tsx`;
     assert.ok(existsSync(file), `${path}: no ${file}`);
   }
 });

@@ -6,6 +6,7 @@
 export const comingSoonSlugs = ["anubhav-resort-munnar"];
 
 import { visibleOffers } from "./offers.ts";
+import { team } from "./team.ts";
 
 export const stayPageSlugs = ["wave-water-front-resort-wayanad", "neelagiri-heritage-calicut", "vanya-nelliampathi", "le-crown-hotel-vagamon", "mango-lantern-kollam", "amritha-heritage-thiruvananthapuram", "hondaafushi-island-resort", "filitheyo-island-resort", "medhufushi-island-resort", "canareef-resort-maldives", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"];
 
@@ -16,6 +17,7 @@ export const stayPageSlugs = ["wave-water-front-resort-wayanad", "neelagiri-heri
 export const sitePages = [
   "/",
   "/our-team",
+  ...team.map((m) => `/our-team/${m.slug}`),
   "/our-story",
   "/partner-with-us",
   "/weddings-and-events",

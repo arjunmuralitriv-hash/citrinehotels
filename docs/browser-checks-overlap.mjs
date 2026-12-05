@@ -10,7 +10,7 @@ let failed = 0;
 
 const browser = await chromium.launch({ channel: "chrome" });
 // every stay page: each is built from data a CMS will edit
-for (const path of ["/", "/stays/vanya-nelliampathi", "/stays/lotus-desaru-beach-resort", "/stays/torres-de-selma-catalonia", "/stays/wave-water-front-resort-wayanad", "/stays/hondaafushi-island-resort", "/stays/filitheyo-island-resort", "/stays/medhufushi-island-resort", "/stays/canareef-resort-maldives", "/stays/neelagiri-heritage-calicut", "/stays/le-crown-hotel-vagamon", "/stays/mango-lantern-kollam", "/stays/amritha-heritage-thiruvananthapuram", "/weddings-and-events", "/offers", "/our-team", "/our-story", "/partner-with-us", "/privacy", "/cookies", "/cookie-settings"]) {
+for (const path of ["/", "/stays/vanya-nelliampathi", "/stays/lotus-desaru-beach-resort", "/stays/torres-de-selma-catalonia", "/stays/wave-water-front-resort-wayanad", "/stays/hondaafushi-island-resort", "/stays/filitheyo-island-resort", "/stays/medhufushi-island-resort", "/stays/canareef-resort-maldives", "/stays/neelagiri-heritage-calicut", "/stays/le-crown-hotel-vagamon", "/stays/mango-lantern-kollam", "/stays/amritha-heritage-thiruvananthapuram", "/weddings-and-events", "/offers", "/our-team", "/our-team/prasad-manjali", "/our-team/anju", "/our-story", "/partner-with-us", "/privacy", "/cookies", "/cookie-settings"]) {
   for (const width of widths) {
     for (const stress of [false, true]) {
       // reduced motion: every section shows at once, instead of fading in on scroll (hidden text cannot be checked)
