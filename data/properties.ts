@@ -45,6 +45,9 @@ export type Property = {
   locationNote?: string;
   /** From the listing's "Get Directions" link; left out where the pin is known to be wrong. */
   coordinates?: { lat: number; lng: number };
+  /** The property's own Google Maps listing (its "cid", from the place's Maps link), for the map and Get directions. A
+   * string: the number is too large for a JS number. */
+  googleMapsCid?: string;
   /** Left out until a photograph is supplied (the page shows a plain panel). */
   image?: SiteImage;
   /** Citrine's role. Never shown on a page (user, 2026-12-02: no "managed by" or "associated" tags); kept only so structured
@@ -66,6 +69,7 @@ export const properties: Property[] = [
   {
     slug: "wave-water-front-resort-wayanad",
     name: "Wave Water Front Resort",
+    googleMapsCid: "10666883399348324872",
     country: "India",
     region: "Kerala",
     place: "Wayanad",
@@ -75,7 +79,8 @@ export const properties: Property[] = [
     heroFact: "Overlooking Karapuzha Lake",
     fact: "An infinity pool that looks out over Karapuzha Lake.",
     locationNote: "Near Edakkal Caves.",
-    coordinates: { lat: 11.7151292, lng: 76.1271185 },
+    // the property's own Google listing, "The Wave by Citrine" (2026-12-05); the earlier pin was about 13 km off, near Kalpetta
+    coordinates: { lat: 11.6091461, lng: 76.190666 },
     image: {
       src: "/images/wave/wave-aerial.webp",
       width: 1674,
@@ -89,6 +94,7 @@ export const properties: Property[] = [
   {
     slug: "neelagiri-heritage-calicut",
     name: "Neelagiri Heritage",
+    googleMapsCid: "10971392875160299528",
     country: "India",
     region: "Kerala",
     place: "Calicut",
@@ -112,6 +118,7 @@ export const properties: Property[] = [
   {
     slug: "vanya-nelliampathi",
     name: "Vanya Holiday Resort",
+    googleMapsCid: "11622674447159785710",
     country: "India",
     region: "Kerala",
     place: "Nelliampathi",
@@ -161,6 +168,7 @@ export const properties: Property[] = [
   {
     slug: "le-crown-hotel-vagamon",
     name: "Le Crown Hotel",
+    googleMapsCid: "5333359989183222031",
     country: "India",
     region: "Kerala",
     place: "Vagamon",
@@ -186,6 +194,7 @@ export const properties: Property[] = [
   {
     slug: "mango-lantern-kollam",
     name: "Mango Lantern",
+    googleMapsCid: "5922040190689410133",
     country: "India",
     region: "Kerala",
     place: "Kollam",
@@ -210,6 +219,7 @@ export const properties: Property[] = [
   {
     slug: "vishram-village-varkala",
     name: "Vishram Village",
+    googleMapsCid: "12664547859361927746",
     country: "India",
     region: "Kerala",
     place: "Varkala",
@@ -234,6 +244,7 @@ export const properties: Property[] = [
     // Southernmost in Kerala, so last of the Kerala group. Facts: content/external/amritha-heritage.md (client brochure).
     slug: "amritha-heritage-thiruvananthapuram",
     name: "Amritha Heritage",
+    googleMapsCid: "5950441461303168262",
     country: "India",
     region: "Kerala",
     place: "Thiruvananthapuram",
@@ -265,6 +276,7 @@ export const properties: Property[] = [
   {
     slug: "hondaafushi-island-resort",
     name: "Hondaafushi Island Resort",
+    googleMapsCid: "14319402225647702948",
     country: "Maldives",
     region: "Haa Dhaalu Atoll",
     place: "Hondaafushi",
@@ -280,6 +292,7 @@ export const properties: Property[] = [
   {
     slug: "filitheyo-island-resort",
     name: "Filitheyo Island Resort",
+    googleMapsCid: "16428183644958457703",
     country: "Maldives",
     region: "Faafu Atoll",
     place: "Filitheyo",
@@ -295,6 +308,7 @@ export const properties: Property[] = [
   {
     slug: "medhufushi-island-resort",
     name: "Medhufushi Island Resort",
+    googleMapsCid: "2830905517967207474",
     country: "Maldives",
     region: "Meemu Atoll",
     place: "Medhufushi",
@@ -309,6 +323,7 @@ export const properties: Property[] = [
   {
     slug: "canareef-resort-maldives",
     name: "Canareef Resort Maldives",
+    googleMapsCid: "12550990703993378010",
     country: "Maldives",
     region: "Addu Atoll",
     place: "Addu",
@@ -323,6 +338,7 @@ export const properties: Property[] = [
   {
     slug: "lotus-desaru-beach-resort",
     name: "Lotus Desaru Beach Resort & Spa",
+    googleMapsCid: "18218474012205049328",
     country: "Malaysia",
     region: "Johor",
     place: "Johor",
@@ -349,10 +365,11 @@ export const properties: Property[] = [
     },
   },
   {
-    // Place from the property's own site (copy/pages/stays-torres-de-selma-catalonia.md). No pin: the old listing's is in Kerala
-    // and the property's site states none, so it is not drawn on any map until the client supplies coordinates.
+    // Place from the property's own site (copy/pages/stays-torres-de-selma-catalonia.md). The pin and map are its own Google
+    // listing (which links to torresdeselma.com); the old Citrine listing's pin was in Kerala [TS-02].
     slug: "torres-de-selma-catalonia",
     name: "Torres de Selma",
+    googleMapsCid: "9606929058286662590",
     country: "Spain",
     region: "Catalonia",
     place: "Catalonia",
@@ -365,6 +382,8 @@ export const properties: Property[] = [
     heroFact: "An Ayurveda retreat in the Catalan mountains",
     fact: "An Ayurveda retreat in a stone estate begun around 945.",
     locationNote: "About an hour by car from Barcelona and Reus airports.",
+    // the property's own Google listing (links to torresdeselma.com), 2026-12-05 [TS-02]
+    coordinates: { lat: 41.3579546, lng: 1.4593513 },
     image: {
       // the property's own photo at full size (content/external/torres-de-selma.md); permission still open [TS-03]
       src: "/images/torres/torres-aerial-estate.webp",

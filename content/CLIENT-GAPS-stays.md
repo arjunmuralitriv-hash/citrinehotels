@@ -10,7 +10,7 @@ Checked 2026-12-04. All twelve live stay pages use one layout and the same heade
 | Le Crown Hotel | Larger restaurant, pool and banquet photos (today about 980 px wide, so they show smaller than the page width) |
 | Wave Water Front Resort | A landscape photo for the campfire (today portrait) |
 | Lotus Desaru Beach Resort & Spa | A photo for beside the intro; how guests arrive (airport, transfer, drive time) |
-| Torres de Selma | Amenities list; what is nearby, with distances; a map pin or exact address for directions [TS-02] |
+| Torres de Selma | Amenities list; what is nearby, with distances; confirm the map pin, now taken from the property's own Google listing (Partida Torres de Selma s/n, 43714 El Pla de Manlleu; user, 2026-12-05) [TS-02] |
 | Hondaafushi, Filitheyo | Events (does the resort host them?); what is nearby; more before-you-travel tips (seaplane/domestic flight, luggage, timing) |
 | Medhufushi | What is nearby; map pin; more before-you-travel tips |
 | Canareef | Map pin; more before-you-travel tips |

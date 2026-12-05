@@ -607,7 +607,7 @@ export const stayPages: StayPage[] = [
   {
     // Copy: copy/pages/stays-torres-de-selma-catalonia.md. Facts: the property's own website, re-read 2026-12-02
     // (content/external/torres-de-selma.md). No role line (CLAUDE.md "Role lines"), no prices (rates stay in content/ only).
-    // Left out until the client answers: room capacity [TS-06], group size [TS-07], a map pin [TS-02], the estate's own photos
+    // Left out until the client answers: room capacity [TS-06], group size [TS-07], the estate's own photos
     // [TS-03], and bed and breakfast (its dates ended in 2025). "Who it suits" is covered by the intro, programmes and retreat
     // sections. The copy's "Ayurveda in Kerala" link (Vishram) is not used: its Ayurveda centre is unconfirmed [VV-02].
     slug: "torres-de-selma-catalonia",

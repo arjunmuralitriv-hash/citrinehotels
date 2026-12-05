@@ -81,7 +81,7 @@ export const verifyIds: Record<string, string[]> = {
   "torres-de-selma-catalonia:rooms": ["TS-06"], // how many guests each room sleeps
   "torres-de-selma-catalonia:events": ["TS-07"], // the largest group the estate takes
   "torres-de-selma-catalonia:cancellation": ["TS-08"], // whether the terms apply to enquiries through Citrine
-  "torres-de-selma-catalonia:address": ["TS-02"], // no map pin until the client gives coordinates
+  "torres-de-selma-catalonia:address": ["TS-02"], // pin from the property's Google listing; the client to confirm
 
   // events
   "venue:wave-water-front-resort-wayanad": ["W-03"],

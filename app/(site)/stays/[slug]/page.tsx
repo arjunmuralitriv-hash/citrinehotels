@@ -26,6 +26,7 @@ import { PhoneIcon } from "@/components/icons";
 import { PageLink } from "@/components/PageLink";
 import { BeforeYouTravel } from "@/components/stay/BeforeYouTravel";
 import { StayMap } from "@/components/stay/StayMap";
+import { mapsCid } from "@/lib/maps";
 
 /** A property gets a page once the CMS (or data/stays.ts) has its page, or its "coming soon" page: those are prerendered,
  * a property added later renders on its first visit, and every other slug is a 404 (proxy.ts). (dynamicParams = false is
@@ -221,7 +222,10 @@ export default async function StayRoute({ params }: Props) {
   // WhatsApp is shown as Call only until the client confirms the number takes WhatsApp (copy note); this is the sheet's number.
   const desk = contact.mobiles[0];
   // the property's own listing where we have it; otherwise its coordinates
-  const directions = stay.gettingThere.mapQuery
+  const cid = mapsCid(property.googleMapsCid);
+  const directions = cid
+    ? `https://www.google.com/maps?cid=${cid}`
+    : stay.gettingThere.mapQuery
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stay.gettingThere.mapQuery)}`
     : property.coordinates && `https://www.google.com/maps/search/?api=1&query=${property.coordinates.lat},${property.coordinates.lng}`;
 
@@ -603,9 +607,9 @@ export default async function StayRoute({ params }: Props) {
                 )}
               </div>
             </div>
-            {stay.gettingThere.mapQuery && (
+            {(cid || stay.gettingThere.mapQuery) && (
               <div className="lg:col-span-2">
-                <StayMap query={stay.gettingThere.mapQuery} name={property.name} />
+                <StayMap cid={cid} query={stay.gettingThere.mapQuery} name={property.name} />
               </div>
             )}
           </div>
