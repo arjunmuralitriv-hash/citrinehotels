@@ -132,7 +132,7 @@ export const stayPages: StayPage[] = [
       intro: "Designed for a comfortable stay amidst Wayanad’s natural surroundings, the resort offers 21 air-conditioned rooms, each featuring a private balcony.",
       // one room category only (user, 2026-12-04)
       items: [
-        { name: "Wave Exotica", text: "A comfortable accommodation option featuring a double bed or twin beds, air-conditioning and a private balcony overlooking the surrounding greenery.", amenities: ["air-conditioning", "balcony"], image: img("/images/wave/wave-double-room.webp", 1672, 941, "A Wave Exotica room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", "40% 55%") },
+        { name: "Wave Exotica", tagline: "Your own balcony on the greenery.", text: "A comfortable accommodation option featuring a double bed or twin beds, air-conditioning and a private balcony overlooking the surrounding greenery.", facts: [{ label: "Beds", value: "A double bed, or two twin beds" }, { label: "Extra guests", value: "Extra mattress, at a charge" }], amenities: ["air-conditioning", "balcony", "bed-twin", "wifi"], image: img("/images/wave/wave-double-room.webp", 1672, 941, "A Wave Exotica room at Wave Water Front Resort with a padded headboard, and the balcony door open onto the trees", "40% 55%") },
       ],
       together: {
         heading: "Staying together",
@@ -143,6 +143,28 @@ export const stayPages: StayPage[] = [
           { label: "Guests above 12 years", value: "Adult rate applicable" },
         ],
       },
+    },
+    // services from the fact sheet [p2]
+    included: {
+      heading: "For every guest",
+      items: [
+        { icon: "wifi", title: "Free Wi-Fi", detail: "Complimentary for guests" },
+        { icon: "parking", title: "Free parking", detail: "At the resort" },
+        { icon: "front-desk", title: "Front desk and concierge", detail: "Open 24 hours" },
+        { icon: "housekeeping", title: "Housekeeping and laundry", detail: "During your stay" },
+        { icon: "doctor", title: "Doctor on call", detail: "Through the front desk" },
+        { icon: "accessible", title: "Wheelchair accessible", detail: "For guests who need it" },
+      ],
+      note: { title: "Airport transfers", detail: "On request, at an additional charge", icon: "shuttle" },
+    },
+    amenities: {
+      heading: "At the resort",
+      image: img("/images/wave/wave-pavilion.webp", 1945, 809, "A tiled pavilion on the lawn beside the lake at Wave Water Front Resort", "50% 55%"),
+    },
+    activity: {
+      heading: "Out on Karapuzha Lake",
+      text: "The resort sits on the banks of Karapuzha Lake. Boat rides can be arranged on request, as can a jungle safari, water sports, a cooking class or a day of Wayanad sightseeing, including the Edakkal Caves. Tell our team what you would like when you enquire.",
+      image: img("/images/wave/wave-lake-palms.webp", 1476, 1066, "Karapuzha Lake through the palms from Wave Water Front Resort", "50% 65%"),
     },
     dining: {
       heading: "Food & dining",
@@ -156,7 +178,7 @@ export const stayPages: StayPage[] = [
       ],
     },
     recreation: {
-      image: { ...img("/images/wave/wave-lake-palms.webp", 1476, 1066, "Karapuzha Lake through the palms from Wave Water Front Resort", "50% 65%"), caption: "Karapuzha Lake from the resort" },
+      image: { ...img("/images/wave/wave-pool.webp", 1944, 809, "The pool in front of a tiled cottage at Wave Water Front Resort", "50% 55%"), caption: "The pool beside the cottages" },
       heading: "Experiences at the resort",
       intro: "From leisurely afternoons by the pool to evenings around a campfire, Wave Water Front Resort offers a variety of ways to enjoy your time in Wayanad. Guests can also enquire about curated experiences and activities in and around the destination.",
       items: [
@@ -237,6 +259,12 @@ export const stayPages: StayPage[] = [
       { q: "What are the check-in and check-out timings?", a: "Check-in begins at 2 pm, and check-out is by 11 am." },
       { q: "Are children allowed at the resort?", a: "Yes. Children below 6 years stay complimentary. Child rates apply for those aged 6–12 years, while guests above 12 years are charged at the adult rate. Please contact our reservations team for applicable rates." },
       { q: "What meal plans are available?", a: "Guests can choose between breakfast only (CP), breakfast and one main meal (MAP), or breakfast, lunch and dinner (AP)." },
+      { q: "Is there Wi-Fi and parking?", a: "Yes. Wi-Fi and parking are complimentary for guests." },
+      { q: "Can the resort arrange airport transfers?", a: "Yes, on request and at an additional charge. Let our reservations team know your arrival details in advance." },
+      { q: "What can we do around the resort?", a: "Boat rides, jungle safaris, water sports, cooking classes and Wayanad sightseeing, including the Edakkal Caves, can be arranged on request. At the resort there is an infinity pool, a spa, a gym, a badminton court, a game room and a children’s play area." },
+      { q: "What do we need to bring at check-in?", a: "Valid government-issued photo identification for each guest, such as an Aadhaar card, passport or driving licence." },
+      { q: "Are pets or outside food allowed?", a: "No. Pets and outside food are not permitted at the resort." },
+      { q: "Is the resort wheelchair accessible?", a: "Yes. The resort is wheelchair accessible, and a doctor is available on call." },
       { q: "Can the resort accommodate private events and corporate meetings?", a: "Yes. The resort has a conference room and banquet facility for private celebrations, gatherings, meetings and conferences. Contact our team with your preferred date and guest count for further details." },
     ],
     schema: {
