@@ -21,6 +21,8 @@ export const contact = {
   whatsapp: { label: "+91 73567 77860", number: "917356777860" },
   email: "crs@citrinehotels.com",
   office: "Trivandrum, Kerala",
+  /** The office's street address (user, 2026-12-06). */
+  officeAddress: { street: "93/1744, VV Road, Pattoor, Pettah PO", locality: "Trivandrum", region: "Kerala", postalCode: "695024" },
   /** The registered name (client, 2026-12-01), for legal text only: copyright line, structured data legalName. */
   company: "Citrine Hospitality Ventures Private Limited",
   /** The team's reply time (client, 2026-12-01: "within 6 hours"); every reply promise uses it. */
@@ -36,6 +38,8 @@ export const contact = {
 export const telHref = (p: Phone) => `tel:${p.tel}`;
 export const whatsappHref = `https://wa.me/${contact.whatsapp.number}`;
 export const mailHref = `mailto:${contact.email}`;
+const a = contact.officeAddress;
+export const officeLine = `${a.street}, ${a.locality} ${a.postalCode}, ${a.region}`;
 
 /**
  * WhatsApp by property (client, 2026-12-01): Neelagiri Heritage +91 73567 77861, Wave +91 90723 17775; Vanya and every

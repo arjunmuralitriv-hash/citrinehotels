@@ -1,6 +1,6 @@
 import { getSite } from "@/lib/cms";
 import { legalLinks } from "@/data/legal";
-import { contact, mailHref, telHref } from "@/config/contact";
+import { contact, mailHref, officeLine, telHref } from "@/config/contact";
 import { LogoFull } from "./Logo";
 import { vAttr } from "@/data/verify";
 import { ChevronIcon, MailIcon, PhoneIcon } from "./icons";
@@ -67,6 +67,7 @@ export async function SiteFooter() {
       { label: contact.tollFree.label, href: telHref(contact.tollFree), note: "Toll free in India" },
       { label: reservations.label, href: telHref(reservations), note: "Reservations" },
       { label: contact.email, href: mailHref, note: "Email" },
+      { label: officeLine, note: "Office" },
     ],
   };
 

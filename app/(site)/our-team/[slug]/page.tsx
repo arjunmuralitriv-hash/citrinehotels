@@ -9,7 +9,7 @@ import { TeamCard, TeamPortrait } from "@/components/team/TeamCard";
 import { teamPage, type TeamMember } from "@/data/team";
 import { PhotoHero } from "@/components/PhotoHero";
 import { getContent } from "@/lib/cms";
-import { contact } from "@/config/contact";
+import { contact, officeLine } from "@/config/contact";
 import { siteUrl } from "@/config/site";
 import { absUrl, graph, orgId, organization } from "@/lib/schema";
 
@@ -51,7 +51,7 @@ export default async function TeamProfile({ params }: Props) {
   const url = `${siteUrl}/our-team/${m.slug}`;
   const facts = [
     { label: "Company", value: "Citrine Hospitality Ventures Pvt. Ltd." },
-    { label: "Office", value: contact.office },
+    { label: "Office", value: officeLine },
   ];
 
   const schema = graph(

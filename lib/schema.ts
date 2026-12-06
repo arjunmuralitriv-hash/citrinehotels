@@ -20,6 +20,7 @@ export const organization = {
   logo: `${siteUrl}/logo.png`,
   email: contact.email,
   telephone: "+91-1800-2020-166",
+  address: { "@type": "PostalAddress", streetAddress: contact.officeAddress.street, addressLocality: contact.officeAddress.locality, addressRegion: contact.officeAddress.region, postalCode: contact.officeAddress.postalCode, addressCountry: "IN" },
   // areaServed "IN" is about the toll-free number (it only works from India), not the brand; the second number is for callers abroad.
   contactPoint: [
     { "@type": "ContactPoint", contactType: "reservations", telephone: "+91-1800-2020-166", email: contact.email, areaServed: "IN" },
