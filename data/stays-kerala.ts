@@ -151,7 +151,7 @@ export const keralaStays: StayPage[] = [
     },
     dining: {
       heading: "Food and drink",
-      image: wide(img("/images/lecrown/lecrown-restaurant.webp", 986, 658, "The glass-walled restaurant at Le Crown, tables set before windows onto the hills", "50% 55%"), "The restaurant, walled in glass"),
+      image: wide(img("/images/lecrown/lecrown-restaurant.webp", 1535, 1024, "The glass-walled restaurant at Le Crown, tables set before windows onto the hills", "50% 55%"), "The restaurant, walled in glass"),
       items: [
         { name: "Multi-cuisine restaurant", concept: "Chinese, Continental and pan-Indian, behind glass walls that look out over the hills" },
         { name: "Coffee shop", concept: "For the hours in between" },
@@ -159,7 +159,7 @@ export const keralaStays: StayPage[] = [
       ],
     },
     recreation: {
-      image: wide(img("/images/lecrown/lecrown-rooftop-pool.webp", 981, 664, "The rooftop infinity pool at Le Crown, its edge meeting the green hills", "50% 60%"), "The rooftop infinity pool"),
+      image: wide(img("/images/lecrown/lecrown-rooftop-pool.webp", 1524, 1032, "The rooftop infinity pool at Le Crown, its edge meeting the green hills", "50% 60%"), "The rooftop infinity pool"),
       heading: "Things to do",
       intro: "Kurisumala is about 4.6 km from the hotel, the Pine Forest about 5.4 km and the Adventure Park about 6.4 km. Ask us to arrange any of these when you enquire.",
       items: [
@@ -175,7 +175,7 @@ export const keralaStays: StayPage[] = [
       note: "Activities are arranged locally, and depend on availability and the weather. Also worth a day: Vagamon Meadows, Vagamon Lake, Parunthumpara, Illikkal Kallu, Karikadu Viewpoint and the Ulipooni Wildlife Sanctuary.",
     },
     events: {
-      image: wide(img("/images/lecrown/lecrown-banquet-hall.webp", 981, 664, "The banquet hall at Le Crown, set theatre-style with rows of chairs facing a stage", "50% 55%"), "The banquet hall"),
+      image: wide(img("/images/lecrown/lecrown-banquet-hall.webp", 1525, 1031, "The banquet hall at Le Crown, set theatre-style with rows of chairs facing a stage", "50% 55%"), "The banquet hall"),
       heading: "Made for working trips and offsites",
       intro: "Le Crown has a banquet hall that also works as an auditorium, and a board room for meetings and conferences. There are high-speed lifts, the Wi-Fi is free, and the front desk is open around the clock.",
       occasions: ["Meetings and conferences", "Team offsites", "Celebrations"],
