@@ -109,7 +109,7 @@ const stayPage = [
   strs("intro", { long: true, required: true }),
   img("hero", { required: true }),
   img("introImage", { description: "Beside the intro." }),
-  obj("awards", [str("heading", { required: true }), str("label"), strs("paragraphs", { long: true })], { description: "Shown beside the intro. A property without awards fills 'At a glance' instead." }),
+  obj("awards", [str("heading", { required: true }), str("label"), strs("paragraphs", { long: true })], { description: "Shown beside the intro. 'At a glance', when filled, sits under the awards." }),
   obj("glance", [str("heading", { required: true }), rows("rows")], { title: "At a glance" }),
   obj(
     "rooms",

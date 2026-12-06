@@ -293,25 +293,29 @@ export default async function StayRoute({ params }: Props) {
                 <p key={t}>{t}</p>
               ))}
             </div>
-            {stay.awards && (
-              <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8">
-                <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
-                  {stay.awards.heading}
-                </h2>
-                {stay.awards.label && <p className="eyebrow text-fg-muted">{stay.awards.label}</p>}
-                <div className="grid gap-4 text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
-                  {stay.awards.paragraphs.map((t) => (
-                    <p key={t}>{t}</p>
-                  ))}
-                </div>
-              </div>
-            )}
-            {!stay.awards && stay.glance && (
-              <div className="grid content-start gap-4 lg:col-span-5 lg:col-start-8" {...vAttr(`${stay.slug}:glance`)}>
-                <h2 id="glance-title" className="font-heading text-h3 text-fg-primary">
-                  {stay.glance.heading}
-                </h2>
-                <Table rows={stay.glance.rows} caption={stay.glance.heading} />
+            {(stay.awards || stay.glance) && (
+              <div className="grid content-start gap-12 lg:col-span-5 lg:col-start-8">
+                {stay.awards && (
+                  <div className="grid content-start gap-4">
+                    <h2 id="awards-title" className="font-heading text-h3 text-fg-primary">
+                      {stay.awards.heading}
+                    </h2>
+                    {stay.awards.label && <p className="eyebrow text-fg-muted">{stay.awards.label}</p>}
+                    <div className="grid gap-4 text-body text-fg-secondary" {...vAttr(`${stay.slug}:awards`)}>
+                      {stay.awards.paragraphs.map((t) => (
+                        <p key={t}>{t}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {stay.glance && (
+                  <div className="grid content-start gap-4" {...vAttr(`${stay.slug}:glance`)}>
+                    <h2 id="glance-title" className="font-heading text-h3 text-fg-primary">
+                      {stay.glance.heading}
+                    </h2>
+                    <Table rows={stay.glance.rows} caption={stay.glance.heading} />
+                  </div>
+                )}
               </div>
             )}
             {stay.introImage && (

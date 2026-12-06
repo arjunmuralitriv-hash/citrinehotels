@@ -35,7 +35,7 @@ export type StayPage = {
   eyebrow: string;
   intro: string[];
   hero: SiteImage;
-  /** Beside the intro: the awards, or for a property without any, `glance` (key facts as a table). One of the two. */
+  /** Beside the intro: the awards and/or `glance` (key facts as a table); with both, the glance sits under the awards. */
   awards?: { heading: string; label?: string; paragraphs: string[] };
   glance?: { heading: string; rows: Row[] };
   /** `common`: in-room amenities shared by every room, shown once above the rooms. */
@@ -276,6 +276,18 @@ export const stayPages: StayPage[] = [
       paragraphs: [
         "Vanya’s distinctive setting and hospitality have earned it recognition on the regional tourism stage. In 2022, the resort received both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, followed by the SATA Award again in 2023.",
         "Two consecutive years of SATA recognition, and an experience shaped by the very wilderness that surrounds it.",
+      ],
+    },
+    // vanya-details.md; no check-out time until the client confirms it (the sheet says "11.00 PM")
+    glance: {
+      heading: "At a glance",
+      rows: [
+        { label: "Rooms", value: "14, in three styles" },
+        { label: "Breakfast", value: "Included with every stay" },
+        { label: "Check-in", value: "From 2 pm" },
+        { label: "Pool", value: "Open 7 am to 7 pm" },
+        { label: "The last 900 m", value: "By the resort's free jeep" },
+        { label: "Cochin airport", value: "110 km" },
       ],
     },
     rooms: {

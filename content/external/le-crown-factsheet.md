@@ -184,3 +184,24 @@ From https://lecrownhotel.com/images/, saved as WebP (quality 85, original size)
 Left out: images with words over them (`hme-dining-image`, `home-vagamon-image`, `overview-img`), the 3D rendering (`welcome-image`), the two small duplicates (`about-image`, `about-image-2`, 702 px), and the activity pictures (`campfire`, `lake-fishing`, `paragliding`, `trekking`), which look like stock photos of people rather than the hotel.
 
 Room categories (2026-12-03): `accommodation/thumbs/{emerald,sapphire,ruby}-tiara-main-large.webp` (1512 × 1009) → `lecrown-emerald-tiara`, `lecrown-sapphire-tiara`, `lecrown-ruby-tiara` (one editorial row each in Rooms); `emerald-tiara-01/02`, `sapphire-tiara-02`, `ruby-tiara-02` → the bed and balcony views in the gallery.
+
+## The hotel's website, read in full (2026-12-06)
+
+All pages of https://lecrownhotel.com/ linked from its menu (home, overview, accommodations, the five room pages, facilities, dining, activities, Vagamon, contact, reservation). Used on the page where the sheet is silent:
+
+| Fact | Page |
+|---|---|
+| PIN code 685503 ("Vagamon, Idukki, Kerala 685503") | contact.html |
+| Pearl Tiara: king bed; windows onto a tea-plantation valley and hills | pearl-tiara.html |
+| Emerald Tiara: a stream winding along the valley floor into a lake | emerald-tiara.html |
+| Sapphire Tiara: balconies onto green mountain slopes | sapphire-tiara.html |
+| Ruby Tiara: king bed; a sit-out over a lake | ruby-tiara.html |
+| Diamond Tiara Suite: king bed; living and dining area; floor-to-ceiling windows; wrap-around balconies; a lake beneath the mountains | diamond-tiara-suite.html |
+| Every room page lists the same amenities, including double and twin options, hot and cold water and housekeeping | all room pages |
+| High-speed lifts; landscaped garden; executive bar | overview.html |
+| Rock climbing and rappelling guided by the adventure centre in Vagamon | activities.html |
+| Vagamon Lake (boating); Ayyappan Kovil, a 200 m suspension bridge; Karikadu Viewpoint, the highest point, by jeep | vagamon.html |
+
+The website states no room sizes, occupancy, meal plans, opening hours, check-in rules, ID, children, cancellation, distances or event capacities. It shows no prices.
+
+**Disagreements:** the Ruby Tiara page describes a sit-out, while the sheet says every room has a balcony (the sheet wins); the Ruby page names a king bed but its list says "double and twin options"; the accommodations page reuses the Emerald text for the Diamond suite. The hotel's own numbers (+91 80780 76622, +91 80780 71222) and email are not used; enquiries go to Citrine.
