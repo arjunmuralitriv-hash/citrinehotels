@@ -69,7 +69,7 @@ export const maldivesStays: StayPage[] = [
     recreation: {
       heading: "In the water",
       intro: "Haa Dhaalu has rich marine life, and there are dive sites close to the island, with instructors at the resort. Snorkellers can go out on a snorkelling safari, and there are water sports with and without engines. On the island, an infinity pool looks out over the sea.",
-      image: wide(H("aerial-sandbank", 1440, 962, "An aerial view of a white sandbank in turquoise water near Hondaafushi", "50% 50%"), "A sandbank trip"),
+      image: wide(H("infinity-pool", 1620, 1080, "White loungers along the edge of an infinity pool that meets the sea at Hondaafushi", "50% 55%"), "The infinity pool"),
       items: [
         { icon: "sea-sports", title: "Diving", detail: "With instructors at the resort" },
         { icon: "beach", title: "Snorkelling safari" },
@@ -78,8 +78,13 @@ export const maldivesStays: StayPage[] = [
         { icon: "pool", title: "Infinity pool", detail: "By the beach, among the palms" },
         { icon: "spa", title: "Veli Spa", detail: "Asian massages and local treatments" },
         { icon: "gym", title: "Fitness room" },
-        { icon: "beach", title: "Excursions", detail: "Fishing, island hopping, dolphins, a sandbank" },
       ],
+    },
+    // the sheet's excursions [p2]
+    activity: {
+      heading: "Out from the island",
+      text: "The resort runs trips out from Hondaafushi: night and morning fishing, island hopping, dolphin watching, a snorkelling safari and an excursion to a sandbank. Tell us which you'd like when you enquire, and we'll arrange them with the resort.",
+      image: H("aerial-sandbank", 1440, 962, "An aerial view of a white sandbank in turquoise water near Hondaafushi", "50% 50%"),
     },
     gettingThere: {
       heading: "Getting there",
@@ -101,7 +106,15 @@ export const maldivesStays: StayPage[] = [
           details,
         ],
       },
-      tips: { heading: "Good to know", items: [{ icon: "beach", title: "Excursions", text: "Ask us about fishing, island hopping, dolphin watching or a sandbank trip when you enquire." }] },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "beach", title: "Excursions", text: "Ask us about fishing, island hopping, dolphin watching or a sandbank trip when you enquire." },
+          { icon: "boat", title: "Diving", text: "There are dive sites close to the island, and the resort's instructors take you out. Tell us if you'd like to dive." },
+          { icon: "food", title: "A special occasion", text: "The kitchen can set a special menu, such as dinner on the beach. Tell us what you're celebrating." },
+          { icon: "id", title: "Before you book", text: "The resort says room sizes, capacities and amenities may change without notice. We confirm the details with the resort for your dates." },
+        ],
+      },
     },
     plan: { heading: "Plan your stay at Hondaafushi", text: "Tell us your dates, how many adults and children, and which bungalow you'd like. We'll check with the resort and confirm availability and the transfer." },
     alsoIn: {
@@ -119,6 +132,9 @@ export const maldivesStays: StayPage[] = [
       { q: "Can I dive at Hondaafushi?", a: "Yes. There are dive sites close to the island, and the resort has dive instructors." },
       { q: "Is there a pool?", a: "Yes. An infinity pool by the beach, among the palms." },
       { q: "Is there a spa?", a: "Yes. Veli Spa offers Asian massages and treatments drawn from local tradition." },
+      { q: "What is in each bungalow?", a: "Air conditioning, a minibar, tea and coffee making, satellite TV, a telephone, a safe and a hair dryer." },
+      { q: "Where can we eat?", a: "The Main Restaurant serves an international buffet at breakfast, lunch and dinner, and Thila Bar serves drinks. For a celebration, the kitchen can set a special menu, such as dinner on the beach." },
+      { q: "What else is there to do?", a: "Water sports with and without engines, a snorkelling safari, a fitness room, and excursions: fishing, island hopping, dolphin watching and a sandbank trip." },
     ],
     schema: { description: "Beach bungalows on a forested island in Haa Dhaalu Atoll, Maldives, with diving, water sports and a spa.", streetAddress: "", locality: "", region: "Haa Dhaalu Atoll", postalCode: "", country: "MV", numberOfRooms: 59, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Infinity pool", "Spa", "Fitness room", "Diving", "Water sports", "Air conditioning"] },
   },
@@ -183,7 +199,12 @@ export const maldivesStays: StayPage[] = [
         { icon: "gym", title: "Gym" },
         { icon: "games", title: "Volleyball, table tennis, billiards and darts" },
       ],
-      note: "Excursions: night and morning fishing, snorkelling trips, honeymoon excursions and island hopping to nearby local islands.",
+    },
+    // the sheet's excursions [p2]
+    activity: {
+      heading: "Out from the island",
+      text: "The resort runs trips across Faafu Atoll: night and morning fishing, snorkelling trips, honeymoon excursions and island hopping to the local islands around Filitheyo. Tell us which you'd like when you enquire, and we'll arrange them with the resort.",
+      image: F("lagoon-island", 1620, 1080, "The palms of Filitheyo seen across bright, clear shallows", "50% 55%"),
     },
     gettingThere: {
       heading: "Getting there",
@@ -198,7 +219,15 @@ export const maldivesStays: StayPage[] = [
         heading: "Your arrival",
         stops: [{ icon: "plane", title: "Malé", chip: "International arrival", text: "Fly to Malé International Airport. The resort is 118 km from the airport." }, details],
       },
-      tips: { heading: "Good to know", items: [{ icon: "beach", title: "The reef", text: "Use the marked exits to reach the house reef. The resort's map shows eight." }] },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "beach", title: "The reef", text: "Use the marked exits to reach the house reef. The resort's map shows eight." },
+          { icon: "boat", title: "Diving courses", text: "The Werner Lau Diving Centre teaches SSI, CMAS and PADI courses in several languages, and offers Nitrox. Tell us if you'd like to dive." },
+          { icon: "plane", title: "The transfer", text: "The resort is 118 km from Malé. We confirm with the resort how you'll travel from the airport and how long it takes." },
+          { icon: "food", title: "A special occasion", text: "The kitchen can set a menu for a celebration, on the beach, by the pool or in the bar." },
+        ],
+      },
     },
     plan: { heading: "Plan your stay at Filitheyo", text: "Tell us your dates, how many adults and children, and whether you'd like a villa on the beach or over the water. We'll check with the resort and confirm availability and the transfer." },
     alsoIn: {
@@ -215,6 +244,10 @@ export const maldivesStays: StayPage[] = [
       { q: "What kinds of villas are there?", a: "Superior Villas (56 m²) and Deluxe Villas (67 m²) on the island, and Water Villas (90 m²) over the lagoon. All have thatched roofs and a wooden sundeck." },
       { q: "Can I learn to dive?", a: "Yes. The Werner Lau Diving Centre runs courses to SSI, CMAS and PADI standards, and offers Nitrox." },
       { q: "Where can we eat?", a: "At the Main Restaurant (buffet), the Sunset Restaurant & Bar at the tip of the island, and Filitheyo Bar. Private dinners can be set on the beach or by the pool." },
+      { q: "How do I get to Filitheyo?", a: "Fly to Malé International Airport; the resort is 118 km away. Send us your flight times and we'll confirm the transfer with the resort." },
+      { q: "What is in each villa?", a: "Air conditioning, satellite TV, a CD player, a telephone, a hair dryer, tea and coffee making, a minibar, a safe and a wooden sundeck with seating." },
+      { q: "Is there a pool and a spa?", a: "Yes. There is a pool, and Filitheyo Spa offers body massages, beauty treatments, hand and foot care and facials." },
+      { q: "What else is there to do?", a: "Windsurfing, catamaran sailing and canoeing; volleyball, table tennis, darts, billiards and board games; a gym and a small library; and excursions: fishing, snorkelling trips and island hopping." },
     ],
     schema: { description: "Thatched beach and water villas on a leafy island ringed by a house reef in Faafu Atoll, Maldives.", streetAddress: "", locality: "", region: "Faafu Atoll", postalCode: "", country: "MV", numberOfRooms: 125, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Pool", "Spa", "Dive centre", "Gym", "Library", "Air conditioning"] },
   },
@@ -249,10 +282,10 @@ export const maldivesStays: StayPage[] = [
       intro: "There are 112 villas and suites in five types. Every one has a shower, air conditioning you control yourself, a ceiling fan, a minibar, tea and coffee making, a safe, a hair dryer, satellite TV and a telephone.",
       // one editorial row per type, each photo from that type's own page on the resort's site (user, 2026-12-04)
       items: [
-        { name: "Beach Villas", text: "Thatched villas on the sand, among the palms: 44 Beach Villas and 14 Semi Detached Beach Villas. Both take an extra bed.", facts: [{ label: "Size", value: "65 m²" }, { label: "Sleeps", value: "3 adults, or 2 adults and a child" }], image: M("villa-bedroom", 1600, 900, "A Beach Villa bedroom at Medhufushi with a four-poster bed and glass doors onto the garden", "50% 55%") },
-        { name: "Beach Villa Suites", text: "The largest rooms on the island, with a bathtub and room for a family of five. There are eight, and an extra bed can be added.", facts: [{ label: "Size", value: "178 m²" }, { label: "Sleeps", value: "4 adults, or 3 adults and 2 children" }], image: M("beach-villa-suite-bedroom", 1620, 1080, "A Beach Villa Suite bedroom at Medhufushi with two four-poster beds and doors onto the deck", "50% 55%") },
-        { name: "Water Villas", text: "On stilts over the lagoon, for two, with a bathtub. There are 44.", facts: [{ label: "Size", value: "60 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("water-villa-bedroom", 1620, 1080, "A Water Villa bedroom at Medhufushi with a large bed, a day bed and dark wooden floors", "50% 55%") },
-        { name: "Lagoon Suites", text: "Just two of them, standing on their own in the lagoon, each with an indoor Jacuzzi.", facts: [{ label: "Size", value: "152 m²" }, { label: "Sleeps", value: "2 adults" }], image: M("lagoon-suite-bedroom", 1620, 1080, "A Lagoon Suite bedroom at Medhufushi with a four-poster bed and windows onto the lagoon and the island", "50% 55%") },
+        { name: "Beach Villas", text: "Thatched villas on the sand, among the palms: 44 Beach Villas and 14 Semi Detached Beach Villas. Both take an extra bed.", facts: [{ label: "Size", value: "65 m²" }, { label: "Beds", value: "King or double" }, { label: "Sleeps", value: "3 adults, or 2 adults and a child" }], image: M("villa-bedroom", 1600, 900, "A Beach Villa bedroom at Medhufushi with a four-poster bed and glass doors onto the garden", "50% 55%") },
+        { name: "Beach Villa Suites", text: "The largest rooms on the island, with a bathtub and room for a family of five. There are eight, and an extra bed can be added.", facts: [{ label: "Size", value: "178 m²" }, { label: "Beds", value: "King or double" }, { label: "Sleeps", value: "4 adults, or 3 adults and 2 children" }], image: M("beach-villa-suite-bedroom", 1620, 1080, "A Beach Villa Suite bedroom at Medhufushi with two four-poster beds and doors onto the deck", "50% 55%") },
+        { name: "Water Villas", text: "On stilts over the lagoon, for two, with a bathtub. There are 44.", facts: [{ label: "Size", value: "60 m²" }, { label: "Beds", value: "King or double" }, { label: "Sleeps", value: "2 adults" }], image: M("water-villa-bedroom", 1620, 1080, "A Water Villa bedroom at Medhufushi with a large bed, a day bed and dark wooden floors", "50% 55%") },
+        { name: "Lagoon Suites", text: "Just two of them, standing on their own in the lagoon, each with an indoor Jacuzzi.", facts: [{ label: "Size", value: "152 m²" }, { label: "Beds", value: "King or double" }, { label: "Sleeps", value: "2 adults" }], image: M("lagoon-suite-bedroom", 1620, 1080, "A Lagoon Suite bedroom at Medhufushi with a four-poster bed and windows onto the lagoon and the island", "50% 55%") },
       ],
     },
     dining: {
@@ -266,6 +299,20 @@ export const maldivesStays: StayPage[] = [
         { name: "A special occasion", concept: "Dinner on the beach, on your villa deck or in the sunset pavilion" },
       ],
     },
+    // the booklet's services icons [p3]
+    included: {
+      heading: "For every guest",
+      items: [
+        { icon: "wifi", title: "Wi-Fi", detail: "On the island" },
+        { icon: "front-desk", title: "Guest services", detail: "Open 24 hours" },
+        { icon: "front-desk", title: "Wake-up calls", detail: "On request" },
+        { icon: "laundry", title: "Laundry service", detail: "On the island" },
+        { icon: "air-conditioning", title: "Air conditioning", detail: "You control it, in every villa" },
+        { icon: "shop", title: "Souvenir shop", detail: "On the island" },
+      ],
+      note: { title: "Meal plans", detail: "Half board, full board or all‑inclusive: tell us which, and we'll confirm what it covers", icon: "restaurant" },
+    },
+    amenities: { heading: "At the resort", image: M("aerial-pool", 1600, 900, "An aerial view of the pool among palm trees beside the beach at Medhufushi", "50% 50%") },
     recreation: {
       heading: "Diving and the water",
       intro: "Medhufushi has no house reef, but there are many dive sites close by, and the Werner Lau Diving Centre is on the island. Most sites in the atoll are sheltered by coral and easy to dive, and on the outer reefs you may meet reef sharks, mantas and, occasionally, whale sharks.",
@@ -278,9 +325,14 @@ export const maldivesStays: StayPage[] = [
         { icon: "spa", title: "Medhufushi Spa", detail: "Over the lagoon, with a twin suite for couples" },
         { icon: "gym", title: "Air-conditioned gym" },
         { icon: "games", title: "Beach volleyball, table tennis, billiards" },
-        { icon: "wifi", title: "Wi-Fi" },
       ],
       note: "Excursions: snorkelling trips, sunset, morning and deep-sea fishing, island hopping, dolphin watching and honeymoon excursions.",
+    },
+    // the booklet's spa page [p13] and island map [p18]
+    activity: {
+      heading: "A spa over the lagoon",
+      text: "Medhufushi Spa stands on its own at the end of a jetty, over the lagoon. It offers classic treatments and therapies inspired by the changing seasons, and a twin treatment suite that couples can reserve. Tell us if you'd like a treatment booked for your stay.",
+      image: M("spa-room", 1620, 1080, "A spa treatment room at Medhufushi with two beds and a bathtub before a window", "50% 55%"),
     },
     events: {
       heading: "Weddings and vow renewals",
@@ -311,7 +363,16 @@ export const maldivesStays: StayPage[] = [
           { ...details, text: "Send us your flight times when you enquire. Then we can plan the transfer with the resort." },
         ],
       },
-      tips: { heading: "Good to know", items: [{ icon: "food", title: "Meal plans", text: "Choose half board, full board or all-inclusive when you enquire." }] },
+      tips: {
+        heading: "Good to know",
+        items: [
+          { icon: "food", title: "Meal plans", text: "Choose half board, full board or all-inclusive when you enquire." },
+          { icon: "child", title: "Travelling with children", text: "Beach Villas sleep two adults and a child, and Beach Villa Suites three adults and two children. Water Villas and Lagoon Suites are for two adults." },
+          { icon: "boat", title: "Diving", text: "There is no house reef. The Werner Lau Diving Centre on the island dives the many sites nearby." },
+          { icon: "beach", title: "Surfing", text: "Meemu Atoll has quiet surf points close to each other, for every level." },
+          { icon: "food", title: "A special occasion", text: "Dinner can be set on the beach, on your villa deck or in the sunset pavilion. Tell us what you're celebrating." },
+        ],
+      },
     },
     plan: { heading: "Plan your stay at Medhufushi", text: "Tell us your dates, how many adults and children, which villa you'd like and your meal plan. We'll check with the resort and confirm availability and the transfer." },
     alsoIn: {
@@ -329,6 +390,11 @@ export const maldivesStays: StayPage[] = [
       { q: "Which villas suit a family?", a: "The Beach Villa Suites (178 m²) sleep four adults, or three adults and two children. Beach Villas sleep three, or two adults and a child." },
       { q: "Does Medhufushi have a house reef?", a: "No. But there are many dive sites nearby, and the Werner Lau Diving Centre is on the island." },
       { q: "Can we get married at Medhufushi?", a: "Yes. The resort holds wedding ceremonies and vow renewals on the beach. Tell us your plans and we'll arrange the day with the resort." },
+      { q: "What beds are in the villas?", a: "Every villa and suite has a king or a double bed." },
+      { q: "Can we add an extra bed?", a: "Yes, in the Beach Villas, the Semi Detached Beach Villas and the Beach Villa Suites. Water Villas and Lagoon Suites are for two adults." },
+      { q: "Is there a spa?", a: "Yes. Medhufushi Spa stands over the lagoon at the end of its own jetty, with a twin treatment suite for couples." },
+      { q: "What water sports are there?", a: "Jet skis, wakeboarding, fun tubes, banana rides, kayaks and stand-up paddle boards, with windsurfing and sailing courses. Meemu also has quiet surf points for every level." },
+      { q: "What services does the resort offer?", a: "Wi-Fi, 24-hour guest services, wake-up calls, a laundry service, a souvenir shop and an air-conditioned gym." },
     ],
     schema: { description: "Water villas and thatched beach villas on an island in Meemu Atoll, Maldives, 40 minutes from Malé by seaplane.", streetAddress: "", locality: "", region: "Meemu Atoll", postalCode: "", country: "MV", numberOfRooms: 112, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Infinity pool", "Spa", "Dive centre", "Gym", "Wi-Fi", "Air conditioning"] },
   },
@@ -364,9 +430,9 @@ export const maldivesStays: StayPage[] = [
       intro: "There are 271 villas in three types, spread over 42 hectares of greenery. Every villa has a king-size bed and an open-air bathroom.",
       // one editorial row per type, each photo from that type's own page on the resort's site (user, 2026-12-04)
       items: [
-        { name: "Sunrise Villa", text: "On the pebble beach, under a high timber roof.", facts: [{ label: "Villas", value: "80" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }], image: C("sunrise-villa-bedroom", 2560, 1705, "A Sunrise Villa bedroom at Canareef with a king bed, orange cushions and a high timber roof", "50% 55%") },
-        { name: "Sunset Beach Villa", text: "On the sandy beach, with a picture of the sea above the bed.", facts: [{ label: "Villas", value: "71" }, { label: "Size", value: "76 m²" }, { label: "Sleeps", value: "1 to 4" }], image: C("villa-bedroom", 2560, 1705, "A Sunset Beach Villa bedroom at Canareef with a king bed, a picture of the sea above it and a day bed", "50% 55%") },
-        { name: "Jacuzzi Villa", text: "The largest, on the sandy beach: a four-poster bed, and the doors open straight onto the sand.", facts: [{ label: "Villas", value: "120" }, { label: "Size", value: "97 m²" }, { label: "Sleeps", value: "1 to 5" }], image: C("jacuzzi-villa-bedroom", 2560, 1704, "A Jacuzzi Villa bedroom at Canareef with a four-poster bed and doors open onto the beach", "50% 55%") },
+        { name: "Sunrise Villa", text: "On the pebble beach, under a high timber roof.", facts: [{ label: "Villas", value: "80" }, { label: "Size", value: "76 m²" }, { label: "Beach", value: "Pebble" }, { label: "Sleeps", value: "1 to 4" }], image: C("sunrise-villa-bedroom", 2560, 1705, "A Sunrise Villa bedroom at Canareef with a king bed, orange cushions and a high timber roof", "50% 55%") },
+        { name: "Sunset Beach Villa", text: "On the sandy beach, with a picture of the sea above the bed.", facts: [{ label: "Villas", value: "71" }, { label: "Size", value: "76 m²" }, { label: "Beach", value: "Sand" }, { label: "Sleeps", value: "1 to 4" }], image: C("villa-bedroom", 2560, 1705, "A Sunset Beach Villa bedroom at Canareef with a king bed, a picture of the sea above it and a day bed", "50% 55%") },
+        { name: "Jacuzzi Villa", text: "The largest, on the sandy beach: a four-poster bed, and the doors open straight onto the sand.", facts: [{ label: "Villas", value: "120" }, { label: "Size", value: "97 m²" }, { label: "Beach", value: "Sand" }, { label: "Sleeps", value: "1 to 5" }], image: C("jacuzzi-villa-bedroom", 2560, 1704, "A Jacuzzi Villa bedroom at Canareef with a four-poster bed and doors open onto the beach", "50% 55%") },
       ],
       common: { heading: "In every villa", items: ["bed-king", "sitting-area", "bathroom", "wifi", "tv", "air-conditioning", "minibar", "kettle", "safe"], note: "An open-air bathroom with bathrobes, slippers and body-care products, a patio with sun loungers, a hair dryer and a telephone." },
     },
@@ -380,6 +446,19 @@ export const maldivesStays: StayPage[] = [
         { name: "Beach Bar", concept: "Snacks and drinks · 09:00–17:00" },
       ],
     },
+    // the sheet's transfers [p2] and villa features [p2]; meal plans are not stated (CR-03)
+    included: {
+      heading: "For every guest",
+      items: [
+        { icon: "shuttle", title: "Meet and greet", detail: "At Malé and Gan airports" },
+        { icon: "front-desk", title: "Airport lounge", detail: "Free for every guest arriving" },
+        { icon: "wifi", title: "Free Wi-Fi", detail: "In every villa" },
+        { icon: "bathroom", title: "Bathrobes and slippers", detail: "In every villa" },
+        { icon: "shop", title: "Gift shop", detail: "On the island" },
+      ],
+      note: { title: "Meal plans", detail: "Tell us what you'd like and we'll confirm with the resort what your stay includes", icon: "restaurant" },
+    },
+    amenities: { heading: "At the resort", image: C("reception", 2560, 1708, "The open reception pavilion at Canareef, looking through to the jetty", "50% 50%") },
     recreation: {
       heading: "Diving in Addu",
       intro: "Addu has 25 dive sites. Divers meet giant manta rays and tiger sharks, and the atoll holds the largest shipwreck in the Maldives: the British Loyalty, 140 m long, from the Second World War. Mantas, turtles and sharks are seen all year, and the resort has its own dive centre.",
@@ -395,6 +474,12 @@ export const maldivesStays: StayPage[] = [
         { icon: "trails", title: "Bicycles", detail: "To ride the island" },
       ],
       note: "The resort runs island tours, a dolphin cruise and fishing trips.",
+    },
+    // the sheet's special features [p2] and icon list [p3]
+    activity: {
+      heading: "Three lakes on the island",
+      text: "Inside Canareef's long, narrow island lie three large lakes, and the greenery around them is rich in wildlife. Ride the island by bicycle, or join one of the resort's tours across Addu: Gan for its wartime history, Hithadhoo for its bird lake, and Hulhumeedhoo across the bridge.",
+      image: C("aerial-lake", 2560, 1858, "An aerial view of an inland lake encircling a small wooded islet at Canareef", "50% 50%"),
     },
     events: {
       heading: "Vow renewals and meetings",
@@ -442,6 +527,9 @@ export const maldivesStays: StayPage[] = [
           { icon: "check-in", title: "Check-out", text: "Check out by 12:00." },
           { icon: "id", title: "Power", text: "The sockets are UK type G, 220–240 V. Bring an adaptor if you need one." },
           { icon: "id", title: "Time", text: "The Maldives is GMT+5." },
+          { icon: "id", title: "Payment", text: "The resort accepts US dollars, euros and pounds sterling, and major credit cards." },
+          { icon: "boat", title: "Mantas and turtles", text: "Mantas, turtles and sharks are seen all year in Addu, so any month suits a diver." },
+          { icon: "beach", title: "Across the bridge", text: "A bridge joins the resort to Hulhumeedhoo, a local island with fishing dhonis, farms and the oldest cemetery in the Maldives." },
         ],
       },
     },
@@ -461,6 +549,11 @@ export const maldivesStays: StayPage[] = [
       { q: "Which villa suits a family?", a: "The Jacuzzi Villas (97 m²) sleep up to five. Sunrise and Sunset Beach Villas (76 m²) sleep up to four. There is also a kids club." },
       { q: "What is the diving like?", a: "Addu has 25 dive sites, with giant manta rays, tiger sharks and the 140 m British Loyalty, the largest wreck in the Maldives." },
       { q: "Can we hold a meeting at Canareef?", a: "Yes. The resort has a conference hall. Tell us your group size and dates and we'll send a proposal." },
+      { q: "Will someone meet us at the airport?", a: "Yes. Resort staff meet guests at Malé and at Gan, and the lounge is free for every guest arriving. Send your flight details 7 days before check-in so the resort can arrange the transfer." },
+      { q: "Is there Wi-Fi?", a: "Yes. Wi-Fi is free in every villa." },
+      { q: "Which villa is on the sandy beach?", a: "Sunset Beach Villas and Jacuzzi Villas are on the sandy beach. Sunrise Villas are on the pebble beach." },
+      { q: "What else is there to do?", a: "Two pools, Canareef Spa, a gym, tennis and volleyball courts, table tennis and pool tables, bicycles, a kids club, a dolphin cruise, fishing and island tours." },
+      { q: "Which currencies does the resort accept?", a: "US dollars, euros and pounds sterling, and major credit cards." },
     ],
     schema: { description: "A 4.5 km island resort in Addu Atoll, the southernmost atoll of the Maldives, with 271 villas, three lakes, two pools and diving with mantas.", streetAddress: "", locality: "Addu City", region: "Addu Atoll", postalCode: "19060", country: "MV", checkinTime: "14:00", numberOfRooms: 271, petsAllowed: false, noParent: true, amenities: ["Two swimming pools", "Spa", "Dive centre", "Water sports", "Gym", "Tennis court", "Kids club", "Conference hall", "Free Wi-Fi", "Air conditioning"] },
   },

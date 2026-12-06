@@ -486,16 +486,40 @@ export const stayPages: StayPage[] = [
         note: "Features vary by category. Ask us about the suite you have in mind.",
       },
       items: [
-        { name: "1 Bedroom Suite (Duplex)", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King" }], image: img("/images/lotus/lotus-1-bedroom-duplex.webp", 1580, 995, "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and a railing over the room below", "50% 55%") },
-        { name: "Premier 1 Bedroom Suite (Duplex)", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }], image: img("/images/lotus/lotus-premier-1-bedroom-duplex.webp", 952, 600, "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall, a dressing table and the bathroom beyond", "50% 55%") },
-        { name: "2 Bedroom Suite", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }], image: img("/images/lotus/lotus-2-bedroom-suite.webp", 1674, 940, "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", "50% 55%") },
-        { name: "Premier 2 Bedroom Suite", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }], image: img("/images/lotus/lotus-premier-2-bedroom-suite.webp", 1672, 941, "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", "50% 55%") },
-        { name: "3 Bedroom Suite", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus/lotus-3-bedroom-suite.webp", 1674, 940, "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", "50% 55%") },
-        { name: "Premier 3 Bedroom Suite", text: "The upgraded version of the three-bedroom suite: a king-size master bedroom, a queen bedroom and a twin bedroom.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }], image: img("/images/lotus/lotus-premier-3-bedroom-suite.webp", 1600, 900, "The master bedroom of a Premier 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and tall curtained windows", "50% 55%") },
-        { name: "4 Bedroom Family Suite", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }], image: img("/images/lotus/lotus-family-suite-bedroom.webp", 1000, 563, "A bedroom in a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a four-poster bed, parquet floor and tall curtained windows", "50% 55%") },
-        { name: "Penthouse", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "View", value: "The sea" }], image: img("/images/lotus/lotus-penthouse.webp", 1535, 1025, "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", "50% 55%") },
+        { name: "1 Bedroom Suite (Duplex)", tagline: "Two levels, with the bedroom upstairs.", text: "A suite on two levels, with the king-size bedroom upstairs, a bathroom, and a living and dining area.", facts: [{ label: "Bedrooms", value: "One, upstairs" }, { label: "Bed", value: "King, or twin" }, { label: "Size", value: "59 m²" }, { label: "Sleeps", value: "2 adults and 1 child sharing the bed" }], image: img("/images/lotus/lotus-1-bedroom-duplex.webp", 1580, 995, "Upstairs bedroom of a 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and a railing over the room below", "50% 55%") },
+        { name: "Premier 1 Bedroom Suite (Duplex)", tagline: "The duplex, freshly upgraded.", text: "The upgraded version of the duplex suite, with a king-size bedroom.", facts: [{ label: "Bedrooms", value: "One" }, { label: "Bed", value: "King" }, { label: "Size", value: "59 m²" }, { label: "Sleeps", value: "2 adults and 1 child sharing the bed" }], image: img("/images/lotus/lotus-premier-1-bedroom-duplex.webp", 952, 600, "Bedroom of a Premier 1 Bedroom Suite (Duplex) at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall, a dressing table and the bathroom beyond", "50% 55%") },
+        { name: "2 Bedroom Suite", tagline: "Two bedrooms for a family of four.", text: "A master bedroom with a king-size bed, and a second bedroom with twin beds.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }, { label: "Size", value: "78 m²" }, { label: "Sleeps", value: "Up to 4" }], image: img("/images/lotus/lotus-2-bedroom-suite.webp", 1674, 940, "Bedroom of a 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, parquet floor and tall curtained windows", "50% 55%") },
+        { name: "Premier 2 Bedroom Suite", tagline: "The two-bedroom suite, freshly upgraded.", text: "The upgraded version of the two-bedroom suite.", facts: [{ label: "Bedrooms", value: "Two" }, { label: "Beds", value: "King, and twin" }, { label: "Size", value: "78 m²" }, { label: "Sleeps", value: "Up to 4" }], image: img("/images/lotus/lotus-premier-2-bedroom-suite.webp", 1672, 941, "Bedroom of a Premier 2 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and a luggage rack", "50% 55%") },
+        { name: "3 Bedroom Suite", tagline: "Three bedrooms, for up to six.", text: "Three bedrooms: one with a king-size bed, one with a queen-size bed and one with twin beds.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }, { label: "Size", value: "117 m²" }, { label: "Sleeps", value: "Up to 6" }], image: img("/images/lotus/lotus-3-bedroom-suite.webp", 1674, 940, "A bedroom in a 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a tall wardrobe and the bathroom beyond", "50% 55%") },
+        { name: "Premier 3 Bedroom Suite", tagline: "The three-bedroom suite, freshly upgraded.", text: "The upgraded version of the three-bedroom suite: a king-size master bedroom, a queen bedroom and a twin bedroom.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and twin" }, { label: "Size", value: "117 m²" }, { label: "Sleeps", value: "Up to 6" }], image: img("/images/lotus/lotus-premier-3-bedroom-suite.webp", 1600, 900, "The master bedroom of a Premier 3 Bedroom Suite at Lotus Desaru Beach Resort & Spa, with a king-size bed, a lit headboard wall and tall curtained windows", "50% 55%") },
+        { name: "4 Bedroom Family Suite", tagline: "The largest suite, for up to eight.", text: "A duplex for the whole family, with four bedrooms and three bathrooms.", facts: [{ label: "Bedrooms", value: "Four" }, { label: "Bathrooms", value: "Three" }, { label: "Beds", value: "King, queen and four singles" }, { label: "Size", value: "210 m²" }, { label: "Sleeps", value: "Up to 8" }], image: img("/images/lotus/lotus-family-suite-bedroom.webp", 1000, 563, "A bedroom in a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa, with a four-poster bed, parquet floor and tall curtained windows", "50% 55%") },
+        { name: "Penthouse", tagline: "Sea views from a private balcony.", text: "Three bedrooms, a private balcony and views out to sea.", facts: [{ label: "Bedrooms", value: "Three" }, { label: "Beds", value: "King, queen and two singles" }, { label: "View", value: "The sea" }, { label: "Size", value: "152 m²" }, { label: "Sleeps", value: "Up to 6" }], image: img("/images/lotus/lotus-penthouse.webp", 1535, 1025, "A twin bedroom in the Penthouse at Lotus Desaru Beach Resort & Spa, with two beds, a writing desk and a built-in wardrobe", "50% 55%") },
       ],
       note: "Tell us how many adults and children are travelling, and we will suggest the right suite.",
+    },
+    // Sizes, beds and guests per suite, and the services below: the resort's own site (content/external/lotus-desaru.md);
+    // parking: the client's fact sheet. Charges for sea sports and transfers are not stated, so the note only says they apply.
+    included: {
+      heading: "For every guest",
+      items: [
+        { icon: "wifi", title: "Wi-Fi", detail: "In every suite" },
+        { icon: "housekeeping", title: "Daily housekeeping", detail: "In every suite" },
+        { icon: "shuttle", title: "Buggy service", detail: "Around the grounds" },
+        { icon: "gym", title: "Fitness centre", detail: "Free for resort guests, 8 am to 8 pm daily" },
+        { icon: "parking", title: "Parking", detail: "On site" },
+        { icon: "shop", title: "Convenience store", detail: "In the resort" },
+      ],
+      note: { title: "At a charge", detail: "Sea sports, pickleball courts and transfers. We will confirm what applies when you enquire.", icon: "sea-sports" },
+    },
+    introImage: img("/images/lotus/lotus-desaru.webp", 1536, 1024, "Aerial view of the pools and gardens at Lotus Desaru Beach Resort & Spa", "50% 50%"),
+    amenities: {
+      heading: "At the resort",
+      image: img("/images/lotus/lotus-lawn-towers.webp", 1447, 1087, "The central lawn at Lotus Desaru under an evening sky, with a beach volleyball court and the resort's towered blocks around it", "50% 55%"),
+    },
+    activity: {
+      heading: "Room for the whole family",
+      text: "The 4 Bedroom Family Suite is a duplex of about 210 m², with four bedrooms, three bathrooms, and a dining area with a kitchenette. Its king, queen and four single beds sleep up to eight, so a whole family can stay under one roof. The kitchenette has a fridge, a microwave and a kettle; cooking in the suites is not allowed.",
+      image: img("/images/lotus/lotus-family-suite-dining.webp", 1671, 941, "Dining area and kitchenette of a 4 Bedroom Family Suite at Lotus Desaru Beach Resort & Spa", "50% 55%"),
     },
     waterPark: {
       image: { ...img("/images/lotus/lotus-pool-sunset.webp", 1672, 941, "The main pool at Lotus Desaru at sunset, with loungers, a children's play structure and the resort's towers beyond", "50% 60%"), caption: "The main pool at sunset" },
@@ -592,7 +616,9 @@ export const stayPages: StayPage[] = [
         { label: "By road", value: "Senai–Desaru Expressway (E22)" },
         { label: "Senai International Airport", value: "Airport transfer" },
         { label: "Kuala Lumpur International Airport", value: "Airport transfer" },
-        { label: "Desaru Coast Ferry Terminal", value: "Transfer" },
+        { label: "Desaru Coast Ferry Terminal", value: "Transfer, about 10–12 minutes" },
+        { label: "Tanjung Pengelih Ferry Terminal", value: "Transfer" },
+        { label: "Larkin Sentral and Bandar Penawar bus terminals", value: "Transfer" },
         { label: "Around Desaru", value: "Local shuttles" },
       ],
       note: "Tell us if you need a transfer when you enquire, and we will confirm the options and any charge.",
@@ -609,6 +635,10 @@ export const stayPages: StayPage[] = [
           { icon: "jeep", title: "Transfers", text: "Tell us if you need an airport or ferry transfer. We will confirm the options." },
           { icon: "child", title: "Children", text: "The water park and the children’s pool suit younger guests. Ask us about age limits." },
           { icon: "pet", title: "House rules", text: "Do not bring pets, durians or mangosteens into the suites. Do not smoke in the suites, on balconies or in walkways." },
+          { icon: "food", title: "Cooking", text: "Do not cook in the suites. This is a house rule, even though each suite has a kitchenette with a fridge, a microwave and a kettle." },
+          { icon: "boat", title: "From Singapore", text: "A ferry runs from Tanah Merah in Singapore to the Desaru Coast Ferry Terminal on some days. Check the timetable before you travel." },
+          { icon: "food", title: "Lotus Express", text: "The water park snack bar opens on weekends and public holidays only." },
+          { icon: "campfire", title: "DIY Barbecue", text: "The beach barbecue is open from 6 pm to 11 pm." },
         ],
       },
     },
@@ -631,6 +661,12 @@ export const stayPages: StayPage[] = [
       { q: "Is there Indian food?", a: "Yes. Lotus Spices serves North and South Indian food, and there are vegetarian options across the resort." },
       { q: "Can the resort host a conference or a wedding?", a: "Yes. There are thirteen halls. By the published figures, the Seaview hall takes up to 1,000 guests and the Ballroom up to 500; actual seating depends on the layout. Tell us the date and the number of guests." },
       { q: "Are sea sports available?", a: "Jet skiing, banana boat rides, parasailing, water skiing, canoeing and sailing are offered from the beach. They depend on the weather and can carry a charge." },
+      { q: "How many guests does a suite sleep?", a: "The one-bedroom duplex suites sleep two adults and one child sharing the bed. The two-bedroom suites sleep up to four, the three-bedroom suites and the penthouse up to six, and the 4 Bedroom Family Suite up to eight." },
+      { q: "Can we come from Singapore?", a: "Yes. A ferry runs from Tanah Merah in Singapore to the Desaru Coast Ferry Terminal on some days of the week, and the resort’s transfer from the terminal takes about 10 to 12 minutes. Check the ferry timetable before you travel." },
+      { q: "Is there a gym?", a: "Yes. The fitness centre opens from 8 am to 8 pm every day and is free for resort guests." },
+      { q: "What does the spa offer?", a: "Lotus Spa offers Ayurveda-inspired massages, including Abhyanga and Shirodhara, as well as body scrubs, body wraps and facials." },
+      { q: "Can we cook in the suite?", a: "No. Each suite has a kitchenette with a fridge, a microwave and a kettle, but cooking in the suites is not allowed. There are eight places to eat in the resort, including a beach barbecue." },
+      { q: "Are pets allowed?", a: "No. Pets are not allowed in the suites or the grounds around them. Durians, mangosteens and smoking are not allowed either." },
     ],
     schema: {
       description: "A family beach resort with a water park on the eastern coast of Johor, Malaysia, facing the South China Sea.",
@@ -677,6 +713,7 @@ export const stayPages: StayPage[] = [
         { label: "Food", value: "Vegetarian, at Nalú" },
         { label: "Wi-Fi", value: "None; a wired socket in every room" },
         { label: "Guests", value: "Adults only (18 and over)" },
+        { label: "Airports", value: "Barcelona and Reus, about an hour by car" },
       ],
     },
     programmes: {
@@ -702,8 +739,8 @@ export const stayPages: StayPage[] = [
       // two group rows (user, 2026-12-04): the site names no room types, only where the rooms are. Which photo shows which
       // group is read from the photos (beams under the roof; a door straight onto a terrace): ask the client to confirm [T-rooms]
       items: [
-        { name: "Rooms in the Old Building", text: "Three, on the first floor of the old farmhouse, under dark wooden beams, with a deep-set window.", facts: [{ label: "Rooms", value: "3" }, { label: "Where", value: "First floor" }], image: img("/images/torres/torres-room-beams.webp", 2560, 1707, "A guest room in the old building at Torres de Selma, its bed under dark wooden beams and a deep-set window", "50% 55%") },
-        { name: "Rooms with Their Own Entrance", text: "Five, each with a door of its own to the outside, here opening onto a terrace under the oaks.", facts: [{ label: "Rooms", value: "5" }, { label: "Entrance", value: "Their own, from outside" }], image: img("/images/torres/torres-room-own-entrance.webp", 2560, 1707, "A guest room at Torres de Selma with twin beds, a long wooden desk and a glass door open onto a terrace and oak trees", "50% 55%") },
+        { name: "Rooms in the Old Building", tagline: "Under dark beams, in the old building.", text: "Three, on the first floor of the old farmhouse, under dark wooden beams, with a deep-set window.", facts: [{ label: "Rooms", value: "3" }, { label: "Where", value: "First floor" }], image: img("/images/torres/torres-room-beams.webp", 2560, 1707, "A guest room in the old building at Torres de Selma, its bed under dark wooden beams and a deep-set window", "50% 55%") },
+        { name: "Rooms with Their Own Entrance", tagline: "A door of your own to the outside.", text: "Five, each with a door of its own to the outside, here opening onto a terrace under the oaks.", facts: [{ label: "Rooms", value: "5" }, { label: "Entrance", value: "Their own, from outside" }], image: img("/images/torres/torres-room-own-entrance.webp", 2560, 1707, "A guest room at Torres de Selma with twin beds, a long wooden desk and a glass door open onto a terrace and oak trees", "50% 55%") },
       ],
       together: {
         heading: "In every room",
@@ -731,6 +768,16 @@ export const stayPages: StayPage[] = [
         { icon: "steam", title: "The pond and the sauna", detail: "As part of your treatment plan" },
       ],
       note: { title: "Not included", detail: "Flights, airport transfers and travel insurance", icon: "shuttle" },
+    },
+    amenities: {
+      heading: "At the estate",
+      image: img("/images/torres/torres-lounge-stone-arch.webp", 2048, 1365, "A lounge at Torres de Selma under dark beams, opening through a stone arch", "50% 55%"),
+    },
+    // Walks, bike routes, guided walks and the free-roaming animals: the property's own site ([LOC], [HOME]).
+    activity: {
+      heading: "Walk the 37 hectares",
+      text: "The estate is forest, gardens and lakes, with walks from short loops to hikes of several hours and routes for mountain bikes. Regular guided walks go round the lakes and the permaculture gardens that supply the kitchen. Horses and donkeys roam free.",
+      image: img("/images/torres/torres-aerial-mountain.webp", 2560, 1707, "The Torres de Selma estate on its terraces, with a forested mountain behind", "50% 50%"),
     },
     dining: {
       heading: "Food at Nalú",
@@ -799,6 +846,7 @@ export const stayPages: StayPage[] = [
           { icon: "food", title: "Before your programme", text: "After you book, the estate sends a health questionnaire and diet advice. Start the diet advice one to two weeks before you arrive." },
           { icon: "id", title: "Health", text: "Tell the estate about medical conditions, medication or recent surgery before you arrive. Continue to take your prescribed medication. Stop only if your doctor tells you to." },
           { icon: "food", title: "Food", text: "The estate serves only vegetarian food." },
+          { icon: "food", title: "Dinner", text: "On programmes, dinner at Nalú is served between 19:00 and 20:00." },
           { icon: "campfire", title: "Smoking", text: "Do not smoke anywhere on the estate, indoors or outdoors. Do not light a fire." },
           { icon: "pet", title: "Dogs", text: "Do not bring a dog. Six dogs live at the estate." },
           { icon: "id", title: "Internet", text: "There is no Wi-Fi. Each room has a wired internet socket (RJ45). Bring your own adaptor." },
@@ -828,6 +876,12 @@ export const stayPages: StayPage[] = [
       { q: "What times do programmes start and end?", a: "Programmes of a week or more start at 13:00 with lunch and end by 11:00 on the last day. The weekend retreat runs from Friday afternoon to Sunday at 17:00." },
       { q: "Can we hire Torres de Selma for our own retreat?", a: "Yes. The whole estate can be taken by a group, with rooms, meals, practice space and treatments arranged around your programme." },
       { q: "What is the cancellation policy?", a: "A full refund more than 30 days before arrival, half between 30 and 10 days, and none in the last 10 days unless the place is filled again." },
+      { q: "What is the food like?", a: "Vegetarian and largely plant-based, cooked to suit your programme, with vegetables from the estate’s organic garden and nearby organic farms. Everyone eats together at one long table in Nalú." },
+      { q: "Is there a pool?", a: "There is a natural swimming pond, and a sauna. Both are used as part of your treatment plan." },
+      { q: "Can I come for a single treatment, outside a programme?", a: "Yes. Between programmes the estate offers a single consultation with the Ayurvedic doctor, or single treatments such as Abhyanga and Shirodhara, with the cedar-wood steam cabin if you wish." },
+      { q: "Is the estate accessible for wheelchair users?", a: "No. The buildings are historic and the ground is uneven, so the estate is not accessible for wheelchairs." },
+      { q: "Can I bring my dog?", a: "No. Six dogs live at the estate, with horses and donkeys, so guests’ dogs are not accepted." },
+      { q: "Can I smoke?", a: "No. The whole estate is smoke-free, indoors and outdoors, and no open fire of any kind is allowed." },
     ],
     schema: {
       description: "An Ayurveda retreat in a stone estate begun around 945, in the mountains of Aiguamúrcia, Catalonia, Spain.",
