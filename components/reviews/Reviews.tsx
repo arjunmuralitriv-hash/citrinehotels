@@ -70,7 +70,7 @@ function GoogleBlock({ data, property }: { data: PlaceReviews; property?: string
 }
 
 /** `slugs`: one property on a stay page; several on the homepage, where each card and block names its property. */
-export async function Reviews({ slugs, heading = "Reviews" }: { slugs: string[]; heading?: string }) {
+export async function Reviews({ slugs }: { slugs: string[] }) {
   const { findProperty, reviews } = await getSite();
   const reviewsFor = (slug: string) => reviews[slug] ?? {};
   const mixed = slugs.length > 1;
@@ -80,6 +80,7 @@ export async function Reviews({ slugs, heading = "Reviews" }: { slugs: string[];
     (g): g is { slug: string; data: PlaceReviews } => !!g.data && (g.data.rating !== undefined || g.data.reviews.length > 0),
   );
   if (!videos.length && !google.length) return null;
+  const heading = videos.length ? "Reviews and videos" : "Reviews";
 
   return (
     <section className="section" aria-labelledby="reviews-title">

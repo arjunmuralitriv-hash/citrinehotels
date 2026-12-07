@@ -65,8 +65,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
 
 {
   const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
-  await p.goto(base + "/stays/vanya-nelliampathi", { waitUntil: "networkidle" });
-  check((await p.locator("#reviews-title").count()) === 0, "Vanya (no videos, no Place ID yet): no Reviews section");
+  await p.goto(base + "/stays/anubhav-resort-munnar", { waitUntil: "networkidle" });
+  check((await p.locator("#reviews-title").count()) === 0, "Anubhav (no videos, no Place ID): no Reviews section");
   await p.context().close();
 }
 await b.close();

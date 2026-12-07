@@ -51,7 +51,7 @@ export default async function Home() {
         <Offers />
         <Feature />
         <Proof />
-        <Reviews slugs={properties.map((p) => p.slug)} heading="Films and reviews" />
+        <Reviews slugs={properties.map((p) => p.slug)} />
         <PlanYourStay />
         <Questions />
         <Journal />
