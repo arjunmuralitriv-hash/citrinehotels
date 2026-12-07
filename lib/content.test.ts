@@ -158,7 +158,7 @@ test("the Lotus Desaru page: no price, no role beyond associated, no outside lin
   const lotus = stayPages.find((s) => s.slug === "lotus-desaru-beach-resort");
   assert.ok(lotus, "Lotus Desaru has a page");
   // the shared child policy (client, 2026-12-07) speaks of "the room rate" but states none; it is left out of this check
-  const all = JSON.stringify(lotus, (_, v) => (v === childPolicy.tip || v === childPolicy.faq ? undefined : v));
+  const all = JSON.stringify(lotus, (_, v) => (v === childPolicy.tip || v === childPolicy.faq || (typeof v === "string" && v.startsWith("Children up to 6 years stay free")) ? undefined : v));
   assert.doesNotMatch(all, /₹|\bRs\.?\s*\d|\bINR\b|\bRM\s*\d|\bMYR\b|\$\s*\d|€\s*\d|\bprices?\b|\brates?\b/i);
   assert.doesNotMatch(all, /managed by|manages|operated by|run by|outsourc|third[- ]part/i);
   assert.doesNotMatch(all, /lotusdesaru\.com|https?:\/\//i);

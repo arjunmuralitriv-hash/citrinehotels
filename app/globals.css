@@ -1432,11 +1432,22 @@ html:not([data-js]) .pause-btn { display: none; }
 @layer components {
   .stay-hero .hero-copy > .btn { margin-top: 8px; }
   .path-card { position: relative; display: grid; gap: 12px; align-content: start; padding: 32px; border: 1px solid var(--border-subtle); border-radius: var(--card-radius); background: var(--surface-subtle); transition: border-color var(--duration-fast) var(--easing-standard); }
-  .path-card h2 a { color: var(--text-primary); text-decoration: none; }
-  .path-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .path-card h3 a { color: var(--text-primary); text-decoration: none; }
+  .path-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
   .path-card:hover { border-color: var(--border-default); }
   .path-card:has(a:focus-visible) { outline: 2px solid var(--text-primary); outline-offset: 3px; }
   .path-card a:focus-visible { outline: none; box-shadow: none; }
+  /* photo cards (user, 2026-12-08): the photograph fills the card under a neutral graphite shade (no tint), white text at the foot */
+  .path-card--photo { min-height: clamp(380px, 46vw, 520px); padding: 0; align-content: end; overflow: hidden; border: 0; background: #1D1D1F; isolation: isolate; }
+  .path-card--photo .path-card-photo { object-fit: cover; z-index: -2; transition: transform 900ms var(--easing-standard); }
+  .path-card--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, rgb(17 17 19 / 0.1) 0%, rgb(17 17 19 / 0.35) 35%, rgb(17 17 19 / 0.82) 70%, rgb(17 17 19 / 0.92) 100%); }
+  .path-card-body { align-self: end; display: grid; gap: 12px; padding: 32px; color: #FFFFFF; }
+  .path-card--photo h3 a { color: #FFFFFF; }
+  .path-card--photo p { color: rgb(255 255 255 / 0.86); }
+  .path-card--photo .text-link { color: #FFFFFF; border-bottom-color: rgb(255 255 255 / 0.5); }
+  .path-card--photo:hover .path-card-photo { transform: scale(1.03); }
+  .path-card--photo:has(a:focus-visible) { outline-color: var(--text-primary); }
+  @media (prefers-reduced-motion: reduce) { .path-card--photo .path-card-photo { transition: none; } .path-card--photo:hover .path-card-photo { transform: none; } }
   .finder-filters { display: flex; flex-wrap: wrap; gap: 16px 24px; }
   .finder-filters .field { min-width: min(220px, 100%); }
   .venue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 24px; list-style: none; margin: 0; padding: 0; }

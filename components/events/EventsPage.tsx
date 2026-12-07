@@ -178,18 +178,21 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
           <section className="section pt-0 lg:pt-0" aria-labelledby="paths-title">
             <div className="wrap grid gap-8">
               <h2 id="paths-title" className="font-heading text-h2 text-fg-primary">
-                Two ways in
+                Two ways to bring people together
               </h2>
               <ul className="grid gap-6 md:grid-cols-2">
                 {paths.map((x) => (
-                  <li key={x.href} className="path-card">
-                    <h3 className="font-heading text-h3">
-                      <a href={x.href}>{x.title}</a>
-                    </h3>
-                    <p className="text-body text-fg-secondary">{x.text}</p>
-                    <span className="text-link justify-self-start" aria-hidden="true">
-                      {x.cta} <Arrow />
-                    </span>
+                  <li key={x.href} className="path-card path-card--photo">
+                    <Image src={x.image.src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="path-card-photo" style={{ objectPosition: x.image.position }} />
+                    <div className="path-card-body">
+                      <h3 className="font-heading text-h3">
+                        <a href={x.href}>{x.title}</a>
+                      </h3>
+                      <p className="text-body">{x.text}</p>
+                      <span className="text-link justify-self-start" aria-hidden="true">
+                        {x.cta} <Arrow />
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ul>

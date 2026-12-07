@@ -50,9 +50,10 @@ export const hub: EventPage = {
     description: "Weddings, conferences, offsites and incentive trips, planned by one team. Choose one of our featured venues, or send a brief and we'll find the right one, wherever it needs to be.",
   },
   label: "Weddings & Events",
-  eyebrow: "Weddings, events and MICE",
-  h1: "Weddings, meetings and MICE: event venues in Kerala and wherever you need them",
-  lede: "A wedding on a garden lawn in the city. A conference by the sea. A leadership retreat in a stone estate in the hills. Citrine plans and arranges all of them, at one of our featured event venues or wherever your brief calls for. You tell us the occasion, the date and the numbers. One team finds the venue, the rooms, the food and the transfers, and one coordinator sees it through on the day.",
+  // the client's copy (user, 2026-12-08); its "source" is written "find" (CLAUDE.md "Weddings, Events and MICE")
+  eyebrow: "Weddings, Meetings & Events",
+  h1: "The right setting. Every detail taken care of.",
+  lede: "A wedding by the water. A celebration on a garden lawn. A conference overlooking the sea. A leadership retreat in the hills. Whatever brings people together, Citrine helps you find the right setting and bring the occasion to life. We work with a selection of distinctive venues across India and overseas, and can find additional locations when your plans call for something different. From the venue and guest accommodation to menus, décor, transfers and event-day coordination, one team brings the arrangements together. You focus on the occasion. We'll take care of what goes into making it happen.",
   hero: {
     // user, 2026-12-01: a Lotus Desaru hall laid for a banquet (which hall is not stated)
     src: "/images/lotus/lotus-banquet-hall.webp",
@@ -64,44 +65,54 @@ export const hub: EventPage = {
   },
   primary: "Plan your event",
   choices: ["wedding", "celebration", "meeting", "conference", "offsite", "incentive", "retreat"],
-  finder: { heading: "Find a venue", lede: "Tell us three things and we'll show the places that fit." },
+  finder: { heading: "Find a venue", lede: "Every event calls for a different setting. Explore our featured venues and discover the possibilities for your next gathering." },
   glance: { heading: "At a glance" },
+  extra: {
+    heading: "More than a venue. A team behind the occasion.",
+    text: "An event involves more than finding a beautiful place. It takes coordination between venues, accommodation, catering, transport and the people responsible for making everything happen. Citrine brings these arrangements together through one point of contact, whether your event is at one of our featured properties or at a venue found specifically for your brief.",
+  },
   steps: {
-    heading: "How it works",
+    heading: "From the first conversation to the event day",
     items: [
-      { title: "Enquire", text: "Tell us the occasion, the date or month, how many people, and where, if you know." },
-      { title: "A proposal made for you", text: "We come back with the venue, or a choice of two, and the rooms, menus, set-up and transfers." },
-      { title: "See it first", text: "Visit the venue with us, or walk through it on a video call." },
-      { title: "One coordinator on the day", text: "The person who planned it with you is there to run it, so you can be a host and not a manager." },
+      { title: "Tell us about your event", text: "Share the occasion, preferred date or month, location, guest count and any requirements you already have. You do not need to have everything finalised." },
+      { title: "Receive a tailored proposal", text: "We'll identify a suitable venue or shortlist options, then put together the arrangements for accommodation, menus, event set-up and transfers." },
+      { title: "Visit or explore remotely", text: "Visit the shortlisted venue with our team or arrange a video walkthrough to understand the space before making a decision." },
+      { title: "One coordinator throughout", text: "The person who has worked with you during planning will coordinate the event on the day, keeping the arrangements on track while you focus on your guests." },
     ],
   },
   brief: {
-    heading: "Any venue, anywhere we can reach",
-    text: "Our featured venues are where we start, not where we stop. If your brief needs a ballroom in another city, a beach in another country or a hall for more people than any card shows, send it. We'll find the right venue, arrange it, and look after your guests there to the same standard, with the same coordinator.",
+    heading: "Not sure which venue is right? Tell us what you have in mind.",
+    text: "The featured venues are a starting point, not a limit. If your event needs a ballroom in another city, a beachfront setting overseas or a venue with a particular capacity, we can find and coordinate an option around your requirements. Tell us the occasion, location, date and expected number of guests. We'll come back with suitable venues and a proposal.",
   },
-  enquiry: { heading: "Plan your event", text: `Tell us what you're planning. We'll reply ${contact.replyTime}, then follow with ideas and a proposal.` },
+  enquiry: { heading: "Let's start with your plans.", text: `Tell us a little about the event and what you need. Our team will get back to you ${contact.replyTime} with initial ideas and the next steps towards a proposal. No booking or payment is required to submit an enquiry.` },
   faqs: [
-    { q: "Can Citrine plan an event at a venue that isn't listed here?", a: "Yes. Send us the brief: the place, the date, the number of people and the occasion. We'll find the right venue and arrange it, with the same coordinator looking after you." },
-    { q: "Which venues host weddings?", a: "Amritha Heritage in Thiruvananthapuram and Wave Water Front Resort in Wayanad host weddings, and Lotus Desaru Beach Resort & Spa in Malaysia welcomes weddings too. For anywhere else, send us the brief." },
-    { q: "How many guests can you host?", a: "Amritha Heritage takes up to 200 guests, indoors or out. For the other venues, tell us your numbers and we'll confirm what fits." },
-    { q: "Do you plan events outside India?", a: "Yes. Lotus Desaru in Malaysia has 13 halls for meetings, conferences and celebrations, and Torres de Selma in Spain can be taken whole for a retreat. For another country, send the brief." },
-    { q: "What does an event cost?", a: "Every event is priced for its brief: the date, the numbers, the rooms and the menu. Send yours and we'll reply with a proposal." },
+    { q: "Can Citrine arrange an event at a venue that isn't listed?", a: "Yes. Our featured venues are a starting point. Tell us your preferred location, date, guest count and occasion, and we can find a suitable venue and coordinate the arrangements." },
+    { q: "Which venues currently host weddings?", a: "Wave Water Front Resort in Wayanad, Amritha Heritage in Thiruvananthapuram and Lotus Desaru Beach Resort & Spa in Malaysia welcome weddings and celebrations. For other destinations, contact our team." },
+    { q: "How many guests can be accommodated?", a: "Amritha Heritage can host up to 200 guests indoors or outdoors. Capacity at other venues depends on the event space and layout. Share your guest count and we'll confirm suitable options." },
+    { q: "Can Citrine organise events outside India?", a: "Yes. Our featured international properties include Lotus Desaru Beach Resort & Spa in Malaysia and Torres de Selma in Spain. We can also explore other destinations based on your requirements." },
+    { q: "Can you arrange accommodation for event guests?", a: "Yes. We can coordinate room requirements and group accommodation at the selected venue, subject to availability." },
+    { q: "Can you arrange catering, décor and transfers?", a: "These arrangements can be discussed as part of your event brief. The available services depend on the venue and the requirements of your event." },
+    { q: "How much does an event cost?", a: "Every proposal is based on the event date, guest count, venue, accommodation, menus and required arrangements. Send us your brief and we'll prepare a proposal around it." },
+    { q: "How soon will Citrine respond to an enquiry?", a: `Our team aims to respond ${contact.replyTime} with initial ideas and the next steps.` },
   ],
   serviceType: "Wedding, event and MICE planning",
 };
 
 export const paths = [
   {
-    title: "Weddings and celebrations",
-    text: "Ceremonies, receptions, engagements, anniversaries and family gatherings. Mandap and décor, bridal preparation, catering, rooms for your guests and someone on hand from the first call to the last goodbye.",
+    title: "Weddings & Celebrations",
+    text: "A setting worthy of the occasion. From intimate ceremonies and engagements to grand receptions and family gatherings, we help you plan celebrations that feel personal and well considered.",
     href: "/weddings-and-events/weddings",
-    cta: "Plan a wedding",
+    cta: "Plan a wedding or celebration",
+    // card background photos (user, 2026-12-08)
+    image: { src: "/images/events/events-wedding-lawn-night.webp", width: 1536, height: 1024, alt: "A garden lawn set for an evening wedding, with a flower-covered mandap, rows of dressed chairs and strings of lights", position: "50% 60%" },
   },
   {
-    title: "Meetings, conferences and incentives",
-    text: "Board meetings, conferences, team offsites, retreats and incentive trips, in one place or across several countries. Room blocks, meals around your agenda, transfers and site visits, with one point of contact.",
+    title: "Meetings, Conferences & Incentives",
+    text: "Bring your team together somewhere different. Whether you are organising a board meeting, a conference, a leadership offsite or an incentive trip, Citrine coordinates the venue and arrangements around your agenda.",
     href: "/weddings-and-events/meetings",
     cta: "Plan a meeting or offsite",
+    image: { src: "/images/events/events-conference-ballroom.webp", width: 720, height: 480, alt: "A conference in a chandeliered ballroom, guests at round tables facing a speaker on stage", position: "50% 50%" },
   },
 ];
 
