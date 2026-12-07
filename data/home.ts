@@ -186,6 +186,7 @@ export const footer = {
     { label: "Our story", href: "/our-story" },
     { label: "Our team", href: "/our-team" },
     { label: "Partner with us", href: "/partner-with-us" },
+    { label: "Careers", href: "/careers" },
     { label: "Journal", href: "/journal" },
     { label: "Contact", href: "/contact" },
   ],
@@ -225,7 +226,7 @@ export const nav: NavItem[] = [
   { label: "Weddings & Events", href: "/weddings-and-events" },
   // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
   { label: "Offers & Packages", href: "/offers" },
-  { label: "About", href: "", children: [{ label: "Our Story", href: "/our-story" }, { label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }] },
+  { label: "About", href: "", children: [{ label: "Our Story", href: "/our-story" }, { label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }, { label: "Careers", href: "/careers" }] },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -168,3 +168,48 @@ export const storyPage: InfoPage = {
     { kind: "ask", heading: "Plan your stay", text: `Tell us where and when, and our team will reply ${contact.replyTime}.`, cta: "enquire" },
   ],
 };
+
+// applications go to the main inbox until the client names a careers address; no openings are listed until the client sends them
+const careersMail = `mailto:${contact.email}?subject=${encodeURIComponent("Careers at Citrine")}`;
+
+/** Careers (user, 2026-12-08): a general page that takes CVs. No roles, pay or benefits are stated until the client gives them. */
+export const careersPage: InfoPage = {
+  path: "/careers",
+  seo: {
+    title: "Careers · Citrine Hotels and Resorts",
+    description: "Work with Citrine Hotels and Resorts: in our hotels and resorts, or with the central team in reservations, sales and events. Send us your CV.",
+  },
+  eyebrow: "Careers",
+  h1: "Work with us",
+  intro: "Every stay is made by people: the ones who welcome guests, cook for them, look after their rooms and plan their journeys. If you care about guests and about doing things well, we would like to hear from you.",
+  hero: { src: "/images/lecrown/lecrown-lobby.webp", position: "50% 50%" },
+  heroCta: { label: "Send your CV", href: careersMail },
+  sections: [
+    {
+      kind: "cards",
+      heading: "Where you could work",
+      items: [
+        { title: "In our hotels and resorts", text: "Welcoming guests, running the front office, looking after rooms, serving in the restaurant and cooking in the kitchen." },
+        { title: "With the central team", text: "Answering guests in reservations, and working in sales, marketing and events, from our office in Thiruvananthapuram.", link: { label: "Meet the team", href: "/our-team" } },
+        { title: "In events", text: "Planning and running weddings, conferences, offsites and incentive trips with our events team." },
+        { title: "In wellness", text: "Ayurveda, yoga and wellness programmes, at the places that offer them." },
+      ],
+    },
+    {
+      kind: "steps",
+      heading: "How to apply",
+      items: [
+        { title: "Send your CV", text: "Email it to us, with a few lines about yourself." },
+        { title: "Tell us what you are looking for", text: "The kind of work, and the places or cities that suit you." },
+        { title: "We read every application", text: "When a role fits what you are looking for, we will be in touch." },
+      ],
+    },
+    { kind: "places", heading: "Our places", intro: "Where our teams welcome guests." },
+    {
+      kind: "ask",
+      heading: "Send us your CV",
+      text: "Write to us with your CV and the kind of work you are looking for. We keep what you send in confidence.",
+      cta: { label: "Email your CV", href: careersMail },
+    },
+  ],
+};

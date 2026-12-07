@@ -10,7 +10,7 @@ import { comingSoon, type ComingSoon } from "./coming-soon.ts";
 import { eventVenues, type EventVenue } from "./events.ts";
 import { galleries, type GalleryPhoto } from "./gallery.ts";
 import { faqItems, homeCopy, type Faq, type HomeCopy } from "./home.ts";
-import { partnerPage, storyPage, type InfoPage } from "./info-pages.ts";
+import { careersPage, partnerPage, storyPage, type InfoPage } from "./info-pages.ts";
 import { offers, visibleOffers, type Offer } from "./offers.ts";
 import { properties, propertyPath, type Property, type SiteImage } from "./properties.ts";
 import { reviews, type PropertyReviews } from "./reviews.ts";
@@ -66,7 +66,7 @@ export const localContent: Content = {
   eventVenues,
   offers,
   faqs: faqItems,
-  infoPages: [storyPage, partnerPage],
+  infoPages: [storyPage, partnerPage, careersPage],
   articles: [],
   reviews,
   galleries,

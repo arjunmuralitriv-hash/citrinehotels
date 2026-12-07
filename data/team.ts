@@ -34,6 +34,7 @@ export const teamPage = {
     { lead: "Planning a stay?", links: [{ label: "See all our stays", href: "/stays" }, { label: "Plan your stay", href: "/#plan-your-stay", enquire: true }] },
     { lead: "Planning an event or an offsite?", links: [{ label: "Weddings and events", href: "/weddings-and-events" }, { label: "Corporate and offsites", href: "/weddings-and-events/meetings" }] },
     { lead: "A travel agent?", links: [{ label: "Travel trade", href: "/travel-trade" }] },
+    { lead: "Want to join the team?", links: [{ label: "Careers at Citrine", href: "/careers" }] },
   ],
   story: { lead: "Want the bigger picture?", label: "Read our story", href: "/our-story" },
 };
