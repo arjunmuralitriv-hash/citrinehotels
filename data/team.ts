@@ -70,7 +70,7 @@ export const team: TeamMember[] = [
     name: "Smitha Prasad",
     title: "Director",
     role: "Sits on Citrine's board and shares in the decisions that shape where Citrine goes next.",
-    photo: photo("smitha-prasad", "Smitha Prasad, Director, Citrine Hotels and Resorts"),
+    photo: { ...photo("smitha-prasad-portrait", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
     slug: "ashwadh-prasad",

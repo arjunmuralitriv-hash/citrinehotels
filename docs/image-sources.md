@@ -16,8 +16,7 @@ Every photograph in `public/images/` is Citrine's own, from citrinehotels.com (a
 | `wave-pool.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/6-3.jpg (`/new/`, the Wave draft page) | 1200 × 500 | "Leisure and family" tile |
 | `wave-pavilion.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/1-2.jpg (`/new/`, the Wave draft page) | 1200 × 500 | "Weddings and events" tile |
 | `team/ashwadh-prasad.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/team-2.jpg (Our Story) | 1600 × 909 | Our Team |
-| `team/prasad-manjali-portrait.jpg`, `team/samson-benedict-portrait.jpg` | Sent by the user, 2026-12-07 (replace team-1.jpg and team-3.jpg from the old site) | 1254 × 1254 each | Our Team |
-| `team/smitha-prasad.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/team-13.jpg (the original of the `team-13-1024x582.jpg` Our Story shows) | 1600 × 909 | Our Team |
+| `team/prasad-manjali-portrait.jpg`, `team/samson-benedict-portrait.jpg`, `team/smitha-prasad-portrait.jpg` | Sent by the user, 2026-12-07 (replace team-1.jpg, team-3.jpg and team-13.jpg from the old site) | 1254 × 1254 each | Our Team |
 | `../logo.png` | copy of `design-system/logo/header-logo.png` | 531 × 212 | Nav and footer, cropped with CSS, served unoptimised |
 
 Next.js serves them through `next/image` (AVIF or WebP; quality 85 in the hero, 75 elsewhere).

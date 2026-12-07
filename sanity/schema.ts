@@ -12,7 +12,7 @@ import { occasions } from "../data/events";
 import { galleryCategories } from "../data/gallery";
 import { priceLabel, themes, type OfferPrice } from "../data/offers";
 import { landscapes } from "../data/properties";
-import { travelIcons } from "../lib/travel-icons";
+import { travelIcons, travelIconLabels } from "../lib/travel-icons";
 
 type Extra = { description?: string; hidden?: boolean; group?: string; readOnly?: boolean; required?: boolean; title?: string; initialValue?: boolean };
 // Plain field objects cast once (Sanity's per-type definitions don't compose through shared helpers); the Studio validates them at runtime.
@@ -35,6 +35,7 @@ const order = defineField({ name: "order", type: "number", description: "Lists r
 const amenities = amenityKeys as readonly string[];
 const amenityTitles = amenityLabels as Record<string, string>;
 const travel = Object.keys(travelIcons);
+const travelTitles = travelIconLabels as Record<string, string>;
 const rows = (name: string, e?: Extra) => arr(name, [str("label", { required: true }), str("value")], { preview: "label", ...e });
 const labelValues = (name: string) => arr(name, [str("label", { required: true }), str("value", { required: true })], { preview: "label" });
 const link = (name: string, e?: Extra) => obj(name, [str("label", { required: true }), str("href", { required: true, description: "A path on this site (/our-story) or a full address." })], e);
@@ -152,8 +153,8 @@ const stayPage = [
     [
       str("heading", { required: true }),
       txt("intro", { required: true }),
-      obj("route", [str("heading", { required: true }), txt("intro"), arr("stops", [pick("icon", travel, { required: true }), str("title", { required: true }), txt("text", { required: true }), str("chip", { required: true })], { preview: "title" }), bool("activityPhoto")]),
-      obj("tips", [str("heading", { required: true }), arr("items", [pick("icon", travel, { required: true }), str("title", { required: true }), txt("text", { required: true })], { preview: "title" })], { required: true }),
+      obj("route", [str("heading", { required: true }), txt("intro"), arr("stops", [pick("icon", travel, { required: true }, travelTitles), str("title", { required: true }), txt("text", { required: true }), str("chip", { required: true })], { preview: "title" }), bool("activityPhoto")]),
+      obj("tips", [str("heading", { required: true }), arr("items", [pick("icon", travel, { required: true }, travelTitles), str("title", { required: true }), txt("text", { required: true })], { preview: "title" })], { required: true }),
     ],
     { required: true },
   ),

@@ -18,14 +18,14 @@ export const keralaStays: StayPage[] = [
     slug: "neelagiri-heritage-calicut",
     seo: {
       title: "Hotel Near Calicut Railway Station · Neelagiri Heritage",
-      description: "50 m from Calicut Railway Station, in the heart of the city: a hotel for business stays, corporate bookings and transit, with a spa and steam. Enquire now.",
+      description: "50 m from Calicut Railway Station, in the heart of the city: a hotel for business stays, corporate bookings and transit, with a spa. Enquire now.",
     },
     h1: "Neelagiri Heritage",
     lede: "A hotel in the heart of Calicut, just 50 metres from the railway station.",
     eyebrow: "Calicut (Kozhikode)",
     intro: [
       "Step off the train and you're almost at the hotel. Neelagiri Heritage is just 50 metres from Calicut Railway Station, right in the heart of the city.",
-      "An ideal choice for business stays, corporate bookings and travellers passing through Calicut, the hotel also offers a spa and steam room to help you unwind after a long journey.",
+      "An ideal choice for business stays, corporate bookings and travellers passing through Calicut, the hotel also offers a spa to help you unwind after a long journey.",
     ],
     hero: img("/images/neelagiri/neelagiri-facade.webp", 1564, 1006, "Front of Neelagiri Heritage hotel in Calicut, lit at night", "50% 45%"),
     // the client's Neelagiri shoot (2026-12-01); the hero stays the facade (user, 2026-12-03)
@@ -36,7 +36,7 @@ export const keralaStays: StayPage[] = [
         { label: "Calicut Railway Station", value: "50 m" },
         { label: "Kozhikode Bus Station", value: "2 km" },
         { label: "Calicut International Airport", value: "26 km" },
-        { label: "Spa", value: "With a steam room" },
+        { label: "Spa", value: "At the hotel" },
         // check-in, check-out and no restaurant: the client, 2026-12-07
         { label: "Check-in", value: "From 2 pm" },
         { label: "Check-out", value: "By 11 am" },
@@ -55,7 +55,7 @@ export const keralaStays: StayPage[] = [
     rooms: {
       heading: "Rooms",
       // the room names: the user, from the shoot (2026-12-03); sizes, beds and guests per room still open [N-06]
-      intro: "Choose from three room categories: Smart Rooms, Business Suites and the Premium Suite. Interconnecting rooms are available for families and colleagues travelling together, and smoking rooms can also be requested.",
+      intro: "Choose from three room categories: Smart Rooms, Business Suites and the Premium Suite. All rooms are non-smoking.",
       // one editorial row per kind (user, 2026-12-03); each line says only what its photo shows [N-06]
       items: [
         { name: "Smart Room", tagline: "Everything you need, just steps from the station.", text: "A king-size bed, wall-mounted television and tea-making facilities, complemented by warm wooden finishes and soft lighting.", image: img("/images/neelagiri/neelagiri-room-twin-view.webp", 2560, 1707, "A Smart Room at Neelagiri Heritage with a king bed, a wall-mounted TV and a tea tray", "50% 55%") },
@@ -104,9 +104,9 @@ export const keralaStays: StayPage[] = [
       route: {
         heading: "Your arrival",
         stops: [
-          { icon: "checkpost", title: "Train", chip: "50 m", text: "Calicut Railway Station is just 50 metres from the hotel, an easy walk from the station." },
+          { icon: "train", title: "Train", chip: "50 m", text: "Calicut Railway Station is just 50 metres from the hotel, an easy walk from the station." },
           { icon: "plane", title: "Airport", chip: "26 km", text: "Calicut International Airport is approximately 26 km from the hotel. Share your flight details when making your enquiry." },
-          { icon: "jeep", title: "Bus", chip: "2 km", text: "Kozhikode Bus Station is approximately 2 km away." },
+          { icon: "bus", title: "Bus", chip: "2 km", text: "Kozhikode Bus Station is approximately 2 km away." },
           { icon: "parking", title: "Parking", chip: "At the hotel", text: "Parking is available at the hotel for guests arriving by car." },
         ],
       },
@@ -115,11 +115,10 @@ export const keralaStays: StayPage[] = [
         items: [
           { ...childPolicy.tip, text: "Children up to 6 years stay free. For children aged 6–12, an applicable percentage of the room rate is charged. Guests above 12 years are considered adults. Please check the applicable child rate when enquiring." },
           { icon: "id", title: "Health", text: "A doctor is available on call. Please contact the front desk if you require medical assistance." },
-          { icon: "child", title: "Rooms", text: "Interconnecting rooms are available. Please request them when making your enquiry." },
-          { icon: "campfire", title: "Smoking", text: "Smoking rooms are available on request. Please specify your preference when enquiring." },
+          { icon: "non-smoking", title: "Non-smoking", text: "All rooms are non-smoking." },
           { icon: "parking", title: "Wi-Fi and parking", text: "Complimentary Wi-Fi is available throughout the hotel, and parking is available for guests." },
           { icon: "food", title: "In-room dining", text: "Food can be ordered to your room. Please contact the front desk for available options." },
-          { icon: "checkpost", title: "Late trains", text: "Arriving late? Share your train details with us when you enquire, so our team can be aware of your arrival." },
+          { icon: "train", title: "Late trains", text: "Arriving late? Share your train details with us when you enquire, so our team can be aware of your arrival." },
           { icon: "check-in", title: "Check-in and check-out", text: "Check-in is from 2 pm, and check-out is by 11 am." },
         ],
       },
@@ -130,19 +129,18 @@ export const keralaStays: StayPage[] = [
       { q: "How far is Neelagiri Heritage from Calicut Railway Station?", a: "The hotel is just 50 metres from Calicut Railway Station, a short walk from the station." },
       { q: "How far is the airport?", a: "Calicut International Airport is approximately 26 km from the hotel." },
       { q: "Is Neelagiri Heritage suitable for business travellers?", a: "Yes. With its central location, just 50 metres from the railway station, Neelagiri Heritage is well suited to business stays and corporate bookings. The hotel also offers Wi-Fi, concierge assistance and multilingual staff." },
-      { q: "Does the hotel have a spa?", a: "Yes. Neelagiri Heritage has a spa with a steam room." },
-      { q: "Are there rooms for families or groups?", a: "Yes. Interconnecting rooms are available for families and groups travelling together. Please request them when making your enquiry." },
+      { q: "Does the hotel have a spa?", a: "Yes. Neelagiri Heritage has a spa." },
       { q: "Is Wi-Fi and parking available?", a: "Yes. Complimentary Wi-Fi is available throughout the hotel, and parking is available for guests." },
       { q: "What are the check-in and check-out times?", a: "Check-in begins at 2 pm, and check-out is by 11 am." },
       { q: "Is there a restaurant at the hotel?", a: "No. Neelagiri Heritage does not have an in-house restaurant. However, in-room dining is available. Please contact the front desk for available options." },
       { q: "How can I contact reservations?", a: `Call ${contact.mobiles[0].label} or email ${contact.email}. Guests calling from India can also reach us on our toll-free number, ${contact.tollFree.label}, ${contact.reservationHours.label}.` },
       { q: "Is there a doctor on call?", a: "Yes. A doctor is available on call. Please contact the front desk if you require medical assistance." },
-      { q: "Are smoking rooms available?", a: "Yes. Smoking rooms are available on request. Please mention your preference when making an enquiry." },
+      { q: "Are the rooms non-smoking?", a: "Yes. All rooms at Neelagiri Heritage are non-smoking." },
       { q: "What are the room categories available?", a: "Neelagiri Heritage offers three room categories: Smart Rooms, Business Suites and the Premium Suite. The Premium Suite also features a separate sitting area." },
       { q: "Can I stay here on my way to Wayanad?", a: "Absolutely. Neelagiri Heritage makes a convenient stop for travellers arriving in Calicut by train before continuing their journey to Wayanad. Our Wave Water Front Resort overlooks Karapuzha Lake in Ambalavayal." },
       { ...childPolicy.faq, a: "Children up to 6 years stay free. For children aged 6–12, a percentage of the room rate applies. Guests above 12 years are considered adults. Please contact our reservations team for the applicable child rates." },
     ],
-    schema: { description: "A hotel in the heart of Calicut, 50 metres from Calicut Railway Station, for business stays, corporate bookings and transit guests, with a spa and steam room.", streetAddress: "", locality: "Kozhikode", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Spa", "Steam room", "In-room dining", "Concierge", "Laundry", "Doctor on call", "Wi-Fi", "Parking"] },
+    schema: { description: "A hotel in the heart of Calicut, 50 metres from Calicut Railway Station, for business stays, corporate bookings and transit guests, with a spa.", streetAddress: "", locality: "Kozhikode", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Spa", "In-room dining", "Concierge", "Laundry", "Doctor on call", "Wi-Fi", "Parking"] },
   },
   {
     slug: "le-crown-hotel-vagamon",
@@ -390,7 +388,7 @@ export const keralaStays: StayPage[] = [
       route: {
         heading: "Your arrival",
         stops: [
-          { icon: "checkpost", title: "Train", chip: "8 km", text: "Kollam Railway Station is 8 km from the resort." },
+          { icon: "train", title: "Train", chip: "8 km", text: "Kollam Railway Station is 8 km from the resort." },
           { icon: "plane", title: "Airport", chip: "68 km", text: "Thiruvananthapuram International Airport is 68 km from the resort." },
           { icon: "parking", title: "Parking", chip: "Free", text: "Park your car at the resort. Parking is free. You can charge an electric vehicle." },
           { icon: "check-in", title: "Check-in", chip: "From 2 pm", text: "Check-in starts at 2 pm. Show a valid government photo ID for each guest." },
@@ -548,7 +546,7 @@ export const keralaStays: StayPage[] = [
       route: {
         heading: "Your arrival",
         stops: [
-          { icon: "checkpost", title: "Train", chip: "1 km", text: "Thiruvananthapuram Central railway station is 1 km from the house." },
+          { icon: "train", title: "Train", chip: "1 km", text: "Thiruvananthapuram Central railway station is 1 km from the house." },
           { icon: "plane", title: "Airport", chip: "10 km", text: "Thiruvananthapuram International Airport is 10 km away. Tell us your flight when you enquire." },
           { icon: "parking", title: "Parking", chip: "Valet", text: "Valet parking at the house, in a secure car park." },
           { icon: "check-in", title: "Check-in", chip: "From 12 noon", text: "Check-in starts at 12 noon. Check-out is by 11 am." },
@@ -560,7 +558,7 @@ export const keralaStays: StayPage[] = [
           childPolicy.tip,
           { icon: "food", title: "Banana-leaf meal", text: "Ask ahead for a traditional meal on a banana leaf." },
           { icon: "child", title: "Wedding families", text: "Ask for the heritage rooms together when you plan your event." },
-          { icon: "checkpost", title: "Late trains", text: "Arriving early or late? Tell us your train when you enquire, so reception expects you." },
+          { icon: "train", title: "Late trains", text: "Arriving early or late? Tell us your train when you enquire, so reception expects you." },
           { icon: "parking", title: "Wi-Fi and parking", text: "Wi-Fi is free in every room. Valet parking is in a secure car park." },
           { icon: "food", title: "Kohinoor's hours", text: "The restaurant opens 11 am to 10:30 pm on weekdays, and to 11 pm at weekends." },
           { icon: "child", title: "A third guest", text: "The Magistrate's Chamber and The Residency sleep three. Ask for them when you enquire." },
@@ -709,7 +707,7 @@ export const keralaStays: StayPage[] = [
         heading: "Your arrival",
         stops: [
           { icon: "plane", title: "Airport", chip: "About 50 km", text: "Trivandrum International Airport is about 50 km away. Tell us your flight and we'll arrange the transfer." },
-          { icon: "checkpost", title: "Train", chip: "15 minutes", text: "Varkala railway station is 15 minutes from the gate." },
+          { icon: "train", title: "Train", chip: "15 minutes", text: "Varkala railway station is 15 minutes from the gate." },
           { icon: "check-in", title: "Check-in", chip: "From 12 noon", text: "Check-in from 12 noon, earlier if the cottage is ready. Check-out by 11 am." },
         ],
       },

@@ -18,7 +18,8 @@ export type Row = { label: string; value?: string };
 export type WidePhoto = SiteImage & { caption?: string };
 export type IconSection = { heading: string; intro?: string; image?: WidePhoto; items: { icon: AmenityKey; title: string; detail?: string }[]; note?: string };
 /** Icons for the "Before you travel" block (lib/travel-icons.ts). */
-export type TravelIcon = "checkpost" | "parking" | "jeep" | "check-in" | "id" | "pool" | "child" | "food" | "pet" | "campfire" | "beach" | "plane" | "boat";
+/** The travel icons, plus every amenity icon (lib/travel-icons.ts). */
+export type TravelIcon = AmenityKey | "checkpost" | "jeep" | "check-in" | "id" | "child" | "food" | "pet" | "plane" | "boat" | "train" | "bus";
 /** `facts`: short label and value pairs, only from stated data (bed, view, size, guests); absent facts are not shown. */
 /** `amenities`: in-room amenities, only where stated (data/amenities.ts); none shows nothing. */
 /** `image`: without one on every room, the rooms render as text cards instead of photo rows. */
