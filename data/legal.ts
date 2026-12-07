@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.4", updated: "7 December 2026", draft: true };
+export const legalMeta = { version: "0.5", updated: "8 December 2026", draft: true };
 /** The legal pages' hero: Hondaafushi's palms at dawn, a quiet photo (user, 2026-12-06: a full-screen hero on every page). */
 export const legalHero = { src: "/images/hondaafushi/hondaafushi-beach-palms-dawn.webp", position: "50% 60%" };
 
@@ -19,146 +19,216 @@ const email = contact.email;
 const p = (text: string): LegalBlock => ({ p: text });
 const list = (...items: string[]): LegalBlock => ({ list: items });
 
+const cin = "U74999KL2018PTC054900";
+// the grievance officer (client, 2026-12-07); the address is the registered office (client, 2026-12-07)
+const grievance = { name: "Mr Samson Benedict", role: "Chief Operating Officer and Director", email: "samson@citrinehotels.com" };
+
+/**
+ * Written to Indian law first (user, 2026-12-08): section 43A of the Information Technology Act, 2000 and the SPDI Rules,
+ * 2011, in force now; the Digital Personal Data Protection Act, 2023 and the DPDP Rules, 2025, whose main duties apply
+ * from about May 2027. Rule numbers of the DPDP Rules are not cited: commentators number them differently.
+ */
 export const privacy: LegalDoc = {
   path: "/privacy",
   title: "Privacy Policy",
-  description: "How Citrine Hotels and Resorts uses the personal data you share when you visit this website, send an enquiry, call or message us.",
-  summary: "What we collect when you visit this website, send an enquiry, call or message us, why we use it, who we share it with, and the choices and rights you have.",
+  description: "How Citrine Hotels and Resorts collects, uses, shares and protects personal data, and the rights of guests and visitors under Indian law.",
+  summary: "How we collect, use, share and protect your personal data when you visit this website, send an enquiry, call, message or email us; the legal basis for each use; and your rights under Indian law.",
   sections: [
     {
-      id: "who-we-are",
-      heading: "Who we are",
+      id: "introduction",
+      heading: "1. Introduction",
       blocks: [
-        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900) with its registered office at ${officeLine}, India.`),
-        p("We decide how and why the personal data described here is used. Under India’s Digital Personal Data Protection Act, 2023 we are the “data fiduciary”; under the EU General Data Protection Regulation (GDPR) we are the “controller”."),
-        p(`Questions about your personal data: write to ${email}, or to the person named under “Complaints and grievance officer” below.`),
+        p(`1.1 This Privacy Policy (“Policy”) is issued by ${company}, a company incorporated under the Companies Act, 2013 (CIN ${cin}), having its registered office at ${officeLine}, India (“Citrine”, “we”, “us” or “our”).`),
+        p("1.2 This Policy is published in accordance with section 43A of the Information Technology Act, 2000 (“IT Act”) and rule 4 of the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011 (“SPDI Rules”). It is also the notice that we give you under section 5 of the Digital Personal Data Protection Act, 2023 (“DPDP Act”) and the Digital Personal Data Protection Rules, 2025 (“DPDP Rules”), to the extent those provisions are in force."),
+        p("1.3 This Policy is an electronic record within the meaning of the IT Act and the rules made under it, and does not require a physical or digital signature."),
+        p("1.4 Please read this Policy together with our Terms of Use and Cookie Policy. By using this website or sending us an enquiry, you acknowledge that you have read and understood this Policy. Where we rely on your consent, we ask for it separately and you may withdraw it at any time, as set out below."),
+      ],
+    },
+    {
+      id: "definitions",
+      heading: "2. Definitions",
+      blocks: [
+        list(
+          "“Personal data” means any data about an individual who is identifiable by or in relation to that data.",
+          "“Data Principal”, “you” or “your” means the individual to whom the personal data relates and, where that individual is a child or a person with a disability, includes the parent or lawful guardian acting on their behalf.",
+          "“Data Fiduciary” means the person who alone or with others determines the purpose and means of processing personal data. Citrine is the Data Fiduciary for the processing described in this Policy.",
+          "“Processing” means any wholly or partly automated operation on personal data, including collection, recording, storage, use, sharing, disclosure, restriction, erasure or destruction.",
+          "“Website” means citrinehotels.com and its pages; “Places” means the hotels, resorts and other properties presented on the Website.",
+        ),
       ],
     },
     {
       id: "scope",
-      heading: "What this policy covers",
+      heading: "3. Scope",
       blocks: [
-        p("This policy covers this website and the enquiries you make through it, by phone, by WhatsApp and by email."),
-        p("It does not cover other companies’ websites and apps that this site links to or shows, such as WhatsApp, Google Maps, YouTube, Instagram, LinkedIn and Facebook. They have their own privacy policies."),
-        p("When you stay with us, the hotel or resort will ask for the details the law requires at check-in, such as photo identification. That is handled at the property, under [[the notice given to guests at check-in]]."),
+        p("3.1 This Policy applies to personal data that we process when you visit the Website, send an enquiry through it, use the WhatsApp chat on it, or contact us by telephone, WhatsApp or email in connection with a stay or an event."),
+        p("3.2 It does not apply to websites, applications or services of third parties that the Website links to or displays, such as WhatsApp, Google Maps, YouTube, Instagram, LinkedIn and Facebook, which are governed by their own privacy policies."),
+        p("3.3 When you stay at a Place, the Place will collect the information that Indian law (or the law of the country in which the Place is located) requires of hotel guests at check-in, such as proof of identity and, for foreign nationals, the particulars that hotels must report to the immigration authorities. That processing is described in [[the notice given to guests at check-in]]."),
       ],
     },
     {
       id: "what-we-collect",
-      heading: "What we collect",
+      heading: "4. Personal data we collect",
       blocks: [
+        p("4.1 We collect only the personal data that is necessary for the purposes described in section 5, namely:"),
         {
           table: {
-            caption: "The personal data we collect",
-            head: ["What", "When", "Why"],
+            caption: "Personal data we collect",
+            head: ["Category", "When it is collected", "Purpose"],
             rows: [
-              ["The place, your dates, the number of adults and children, your name, your mobile number, and anything you write in the notes", "You send a stay enquiry", "To reply, check availability and rates, and arrange your stay"],
-              ["The kind of event and occasion, dates, guest numbers, rooms and nights, the venue or place you have in mind, your company, your requirements and an optional budget per person, your name, mobile number, email and notes", "You send a wedding or event enquiry", "To reply, plan the event and send a proposal"],
-              ["Your phone number, WhatsApp number or email address, and what you tell us", "You call, message or email us", "To answer you and arrange what you ask for"],
-              ["Your IP address, browser and device type, the pages you request and when", "You visit the website", "To deliver the website and keep it secure (recorded in our hosting provider’s server logs)"],
-              ["How you use the website: pages viewed, clicks, scrolling and time on page, how you arrived (for example a search or an ad), your approximate location from your IP address, and your device and browser", "You visit the website, only if you allow Analytics", "To understand what guests look for and improve the website (Google Analytics, Microsoft Clarity)"],
-              ["That you visited the website and sent an enquiry, linked to your Meta account if you have one", "You visit the website, only if you allow Marketing", "To show you our places in ads on Facebook and Instagram, and to measure those ads (Meta Pixel)"],
-              ["Small settings stored in your browser", "You use the website", "See the Cookie Policy"],
+              ["Stay enquiry: the Place, your dates, the number of adults and children, your name, your mobile number and any notes you write", "When you send a stay enquiry", "To respond to your enquiry and arrange your stay"],
+              ["Event enquiry: the type of event and occasion, dates, guest numbers, rooms and nights, the venue or place you have in mind, your company, your requirements, an optional budget per person, your name, mobile number, email address and notes", "When you send a wedding, meeting or event enquiry", "To respond to your enquiry, plan the event and send a proposal"],
+              ["WhatsApp chat: the answers you choose in the chat on the Website", "When you use the WhatsApp chat", "The chat only drafts a message in your browser. Nothing is stored or sent to us until you send the message yourself in WhatsApp, which then shares your WhatsApp number and the message with us"],
+              ["Communications: your telephone number, WhatsApp number or email address, and the content of your communication", "When you call, message or email us", "To answer you and provide what you ask for"],
+              ["Technical data: your IP address, browser and device type, the pages requested and the time of each request", "When you visit the Website", "To deliver the Website, keep it secure and prevent misuse (server logs kept by our hosting provider)"],
+              ["Bot-check data: your IP address and browser characteristics", "When you send an enquiry form", "To confirm that the enquiry is sent by a person and not an automated program (Cloudflare Turnstile)"],
+              ["Usage data: pages viewed, clicks, scrolling, time on page, how you arrived at the Website, your approximate location derived from your IP address, and your device and browser", "Only if you consent to Analytics", "To understand how the Website is used and to improve it (Google Analytics, Microsoft Clarity)"],
+              ["Advertising data: the fact that you visited the Website or sent an enquiry, linked by Meta to your Meta account if you have one", "Only if you consent to Marketing", "To show our Places to you in advertisements on Facebook and Instagram and to measure those advertisements (Meta Pixel)"],
+              ["Your cookie choices, with the date and version of the choice", "When you choose in the cookie banner or Cookie settings", "To respect and evidence your choice (see the Cookie Policy)"],
             ],
           },
         },
-        p("This website does not ask for payment details or identity documents. Please don’t put sensitive information in the notes unless we need it to prepare your stay, such as an accessibility or dietary need; we use it only for that."),
-        p("Analytics and marketing tools load only after you allow them in the cookie banner or in Cookie settings, and you can withdraw that at any time. Session recordings in Microsoft Clarity do not capture what you type into forms. We do not sell personal data."),
+        p("4.2 Sensitive personal data or information. We do not ask for passwords, financial information such as bank account or card details, biometric information or identity documents through the Website. If you choose to tell us of a medical condition, disability or dietary need so that we can prepare your stay, you consent to our using that information, and sharing it with the Place concerned, for that purpose only."),
+        p("4.3 Information about others. If you give us personal data about another person, such as a guest travelling with you, you confirm that you are authorised to do so and that you have told that person about this Policy."),
+        p("4.4 You are not obliged to give us any personal data. If you do not provide the details marked as required in a form, we may be unable to respond to your enquiry."),
       ],
     },
     {
-      id: "why-we-use-it",
-      heading: "Why we use it, and on what basis",
+      id: "purposes",
+      heading: "5. Purposes and legal basis",
       blocks: [
+        p("5.1 We process personal data only for the following purposes and on the following bases:"),
         list(
-          "To answer your enquiry and plan your stay or event. You give us these details yourself for that purpose. Where the GDPR applies, we use them to take the steps you ask for before a booking is made.",
-          "To run and secure the website. Where the GDPR applies, this is our legitimate interest in a working, safe website. [[Legal basis under Indian law for server logs, to be confirmed by counsel]]",
-          "To understand how the website is used, and to show and measure our ads: only with your consent, which you give in the cookie banner or Cookie settings and can withdraw there at any time.",
-          "To meet our legal obligations, for example tax and accounting records once a stay is booked, or a lawful request from an authority.",
+          "(a) Responding to enquiries and arranging stays and events: on the basis that you have voluntarily provided the personal data for that specified purpose (section 7(a) of the DPDP Act) and, under the SPDI Rules, with your consent given by submitting the enquiry. Where the EU General Data Protection Regulation (“GDPR”) applies, the basis is the taking of steps at your request before entering into a contract.",
+          "(b) Operating and securing the Website, and keeping the records of processing that the law requires: on the basis of compliance with law, including the duty under the DPDP Rules to retain logs of processing and to take reasonable security safeguards. Where the GDPR applies, the basis is our legitimate interest in a functioning and secure website.",
+          "(c) Analytics and advertising: only with your consent, given in the cookie banner or in Cookie settings, which you may withdraw at any time.",
+          "(d) Complying with our legal obligations, including tax, accounting and company-law record-keeping once a booking is made, and responding to lawful requests from courts, government agencies and other competent authorities.",
+          "(e) Establishing, exercising or defending legal claims.",
         ),
-        p("We do not send you marketing. If we ever offer it, we will ask for your consent separately, and you can withdraw it at any time."),
+        p("5.2 We do not use personal data for automated decisions that produce legal or similarly significant effects for you, and we do not sell personal data."),
+        p("5.3 Marketing communications. We do not send promotional messages to people who have only sent an enquiry. If we offer to keep you informed of offers, we will ask for your separate consent, and any promotional calls or messages will comply with the Telecom Commercial Communications Customer Preference Regulations, 2018 and your registered preferences. You may withdraw your consent at any time."),
+      ],
+    },
+    {
+      id: "consent",
+      heading: "6. Consent and its withdrawal",
+      blocks: [
+        p("6.1 Where we rely on your consent, it is free, specific, informed, unconditional and unambiguous, and is limited to the personal data necessary for the stated purpose."),
+        p("6.2 You may withdraw your consent at any time, with the same ease with which you gave it: for analytics, advertising and maps, in Cookie settings; for anything else, by writing to us at the address in section 15. Withdrawal does not affect the lawfulness of processing carried out before it. Once you withdraw, we and the processors acting for us will stop processing the personal data concerned within a reasonable time, unless the law requires or permits us to retain it."),
+        p("6.3 When Consent Managers registered with the Data Protection Board of India become available, you may also give, manage, review and withdraw your consent through one of them."),
       ],
     },
     {
       id: "sharing",
-      heading: "Who we share it with",
+      heading: "7. Disclosure of personal data",
       blocks: [
+        p("7.1 We disclose personal data only as follows, and only to the extent necessary:"),
         list(
-          "The hotel or resort you enquire about, so it can confirm and prepare your stay or event.",
-          "Companies that provide services to us, only for those services: our website host (Vercel Inc., [[the region where the site and its logs are hosted]]); [[the email or software service that receives enquiries from the website]]; Cloudflare, which checks that an enquiry is sent by a person and not a robot (it receives your IP address and browser details for that check); and WhatsApp (Meta) when you message us there.",
-          "If you allow them: Google (Google Analytics and Google Maps), Microsoft (Clarity) and Meta Platforms (the Meta Pixel). Google and Meta may also use this data for their own purposes, as their privacy policies explain.",
-          "Authorities, where the law requires it.",
+          "(a) To the Place you enquire about, so that it can confirm and prepare your stay or event.",
+          `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; [[the email or customer-relationship service that will receive enquiries from the Website]]; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
+          "(c) If you consent, to Google LLC (Google Analytics and Google Maps), Microsoft Corporation (Clarity) and Meta Platforms, Inc. (Meta Pixel). Google and Meta may also process this data as independent controllers for their own purposes, as their privacy policies explain.",
+          "(d) To courts, government agencies, law-enforcement and regulatory authorities, where we are required to do so by law or by a lawful order.",
+          "(e) To a successor entity in the event of a merger, amalgamation, demerger or transfer of all or part of our business, subject to that entity being bound by obligations no less protective than this Policy.",
         ),
-        p("We do not sell or rent personal data to anyone."),
+        p("7.2 We do not sell, rent or trade personal data."),
       ],
     },
     {
       id: "transfers",
-      heading: "Data sent to other countries",
+      heading: "8. Transfers outside India",
       blocks: [
-        p("Our places are in several countries. If you enquire about a place outside your own country, we share your enquiry with that place, in that country. Our service providers, including Google, Microsoft and Meta, may process data outside your country, for example in the United States."),
-        p("Where the GDPR applies, we protect these transfers with [[the safeguard used, for example the EU standard contractual clauses]]. Transfers from India follow any restrictions the Government of India sets."),
+        p("8.1 Our Places are located in more than one country. If you enquire about a Place outside India, we share your enquiry with that Place in that country. Our service providers, including Vercel, Cloudflare, Google, Microsoft and Meta, may process personal data outside India, including in the United States."),
+        p("8.2 We transfer personal data outside India only as permitted by section 16 of the DPDP Act, and not to any country or territory that the Central Government restricts by notification. Under rule 7 of the SPDI Rules, we transfer personal data only to entities that ensure the same level of data protection as we do."),
+        p("8.3 Where the GDPR applies, we protect transfers from the European Economic Area with [[the safeguard used, for example the European Commission’s standard contractual clauses]]."),
       ],
     },
     {
       id: "retention",
-      heading: "How long we keep it",
+      heading: "9. Retention",
       blocks: [
+        p("9.1 We retain personal data only for as long as is necessary for the purpose for which it was collected, or as required by law, and then erase it. In particular:"),
         list(
-          "Enquiries that do not lead to a booking: [[retention period]], then deleted.",
-          "Enquiries that lead to a booking: for as long as needed to provide the stay or event, then as long as the law requires us to keep booking and accounting records ([[period]]).",
-          "Server logs: [[period, as set with our hosting provider]].",
-          "Analytics and advertising data: [[retention set in Google Analytics, Clarity and Meta]].",
+          "(a) Enquiries that do not lead to a booking: [[retention period, for example 24 months from the last contact]], after which they are erased.",
+          "(b) Enquiries that lead to a booking: for the duration of the stay or event and thereafter for the period for which Indian law requires booking, invoicing and accounting records to be preserved, including under the Companies Act, 2013 (eight financial years) and the Central Goods and Services Tax Act, 2017.",
+          "(c) Logs of processing and associated traffic data: for at least one year, as the DPDP Rules require, or longer where another law requires it.",
+          "(d) Analytics and advertising data: [[the retention set in Google Analytics, Microsoft Clarity and Meta]].",
         ),
-        p("We delete personal data sooner if you ask us to and the law allows it."),
+        p("9.2 Where we are no longer required to retain personal data, we will erase it, and will ensure that the processors acting for us do the same. Before erasing personal data under the DPDP Rules on the ground that the purpose is no longer being served, we will give you advance notice where the Rules require it."),
       ],
     },
     {
       id: "security",
-      heading: "How we protect it",
+      heading: "10. Security",
       blocks: [
-        p("The website is served only over an encrypted connection (HTTPS). [[Other measures in place, for example who in the team can see enquiries and how access is controlled]]"),
-        p("If a breach affects your personal data, we will tell you and the authorities as the law requires, including the Data Protection Board of India and, where the GDPR applies, the supervisory authority within 72 hours."),
+        p("10.1 We maintain reasonable security practices and procedures, within the meaning of section 43A of the IT Act and rule 8 of the SPDI Rules, and reasonable security safeguards under section 8(5) of the DPDP Act, appropriate to the personal data we hold. These include serving the Website only over an encrypted connection (HTTPS), verifying enquiry forms against automated abuse, and [[access controls, logging and other measures in place, for example who in the team can see enquiries and how access is controlled]]."),
+        p("10.2 No method of transmission over the internet is completely secure. If a personal data breach occurs, we will inform the Data Protection Board of India and each affected Data Principal as the DPDP Act and DPDP Rules require, report cyber-security incidents to CERT-In within the time its directions prescribe, and, where the GDPR applies, notify the competent supervisory authority within 72 hours where required."),
       ],
     },
     {
       id: "your-rights",
-      heading: "Your rights",
+      heading: "11. Your rights",
       blocks: [
-        p("Depending on where you live, you can ask us to:"),
+        p("11.1 Subject to applicable law, you have the right to:"),
         list(
-          "tell you what personal data we hold about you and how we use it, and who we have shared it with;",
-          "correct, complete or update it;",
-          "delete it, where we no longer need it or the law allows;",
-          "withdraw a consent you gave, as easily as you gave it;",
-          "under Indian law, name a person to exercise your rights if you die or become unable to;",
-          "under the GDPR, also restrict or object to our use of it, or receive a copy in a portable format.",
+          "(a) obtain a summary of the personal data we process about you and the processing activities undertaken, and the identities of the Data Fiduciaries and Data Processors with whom it has been shared, with a description of the personal data shared (section 11 of the DPDP Act);",
+          "(b) have your personal data corrected, completed, updated or erased (section 12 of the DPDP Act; rule 5(6) of the SPDI Rules);",
+          "(c) withdraw any consent you have given (section 6(4) of the DPDP Act; rule 5(7) of the SPDI Rules);",
+          "(d) have readily available means of grievance redressal (section 13 of the DPDP Act);",
+          "(e) nominate another individual to exercise your rights in the event of your death or incapacity (section 14 of the DPDP Act);",
+          "(f) where the GDPR applies, also restrict or object to processing and receive your personal data in a portable format.",
         ),
-        p(`To use any of these rights, write to ${email}. We may ask you to confirm who you are. We reply within [[response time; at most one month where the GDPR applies]].`),
+        p(`11.2 To exercise any of these rights, write to ${email} or to the Grievance Officer named in section 15, identifying yourself and the right you wish to exercise. We may ask for information reasonably necessary to verify your identity. We will respond within one month of receiving your request, which is within the periods the SPDI Rules, the DPDP Rules and the GDPR allow.`),
+      ],
+    },
+    {
+      id: "your-duties",
+      heading: "12. Your duties",
+      blocks: [
+        p("12.1 Under section 15 of the DPDP Act, when exercising your rights you must comply with applicable law; must not impersonate another person while providing personal data; must not suppress any material information when providing personal data for a document or proof issued by the State; must not register a false or frivolous grievance or complaint; and must furnish only verifiably authentic information when exercising the right to correction or erasure."),
       ],
     },
     {
       id: "children",
-      heading: "Children",
+      heading: "13. Children and persons with disabilities",
       blocks: [
-        p("This website is meant for adults planning travel. An enquiry may include the number of children travelling, which the adult making the enquiry gives us. We do not knowingly collect other personal data from anyone under 18; if you are under 18, ask a parent or guardian to enquire for you."),
+        p("13.1 The Website is intended for adults planning travel and is not directed at children. A “child” means an individual who has not completed eighteen years of age. An enquiry may state the number of children travelling, as given by the adult making the enquiry; we do not otherwise knowingly process personal data of a child."),
+        p("13.2 We do not process personal data of a child, or of a person with a disability who has a lawful guardian, except with the verifiable consent of the parent or lawful guardian, and we do not undertake tracking, behavioural monitoring or targeted advertising directed at children. If you believe that a child has provided us with personal data, please contact us and we will erase it."),
+      ],
+    },
+    {
+      id: "cookies-links",
+      heading: "14. Cookies and third-party services",
+      blocks: [
+        p("14.1 The Website stores a small number of settings in your browser and, only with your consent, loads analytics, advertising and map services. The details, and how to change your choices, are set out in our Cookie Policy and in Cookie settings."),
+        p("14.2 Google reviews and video reviews shown on the Website are published by their authors on Google and YouTube. When a page shows Google reviews, the reviewers’ profile pictures load from Google’s servers, which receive your IP address."),
       ],
     },
     {
       id: "grievance",
-      heading: "Complaints and grievance officer",
+      heading: "15. Grievance Officer and complaints",
       blocks: [
-        p("If you have a concern about how we handle your personal data, contact our grievance officer:"),
-        // name and email: the client, 2026-12-07; the address is Citrine's office (user, 2026-12-06)
-        list("Name: Samson Benedict", "Email: samson@citrinehotels.com", `Address: ${officeLine}`),
-        p("We acknowledge complaints and resolve them within [[the timeline the DPDP Rules set]]."),
-        p("If you are not satisfied with our answer, you can complain to the Data Protection Board of India. In the European Union, you can complain to your local data protection authority (in Spain, the Agencia Española de Protección de Datos). In Malaysia, you can contact the Personal Data Protection Commissioner."),
+        p("15.1 In accordance with rule 5(9) of the SPDI Rules and section 8(9) of the DPDP Act, we have designated the following person to address grievances and to answer questions about the processing of your personal data:"),
+        list(`Name: ${grievance.name}`, `Designation: ${grievance.role}`, `Email: ${grievance.email}`, `Address: ${company}, ${officeLine}, India`),
+        p("15.2 We will acknowledge your grievance promptly and resolve it within one month of receipt."),
+        p("15.3 If you are not satisfied with our response, you may, after exhausting the grievance redressal mechanism above, file a complaint with the Data Protection Board of India in the manner it prescribes. If you are in the European Union, you may also complain to your local data protection authority (in Spain, the Agencia Española de Protección de Datos). In Malaysia, you may contact the Personal Data Protection Commissioner."),
       ],
     },
     {
+      id: "language",
+      heading: "16. Language of this Policy",
+      blocks: [p(`16.1 This Policy is published in English. In accordance with section 5(3) of the DPDP Act, you may request it in any language specified in the Eighth Schedule to the Constitution of India by writing to ${email}.`)],
+    },
+    {
       id: "changes",
-      heading: "Changes to this policy",
-      blocks: [p("We update this policy when what we do changes. The version and date at the top of this page show when it last changed; we describe important changes on this page.")],
+      heading: "17. Changes to this Policy",
+      blocks: [
+        p("17.1 We may amend this Policy to reflect changes in law or in our processing. The version number and date at the top of this page show when it was last amended. Where a change is material, we will make it prominent on the Website and, where the law requires, seek your consent again."),
+      ],
+    },
+    {
+      id: "law",
+      heading: "18. Governing law",
+      blocks: [p("18.1 This Policy is governed by the laws of India. Nothing in it limits any right that you have under the data protection law of the country in which you live and which cannot be excluded by agreement.")],
     },
   ],
 };
@@ -166,83 +236,147 @@ export const privacy: LegalDoc = {
 export const terms: LegalDoc = {
   path: "/terms",
   title: "Terms of Use",
-  description: "The terms for using the Citrine Hotels and Resorts website and sending an enquiry.",
-  summary: "The terms for using this website. An enquiry is not a booking and costs nothing; a stay is booked only when our reservations team confirms it in writing.",
+  description: "The terms on which Citrine Hotels and Resorts makes its website available, including enquiries, offers, content and liability.",
+  summary: "The terms on which you may use this website. An enquiry is not a booking and is free of charge; a stay or event is booked only when our reservations team confirms it to you in writing.",
   sections: [
     {
-      id: "about",
-      heading: "About these terms",
+      id: "acceptance",
+      heading: "1. Acceptance of these Terms",
       blocks: [
-        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900) with its registered office at ${officeLine}, India. By using it you accept these terms. If you do not accept them, please do not use the website.`),
+        p(`1.1 This website, citrinehotels.com (the “Website”), is owned and operated by ${company}, a company incorporated under the Companies Act, 2013 (CIN ${cin}), having its registered office at ${officeLine}, India (“Citrine”, “we”, “us” or “our”).`),
+        p("1.2 These Terms of Use (“Terms”) govern your access to and use of the Website. By accessing or using the Website, you agree to be bound by these Terms, our Privacy Policy and our Cookie Policy. If you do not agree, you must not use the Website."),
+        p("1.3 These Terms are an electronic record within the meaning of the Information Technology Act, 2000 and the rules made under it, and do not require a physical or digital signature."),
+      ],
+    },
+    {
+      id: "eligibility",
+      heading: "2. Eligibility",
+      blocks: [
+        p("2.1 You may send an enquiry through the Website only if you are at least eighteen years of age and competent to contract under the Indian Contract Act, 1872. If you send an enquiry on behalf of a company or another person, you confirm that you are authorised to do so."),
       ],
     },
     {
       id: "enquiries",
-      heading: "Enquiries are not bookings",
+      heading: "3. Enquiries are not bookings",
       blocks: [
-        p("This website tells you about our places and lets you send an enquiry. It does not take bookings or payments."),
-        p("Sending an enquiry does not confirm a reservation and costs nothing. A stay or event is booked only when our reservations team confirms it to you in writing, with the rate and the booking and cancellation terms that apply to it: [[the booking and cancellation terms given with each confirmation]]."),
-        p("When you send an enquiry, please give accurate details, be at least 18 years old, and only include other people’s details with their permission."),
+        p("3.1 The Website provides information about the Places and allows you to send an enquiry. It does not accept bookings or payments."),
+        p("3.2 Sending an enquiry is free of charge and does not create a reservation or any contract for accommodation or services. A stay or event is booked only when our reservations team confirms it to you in writing, stating the rate, the applicable taxes and the booking, payment and cancellation terms. Those terms, and not these Terms, govern the booking: [[the booking and cancellation terms given with each confirmation]]."),
+        p("3.3 You agree to provide accurate and complete information in an enquiry, and to include personal data of another person only with that person’s authority."),
+      ],
+    },
+    {
+      id: "offers",
+      heading: "4. Offers, packages and prices",
+      blocks: [
+        p("4.1 Offers and packages shown on the Website are invitations to enquire and not offers capable of acceptance. They are subject to availability, to the conditions stated with each of them, and to confirmation in writing by our reservations team."),
+        p("4.2 Prices shown with an offer are indicative. The price payable, including applicable taxes, is the price stated in the written confirmation. We may amend or withdraw an offer at any time before a booking is confirmed; this does not affect bookings already confirmed."),
       ],
     },
     {
       id: "information",
-      heading: "Information on the website",
+      heading: "5. Information on the Website",
       blocks: [
-        p("We take care to keep the information on this website accurate and up to date, but it may change. Photographs show the place but may not show the exact room you will have. Facilities, activities and services can change, may be seasonal, may depend on the weather and may need booking ahead. Please confirm anything that matters to you when you enquire."),
+        p("5.1 We take reasonable care to keep the information on the Website accurate and current, but it is provided for general information and may change without notice. Photographs illustrate a Place and may not depict the specific room or facilities allocated to you. Facilities, activities and services may be seasonal, may depend on the weather, may require advance reservation and may be changed or withdrawn by the Place. Please confirm any matter that is important to you before your booking is confirmed."),
       ],
     },
     {
       id: "use",
-      heading: "Using the website",
+      heading: "6. Acceptable use",
       blocks: [
-        p("Please do not:"),
+        p("6.1 You agree not to:"),
         list(
-          "use the website for anything unlawful, or send false enquiries;",
-          "try to get into parts of the website or its systems that are not public, or interfere with how it works;",
-          "copy content from it in bulk, by automated means or otherwise;",
-          "upload or send anything harmful, such as malicious code.",
+          "(a) use the Website for any purpose that is unlawful or prohibited by these Terms, or send any false, fraudulent or misleading enquiry;",
+          "(b) impersonate any person or misrepresent your identity or your affiliation with any person;",
+          "(c) gain or attempt to gain unauthorised access to any part of the Website, its servers or any connected system, or interfere with or disrupt the Website;",
+          "(d) introduce any virus, malicious code or other harmful material;",
+          "(e) copy, scrape, harvest or extract content or data from the Website by automated or manual means, except as permitted in section 7; or",
+          "(f) use the Website in a manner that infringes the rights of any person or violates the Information Technology Act, 2000 or any other applicable law.",
         ),
       ],
     },
     {
-      id: "content",
-      heading: "Our content",
+      id: "ip",
+      heading: "7. Intellectual property",
       blocks: [
-        p("The text, photographs, logos and design of this website belong to Citrine or to the people who licensed them to us, including the places shown. You may view and share pages for your own, non-commercial use. Please ask us before using any of it in any other way."),
+        p("7.1 The Website and its content, including text, photographs, videos, logos, trade marks, names of the Places, designs and software, are owned by Citrine or by its licensors, including the owners of the Places, and are protected by the Copyright Act, 1957, the Trade Marks Act, 1999 and other applicable law."),
+        p("7.2 You may view the Website and share links to its pages for your personal, non-commercial use. No other right or licence is granted to you. Any other use, reproduction or adaptation requires our prior written consent."),
       ],
     },
     {
       id: "third-parties",
-      heading: "Reviews, links and other services",
+      heading: "8. Reviews, links and third-party services",
       blocks: [
-        p("Google reviews on this website are shown as their authors published them on Google, without changes. Video reviews are by their creators and play from YouTube. They are the opinions of their authors."),
-        p("The website links to, or shows content from, other services such as WhatsApp, Google Maps, YouTube and social networks. Their own terms and privacy policies apply when you use them, and we are not responsible for them."),
+        p("8.1 Google reviews on the Website are displayed as their authors published them on Google, without alteration. Video reviews are the work of their creators and play from YouTube. They express the opinions of their authors and not of Citrine."),
+        p("8.2 The Website contains links to, and displays content from, services operated by third parties, including WhatsApp, Google Maps, YouTube and social networks. Their own terms and privacy policies govern your use of them. We do not control and are not responsible for those services."),
+      ],
+    },
+    {
+      id: "disclaimer",
+      heading: "9. Disclaimer",
+      blocks: [
+        p("9.1 The Website is provided on an “as is” and “as available” basis. To the fullest extent permitted by applicable law, we make no representation or warranty, express or implied, that the Website will be uninterrupted, timely, secure or free of errors or harmful components, or that information on it is complete or accurate."),
       ],
     },
     {
       id: "liability",
-      heading: "Our responsibility",
+      heading: "10. Limitation of liability",
       blocks: [
-        p("We provide this website as it is and do not promise that it will always be available or free of errors. As far as the law allows, we are not responsible for loss that comes from using it or from relying on information on it, other than as stated in a booking confirmation. Nothing in these terms limits a responsibility that the law does not allow us to limit, or your rights as a consumer. [[Liability wording to be confirmed by counsel]]"),
+        p("10.1 To the fullest extent permitted by applicable law, Citrine shall not be liable for any indirect, incidental, special or consequential loss or damage, or for any loss of profit, business, goodwill or data, arising out of or in connection with your use of, or inability to use, the Website or your reliance on any information on it."),
+        p("10.2 Our obligations in relation to a stay or event are those stated in the written booking confirmation."),
+        p("10.3 Nothing in these Terms excludes or limits any liability that cannot be excluded or limited under applicable law, or affects your rights as a consumer under the Consumer Protection Act, 2019 or the consumer law of the country in which you live. [[Limitation wording to be confirmed by counsel]]"),
+      ],
+    },
+    {
+      id: "indemnity",
+      heading: "11. Indemnity",
+      blocks: [
+        p("11.1 You agree to indemnify Citrine against any claim, loss, liability or reasonable expense (including legal fees) arising from your breach of these Terms or your misuse of the Website, to the extent caused by that breach or misuse."),
       ],
     },
     {
       id: "privacy",
-      heading: "Privacy and cookies",
-      blocks: [p("How we use personal data is explained in our Privacy Policy, and what the website stores in your browser in our Cookie Policy. You can change your choices at any time in Cookie settings.")],
+      heading: "12. Privacy and cookies",
+      blocks: [p("12.1 Our processing of personal data is described in our Privacy Policy, and what the Website stores in your browser in our Cookie Policy. You may change your choices at any time in Cookie settings.")],
+    },
+    {
+      id: "force-majeure",
+      heading: "13. Events beyond our control",
+      blocks: [p("13.1 We shall not be liable for any failure or delay in making the Website available, or in responding to an enquiry, caused by events beyond our reasonable control, including natural disasters, epidemics, acts of government, failure of telecommunications or power networks, or cyber attacks.")],
+    },
+    {
+      id: "grievance",
+      heading: "14. Grievances",
+      blocks: [
+        p("14.1 Any complaint about the Website or these Terms may be addressed to our Grievance Officer:"),
+        list(`Name: ${grievance.name}`, `Designation: ${grievance.role}`, `Email: ${grievance.email}`, `Address: ${company}, ${officeLine}, India`),
+        p("14.2 We will acknowledge your complaint promptly and resolve it within one month of receipt."),
+      ],
     },
     {
       id: "law",
-      heading: "Law and disputes",
+      heading: "15. Governing law and jurisdiction",
       blocks: [
-        p("These terms are governed by the laws of India, and the courts at [[city, for example Thiruvananthapuram]] have jurisdiction. If you are a consumer living elsewhere, you keep the protections the law of your country gives you."),
+        p("15.1 These Terms are governed by and construed in accordance with the laws of India. Subject to section 15.2, the courts at Thiruvananthapuram, Kerala shall have exclusive jurisdiction over any dispute arising out of or in connection with these Terms or the Website. [[Choice of courts to be confirmed by counsel]]"),
+        p("15.2 Nothing in this section limits your right, as a consumer, to file a complaint before a Consumer Disputes Redressal Commission having jurisdiction under the Consumer Protection Act, 2019, or any non-excludable right under the law of the country in which you live."),
+      ],
+    },
+    {
+      id: "general",
+      heading: "16. General",
+      blocks: [
+        list(
+          "(a) Severability. If any provision of these Terms is held invalid or unenforceable, the remaining provisions shall continue in full force and effect.",
+          "(b) Waiver. No failure or delay by us in exercising any right under these Terms operates as a waiver of it.",
+          "(c) Assignment. We may assign or transfer our rights and obligations under these Terms to a successor entity. You may not assign yours without our prior written consent.",
+          "(d) Entire agreement. These Terms, with the Privacy Policy and the Cookie Policy, constitute the entire agreement between you and us regarding your use of the Website. A booking is governed by its written confirmation.",
+          `(e) Notices. Notices to us must be sent to ${email} or to our registered office. We may give notices to you at the contact details you provided or by publishing them on the Website.`,
+        ),
       ],
     },
     {
       id: "changes",
-      heading: "Changes and contact",
-      blocks: [p(`We may update these terms. The version and date at the top of this page show when they last changed. Questions: ${email}.`)],
+      heading: "17. Changes to these Terms",
+      blocks: [p("17.1 We may amend these Terms at any time by publishing the amended version on the Website. The version number and date at the top of this page show when they were last amended. Your continued use of the Website after an amendment constitutes acceptance of it.")],
     },
   ],
 };
@@ -259,12 +393,21 @@ export const storageKeys = [
 export const cookies: LegalDoc = {
   path: "/cookies",
   title: "Cookie Policy",
-  description: "The small settings the Citrine Hotels and Resorts website stores in your browser, and the content it shows from Google.",
-  summary: "What this website stores in your browser, the analytics and marketing tools it uses with your consent, and how to change your choice.",
+  description: "The cookies and similar technologies the Citrine Hotels and Resorts website uses, why, and how to give or withdraw consent.",
+  summary: "What this website stores in your browser, the analytics, advertising and map services it loads only with your consent, the content it shows from other companies, and how to change your choice.",
   sections: [
     {
+      id: "introduction",
+      heading: "1. Introduction",
+      blocks: [
+        p(`1.1 This Cookie Policy is issued by ${company} (“Citrine”, “we”, “us” or “our”) and forms part of our Privacy Policy. Terms defined in the Privacy Policy have the same meaning here.`),
+        p("1.2 “Cookies” are small text files placed on your device by a website. This Policy also covers similar technologies, such as local storage, session storage and scripts that collect information from your browser, all of which we refer to as “cookies”."),
+        p("1.3 Other than strictly necessary cookies, nothing described in this Policy is placed on your device or loaded from another company until you consent to it. Rejecting non-essential cookies is as easy as accepting them, and the Website works fully either way."),
+      ],
+    },
+    {
       id: "ours",
-      heading: "What this website stores",
+      heading: "2. What the Website stores",
       blocks: [
         {
           table: {
@@ -273,44 +416,54 @@ export const cookies: LegalDoc = {
             rows: storageKeys.map((k) => [k.name, k.where, k.purpose, k.kind, k.lasts]),
           },
         },
-        p("None of these contain your name or contact details, and none are sent to anyone else."),
+        p("2.1 None of these contain your name or contact details, and none are sent to us or to anyone else. Strictly necessary items are used only to provide what you ask for and to remember your consent choices, and do not require your consent."),
       ],
     },
     {
       id: "with-consent",
-      heading: "Analytics and marketing, with your consent",
+      heading: "3. Analytics and advertising, with your consent",
       blocks: [
-        p("These load only if you allow their group in the cookie banner or in Cookie settings. Their cookies are set by the companies that provide them; how long they last is set by those companies and may change."),
+        p("3.1 The following services load only if you allow their group in the cookie banner or in Cookie settings. Their cookies are set by the companies that provide them, which determine how long those cookies last and may change them."),
         {
           table: {
             caption: "Analytics and marketing cookies",
             head: ["Tool", "Group", "What it does", "Cookies it sets"],
             rows: [
-              ["Google Analytics", "Analytics", "Counts visits and shows how the website is used and how visitors found it", "_ga, _ga_<id>"],
+              ["Google Analytics", "Analytics", "Counts visits and shows how the Website is used and how visitors found it", "_ga, _ga_<id>"],
               ["Microsoft Clarity", "Analytics", "Heatmaps and recordings of how pages are used, without what you type into forms", "_clck, _clsk"],
-              ["Meta Pixel", "Marketing", "Shows our ads to visitors on Facebook and Instagram and measures them", "_fbp"],
+              ["Meta Pixel", "Marketing", "Shows our advertisements to visitors on Facebook and Instagram and measures them", "_fbp"],
             ],
           },
         },
+        p("3.2 When a visitor sends an enquiry, the Website tells the analytics and advertising services that an enquiry was sent, if you have allowed them. It does not send them your name, telephone number, email address or what you wrote."),
       ],
     },
     {
       id: "others",
-      heading: "Content from other companies",
+      heading: "4. Content from other companies",
       blocks: [
         list(
-          "Google Maps. Stay pages with a map load it from Google only if you allow Google Maps; Google may then set cookies and receives your IP address. Until then the page shows a link to Google Maps instead.",
-          "YouTube. Video reviews show a preview image from YouTube’s image server. The video itself loads from youtube-nocookie.com only when you press play; once it plays, YouTube may store data in your browser.",
-          "Cloudflare Turnstile. The enquiry forms load a check from Cloudflare that tells people from robots, usually without asking you anything. It sets no cookies; Cloudflare receives your IP address and browser details for the check.",
-          "WhatsApp and social networks. Their links open their own apps or websites, which use their own cookies.",
+          "(a) Google Maps. Pages with a map load it from Google only if you allow Google Maps; Google may then set cookies and receives your IP address. Until then the page shows a link to Google Maps instead.",
+          "(b) Google reviews. Pages that show Google reviews load the reviewers’ profile pictures from Google’s servers when the page opens, so Google receives your IP address and browser details. No Google cookies are set by these pictures.",
+          "(c) YouTube. Video reviews show a preview image from YouTube’s image server. The video itself loads from youtube-nocookie.com only when you press play; once it plays, YouTube may store data in your browser.",
+          "(d) Cloudflare Turnstile. The enquiry forms load a check from Cloudflare that distinguishes people from automated programs, usually without asking you anything. It sets no cookies; Cloudflare receives your IP address and browser details for the check.",
+          "(e) WhatsApp and social networks. Their links open their own applications or websites, which use their own cookies.",
         ),
-        p("These companies explain what they do in their own privacy and cookie policies."),
+        p("4.1 These companies explain their processing in their own privacy and cookie policies."),
       ],
     },
     {
       id: "choices",
-      heading: "Your choices",
-      blocks: [p("You can change your choices at any time in Cookie settings. You can also delete or block cookies and site data in your browser’s settings; the website still works, but it will not remember your choices.")],
+      heading: "5. Giving and withdrawing consent",
+      blocks: [
+        p("5.1 You may give, change or withdraw your consent at any time in Cookie settings, which is linked from the footer of every page. Withdrawal takes effect immediately for the future; it does not affect processing carried out before it. We record your choice, with its date and version, in your browser so that we can respect it and show that we did."),
+        p("5.2 You may also delete or block cookies and site data in your browser’s settings. The Website will continue to work, but it will not remember your choices."),
+      ],
+    },
+    {
+      id: "changes",
+      heading: "6. Changes and contact",
+      blocks: [p(`6.1 We may amend this Policy when the Website’s use of cookies changes. If we add a service that requires consent, we will ask for your consent again. Questions may be sent to ${email} or to the Grievance Officer named in the Privacy Policy.`)],
     },
   ],
 };
