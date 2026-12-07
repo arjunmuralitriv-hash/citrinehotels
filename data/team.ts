@@ -59,7 +59,7 @@ export const team: TeamMember[] = [
       "Prasad Manjali founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Samson Benedict, and leads it as CEO and Managing Director.",
       "He is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
     ],
-    photo: photo("prasad-manjali", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"),
+    photo: { ...photo("prasad-manjali-portrait", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
     slug: "smitha-prasad",

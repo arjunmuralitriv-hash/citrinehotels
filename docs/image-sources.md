@@ -15,8 +15,8 @@ Every photograph in `public/images/` is Citrine's own, from citrinehotels.com (a
 | `vanya-balcony.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/11-1.jpg (Vanya listing slider) | 1024 × 683 | "One place, up close" |
 | `wave-pool.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/6-3.jpg (`/new/`, the Wave draft page) | 1200 × 500 | "Leisure and family" tile |
 | `wave-pavilion.jpg` | https://citrinehotels.com/wp-content/uploads/2026/04/1-2.jpg (`/new/`, the Wave draft page) | 1200 × 500 | "Weddings and events" tile |
-| `team/prasad-manjali.jpg`, `team/ashwadh-prasad.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/team-1.jpg, team-2.jpg (Our Story) | 1600 × 909 each | Our Team |
-| `team/samson-benedict-portrait.jpg` | Sent by the user, 2026-12-07 (replaces team-3.jpg from the old site) | 1254 × 1254 | Our Team |
+| `team/ashwadh-prasad.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/team-2.jpg (Our Story) | 1600 × 909 | Our Team |
+| `team/prasad-manjali-portrait.jpg`, `team/samson-benedict-portrait.jpg` | Sent by the user, 2026-12-07 (replace team-1.jpg and team-3.jpg from the old site) | 1254 × 1254 each | Our Team |
 | `team/smitha-prasad.jpg` | https://citrinehotels.com/wp-content/uploads/2026/03/team-13.jpg (the original of the `team-13-1024x582.jpg` Our Story shows) | 1600 × 909 | Our Team |
 | `../logo.png` | copy of `design-system/logo/header-logo.png` | 531 × 212 | Nav and footer, cropped with CSS, served unoptimised |
 
