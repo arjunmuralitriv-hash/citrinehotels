@@ -92,8 +92,8 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   // Le Crown, Mango Lantern, Neelagiri: their fact sheets (content/external/<short>-factsheet.md)
   "le-crown-hotel-vagamon": ["pool", "gym", "kids-play", "garden", "campfire", "restaurant", "event-space", "boardroom", "wifi", "parking", "front-desk"],
   "mango-lantern-kollam": ["pool", "garden", "restaurant", "breakfast", "welcome-drink", "wifi", "parking", "front-desk", "air-conditioning"],
-  // no sauna or steam, no interconnecting rooms; the rooms are non-smoking (user, 2026-12-07)
-  "neelagiri-heritage-calicut": ["spa", "concierge", "in-room-dining", "laundry", "doctor", "multilingual", "non-smoking", "wifi", "parking"],
+  // no sauna or steam, no interconnecting rooms; non-smoking goes without saying (user, 2026-12-07)
+  "neelagiri-heritage-calicut": ["spa", "concierge", "in-room-dining", "laundry", "doctor", "multilingual", "wifi", "parking"],
   // the four Maldives resorts: their fact sheets' facilities (content/external/<resort>-factsheet.md)
   "hondaafushi-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "air-conditioning"],
   "filitheyo-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "library", "games", "air-conditioning"],

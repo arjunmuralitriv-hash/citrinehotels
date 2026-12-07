@@ -55,7 +55,7 @@ export const keralaStays: StayPage[] = [
     rooms: {
       heading: "Rooms",
       // the room names: the user, from the shoot (2026-12-03); sizes, beds and guests per room still open [N-06]
-      intro: "Choose from three room categories: Smart Rooms, Business Suites and the Premium Suite. All rooms are non-smoking.",
+      intro: "Choose from three room categories: Smart Rooms, Business Suites and the Premium Suite.",
       // one editorial row per kind (user, 2026-12-03); each line says only what its photo shows [N-06]
       items: [
         { name: "Smart Room", tagline: "Everything you need, just steps from the station.", text: "A king-size bed, wall-mounted television and tea-making facilities, complemented by warm wooden finishes and soft lighting.", image: img("/images/neelagiri/neelagiri-room-twin-view.webp", 2560, 1707, "A Smart Room at Neelagiri Heritage with a king bed, a wall-mounted TV and a tea tray", "50% 55%") },
@@ -115,7 +115,6 @@ export const keralaStays: StayPage[] = [
         items: [
           { ...childPolicy.tip, text: "Children up to 6 years stay free. For children aged 6–12, an applicable percentage of the room rate is charged. Guests above 12 years are considered adults. Please check the applicable child rate when enquiring." },
           { icon: "id", title: "Health", text: "A doctor is available on call. Please contact the front desk if you require medical assistance." },
-          { icon: "non-smoking", title: "Non-smoking", text: "All rooms are non-smoking." },
           { icon: "parking", title: "Wi-Fi and parking", text: "Complimentary Wi-Fi is available throughout the hotel, and parking is available for guests." },
           { icon: "food", title: "In-room dining", text: "Food can be ordered to your room. Please contact the front desk for available options." },
           { icon: "train", title: "Late trains", text: "Arriving late? Share your train details with us when you enquire, so our team can be aware of your arrival." },
@@ -135,7 +134,6 @@ export const keralaStays: StayPage[] = [
       { q: "Is there a restaurant at the hotel?", a: "No. Neelagiri Heritage does not have an in-house restaurant. However, in-room dining is available. Please contact the front desk for available options." },
       { q: "How can I contact reservations?", a: `Call ${contact.mobiles[0].label} or email ${contact.email}. Guests calling from India can also reach us on our toll-free number, ${contact.tollFree.label}, ${contact.reservationHours.label}.` },
       { q: "Is there a doctor on call?", a: "Yes. A doctor is available on call. Please contact the front desk if you require medical assistance." },
-      { q: "Are the rooms non-smoking?", a: "Yes. All rooms at Neelagiri Heritage are non-smoking." },
       { q: "What are the room categories available?", a: "Neelagiri Heritage offers three room categories: Smart Rooms, Business Suites and the Premium Suite. The Premium Suite also features a separate sitting area." },
       { q: "Can I stay here on my way to Wayanad?", a: "Absolutely. Neelagiri Heritage makes a convenient stop for travellers arriving in Calicut by train before continuing their journey to Wayanad. Our Wave Water Front Resort overlooks Karapuzha Lake in Ambalavayal." },
       { ...childPolicy.faq, a: "Children up to 6 years stay free. For children aged 6–12, a percentage of the room rate applies. Guests above 12 years are considered adults. Please contact our reservations team for the applicable child rates." },

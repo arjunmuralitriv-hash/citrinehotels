@@ -70,14 +70,14 @@ export const team: TeamMember[] = [
     name: "Smitha Prasad",
     title: "Director",
     role: "Sits on Citrine's board and shares in the decisions that shape where Citrine goes next.",
-    photo: { ...photo("smitha-prasad-portrait", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
+    photo: { ...photo("smitha-prasad-pearls", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
     slug: "ashwadh-prasad",
     name: "Ashwadh Prasad",
     title: "Executive Director",
     role: "Brings the board's decisions into the everyday running of the company, as Executive Director.",
-    photo: photo("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"),
+    photo: { ...photo("ashwadh-prasad-portrait", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"), width: 1025, height: 1025 }, // new portrait, cropped square (client, 2026-12-07)
   },
   {
     slug: "samson-benedict",
