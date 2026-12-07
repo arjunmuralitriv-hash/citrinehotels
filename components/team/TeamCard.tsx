@@ -19,7 +19,7 @@ export function TeamCard({ m, i = 0, small = false }: { m: TeamMember; i?: numbe
   return (
     <li className={small ? "team-card team-card-small" : "team-card"} style={{ "--i": i } as React.CSSProperties}>
       <a href={`/our-team/${m.slug}`} className="team-card-link">
-        <TeamPortrait m={m} sizes={small ? "(min-width: 1024px) 200px, 45vw" : "(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"} />
+        <TeamPortrait m={m} sizes={small ? "(min-width: 1024px) 250px, 45vw" : "(min-width: 1280px) 300px, (min-width: 768px) 46vw, 92vw"} />
         <span className="team-card-text">
           <span className={`font-display ${small ? "text-h5" : "text-h4"} text-fg-primary`}>{m.name}</span>
           {m.title && <span className="eyebrow text-fg-muted">{m.title}</span>}

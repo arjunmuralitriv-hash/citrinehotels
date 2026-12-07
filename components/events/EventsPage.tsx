@@ -229,7 +229,7 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
               </div>
               {page.extra.image && (
                 <div className="relative overflow-hidden rounded-card lg:col-span-6 lg:col-start-7" style={{ aspectRatio: "3 / 2" }}>
-                  <Image src={page.extra.image.src} alt={page.extra.image.alt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" style={{ objectPosition: page.extra.image.position }} />
+                  <Image src={page.extra.image.src} alt={page.extra.image.alt} fill sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" style={{ objectPosition: page.extra.image.position }} />
                 </div>
               )}
             </div>

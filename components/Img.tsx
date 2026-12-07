@@ -1,8 +1,5 @@
-import Image, { type ImageProps } from "next/image";
-import { blurs } from "@/data/blur";
-
-/** next/image with a blurred preview for local photos (data/blur.ts), so a frame never sits empty while its photo loads. */
-export default function Img(props: ImageProps) {
-  const blur = typeof props.src === "string" ? blurs[props.src] : undefined;
-  return <Image placeholder={blur ? "blur" : "empty"} blurDataURL={blur} {...props} />;
-}
+/**
+ * next/image, shared by every photo. No blurred preview (user, 2026-12-08: "sharp at all times"): a photo goes from a
+ * quiet neutral ground (app/globals.css) straight to the full, sharp image, never through a blurred stand-in.
+ */
+export { default } from "next/image";

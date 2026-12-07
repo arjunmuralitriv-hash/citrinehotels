@@ -67,7 +67,7 @@ export default async function Offers() {
           <section className="section" aria-labelledby="spotlight-title">
             <div className="wrap offer-spotlight">
               <div className="offer-spotlight-media">
-                {spot && <Image src={spot.src} alt={spot.alt} fill quality={85} sizes="(min-width: 1024px) 680px, 100vw" className="object-cover" style={{ objectPosition: spot.position }} />}
+                {spot && <Image src={spot.src} alt={spot.alt} fill quality={85} sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" style={{ objectPosition: spot.position }} />}
               </div>
               <div className="grid content-center gap-6">
                 <p className="eyebrow text-fg-muted">{star.featured?.badge}</p>

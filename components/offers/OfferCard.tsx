@@ -17,7 +17,7 @@ export async function OfferCard({ offer: o }: { offer: Offer }) {
   return (
     <li className="offer-card" data-kind={o.kind} data-themes={(o.themes ?? []).join("|")}>
       <div className="offer-media">
-        {o.image && <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />}
+        {o.image && <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />}
         <span className="offer-badge">{label}</span>
       </div>
       <div className="offer-body">

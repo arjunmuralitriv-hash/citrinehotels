@@ -68,7 +68,7 @@ export function BeforeYouTravel({ data, photo }: { data: StayPage["beforeYouTrav
         </div>
         {photo && (
           <figure className="travel-photo">
-            <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="(min-width: 1024px) 560px, 100vw" style={{ objectPosition: photo.position }} />
+            <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} sizes="(min-width: 1024px) 630px, 100vw" style={{ objectPosition: photo.position }} />
           </figure>
         )}
       </div>

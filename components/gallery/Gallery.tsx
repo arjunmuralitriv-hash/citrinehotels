@@ -93,7 +93,7 @@ export function Gallery({ photos, title = "Gallery" }: { photos: GalleryPhoto[];
           {shown.map((p, i) => (
             <li key={p.src} style={{ flexGrow: p.width / p.height, flexBasis: `${(p.width / p.height) * 220}px` }}>
               <button type="button" className="gallery-item" style={{ aspectRatio: `${p.width} / ${p.height}` }} onClick={(e) => show(i, e.currentTarget)} aria-haspopup="dialog">
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} />
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 670px, 100vw" className="object-cover" placeholder="blur" blurDataURL={BLUR} />
               </button>
             </li>
           ))}

@@ -81,7 +81,7 @@ export function FeatureCarousel({ entries: all }: { entries: FeatureEntry[] }) {
               <div className="lg:col-span-7">
                 <div className="relative aspect-3/2 overflow-hidden rounded-md bg-surface-subtle">
                   {seen.has(k) && (
-                    <Image src={f.image.src} alt={f.image.alt} fill sizes="(min-width: 1280px) 740px, (min-width: 1024px) 58vw, 100vw" className="object-cover" style={{ objectPosition: f.image.position }} />
+                    <Image src={f.image.src} alt={f.image.alt} fill sizes="(min-width: 1280px) 800px, (min-width: 1024px) 58vw, 100vw" className="object-cover" style={{ objectPosition: f.image.position }} />
                   )}
                 </div>
               </div>

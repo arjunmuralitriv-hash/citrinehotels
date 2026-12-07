@@ -6,8 +6,9 @@ const nextConfig: NextConfig = {
   redirects: async () => [{ source: "/corporate-offsites", destination: "/weddings-and-events/meetings", statusCode: 301 }],
   partialPrefetching: true,
   images: {
-    // 85 for the full-screen hero photos and the stay pages' photos (already compressed sources, so 75 showed banding and softness); 75 elsewhere.
-    qualities: [75, 85],
+    // every photo at 85 (user, 2026-12-08: "sharp at all times"); the sources are already compressed, so 75 showed softness.
+    // A quality prop of anything else is served at 85.
+    qualities: [85],
     formats: ["image/avif", "image/webp"],
     // photos never change under the same name (a new photo gets a new file), so browsers keep them a month, not 4 hours
     minimumCacheTTL: 2678400,

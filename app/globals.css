@@ -304,6 +304,9 @@
   @media (max-width: 1023px) { .hero { height: calc(100svh - 64px); min-height: 520px; } }
   /* every hero fills the screen with its photo at every width (user, 2026-12-07: "keep it as a full screen itself rather than cutting it", then the same on phones); the blurred copy is not shown */
   .hero-backdrop { display: none; }
+  /* while a photo loads, its frame shows a quiet neutral ground, never a blurred preview (components/Img) */
+  img[data-nimg] { background-color: #ECECEC; }
+  :is(.hero, .offers-hero) img[data-nimg] { background-color: #2A2A2A; }
   .hero-media { position: absolute; inset: 0; will-change: transform; }
   .hero-slide { position: absolute; inset: 0; }
   .hero-slide img { object-fit: cover; object-position: var(--pos-m, 50% 50%); }

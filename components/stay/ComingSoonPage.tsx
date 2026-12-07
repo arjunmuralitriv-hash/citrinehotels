@@ -106,7 +106,7 @@ export async function ComingSoonPage({ page }: { page: ComingSoon }) {
                 <li key={o.slug} className="cs-other">
                   {o.image && (
                     <div className="relative aspect-3/2 overflow-hidden rounded-card">
-                      <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />
+                      <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />
                     </div>
                   )}
                   <p className="eyebrow text-fg-muted">{o.placeLine}</p>

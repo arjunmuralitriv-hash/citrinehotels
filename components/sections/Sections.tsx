@@ -114,7 +114,7 @@ export async function Places() {
               >
                 {p.image && (
                   <figure className="tile-media">
-                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 640px, 100vw" style={{ filter: p.image.grade }} />
+                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 840px, 100vw" style={{ filter: p.image.grade }} />
                   </figure>
                 )}
                 <div className="tile-body">
@@ -173,7 +173,7 @@ export async function WaysToStay() {
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ways.items.map((w) => (
             <li key={w.title} className="card" {...vAttr(`home:ways:${w.title}`)}>
-              <Photo image={w.image} sizes="(min-width: 1024px) 300px, (min-width: 480px) 50vw, 100vw" className="card-media aspect-4/3" />
+              <Photo image={w.image} sizes="(min-width: 1024px) 330px, (min-width: 480px) 50vw, 100vw" className="card-media aspect-4/3" />
               <div className="flex flex-1 flex-col gap-2 p-5">
                 <h3 className="font-heading text-h5 text-fg-primary">{w.title}</h3>
                 <p className="text-body-sm text-fg-muted">{w.text}</p>

@@ -100,7 +100,7 @@ export default async function TeamProfile({ params }: Props) {
         <section className="section" aria-label={`About ${m.name}`}>
           <div className="wrap profile-grid">
             <div className="profile-portrait">
-              <TeamPortrait m={m} sizes="(min-width: 1024px) 420px, 92vw" />
+              <TeamPortrait m={m} sizes="(min-width: 1024px) 440px, 92vw" />
             </div>
             <div className="grid content-start gap-6">
               {m.role && <p className="max-w-narrow text-body-lg text-fg-secondary">{m.role}</p>}

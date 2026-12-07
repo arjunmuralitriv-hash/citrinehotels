@@ -59,7 +59,7 @@ export function VenueFinder({ choices, blurb, ctaHref }: { choices: Occasion[]; 
               <li key={p.slug} className="venue-card" data-venue={p.slug} {...vAttr(`venue:${p.slug}`)}>
                 {image && (
                   <figure className="venue-media">
-                    <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 420px, 100vw" style={{ objectPosition: image.position, filter: image.grade }} />
+                    <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 440px, 100vw" style={{ objectPosition: image.position, filter: image.grade }} />
                   </figure>
                 )}
                 <div className="grid gap-3">

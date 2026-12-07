@@ -10,9 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"lib/**/*.test.ts\"",
     "tokens": "python design-system/build_tokens.py",
-    "register": "node scripts/build-register.mjs",
-    "prebuild": "node scripts/blur.mjs",
-    "blur": "node scripts/blur.mjs"
+    "register": "node scripts/build-register.mjs"
   },
   "dependencies": {
     "@sanity/client": "^8.18.0",

@@ -15,7 +15,7 @@ export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/
 function Poster({ v }: { v: VideoCard }) {
   // maxresdefault is missing for some videos; fall back to hqdefault
   const [src, setSrc] = useState(poster(v.youtubeId, "maxresdefault"));
-  return <Image src={src} alt="" fill sizes="(min-width: 1024px) 400px, 80vw" className="object-cover" onError={() => setSrc(poster(v.youtubeId, "hqdefault"))} />;
+  return <Image src={src} alt="" fill sizes="(min-width: 1024px) 430px, 80vw" className="object-cover" onError={() => setSrc(poster(v.youtubeId, "hqdefault"))} />;
 }
 
 /**
