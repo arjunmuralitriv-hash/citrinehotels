@@ -125,7 +125,7 @@ export const privacy: LegalDoc = {
         p("7.1 We disclose personal data only as follows, and only to the extent necessary:"),
         list(
           "(a) To the Place you enquire about, so that it can confirm and prepare your stay or event.",
-          `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; [[the email service that delivers enquiries from the Website]], which delivers them only to our reservations team and our Chief Operating Officer; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
+          `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; Resend, Inc. (United States), the email service that delivers enquiries from the Website, which delivers them only to our reservations team and our Chief Operating Officer; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
           "(c) If you consent, to Google LLC (Google Analytics and Google Maps), Microsoft Corporation (Clarity) and Meta Platforms, Inc. (Meta Pixel). Google and Meta may also process this data as independent controllers for their own purposes, as their privacy policies explain.",
           "(d) To courts, government agencies, law-enforcement and regulatory authorities, where we are required to do so by law or by a lawful order.",
           "(e) To a successor entity in the event of a merger, amalgamation, demerger or transfer of all or part of our business, subject to that entity being bound by obligations no less protective than this Policy.",
@@ -137,7 +137,7 @@ export const privacy: LegalDoc = {
       id: "transfers",
       heading: "8. Transfers outside India",
       blocks: [
-        p("8.1 Our Places are located in more than one country. If you enquire about a Place outside India, we share your enquiry with that Place in that country. Our service providers, including Vercel, Cloudflare, Google, Microsoft and Meta, may process personal data outside India, including in the United States."),
+        p("8.1 Our Places are located in more than one country. If you enquire about a Place outside India, we share your enquiry with that Place in that country. Our service providers, including Vercel, Cloudflare, Resend, Google, Microsoft and Meta, may process personal data outside India, including in the United States."),
         p("8.2 We transfer personal data outside India only as permitted by section 16 of the DPDP Act, and not to any country or territory that the Central Government restricts by notification. Under rule 7 of the SPDI Rules, we transfer personal data only to entities that ensure the same level of data protection as we do."),
         p("8.3 Where the GDPR applies, we protect transfers from the European Economic Area with [[the safeguard used, for example the European Commission’s standard contractual clauses]]."),
       ],

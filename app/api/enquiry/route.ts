@@ -2,11 +2,13 @@ import type { NextRequest } from "next/server";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { localDate, validateEnquiry, type EnquiryData } from "@/lib/enquiry-validation";
 import { validateEventEnquiry, type EventEnquiryData } from "@/lib/event-enquiry-validation";
+import { eventMail, sendMail, stayMail } from "@/lib/enquiry-email";
+import { getContent } from "@/lib/cms";
 
 /**
  * The enquiry forms post here (lib/enquiry.ts). The trust boundary: the robot check (Cloudflare Turnstile) and the form's
- * own validation run again on the server. Nothing is forwarded yet, so a good enquiry answers "not-connected"; to connect
- * it, send it on (email to reservations, or a CRM) where marked and answer "sent".
+ * own validation run again on the server. A good enquiry is emailed to the reservations team and the COO (lib/enquiry-email)
+ * and answers "sent"; with no RESEND_API_KEY it answers "not-connected", and if the email fails, "failed".
  */
 export async function POST(req: NextRequest) {
   const failed = (status: number) => Response.json({ status: "failed" }, { status });
@@ -29,6 +31,10 @@ export async function POST(req: NextRequest) {
     return failed(400);
   }
 
-  // forward the enquiry here, then: return Response.json({ status: "sent" });
-  return Response.json({ status: "not-connected" });
+  const env = { key: process.env.RESEND_API_KEY, from: process.env.ENQUIRY_FROM, to: process.env.ENQUIRY_TO };
+  if (!env.key || !env.from) return Response.json({ status: "not-connected" });
+  const { properties } = await getContent();
+  const names = (slug: string) => properties.find((p) => p.slug === slug)?.name;
+  const mail = body.kind === "event" ? eventMail(body.data as EventEnquiryData, names) : stayMail(body.data as EnquiryData, names);
+  return (await sendMail(mail, env)) ? Response.json({ status: "sent" }) : failed(502);
 }

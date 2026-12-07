@@ -28,7 +28,7 @@ export type SubmitResult = { status: "sent" } | { status: "not-connected" } | { 
 
 /**
  * Sends an enquiry to the server (app/api/enquiry/route.ts), which checks the robot token (Cloudflare Turnstile) and the
- * fields again. The server does not forward enquiries yet, so it answers "not-connected" and the form says so. The guest's
+ * fields again. The server emails it to the team ("sent"), or answers "not-connected" while no email key is set. The guest's
  * details go in the request body, never in a URL.
  */
 export async function submitEnquiry(kind: "stay" | "event", data: EnquiryData | EventEnquiryData, token: string): Promise<SubmitResult> {
