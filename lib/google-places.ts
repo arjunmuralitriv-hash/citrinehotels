@@ -14,7 +14,7 @@ export type GoogleReview = {
   when?: string;
   text: string;
 };
-export type PlaceReviews = { rating?: number; count?: number; mapsUri?: string; reviews: GoogleReview[] };
+export type PlaceReviews = { rating?: number; count?: number; mapsUri?: string; reviews: GoogleReview[]; /** temporary diagnostic: ratings Google sent */ sent?: string };
 
 type ApiReview = {
   rating?: number;
@@ -33,6 +33,7 @@ export function parsePlace(p: ApiPlace): PlaceReviews {
     rating: p.rating,
     count: p.userRatingCount,
     mapsUri: p.googleMapsUri,
+    sent: (p.reviews ?? []).map((r) => `${typeof r.rating}:${r.rating}:${!!(r.originalText?.text ?? r.text?.text)}:${!!r.authorAttribution?.displayName}`).join(",") + `|keys=${Object.keys(p).join(",")}`,
     reviews: (p.reviews ?? []).filter((r) => r.rating === 5).slice(0, MAX_REVIEWS).flatMap((r) => {
       const text = r.originalText?.text ?? r.text?.text;
       const author = r.authorAttribution?.displayName;

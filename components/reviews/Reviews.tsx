@@ -16,7 +16,7 @@ const stars = (n?: number) => (n ? `${n.toFixed(1).replace(/\.0$/, "")} out of 5
 
 function GoogleBlock({ data, property }: { data: PlaceReviews; property?: string }) {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6" data-google-sent={data.sent}>
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           {data.rating !== undefined && <span className="font-heading text-h3 text-fg-primary tabular-nums">{data.rating.toFixed(1)}</span>}
