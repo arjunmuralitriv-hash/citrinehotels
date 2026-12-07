@@ -15,6 +15,8 @@ export const contact = {
   tollFree: { label: "1800 2020 166", tel: "18002020166" } satisfies Phone,
   /** The reservation desk's hours (client, 2026-12-07); the days are not stated yet. */
   reservationHours: { label: "9 am to 6 pm", opens: "09:00", closes: "18:00" },
+  /** The toll-free line is answered round the clock (user, 2026-12-08). */
+  tollFreeHours: { label: "24/7", opens: "00:00", closes: "23:59" },
   mobiles: [
     { label: "+91 73567 77860", tel: "+917356777860" },
     { label: "+91 73567 77861", tel: "+917356777861" },

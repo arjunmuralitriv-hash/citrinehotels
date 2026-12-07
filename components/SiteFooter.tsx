@@ -64,7 +64,7 @@ export async function SiteFooter() {
     id: "footer-reservations",
     title: "Reservations",
     items: [
-      { label: contact.tollFree.label, href: telHref(contact.tollFree), note: `Toll free in India, ${contact.reservationHours.label}` },
+      { label: contact.tollFree.label, href: telHref(contact.tollFree), note: `Toll free in India, ${contact.tollFreeHours.label}` },
       { label: reservations.label, href: telHref(reservations), note: `Reservations, ${contact.reservationHours.label}` },
       { label: contact.email, href: mailHref, note: "Email" },
       { label: officeLine, note: "Office" },
@@ -123,7 +123,7 @@ export async function SiteFooter() {
                 <PhoneIcon />
                 <span>
                   Call {contact.tollFree.label}
-                  <small>Toll free in India, {contact.reservationHours.label}</small>
+                  <small>Toll free in India, {contact.tollFreeHours.label}</small>
                 </span>
               </a>
             </li>

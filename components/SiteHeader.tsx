@@ -217,7 +217,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
               </button>
             )}
             <a className="btn btn-secondary w-full" href={telHref(contact.tollFree)}>
-              Call {contact.tollFree.label} (toll free)
+              Call {contact.tollFree.label} (toll free, {contact.tollFreeHours.label})
             </a>
           </div>
         </div>

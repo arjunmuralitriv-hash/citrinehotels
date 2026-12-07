@@ -293,7 +293,7 @@ export async function PlanYourStay() {
             </li>
             <li>
               <a className={row} href={telHref(contact.tollFree)}>
-                <PhoneIcon className="size-5 flex-none" /> Call toll free: {contact.tollFree.label}
+                <PhoneIcon className="size-5 flex-none" /> Call toll free, {contact.tollFreeHours.label}: {contact.tollFree.label}
               </a>
             </li>
             <li>

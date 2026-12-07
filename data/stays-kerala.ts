@@ -132,7 +132,7 @@ export const keralaStays: StayPage[] = [
       { q: "Is Wi-Fi and parking available?", a: "Yes. Complimentary Wi-Fi is available throughout the hotel, and parking is available for guests." },
       { q: "What are the check-in and check-out times?", a: "Check-in begins at 2 pm, and check-out is by 11 am." },
       { q: "Is there a restaurant at the hotel?", a: "No. Neelagiri Heritage does not have an in-house restaurant. However, in-room dining is available. Please contact the front desk for available options." },
-      { q: "How can I contact reservations?", a: `Call ${contact.mobiles[0].label} or email ${contact.email}. Guests calling from India can also reach us on our toll-free number, ${contact.tollFree.label}, ${contact.reservationHours.label}.` },
+      { q: "How can I contact reservations?", a: `Call ${contact.mobiles[0].label} or email ${contact.email}. Guests calling from India can also reach us on our toll-free number, ${contact.tollFree.label}, ${contact.tollFreeHours.label}.` },
       { q: "Is there a doctor on call?", a: "Yes. A doctor is available on call. Please contact the front desk if you require medical assistance." },
       { q: "What are the room categories available?", a: "Neelagiri Heritage offers three room categories: Smart Rooms, Business Suites and the Premium Suite. The Premium Suite also features a separate sitting area." },
       { q: "Can I stay here on my way to Wayanad?", a: "Absolutely. Neelagiri Heritage makes a convenient stop for travellers arriving in Calicut by train before continuing their journey to Wayanad. Our Wave Water Front Resort overlooks Karapuzha Lake in Ambalavayal." },

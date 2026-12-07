@@ -333,6 +333,8 @@ export const properties: Property[] = [
     country: "Maldives",
     region: "Addu Atoll",
     place: "Addu",
+    // the hero tab and menu name the resort, not the atoll (user, 2026-12-08)
+    short: "Canareef",
     placeLine: "Addu Atoll, Maldives",
     area: "Addu City",
     group: "Beach",
