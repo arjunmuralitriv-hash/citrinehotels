@@ -125,7 +125,7 @@ export const privacy: LegalDoc = {
         p("7.1 We disclose personal data only as follows, and only to the extent necessary:"),
         list(
           "(a) To the Place you enquire about, so that it can confirm and prepare your stay or event.",
-          `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; [[the email or customer-relationship service that will receive enquiries from the Website]]; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
+          `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; [[the email service that delivers enquiries from the Website]], which delivers them only to our reservations team and our Chief Operating Officer; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
           "(c) If you consent, to Google LLC (Google Analytics and Google Maps), Microsoft Corporation (Clarity) and Meta Platforms, Inc. (Meta Pixel). Google and Meta may also process this data as independent controllers for their own purposes, as their privacy policies explain.",
           "(d) To courts, government agencies, law-enforcement and regulatory authorities, where we are required to do so by law or by a lawful order.",
           "(e) To a successor entity in the event of a merger, amalgamation, demerger or transfer of all or part of our business, subject to that entity being bound by obligations no less protective than this Policy.",
@@ -148,10 +148,10 @@ export const privacy: LegalDoc = {
       blocks: [
         p("9.1 We retain personal data only for as long as is necessary for the purpose for which it was collected, or as required by law, and then erase it. In particular:"),
         list(
-          "(a) Enquiries that do not lead to a booking: [[retention period, for example 24 months from the last contact]], after which they are erased.",
+          "(a) Enquiries that do not lead to a booking: 30 days from our last contact with you, after which they are erased.",
           "(b) Enquiries that lead to a booking: for the duration of the stay or event and thereafter for the period for which Indian law requires booking, invoicing and accounting records to be preserved, including under the Companies Act, 2013 (eight financial years) and the Central Goods and Services Tax Act, 2017.",
           "(c) Logs of processing and associated traffic data: for at least one year, as the DPDP Rules require, or longer where another law requires it.",
-          "(d) Analytics and advertising data: [[the retention set in Google Analytics, Microsoft Clarity and Meta]].",
+          "(d) Analytics data: we set each analytics service to keep data for the shortest period it allows, which for Google Analytics is two months. Microsoft Clarity and Meta keep data for the periods set out in their own policies.",
         ),
         p("9.2 Where we are no longer required to retain personal data, we will erase it, and will ensure that the processors acting for us do the same. Before erasing personal data under the DPDP Rules on the ground that the purpose is no longer being served, we will give you advance notice where the Rules require it."),
       ],
