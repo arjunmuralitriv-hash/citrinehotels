@@ -5,6 +5,7 @@
 import { contact } from "@/config/contact";
 import { siteUrl } from "@/config/site";
 import type { Faq } from "@/data/home";
+import type { Job } from "@/data/jobs";
 
 export const orgId = `${siteUrl}/#organization`;
 
@@ -37,3 +38,24 @@ export const faqPage = (faqs: Faq[]) => ({
 });
 
 export const graph = (...nodes: object[]) => ({ "@context": "https://schema.org", "@graph": nodes });
+
+const employment = { "Full-time": "FULL_TIME", "Part-time": "PART_TIME", Internship: "INTERN", Seasonal: "TEMPORARY", Contract: "CONTRACTOR" } as const;
+
+/** A JobPosting for an open position on /careers (data/jobs.ts). No salary: the site states no pay. */
+export function jobPosting(j: Job, where: { locality: string; region?: string; country: string }) {
+  const points = (title: string, xs: string[]) => (xs.length ? `<p>${title}</p><ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: j.title,
+    description: `<p>${esc(j.summary)}</p>${points("What you will do", j.responsibilities)}${points("What we look for", j.requirements)}`,
+    datePosted: j.posted,
+    validThrough: `${j.deadline}T23:59:59+05:30`,
+    employmentType: employment[j.type],
+    hiringOrganization: { "@type": "Organization", "@id": orgId, name: "Citrine Hotels and Resorts", sameAs: `${siteUrl}/`, logo: `${siteUrl}/logo.png` },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: where.locality, ...(where.region && { addressRegion: where.region }), addressCountry: where.country } },
+    directApply: false,
+    url: `${siteUrl}/careers#job-${j.id}`,
+  };
+}
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

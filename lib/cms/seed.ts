@@ -73,6 +73,7 @@ export function toDocuments(c: Content, image: ImageWriter): Doc[] {
     };
   });
   const articles = c.articles.map((a): Doc => ({ _id: `article-${a.slug}`, _type: "article", ...s(without(without(a, "slug"), "body")), body: a.body, slug: slug(a.slug) }));
+  const jobs = c.jobs.map((j): Doc => ({ _id: `job-${j.id}`, _type: "job", ...s(without(without(j, "id"), "property")), slug: slug(j.id), ...(j.property && { property: ref(j.property) }) }));
   const { feature, ...home } = c.home;
   const homePage: Doc = {
     _id: "homePage",
@@ -81,5 +82,5 @@ export function toDocuments(c: Content, image: ImageWriter): Doc[] {
     // each place's story points at its property, so it follows a renamed slug and the Studio can pick one
     feature: { heading: feature.heading, entries: feature.entries.map((e, k) => ({ ...s(e), _key: `k${k}`, slug: ref(e.slug) })) },
   };
-  return [homePage, ...properties, ...team, ...offers, ...faqs, ...infoPages, ...articles];
+  return [homePage, ...properties, ...team, ...offers, ...faqs, ...infoPages, ...articles, ...jobs];
 }

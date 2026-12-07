@@ -878,6 +878,33 @@
   .info-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 40px 32px; list-style: none; margin: 0; padding: 0; }
   .info-cards li { display: grid; align-content: start; gap: 10px; padding-top: 20px; border-top: 1px solid var(--border-default); }
   .info-cards h3, .info-cards p { margin: 0; }
+  /* open positions on /careers (components/careers/JobList): a ruled list of folds, as the FAQs; the title and its
+     line wrap, and the deadline drops under them on a phone, so a long role or place never squeezes */
+  .job-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--border-default); }
+  .job-list > li { border-top: 1px solid var(--border-default); scroll-margin-top: 96px; }
+  .job summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(min(100%, 16rem), 1fr) auto auto; align-items: center; gap: 12px 32px; padding: 28px 0; min-height: 44px; }
+  .job summary::-webkit-details-marker { display: none; }
+  .job summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 4px; border-radius: 4px; }
+  .job-head { display: grid; gap: 6px; min-width: 0; overflow-wrap: break-word; }
+  .job-meta { font: 500 14px/20px var(--font-ui); color: var(--text-muted); }
+  .job-by { font: 500 14px/20px var(--font-ui); color: var(--text-secondary); white-space: nowrap; }
+  .job-toggle { position: relative; width: 20px; height: 20px; flex: none; }
+  .job-toggle::before, .job-toggle::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; margin-top: -0.75px; background: var(--text-primary); transition: transform var(--duration-fast); }
+  .job-toggle::after { transform: rotate(90deg); }
+  .job[open] .job-toggle::after { transform: rotate(0deg); }
+  .job-body { display: grid; gap: 28px; padding: 0 0 36px; max-width: 60rem; }
+  .job-body p { margin: 0; }
+  .job-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 28px 48px; }
+  .job-lists h3 { margin: 0; }
+  .job-points { display: grid; gap: 8px; margin: 0; padding-left: 1.1em; list-style: disc; font: 400 16px/26px var(--font-body); color: var(--text-secondary); }
+  .job-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .job-empty { margin: 0; max-width: 40rem; padding: 28px 0; border-top: 1px solid var(--border-default); border-bottom: 1px solid var(--border-default); }
+  @media (max-width: 639px) {
+    .job summary { grid-template-columns: minmax(0, 1fr) auto; }
+    .job-by { grid-column: 1; grid-row: 2; white-space: normal; }
+    .job-toggle { grid-column: 2; grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .job-toggle::after { transition: none; } }
   /* steps that wrap instead of four fixed columns, so a long word never breaks */
   .steps.info-steps { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
   /* brand pages, premium pass (user, 2026-12-05: "more premium and more marketable … the fonts … the headings"): display

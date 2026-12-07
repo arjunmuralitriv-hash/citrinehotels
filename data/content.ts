@@ -10,6 +10,7 @@ import { comingSoon, type ComingSoon } from "./coming-soon.ts";
 import { eventVenues, type EventVenue } from "./events.ts";
 import { galleries, type GalleryPhoto } from "./gallery.ts";
 import { faqItems, homeCopy, type Faq, type HomeCopy } from "./home.ts";
+import { jobs, type Job } from "./jobs.ts";
 import { careersPage, partnerPage, storyPage, type InfoPage } from "./info-pages.ts";
 import { offers, visibleOffers, type Offer } from "./offers.ts";
 import { properties, propertyPath, type Property, type SiteImage } from "./properties.ts";
@@ -45,6 +46,8 @@ export type Content = {
   /** Brand pages at /<slug> (Our Story, Partner with us, and any the team adds). */
   infoPages: InfoPage[];
   articles: Article[];
+  /** Open positions on /careers (data/jobs.ts). */
+  jobs: Job[];
   /** Per property slug. */
   reviews: Record<string, PropertyReviews>;
   galleries: Record<string, GalleryPhoto[]>;
@@ -68,6 +71,7 @@ export const localContent: Content = {
   faqs: faqItems,
   infoPages: [storyPage, partnerPage, careersPage],
   articles: [],
+  jobs,
   reviews,
   galleries,
   amenities: propertyAmenities,

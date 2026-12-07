@@ -16,7 +16,8 @@ const query = `{
   "offers": *[_type == "offer"] | order(order asc, title asc),
   "faqs": *[_type == "faq"] | order(order asc),
   "infoPages": *[_type == "infoPage"],
-  "articles": *[_type == "article"] | order(date desc)
+  "articles": *[_type == "article"] | order(date desc),
+  "jobs": *[_type == "job"] | order(deadline asc)
 }`;
 
 /** Every piece of editable content, from Sanity when a project is set, else from data/. */

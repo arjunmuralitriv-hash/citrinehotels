@@ -317,6 +317,32 @@ const offer = defineType({
   preview: { select: { title: "title", subtitle: "kind", media: "image" } },
 });
 
+const job = defineType({
+  name: "job",
+  title: "Job opening",
+  type: "document",
+  description: "An open position on /careers. It shows while Live is on and until the end of its deadline day, soonest deadline first. No pay: the site states no prices outside offers.",
+  fields: [
+    str("title", { required: true, description: "The role, e.g. Front Office Associate." }),
+    slugField("title"),
+    str("department", { required: true, description: "e.g. Front office, Kitchen, Sales, Events." }),
+    pick("type", ["Full-time", "Part-time", "Internship", "Seasonal", "Contract"], { required: true }),
+    propertyRef("property", { description: "The place the job is at. Leave empty for the central team, and fill in City." }),
+    str("city", { description: "Where the job is, when no place is chosen, e.g. Thiruvananthapuram." }),
+    str("country", { description: "When no place is chosen. Empty: India." }),
+    txt("summary", { required: true, description: "Two or three sentences about the role." }),
+    strs("responsibilities", { description: "What the person will do, one line each." }),
+    strs("requirements", { description: "What we look for, one line each." }),
+    defineField({ name: "posted", type: "date", validation: (r) => r.required(), description: "The day the opening is published." }),
+    defineField({ name: "deadline", type: "date", validation: (r) => r.required(), description: "The last day to apply. The opening leaves the site after this day." }),
+    f({ description: "Optional: the job's post on LinkedIn, shown as 'Apply on LinkedIn'." }, { name: "linkedin", type: "url", validation: (r: Rule) => r.uri({ scheme: ["https"] }) }),
+    f({ description: "Optional: where applications go. Empty: the main inbox." }, { name: "applyEmail", type: "email" }),
+    bool("live", { initialValue: false, description: "Off: a draft, never shown on the site." }),
+  ],
+  orderings: [{ title: "Deadline", name: "deadline", by: [{ field: "deadline", direction: "asc" }] }],
+  preview: { select: { title: "title", subtitle: "deadline" }, prepare: ({ title, subtitle }) => ({ title, subtitle: subtitle ? `Apply by ${subtitle}` : undefined }) },
+});
+
 const faq = defineType({
   name: "faq",
   title: "Homepage question",
@@ -351,6 +377,7 @@ const infoPage = defineType({
         section("steps", "Steps", [str("heading", { required: true }), arr("items", [str("title", { required: true }), txt("text", { required: true })], { preview: "title" })]),
         section("places", "Our places (from the properties)", [str("heading", { required: true }), txt("intro", { required: true })]),
         section("team", "Leadership (the directors, from the team)", [str("heading", { required: true }), txt("intro"), link("link")]),
+        section("jobs", "Open positions (from the job openings)", [str("heading", { required: true }), txt("intro"), txt("empty", { required: true, description: "Shown when no position is open." })]),
         section("ask", "Closing card", [str("heading", { required: true }), txt("text", { required: true }), obj("cta", [bool("enquire", { description: "Open the enquiry form (then label and link are not needed)." }), str("label"), str("href")], { required: true })]),
       ],
     }),
@@ -412,4 +439,4 @@ const homePage = defineType({
   preview: { prepare: () => ({ title: "Homepage" }) },
 });
 
-export const schemaTypes = [siteImage, galleryPhoto, property, teamMember, offer, faq, infoPage, article, homePage].map((t) => ({ ...t, fields: withRules(t.fields as AnyField[], modes[t.name] ?? "default") }));
+export const schemaTypes = [siteImage, galleryPhoto, property, teamMember, offer, faq, infoPage, article, job, homePage].map((t) => ({ ...t, fields: withRules(t.fields as AnyField[], modes[t.name] ?? "default") }));

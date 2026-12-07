@@ -9,7 +9,7 @@ import type { Content } from "../../data/content.ts";
 import { homeCopy } from "../../data/home.ts";
 
 type Doc = Record<string, unknown> & { _id: string; _type: string };
-export type RawContent = { home?: Doc | null; properties: Doc[]; team: Doc[]; offers: Doc[]; faqs: Doc[]; infoPages: Doc[]; articles: Doc[] };
+export type RawContent = { home?: Doc | null; properties: Doc[]; team: Doc[]; offers: Doc[]; faqs: Doc[]; infoPages: Doc[]; articles: Doc[]; jobs?: Doc[] };
 
 export type ImageHost = { projectId: string; dataset: string };
 
@@ -70,7 +70,7 @@ export function grouped<T extends { country: string; region: string }>(list: T[]
 
 /** Sanity documents (already sorted by their `order` field) → Content. */
 export function toContent(raw: RawContent, host: ImageHost): Content {
-  const slugs = new Map([...raw.properties, ...raw.team, ...raw.offers, ...raw.infoPages, ...raw.articles].map((d) => [d._id.replace(/^drafts\./, ""), slugOf(d)]));
+  const slugs = new Map([...raw.properties, ...raw.team, ...raw.offers, ...raw.infoPages, ...raw.articles, ...(raw.jobs ?? [])].map((d) => [d._id.replace(/^drafts\./, ""), slugOf(d)]));
   const c = <T,>(v: unknown) => clean(v, host, slugs) as T;
   type P = Content["properties"][number] & { page?: object; comingSoon?: object; venue?: object; reviews?: object; gallery?: Content["galleries"][string]; amenities?: Content["amenities"][string]; order?: number };
   const props = grouped(c<P[]>(raw.properties));
@@ -103,6 +103,7 @@ export function toContent(raw: RawContent, host: ImageHost): Content {
       sections: (p.sections ?? []).map((s) => (s.kind === "ask" && typeof s.cta === "object" && (s.cta as { enquire?: boolean }).enquire ? { ...s, cta: "enquire" as const } : s)),
     })),
     // Portable Text keeps its own _type/_key shape (the renderer needs it); only its images are resolved, by the renderer
+    jobs: c<(Content["jobs"][number] & { slug?: string })[]>(raw.jobs ?? []).map(({ slug, ...j }) => ({ ...j, id: slug ?? j.id, responsibilities: j.responsibilities ?? [], requirements: j.requirements ?? [], live: j.live ?? false })),
     articles: raw.articles.map(({ body, ...a }) => ({ ...c<Omit<Content["articles"][number], "body">>(a), body: (body ?? []) as Content["articles"][number]["body"] })),
   };
 }

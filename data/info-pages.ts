@@ -15,6 +15,8 @@ export type InfoSection =
   | { kind: "places"; heading: string; intro: string }
   /** The directors' cards from the team (every member whose title names a director), linking to their profiles. */
   | { kind: "team"; heading: string; intro?: string; link?: { label: string; href: string } }
+  /** The open positions (data/jobs.ts, or the CMS's job openings); `empty` shows when none is open. */
+  | { kind: "jobs"; heading: string; intro?: string; empty: string }
   | { kind: "ask"; heading: string; text: string; cta: { label: string; href: string } | "enquire" };
 
 export type InfoPage = {
@@ -172,7 +174,8 @@ export const storyPage: InfoPage = {
 // applications go to the main inbox until the client names a careers address; no openings are listed until the client sends them
 const careersMail = `mailto:${contact.email}?subject=${encodeURIComponent("Careers at Citrine")}`;
 
-/** Careers (user, 2026-12-08): a general page that takes CVs. No roles, pay or benefits are stated until the client gives them. */
+/** Careers (user, 2026-12-08): open positions come from the CMS's job openings (data/jobs.ts), each with a deadline; the page
+ *  also takes CVs at any time. No pay or benefits are stated. */
 export const careersPage: InfoPage = {
   path: "/careers",
   seo: {
@@ -185,6 +188,12 @@ export const careersPage: InfoPage = {
   hero: { src: "/images/lecrown/lecrown-lobby.webp", position: "50% 50%" },
   heroCta: { label: "Send your CV", href: careersMail },
   sections: [
+    {
+      kind: "jobs",
+      heading: "Open positions",
+      intro: "The roles open now, each with the last day to apply.",
+      empty: "There are no open positions just now. We still read every CV we receive, and keep it in mind for the right role.",
+    },
     {
       kind: "cards",
       heading: "Where you could work",

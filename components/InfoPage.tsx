@@ -4,14 +4,19 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
-import { getSite } from "@/lib/cms";
+import { getOpenJobs, getSite } from "@/lib/cms";
 import type { InfoPage as Page, InfoSection } from "@/data/info-pages";
+import { JobList, type JobView } from "@/components/careers/JobList";
+import { JsonLd } from "@/components/JsonLd";
+import { applyHref, longDate } from "@/data/jobs";
+import { contact } from "@/config/contact";
+import { jobPosting } from "@/lib/schema";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 
 /** One section of a brand page (data/info-pages.ts). Lists from data wrap, never squeeze (data-no-overlap). */
 async function Section({ s, i }: { s: InfoSection; i: number }) {
-  const { countries, pagePath, properties, pageExists, team } = await getSite();
+  const { countries, pagePath, properties, pageExists, team, findProperty } = await getSite();
   const id = `info-${i}`;
   const band = i % 2 ? "section bg-surface-subtle" : "section";
   switch (s.kind) {
@@ -124,6 +129,35 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
               </a>
             )}
           </div>
+        </section>
+      );
+    }
+    case "jobs": {
+      // open at build time; the list hides any whose deadline passes before the next publish (JobList)
+      const open = (await getOpenJobs()).map((j) => {
+        const p = j.property ? findProperty(j.property) : undefined;
+        const where = p ? { locality: p.place, region: p.region, country: p.country, label: p.name } : { locality: j.city ?? contact.officeAddress.locality, country: j.country ?? "India", label: j.city ?? contact.officeAddress.locality };
+        const view: JobView = { id: j.id, title: j.title, meta: [j.department, j.type, where.label], deadline: j.deadline, deadlineLabel: longDate(j.deadline), summary: j.summary, responsibilities: j.responsibilities, requirements: j.requirements, apply: applyHref(j), linkedin: j.linkedin };
+        return { view, ld: jobPosting(j, where) };
+      });
+      const linkedin = contact.social.find((x) => x.label === "LinkedIn");
+      return (
+        <section id="open-positions" className={band} aria-labelledby={id}>
+          <div className="wrap grid gap-10">
+            <div className="grid max-w-narrow gap-4">
+              <h2 id={id} className="info-h2">{s.heading}</h2>
+              {s.intro && <p className="text-body-lg text-fg-secondary">{s.intro}</p>}
+            </div>
+            <JobList jobs={open.map((x) => x.view)} empty={<p className="job-empty text-body-lg text-fg-secondary">{s.empty}</p>} />
+            {linkedin && (
+              <a className="text-link justify-self-start" href={linkedin.href} target="_blank" rel="noopener noreferrer">
+                Follow Citrine on LinkedIn for new openings <Arrow />
+              </a>
+            )}
+          </div>
+          {open.map((x) => (
+            <JsonLd key={x.view.id} data={x.ld} />
+          ))}
         </section>
       );
     }

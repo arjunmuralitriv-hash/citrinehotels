@@ -13,7 +13,7 @@ import { priceLabel } from "../data/offers.ts";
 const host = { projectId: "p", dataset: "d" };
 const raw = (docs: Doc[]): RawContent => {
   const of = (t: string) => docs.filter((d) => d._type === t);
-  return { home: of("homePage")[0], properties: of("property"), team: of("teamMember"), offers: of("offer"), faqs: of("faq"), infoPages: of("infoPage"), articles: of("article") };
+  return { home: of("homePage")[0], properties: of("property"), team: of("teamMember"), offers: of("offer"), faqs: of("faq"), infoPages: of("infoPage"), articles: of("article"), jobs: of("job") };
 };
 // a local test dataset keeps photos as paths (scripts/cms-seed.ts --local)
 const asPath = (img: object, type: string) => ({ _type: type, ...img });
@@ -87,7 +87,7 @@ test("a property added in the CMS gets a page, a sitemap entry and a place in th
 // collection from data/ would silently show the files instead of the CMS.
 test("no page or component imports CMS content from data/ directly", () => {
   const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : /\.tsx?$/.test(f) ? [join(dir, f)] : []));
-  const banned = /\b(homeCopy|waysToStay|features|footer|intro|properties|team|stayPages|findStay|findMember|eventVenues|offers|faqItems|galleries|reviews|propertyAmenities|amenitiesFor|reviewsFor|comingSoon|findComingSoon|storyPage|partnerPage|sitePages|pageExists|localSite|localContent|findProperty)\b/;
+  const banned = /\b(homeCopy|waysToStay|features|footer|intro|properties|team|stayPages|findStay|findMember|eventVenues|offers|faqItems|galleries|reviews|propertyAmenities|amenitiesFor|reviewsFor|comingSoon|findComingSoon|storyPage|partnerPage|careersPage|jobs|sitePages|pageExists|localSite|localContent|findProperty)\b/;
   for (const f of [...files("app"), ...files("components"), "proxy.ts"]) {
     for (const m of readFileSync(f, "utf8").matchAll(/import\s+(?!type\b)\{([^}]*)\}\s+from\s+"@\/data\/[^"]+"/g)) {
       const names = m[1].split(",").filter((n) => !/^\s*type\s/.test(n)).join(",");
