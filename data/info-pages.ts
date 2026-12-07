@@ -44,7 +44,7 @@ export const partnerPage: InfoPage = {
   h1: "Your hotel, in good hands",
   intro: "Own a hotel or resort, or building one? Citrine looks after properties on behalf of their owners: the guests, the team, the sales and the day to day, so your property is cared for and full.",
   // Le Crown at dusk: a Citrine hotel at its best, for owners (user, 2026-12-05: "change the hero picture")
-  hero: { src: "/images/lecrown/lecrown-dusk-lit.webp", position: "60% 50%" },
+  hero: { src: "/images/brand/partner-handshake-hands.webp", position: "50% 45%" },
   heroCta: { label: "Start a conversation", href: ownerMail },
   figures: true,
   sections: [
@@ -111,7 +111,7 @@ export const storyPage: InfoPage = {
   // the company's own line from its 2022 site (research §5); the client may confirm or replace it (research §9, question 7)
   h1: "Hospitality beyond borders",
   intro: "It began in Thiruvananthapuram in 2018, with two people and a belief about how hotels should be looked after. Since then it has taken us to forests and lakes, hill towns and tea country, heritage houses, beaches and islands, and across borders.",
-  hero: { src: "/images/vanya/vanya-exterior.webp", position: "55% 40%" },
+  hero: { src: "/images/brand/hospitality-lobby.webp", position: "50% 50%" },
   figures: true,
   // Storytelling (user, 2026-12-07: "something people would love to read"), built only from sourced facts:
   // content/external/citrine-company-research.md and content/external/prasad-manjali-due-diligence.md. Gaps: CLIENT-GAPS-story.md
