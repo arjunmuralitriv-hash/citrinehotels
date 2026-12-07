@@ -21,6 +21,7 @@ export const amenityLabels = {
   kettle: "Tea and coffee maker",
   minibar: "Minibar",
   balcony: "Balcony",
+  veranda: "Private veranda",
   garden: "Garden",
   lawn: "Lawn",
   boardroom: "Boardroom",
