@@ -81,7 +81,7 @@ export const team: TeamMember[] = [
     title: "COO and Director",
     role: "Responsible for operations: how the hotels and resorts are run day to day.",
     bio: ["Samson Benedict founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Prasad Manjali, and runs its operations as Chief Operating Officer."],
-    photo: photo("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"),
+    photo: { ...photo("samson-benedict-portrait", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
   // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]
