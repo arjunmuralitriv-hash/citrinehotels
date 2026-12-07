@@ -65,6 +65,12 @@ export const amenityLabels = {
   shop: "Retail shop",
   accessible: "Accessible parking and lifts",
   doctor: "Doctor on call",
+  // Neelagiri Heritage (content/external/neelagiri-factsheet.md, the brochure's amenity icons)
+  concierge: "Concierge",
+  "in-room-dining": "In-room dining",
+  multilingual: "Multilingual staff",
+  interconnecting: "Interconnecting rooms",
+  "smoking-room": "Smoking rooms",
   // Torres de Selma (content/external/torres-de-selma.md)
   pond: "Natural swimming pond",
   estate: "Forest, gardens and lakes",
@@ -87,7 +93,8 @@ export const propertyAmenities: Record<string, AmenityKey[]> = {
   // Le Crown, Mango Lantern, Neelagiri: their fact sheets (content/external/<short>-factsheet.md)
   "le-crown-hotel-vagamon": ["pool", "gym", "kids-play", "garden", "campfire", "restaurant", "event-space", "boardroom", "wifi", "parking", "front-desk"],
   "mango-lantern-kollam": ["pool", "garden", "restaurant", "breakfast", "welcome-drink", "wifi", "parking", "front-desk", "air-conditioning"],
-  "neelagiri-heritage-calicut": ["spa", "steam", "laundry", "doctor", "wifi", "parking"],
+  // no "Sauna and steam" (user, 2026-12-07)
+  "neelagiri-heritage-calicut": ["spa", "concierge", "in-room-dining", "laundry", "doctor", "multilingual", "interconnecting", "smoking-room", "wifi", "parking"],
   // the four Maldives resorts: their fact sheets' facilities (content/external/<resort>-factsheet.md)
   "hondaafushi-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "air-conditioning"],
   "filitheyo-island-resort": ["beach", "restaurant", "pool", "spa", "gym", "sea-sports", "library", "games", "air-conditioning"],

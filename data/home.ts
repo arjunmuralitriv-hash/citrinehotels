@@ -24,8 +24,8 @@ export const intro = {
   heading: "About us",
   // Client's wording (2026-12-01).
   paragraphs: [
-    "Citrine Hotels & Resorts brings together distinctive stays shaped by the places they call home.",
-    "From the tranquil lakes of Wayanad and the forested landscapes of Nelliampathi to the sun-kissed shores of Johor, Malaysia, every property has its own character, rooted in its surroundings.",
+    "Citrine Hotels & Resorts brings together distinctive stays, each shaped by the places they call home.",
+    "From the tranquil lakes of Wayanad and the forested landscapes of Nelliampathi to the sun-kissed shores of Johor, Malaysia, every property has its own character, inspired by its surroundings.",
     "Different settings. Different experiences. One enduring spirit of warm hospitality.",
   ],
   link: { label: "Our story", href: "/our-story" },
@@ -39,28 +39,28 @@ export type WayToStay = { title: string; text: string; cta: string; href: string
 export const waysToStay: WayToStay[] = [
   {
     title: "Family holidays",
-    text: "Pools, gardens, space for children to run. Mango Lantern has a play area and picnic spots; Wave and Vanya have pools with a view.",
-    cta: "Find a family stay",
-    href: "/stays",
+    text: "Swimming pools, gardens and plenty of room for children to play. Mango Lantern offers a dedicated play area and picnic spots, while Wave and Vanya have pools with scenic views.",
+    cta: "See offers and packages",
+    href: "/offers",
     image: { src: "/images/wave/wave-aerial.webp", width: 1674, height: 940, alt: "Aerial view of the cottages and pools of Wave Water Front Resort above Karapuzha Lake, Wayanad", position: "50% 50%" },
   },
   {
     title: "Weddings and celebrations",
-    text: "Lakeside and hillside settings for the days that matter. Tell us the date and the guest list, and we'll tell you what fits.",
+    text: "Lakeside and hillside settings for the occasions that matter. Share your preferred date and guest list, and we'll help you find a venue that fits.",
     cta: "Plan an event",
     href: "/weddings-and-events",
     image: { src: "/images/amritha/amritha-lawn-wedding-night.webp", width: 1672, height: 941, alt: "The garden lawn at Amritha Heritage set for a wedding ceremony at night, with rows of gold chairs facing a lit stage", position: "50% 55%" },
   },
   {
     title: "Teams and business",
-    text: "Le Crown's business class rooms in Vagamon and Neelagiri Heritage by the station in Calicut, for a team that needs to think.",
+    text: "Le Crown's business-class rooms in Vagamon and Neelagiri Heritage, conveniently located near Calicut Railway Station, offer comfortable settings for business travellers and team stays.",
     cta: "Plan an offsite",
     href: "/weddings-and-events/meetings",
     image: { src: "/images/lecrown/lecrown-dusk.webp", width: 1930, height: 815, alt: "Le Crown Hotel in Vagamon, lit at dusk", position: "48% 50%" },
   },
   {
     title: "Ayurveda and quiet",
-    text: "An Ayurveda centre and a yoga centre at Vishram Village, and a spa at Wave.",
+    text: "Find time to slow down at Vishram Village, with its dedicated Ayurveda and yoga centres, or unwind with a spa experience at Wave.",
     cta: "Find a quiet stay",
     href: "/stays",
     image: { src: "/images/vishram/vishram-yoga-shala-class.webp", width: 2048, height: 1363, alt: "Guests at yoga in the open-sided shala at Vishram Village", position: "50% 55%" },
@@ -75,11 +75,11 @@ export const feature: FeatureEntry = {
   heading: "One place, up close: Vanya",
   title: "Wake up to birdsong in Nelliampathi",
   paragraphs: [
-    "Vanya sits in the Nelliampathi forests, high in the Western Ghats, away from the din of the city. The mornings are the reason to come. Birds start before you do. The air is cool and clean. You walk out among the trees before breakfast and come back hungry.",
-    "Days here are as busy or as slow as you like. Take a jeep ride or a jungle safari, trek, watch birds, walk through a tea estate, then end the day around a campfire. Or stay by the pool and do nothing at all.",
-    "In 2022 Vanya won both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, and won the SATA Award again in 2023.",
+    "Set amidst the forests of Nelliampathi, high in the Western Ghats, Vanya offers a welcome escape from the pace of city life. Mornings begin with birdsong, cool mountain air and the quiet of the surrounding trees. Step out for a walk before breakfast and take in the beauty of the forest.",
+    "Days here can be as active or as leisurely as you like. Head out on a jeep ride or jungle safari, go trekking, watch birds or explore a nearby tea estate. As evening sets in, gather around a campfire. Or simply spend the day by the pool.",
+    "Vanya received both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 2022, followed by another SATA Award in 2023.",
   ],
-  thingsToDo: ["Jungle safari", "Trekking", "Campfire nights", "Tea estate walk", "Bird watching", "Jeep ride"],
+  thingsToDo: ["Jungle safari", "Trekking", "Campfire evenings", "Tea estate walks", "Birdwatching", "Jeep rides"],
   cta: "Enquire about Vanya",
   image: { src: "/images/vanya/vanya-balcony-view.webp", width: 1536, height: 1024, alt: "View from a balcony at Vanya Holiday Resort, Nelliampathi, over the forest grounds, with a gazebo and garden paths among tall trees", position: "45% 50%" },
   verify: ["", "home:feature:activities", "home:feature:award"],
@@ -116,17 +116,18 @@ export const proof = {
 export const plan = {
   heading: "Plan your stay",
   title: "Tell us where and when. We'll do the rest.",
-  text: "A dedicated Citrine representative reads your enquiry, checks the dates with the property, and comes back to you with the available options and their prices.",
+  text: "Share your travel plans with us, and a dedicated Citrine representative will take care of the next steps. We'll check your dates with your chosen property and get back to you with the available options and corresponding prices.",
 };
 
 export type Faq = { q: string; a: string };
 
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
 
-/** "In India, Malaysia and Spain. In India, Kerala: Wayanad, … and Varkala. In Malaysia, Johor: Lotus Desaru …", from the data. */
+/** "Citrine's collection includes properties across India, Malaysia and Spain. In India, Kerala: Wayanad, … and Varkala. In Malaysia, Johor: Lotus Desaru …", from the data. */
 function whereAnswer(properties: Property[]) {
   const groups = placeGroups(properties).map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => p.place) : g.properties.map((p) => p.name))}.`);
-  return [`In ${list([...new Set(properties.map((p) => p.country))])}.`, ...groups].join(" ");
+  const countries = [...new Set(properties.map((p) => (p.country === "Maldives" ? "the Maldives" : p.country)))];
+  return [`Citrine's collection includes properties across ${list(countries)}.`, ...groups].join(" ");
 }
 
 const whereQ = "Where are Citrine's hotels and resorts?";
@@ -141,19 +142,19 @@ export const homeFaqs = (properties: Property[], items: Faq[]): Faq[] => {
 export const faqItems: Faq[] = [
   {
     q: "How do I book a stay with Citrine?",
-    a: "Send an enquiry with the place, your dates and the number of guests, or WhatsApp or call us. A dedicated Citrine representative checks availability with the property and replies with the available options and their prices.",
+    a: "Send us an enquiry with your preferred destination, travel dates and number of guests. You can also reach us by WhatsApp or phone. A dedicated Citrine representative will check your dates with the property and get back to you with the available options and prices.",
   },
   {
     q: "Which Citrine stay is best for families?",
-    a: "Mango Lantern in Kollam has family rooms, an outdoor pool, a garden and a play area for children. Wave in Wayanad lists family holidays among what it is made for, and Vanya has a kids' play area and a pool.",
+    a: "Mango Lantern in Kollam is a great choice for families, with dedicated family rooms, an outdoor swimming pool, gardens and a children's play area. Wave Water Front Resort in Wayanad also offers a setting for family holidays, while Vanya Holiday Resort features a pool and a play area for children.",
   },
   {
     q: "Can Citrine host a wedding or a company offsite?",
-    a: "Yes. Tell us the date, the number of guests and what you need, and we'll suggest the property that fits. Wave lists weddings, retreats and corporate gatherings.",
+    a: "Yes. Several Citrine properties offer settings for weddings, celebrations, meetings and corporate gatherings. Share your preferred dates, guest count and requirements, and our team will help you find a suitable venue. Wave Water Front Resort also lists weddings, retreats and corporate gatherings among its event offerings.",
   },
   {
     q: "Does any Citrine property have awards?",
-    a: "Vanya Holiday Resort won the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 2022, and the SATA Award again in 2023.",
+    a: "Yes. Vanya Holiday Resort received the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 2022, followed by the SATA Award again in 2023.",
   },
 ];
 
@@ -203,7 +204,7 @@ export const homeCopy = {
     heading: places.heading,
     explore: "Explore",
     enquire: "Enquire",
-    ask: { title: "Not sure yet? Tell us where and when. We’ll do the rest.", cta: "Tell us your plans" },
+    ask: { title: "Not sure where to go? Tell us where and when. We’ll help you find the right stay.", cta: "Tell us your plans" },
   },
   ways: { heading: "Ways to stay", items: waysToStay },
   offers: { heading: "Offers and packages", all: "See all offers and packages" },

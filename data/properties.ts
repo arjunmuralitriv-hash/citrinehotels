@@ -55,7 +55,7 @@ export type Property = {
   role?: string;
 };
 
-export const landscapes: Landscape[] = ["Hills", "Forest", "Water", "Garden", "City", "Beach"];
+export const landscapes: Landscape[] = ["Water", "City", "Forest", "Hills", "Garden", "Beach"];
 
 export const propertyPath = (p: Property) => `/stays/${p.slug}`;
 // Whether a property has a page: siteOf(...).pagePath (data/content.ts), which follows the CMS.
@@ -77,7 +77,7 @@ export const properties: Property[] = [
     area: "Ambalavayal, Wayanad",
     group: "Water",
     heroFact: "Overlooking Karapuzha Lake",
-    fact: "An infinity pool that looks out over Karapuzha Lake.",
+    fact: "An infinity pool overlooking the waters of Karapuzha Lake.",
     locationNote: "Near Edakkal Caves.",
     // the property's own Google listing, "The Wave by Citrine" (2026-12-05); the earlier pin was about 13 km off, near Kalpetta
     coordinates: { lat: 11.6091461, lng: 76.190666 },
@@ -102,7 +102,7 @@ export const properties: Property[] = [
     area: "Calicut (Kozhikode)",
     group: "City",
     heroFact: "A short walk from Calicut Railway Station",
-    fact: "A short walk from Calicut Railway Station.",
+    fact: "Just a short walk from Calicut Railway Station.",
     locationNote: "A short walk from Calicut Railway Station.",
     coordinates: { lat: 11.2452051, lng: 75.7820345 },
     image: {
@@ -126,7 +126,7 @@ export const properties: Property[] = [
     area: "Nelliampathi, Palakkad",
     group: "Forest",
     heroFact: "In the Nelliampathi forests",
-    fact: "SATA Award, Best Jungle Resort/Lodge, 2022 and 2023.",
+    fact: "Winner of the SATA Award for Best Jungle Resort/Lodge in 2022 and 2023.",
     locationNote: "In the Western Ghats.",
     coordinates: { lat: 10.5165515, lng: 76.7135949 },
     image: {
@@ -151,7 +151,7 @@ export const properties: Property[] = [
     area: "Munnar",
     group: "Hills",
     heroFact: "Among tea plantations and misty valleys",
-    fact: "Valley-view rooms among the tea plantations.",
+    fact: "Valley-view rooms set amidst the tea plantations.",
     coordinates: { lat: 10.1431807, lng: 77.0432542 },
     image: {
       src: "/images/anubhav/anubhav-munnar-valley.webp",
@@ -177,7 +177,7 @@ export const properties: Property[] = [
     group: "Hills",
     heroFact: "In Vagamon's rolling hills",
     // "four-star" left out until the client confirms it (copy/pages/home.md fact-check note).
-    fact: "A business class hotel in the Vagamon hills.",
+    fact: "A business-class hotel nestled in the green hills of Vagamon.",
     coordinates: { lat: 9.6838897, lng: 76.9072775 },
     image: {
       // 2.4:1, so phones see only the middle fifth: centred on the lit sign.
@@ -202,7 +202,7 @@ export const properties: Property[] = [
     area: "Kollam",
     group: "Garden",
     heroFact: "A garden resort for families",
-    fact: "Garden cottages and suites, and a pool by a lake.",
+    fact: "Family rooms, an outdoor pool and a play area for little ones.",
     locationNote: "Kollam Railway Station within 8 km; Thiruvananthapuram International Airport 68 km.",
     coordinates: { lat: 8.9358671, lng: 76.5980152 },
     image: {
@@ -228,7 +228,7 @@ export const properties: Property[] = [
     group: "Water",
     // the property's own site (content/external/vishram-village-web.md, 2026-12-06)
     heroFact: "On the shore of Edava Lake",
-    fact: "Six wooden cottages in lakeside gardens, with Ayurveda and yoga.",
+    fact: "Private bungalows set on a hillside overlooking Hariharapuram Lake.",
     locationNote: "Ten minutes by car from Varkala Cliff.",
     coordinates: { lat: 8.779549, lng: 76.6978475 },
     image: {
@@ -256,7 +256,7 @@ export const properties: Property[] = [
     area: "Thycaud, Thiruvananthapuram",
     group: "City",
     heroFact: "A restored early-1900s bungalow in the city",
-    fact: "A century-old heritage bungalow with five rooms and a garden for events.",
+    fact: "A restored century-old bungalow with five rooms and a garden for events.",
     locationNote: "1 km from Thiruvananthapuram Central station; 10 km from the airport.",
     // CLAUDE.md "Associated properties" (2026-12-01): the same line for Amritha, Lotus Desaru and Torres de Selma
     role: "An associated property of Citrine Hotels and Resorts",
@@ -286,7 +286,7 @@ export const properties: Property[] = [
     area: "Hondaafushi",
     group: "Beach",
     heroFact: "Beach bungalows among dense green vegetation",
-    fact: "Fifty-nine bungalows set between the island's greenery and its white sand beach.",
+    fact: "59 bungalows nestled between lush island greenery and a stretch of white sand beach.",
     locationNote: "A 50-minute domestic flight from Malé, then a 10-minute speedboat ride.",
     // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
     coordinates: { lat: 6.7786685, lng: 73.1207721 },
@@ -303,7 +303,7 @@ export const properties: Property[] = [
     area: "Filitheyo",
     group: "Beach",
     heroFact: "A lush island encircled by a house reef",
-    fact: "Thatched villas on the beach and over the water, ringed by a house reef.",
+    fact: "Thatched villas along the beach and over the water, surrounded by a vibrant house reef.",
     locationNote: "118 km from Malé International Airport.",
     // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
     coordinates: { lat: 3.2123846, lng: 73.0364488 },
@@ -320,7 +320,7 @@ export const properties: Property[] = [
     area: "Medhufushi",
     group: "Beach",
     heroFact: "In the heart of Meemu Atoll",
-    fact: "Villas beside a turquoise lagoon, with a restaurant at the infinity pool.",
+    fact: "Water and beach villas set along the shores of a beautiful turquoise lagoon.",
     locationNote: "130 km from Malé: 40 minutes by seaplane or 2 hours 30 minutes by speedboat.",
     // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
     coordinates: { lat: 2.8862328, lng: 73.5757058 },
@@ -337,7 +337,7 @@ export const properties: Property[] = [
     area: "Addu City",
     group: "Beach",
     heroFact: "In Addu, the southernmost atoll",
-    fact: "A 4.5 km island with three lakes, two pools and 25 dive sites in the atoll.",
+    fact: "A 4.5 km island with three lakes, two swimming pools and 25 dive sites nearby.",
     locationNote: "A 10-minute speedboat ride from Gan International Airport.",
     // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
     coordinates: { lat: -0.624078, lng: 73.22532 },
@@ -357,7 +357,7 @@ export const properties: Property[] = [
     // associated with Citrine (client, 2026-12-01); the earlier "Managed by Citrine" is withdrawn
     role: "An associated property of Citrine Hotels and Resorts",
     heroFact: "A beach resort laid out for families",
-    fact: "Family suites for up to eight, a water park and the beach at the door.",
+    fact: "Family suites for up to eight guests, a water park and direct access to the beach.",
     coordinates: { lat: 1.563356, lng: 104.250578 },
     image: {
       // the aerial with the sea beyond (user, 2026-12-02), as on the stay page's hero
@@ -387,7 +387,7 @@ export const properties: Property[] = [
     group: "Forest",
     // no line about Citrine's role here (user, 2026-12-07); structured data leaves it out of Citrine's organisation (noParent)
     heroFact: "An Ayurveda retreat in the Catalan mountains",
-    fact: "An Ayurveda retreat in a stone estate begun around 945.",
+    fact: "An Ayurveda retreat in a historic stone estate dating back to around 945.",
     locationNote: "About an hour by car from Barcelona and Reus airports.",
     // exactly as on the property's own Google listing (links to torresdeselma.com), checked 2026-12-07
     coordinates: { lat: 41.3579546, lng: 1.4593513 },

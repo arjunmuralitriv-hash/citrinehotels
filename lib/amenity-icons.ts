@@ -72,6 +72,16 @@ export const amenityIcons: Record<AmenityKey, string[]> = {
   shop: ["M5 8h14l-1 13H6Z", "M9 8V6a3 3 0 0 1 6 0v2"],
   accessible: [c(10, 4, 1.6), "M10 7v6h6l2 6", "M10 9h5", "M7.5 11a6 6 0 1 0 8 7.5"],
   doctor: ["M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7Z"],
+  // a bell on the desk
+  concierge: ["M3 18h18", "M5 18a7 7 0 0 1 14 0", "M12 11V9", c(12, 7.5, 1.5), "M2 21h20"],
+  // a covered plate on a tray
+  "in-room-dining": ["M3 16h18", "M4 16a8 8 0 0 1 16 0", "M12 8V6.5", "M10 6.5h4", "M4 19h16"],
+  // two speech bubbles
+  multilingual: ["M3 3h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8l-3 3v-3H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z", "M18 8h3a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-5a1 1 0 0 1-1-1v-1"],
+  // two doors with a way through
+  interconnecting: ["M3 21V4h6v17", "M15 21V4h6v17", "M10 12.5h4", "M12.5 11l1.5 1.5-1.5 1.5", "M2 21h20"],
+  // a cigarette with smoke
+  "smoking-room": ["M2 15h16v3H2Z", "M14 15v3", "M21 15v3", "M18 6c0 2 2 2 2 4v2", "M21 4c0 2 1 2.5 1 4.5v3.5"],
   // Torres de Selma. A natural pond: bulrushes standing in water, not a pool's ladder.
   pond: ["M15 14V9", "M14 4.5a1 1 0 0 1 2 0v3.5a1 1 0 0 1-2 0Z", "M18.5 14c0-2.5.5-4.5 2-6", "M11.5 14c0-2-.5-3.5-1.5-4.5", wave(17), wave(21)],
   // the estate: two conifers on a rise above a lake
