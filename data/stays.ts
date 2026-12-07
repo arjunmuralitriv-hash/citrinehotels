@@ -88,7 +88,8 @@ const img = (src: string, width: number, height: number, alt: string, position =
 /** Vanya's rooms, stated for every room type: the client's sheet and their confirmation (content/external/vanya-details.md). */
 // balcony: every room type has one (client, 2026-12-01)
 // queen-size beds in every room (user, 2026-12-02)
-const vanyaRoom: AmenityKey[] = ["air-conditioning", "balcony", "wifi", "tv", "kettle", "bed-queen", "breakfast"];
+// no air-conditioning in any room (user, 2026-12-08)
+const vanyaRoom: AmenityKey[] = ["balcony", "wifi", "tv", "kettle", "bed-queen", "breakfast"];
 // first read from the client's room photographs; the user's room copy (2026-12-02) lists them, so they stand
 const vanyaFromPhotos = {
   Hornbill: ["sitting-area", "forest-view"],
@@ -288,11 +289,11 @@ export const stayPages: StayPage[] = [
     lede: "An award-winning forest retreat, nestled in the untamed beauty of Nelliampathi.",
     // no role line on any property (user, 2026-12-02)
     eyebrow: "Nelliampathi, Palakkad",
-    // intro and awards: the user's copy, 2026-12-01
+    // intro, awards, rooms, safari, arrival and plan: the user's revised copy, 2026-12-08
     intro: [
-      "Set high in the forested hills of the Western Ghats, Vanya Holiday Resort is surrounded by towering trees, sprawling tea and coffee estates, and breathtaking viewpoints overlooking mist-filled valleys.",
-      "Here, mornings unfold to the sound of birdsong, as mist drifts gently through the hills. Days invite you to slow down, explore the wilderness and take in the beauty of your surroundings. As evening falls, gather around the campfire and let the quiet of the forest take over.",
-      "Nelliampathi (also spelt Nelliyampathy) is a destination that rewards those who seek a slower pace of life. At Vanya, that sense of tranquillity is not simply part of the experience. It is the essence of it.",
+      "Set high in the forested hills of the Western Ghats, Vanya Holiday Resort is surrounded by towering trees, sprawling tea and coffee estates, and viewpoints overlooking mist-filled valleys.",
+      "Mornings begin with birdsong as mist drifts through the hills. Spend your days slowing down, exploring the wilderness and taking in the surrounding landscape. As evening falls, gather around the campfire and enjoy the quiet of the forest.",
+      "Nelliampathi (also spelt Nelliyampathy) is a destination for those who enjoy a slower pace of life. At Vanya, that sense of tranquillity is at the heart of the experience.",
     ],
     hero: img("/images/vanya/vanya-exterior.webp", 1536, 1024, "The main building at Vanya Holiday Resort among tall forest trees, with stone steps up the slope", "55% 40%", "52% 50%"),
     introImage: img("/images/vanya/vanya-balcony-view.webp", 1536, 1024, "View from a balcony at Vanya Holiday Resort over the forest grounds, with a gazebo and garden paths among tall trees", "60% 45%"),
@@ -300,8 +301,8 @@ export const stayPages: StayPage[] = [
       heading: "Recognised among the best in jungle hospitality",
       label: "Best Jungle Resort/Lodge · SATA Awards, 2022 & 2023",
       paragraphs: [
-        "Vanya’s distinctive setting and hospitality have earned it recognition on the regional tourism stage. In 2022, the resort received both the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, followed by the SATA Award again in 2023.",
-        "Two consecutive years of SATA recognition, and an experience shaped by the very wilderness that surrounds it.",
+        "Vanya’s distinctive setting and hospitality have earned recognition at the regional tourism level. In 2022, the resort received the SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge, followed by the SATA Award again in 2023.",
+        "Two consecutive years of SATA recognition, shaped by the wilderness that surrounds the resort.",
       ],
     },
     // vanya-details.md; no check-out time until the client confirms it (the sheet says "11.00 PM")
@@ -320,11 +321,11 @@ export const stayPages: StayPage[] = [
       // the user's room copy, 2026-12-02
       heading: "Rooms",
       tagline: "A stay shaped by the forest.",
-      intro: "Fourteen thoughtfully appointed rooms across three distinct styles, each offering its own connection to the surrounding greenery. Every stay includes breakfast.",
+      intro: "Fourteen thoughtfully appointed rooms across three distinct styles, each offering its own connection to the surrounding greenery. Breakfast is included with every stay.",
       items: [
-        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to the forest beyond a sweeping glass wall. With a comfortable sitting area by the window and a queen-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a queen-size bed", "45% 55%") },
-        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable queen-size bed, inviting cane chairs and a view of the garden make Woodpecker an ideal retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The view", value: "Over the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a queen-size bed and cane chairs", "55% 55%") },
-        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "A welcoming space centred around a queen-size bed, Bulbul offers a restful retreat after a day spent exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya/vanya-room-bulbul.webp", 1536, 1024, "Bulbul room at Vanya Holiday Resort, with a queen-size bed, cane chairs and a wide window onto the forest") },
+        { name: "Hornbill", tagline: "A window into the wilderness.", text: "Wake up to views of the forest through a sweeping glass wall. With a comfortable sitting area by the window and a queen-size bed, Hornbill brings the outdoors into your stay.", facts: [{ label: "The view", value: "The forest, framed by a wall of glass." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Hornbill], image: img("/images/vanya/vanya-hornbill-room.webp", 1612, 976, "Hornbill room at Vanya Holiday Resort, with a glass wall onto the forest, leather sling chairs and a queen-size bed", "45% 55%") },
+        { name: "Woodpecker", tagline: "A little closer to nature.", text: "A comfortable queen-size bed, inviting cane chairs and a garden view make Woodpecker a restful retreat for those who enjoy being surrounded by greenery.", facts: [{ label: "The view", value: "Over the garden." }], amenities: [...vanyaRoom, ...vanyaFromPhotos.Woodpecker], image: img("/images/vanya/vanya-woodpecker-room.webp", 1661, 947, "Woodpecker room at Vanya Holiday Resort, with a queen-size bed and cane chairs", "55% 55%") },
+        { name: "Bulbul", tagline: "Comfort, simply considered.", text: "Centred around a queen-size bed, Bulbul offers a welcoming space to unwind after a day exploring the hills and forests of Nelliampathi.", amenities: [...vanyaRoom], image: img("/images/vanya/vanya-room-bulbul.webp", 1536, 1024, "Bulbul room at Vanya Holiday Resort, with a queen-size bed, cane chairs and a wide window onto the forest") },
       ],
       together: {
         heading: "Staying together",
@@ -351,7 +352,7 @@ export const stayPages: StayPage[] = [
     },
     activity: {
       heading: "By jeep to Meenampara and Mattumala",
-      text: "The resort’s jeep safari climbs to two of Nelliampathi’s viewpoints, Meenampara and Mattumala, in about two and a half hours, with room for up to seven in each jeep. Set out early, while the mist still fills the valley. The safari is charged separately; ask us about it when you enquire.",
+      text: "The resort’s jeep safari takes you to two of Nelliampathi’s viewpoints, Meenampara and Mattumala, in approximately two and a half hours. Each jeep can accommodate up to seven guests. Set out early to see the valley while it is still covered in mist. The safari is charged separately; ask us about it when you enquire.",
       image: img("/images/vanya/vanya-jeep.webp", 1672, 941, "The Vanya Holiday Resort jeep on a wet forest road in the Nelliampathi hills", "45% 55%"),
     },
     nearby: {
@@ -379,17 +380,17 @@ export const stayPages: StayPage[] = [
     },
     beforeYouTravel: {
       heading: "Before you travel",
-      intro: "A few details make all the difference to your arrival. Please read them before you set off.",
+      intro: "A few details will help you plan your arrival. Please read them before setting off.",
       // ASD-STE100 Simplified Technical English (client, 2026-12-01): short sentences, one instruction each, active voice
       route: {
         heading: "Your arrival",
         intro: "Read these steps before you travel.",
         activityPhoto: true,
         stops: [
-          { icon: "checkpost", title: "Pothundi forest check post", text: "Go through the check post before 3 pm. After 3 pm, the Forest Department closes the road.", chip: "Before 3 pm" },
-          { icon: "parking", title: "Pulayampara", text: "Park your car in the paid car park on the main road.", chip: "Paid parking" },
-          { icon: "jeep", title: "The last 900 metres", text: "The road to the resort is narrow and rough. Only four-wheel-drive vehicles can use it. Our jeep takes you to the resort at no cost.", chip: "Free resort jeep" },
-          { icon: "check-in", title: "Check-in", text: "Check-in starts at 2 pm. We keep your room until 6 pm. If you will arrive after 6 pm, tell us before you travel. Early check-in is possible only if a room is available.", chip: "From 2 pm" },
+          { icon: "checkpost", title: "Pothundi forest check post", text: "Pass through the check post before 3 pm. The Forest Department closes the road after that.", chip: "Before 3 pm" },
+          { icon: "parking", title: "Pulayampara", text: "Park your car in the paid parking area on the main road.", chip: "Paid parking" },
+          { icon: "jeep", title: "The last 900 metres", text: "The road to the resort is narrow and rough. Only four-wheel-drive vehicles can use it. Our complimentary resort jeep will bring you up to the property.", chip: "Free resort jeep" },
+          { icon: "check-in", title: "Check-in", text: "Check-in begins at 2 pm. Your room will be held until 6 pm. If you expect to arrive later, please inform us in advance. Early check-in is subject to room availability.", chip: "From 2 pm" },
         ],
       },
       tips: {
@@ -411,7 +412,7 @@ export const stayPages: StayPage[] = [
     },
     plan: {
       heading: "Plan your stay at Vanya",
-      text: "Tell us your dates, who is travelling and the room you would like. We will confirm availability and the rate, and arrange your jeep from Pulayampara.",
+      text: "Tell us your dates, who is travelling and which room you prefer. We will confirm availability and rates, and arrange your jeep transfer from Pulayampara.",
     },
     alsoIn: {
       heading: "Also in the hills",

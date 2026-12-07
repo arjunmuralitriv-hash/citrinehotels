@@ -5,7 +5,7 @@ Source: "VANYA RESORT By Citrine Details.pdf", supplied by the user on 2026-11-3
 Extracted images: `content/external/vanya-pdf/` (`p1-1` is the Vanya letterhead logo, not for the site; `p1-2`…`p1-5` property photos, 1280×852 and 1024×682; `p2-2` Bulbul room 801×534; `p2-3` Woodpecker room 872×544; `p3-2` Hornbill room 1012×657; `page-N.png` are low-resolution page previews only).
 
 ## Client corrections (user, 2026-12-01)
-- Every room type (Bulbul, Woodpecker, Hornbill) has air-conditioning, a TV and a kettle (user, 2026-12-01).
+- Every room type (Bulbul, Woodpecker, Hornbill) has a TV and a kettle (user, 2026-12-01). No room has air-conditioning (user, 2026-12-08, withdrawing the 2026-12-01 line).
 - Every Vanya room has a balcony (user, 2026-12-01).
 - Every room has a queen-size bed, not king (user, 2026-12-02).
 - Woodpecker has a garden view, not garden access (user, 2026-12-02).
