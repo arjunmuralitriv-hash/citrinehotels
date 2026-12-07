@@ -1,7 +1,8 @@
 /**
  * Google reviews through the Places API (New), Place Details: rating, userRatingCount, reviews, googleMapsUri.
  * Pure apart from the fetch it is handed, so lib/google-places.test.ts can run it; lib/google-reviews.ts caches it for a
- * day. Reviews are kept exactly as Google returns them: not edited, reworded, reordered or filtered by stars.
+ * day. Reviews are kept exactly as Google returns them, not edited, reworded or reordered; only five-star ones are shown
+ * (user, 2026-12-08: "the best five star reviews"), while the rating and count stay Google's own for every review.
  */
 
 export type GoogleReview = {
@@ -26,13 +27,13 @@ type ApiPlace = { rating?: number; userRatingCount?: number; googleMapsUri?: str
 
 export const MAX_REVIEWS = 5;
 
-/** The first five reviews in Google's order; the text is the reviewer's own words where Google returns them. */
+/** Up to five five-star reviews in Google's (most relevant) order; the text is the reviewer's own words where Google returns them. */
 export function parsePlace(p: ApiPlace): PlaceReviews {
   return {
     rating: p.rating,
     count: p.userRatingCount,
     mapsUri: p.googleMapsUri,
-    reviews: (p.reviews ?? []).slice(0, MAX_REVIEWS).flatMap((r) => {
+    reviews: (p.reviews ?? []).filter((r) => r.rating === 5).slice(0, MAX_REVIEWS).flatMap((r) => {
       const text = r.originalText?.text ?? r.text?.text;
       const author = r.authorAttribution?.displayName;
       return text && author

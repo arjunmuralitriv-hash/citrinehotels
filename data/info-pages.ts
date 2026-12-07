@@ -138,6 +138,10 @@ export const storyPage: InfoPage = {
         { title: "2020 · Our own kitchen", text: "Eat by Citrine, our own food brand, began serving in Thiruvananthapuram, with outlets later in Wayanad and Nelliampathy." },
         // the 2022 site [W-home2022]: the tagline and the divisions
         { title: "2022 · Hospitality beyond borders", text: "We gave ourselves a line to live up to, and grew to match it: weddings, conferences and incentive trips, wellness and health travel, and food, alongside the stays." },
+        // SATA 2022 official winners list (Silver, India (South)); the company category settled by the user, 2026-12-08
+        { title: "2022 · Recognised", text: "At the South Asian Travel Awards in the Maldives, Citrine Hospitality Ventures won Silver as Leading Hospitality Company for India (South), and Vanya won Silver as Leading Wildlife Lodge, Tented Camp." },
+        // PTI, 25 Sep 2023 (chief coordinator; the user confirmed he was there, 2026-12-08); SATA 2023 official winners list. Awards to properties no longer ours are left out (to confirm with the client)
+        { title: "2023 · Bringing the trade together", text: "Mr Prasad Manjali was chief coordinator of the first Global Travel Market in Thiruvananthapuram, which brought travel buyers from around the world to meet local hosts. The same autumn, Vanya won Silver again at the South Asian Travel Awards." },
         // [W-dest2024]: Torres de Selma and Lotus Desaru in the menu by August 2024
         { title: "2024 · Further afield", text: "Places in Spain and Malaysia joined ours: an estate in the Catalan countryside, and a beach resort on the coast of Johor." },
         // [ME] Sep 2025 (SKHF); KTM Society committee 2025-27 (unverified search snippets; user, 2026-12-07, asked for it) [ST-07]

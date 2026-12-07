@@ -49,19 +49,20 @@ test("the key goes in a header, the field mask asks only for what is shown", asy
   assert.equal(seen!.headers["X-Goog-FieldMask"], "rating,userRatingCount,reviews,googleMapsUri");
 });
 
-test("review text is kept exactly as returned, in Google's order, unfiltered by stars, at most five", async () => {
+test("review text is kept exactly as returned, in Google's order, five-star reviews only, at most five", async () => {
   const r = (await fetchPlaceReviews("place", "key", ok(FIXTURE)))!;
   assert.equal(r.rating, 4.6);
   assert.equal(r.count, 128);
-  assert.equal(r.reviews.length, MAX_REVIEWS);
+  assert.ok(r.reviews.length <= MAX_REVIEWS);
   assert.equal(r.reviews[0].text, TEXT);
-  assert.deepEqual(r.reviews.map((x) => x.author), [0, 1, 2, 3, 4].map((i) => `Test author ${i}`));
-  assert.deepEqual(r.reviews.map((x) => x.rating), [5, 2, 5, 2, 5]);
-  assert.equal(r.reviews[1].when, "2 weeks ago");
+  assert.deepEqual(r.reviews.map((x) => x.author), [0, 2, 4, 6].map((i) => `Test author ${i}`));
+  assert.deepEqual(r.reviews.map((x) => x.rating), [5, 5, 5, 5]);
+  assert.equal(r.reviews[1].when, "3 weeks ago");
+  assert.equal(parsePlace({ reviews: Array.from({ length: 9 }, () => ({ rating: 5, text: { text: "t" }, authorAttribution: { displayName: "A" } })) }).reviews.length, MAX_REVIEWS);
 });
 
 test("the reviewer's own words win over a translation; a review with no text or author is left out", () => {
-  const r = parsePlace({ reviews: [{ text: { text: "translated" } , authorAttribution: { displayName: "A" } }, { originalText: { text: "x" } }] });
+  const r = parsePlace({ reviews: [{ rating: 5, text: { text: "translated" } , authorAttribution: { displayName: "A" } }, { rating: 5, originalText: { text: "x" } }] });
   assert.deepEqual(r.reviews.map((x) => x.text), ["translated"]);
-  assert.equal(parsePlace(FIXTURE).reviews[2].text, "original 2");
+  assert.equal(parsePlace(FIXTURE).reviews[1].text, "original 2");
 });
