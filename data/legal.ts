@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.3", updated: "7 December 2026", draft: true };
+export const legalMeta = { version: "0.4", updated: "7 December 2026", draft: true };
 /** The legal pages' hero: Hondaafushi's palms at dawn, a quiet photo (user, 2026-12-06: a full-screen hero on every page). */
 export const legalHero = { src: "/images/hondaafushi/hondaafushi-beach-palms-dawn.webp", position: "50% 60%" };
 
@@ -29,7 +29,7 @@ export const privacy: LegalDoc = {
       id: "who-we-are",
       heading: "Who we are",
       blocks: [
-        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900) with its registered office at [[registered office street address, Thiruvananthapuram, Kerala]].`),
+        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900) with its registered office at ${officeLine}, India.`),
         p("We decide how and why the personal data described here is used. Under India’s Digital Personal Data Protection Act, 2023 we are the “data fiduciary”; under the EU General Data Protection Regulation (GDPR) we are the “controller”."),
         p(`Questions about your personal data: write to ${email}, or to the person named under “Complaints and grievance officer” below.`),
       ],
@@ -173,7 +173,7 @@ export const terms: LegalDoc = {
       id: "about",
       heading: "About these terms",
       blocks: [
-        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900). By using it you accept these terms. If you do not accept them, please do not use the website.`),
+        p(`This website is run by ${company} (“Citrine”, “we”, “us”), a company registered in India (CIN U74999KL2018PTC054900) with its registered office at ${officeLine}, India. By using it you accept these terms. If you do not accept them, please do not use the website.`),
       ],
     },
     {

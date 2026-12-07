@@ -699,7 +699,8 @@ export const keralaStays: StayPage[] = [
         { label: "Janardanaswamy Temple, Varkala" },
       ],
       note: "Tell us your flight or train when you enquire, and we'll arrange the transfer.",
-      address: "Kappil HS Road, Thottumugham, Edava, Kerala 695311",
+      // as on the property's own site, vishramvillage.com/#/contact (user, 2026-12-07: each property's own site wins)
+      address: "Edava Shore, Varkala, Kerala 695311, India",
     },
     beforeYouTravel: {
       heading: "Before you travel",
@@ -749,6 +750,6 @@ export const keralaStays: StayPage[] = [
       { q: "How far is the airport?", a: "Trivandrum International Airport is about 50 km away. Tell us your flight and we'll arrange the transfer." },
       childPolicy.faq,
     ],
-    schema: { description: "Six Vastu wooden cottages in three acres of gardens on Edava Lake near Varkala, with Ayurveda and naturopathy treatments, a lakeside yoga shala, an open-air Satvik restaurant and kayaking.", streetAddress: "Kappil HS Road, Thottumugham", locality: "Edava", region: "Kerala", postalCode: "695311", checkinTime: "12:00", numberOfRooms: 6, petsAllowed: true, amenities: ["Air conditioning", "Wi-Fi", "Restaurant", "Ayurveda", "Yoga", "Kayaking", "Garden", "Pet friendly"] },
+    schema: { description: "Six Vastu wooden cottages in three acres of gardens on Edava Lake near Varkala, with Ayurveda and naturopathy treatments, a lakeside yoga shala, an open-air Satvik restaurant and kayaking.", streetAddress: "Edava Shore", locality: "Varkala", region: "Kerala", postalCode: "695311", checkinTime: "12:00", numberOfRooms: 6, petsAllowed: true, amenities: ["Air conditioning", "Wi-Fi", "Restaurant", "Ayurveda", "Yoga", "Kayaking", "Garden", "Pet friendly"] },
   },
 ];

@@ -24,7 +24,7 @@ export const contact = {
   whatsapp: { label: "+91 73567 77860", number: "917356777860" },
   email: "crs@citrinehotels.com",
   office: "Trivandrum, Kerala",
-  /** The office's street address (user, 2026-12-06). */
+  /** The office's street address (user, 2026-12-06); also the registered (legal) office (client, 2026-12-07). */
   officeAddress: { street: "93/1744, VV Road, Pattoor, Pettah PO", locality: "Trivandrum", region: "Kerala", postalCode: "695024" },
   /** The registered name (client, 2026-12-01), for legal text only: copyright line, structured data legalName. */
   company: "Citrine Hospitality Ventures Private Limited",

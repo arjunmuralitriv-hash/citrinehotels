@@ -178,7 +178,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/torres/torres-rock-terrace.webp", width: 2560, height: 1707, alt: "Two loungers on a rock terrace above the valley at Torres de Selma", category: "Grounds & views" },
     { src: "/images/torres/torres-practice-room.webp", width: 2560, height: 1707, alt: "The practice room at Torres de Selma, with guests resting on mats", category: "Events" },
   ],
-  // Hondaafushi: the resort's own photographs (content/external/hondaafushi-island-resort-photos.md); permission still to come
+  // Hondaafushi: the resort's own photographs (content/external/hondaafushi-island-resort-photos.md); used with permission (client, 2026-12-07)
   "hondaafushi-island-resort": [
     { src: "/images/hondaafushi/hondaafushi-aerial-pool-palms.webp", width: 1620, height: 1080, alt: "An aerial view of coconut palms on white sand beside a round pool, Hondaafushi", category: "Pool & leisure" },
     { src: "/images/hondaafushi/hondaafushi-aerial-sandbank.webp", width: 1440, height: 962, alt: "An aerial view of a white sandbank in turquoise water, Hondaafushi", category: "Exterior" },
@@ -206,7 +206,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/hondaafushi/hondaafushi-family-bedroom.webp", width: 1600, height: 900, alt: "A Family Bungalow bedroom at Hondaafushi with a large wooden bed, blue patterned cushions and bedside lamps", category: "Rooms" },
     { src: "/images/hondaafushi/hondaafushi-spa-room.webp", width: 1620, height: 1080, alt: "A spa treatment room with two massage tables laid with towels and orchids, Hondaafushi", category: "Pool & leisure" },
   ],
-  // Filitheyo: the resort's own photographs (content/external/filitheyo-island-resort-photos.md); permission still to come
+  // Filitheyo: the resort's own photographs (content/external/filitheyo-island-resort-photos.md); used with permission (client, 2026-12-07)
   "filitheyo-island-resort": [
     { src: "/images/filitheyo/filitheyo-aerial-beach.webp", width: 1600, height: 900, alt: "An aerial view of a long white beach between the palms and the lagoon, Filitheyo", category: "Exterior" },
     { src: "/images/filitheyo/filitheyo-aerial-island.webp", width: 1600, height: 900, alt: "An aerial view of the island ringed by its house reef, with a curved jetty of water villas, Filitheyo", category: "Exterior" },
@@ -236,7 +236,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/filitheyo/filitheyo-water-villa-deck.webp", width: 1600, height: 1067, alt: "A water villa's covered deck with a swing seat, the sea at sunset, Filitheyo", category: "Rooms" },
     { src: "/images/filitheyo/filitheyo-water-villa-lounger.webp", width: 1620, height: 1080, alt: "A lounger on a water villa's deck above clear blue water, Filitheyo", category: "Rooms" },
   ],
-  // Medhufushi: the resort's own photographs (content/external/medhufushi-island-resort-photos.md); permission still to come
+  // Medhufushi: the resort's own photographs (content/external/medhufushi-island-resort-photos.md); used with permission (client, 2026-12-07)
   "medhufushi-island-resort": [
     { src: "/images/medhufushi/medhufushi-aerial-island-long.webp", width: 1600, height: 900, alt: "An aerial view along the length of the island, its beach and jetties, Medhufushi", category: "Exterior" },
     { src: "/images/medhufushi/medhufushi-aerial-island.webp", width: 1600, height: 900, alt: "An aerial view of the island and its reef, with the water-villa jetties, Medhufushi", category: "Exterior" },
@@ -266,7 +266,7 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/medhufushi/medhufushi-water-villa-jetty.webp", width: 1620, height: 1080, alt: "A long wooden jetty leading out to water villas over a clear lagoon, Medhufushi", category: "Rooms" },
     { src: "/images/medhufushi/medhufushi-water-villas.webp", width: 1600, height: 900, alt: "A row of water villas over turquoise shallows, Medhufushi", category: "Rooms" },
   ],
-  // Canareef: the resort's own photographs (content/external/canareef-resort-maldives-photos.md); permission still to come
+  // Canareef: the resort's own photographs (content/external/canareef-resort-maldives-photos.md); used with permission (client, 2026-12-07)
   "canareef-resort-maldives": [
     { src: "/images/canareef/canareef-aerial-island.webp", width: 2560, height: 1858, alt: "An aerial view of a long, narrow island between ocean surf and a turquoise lagoon, Canareef", category: "Pool & leisure" },
     { src: "/images/canareef/canareef-aerial-lake.webp", width: 2560, height: 1858, alt: "An aerial view of an inland lake encircling a small wooded islet, Canareef", category: "Pool & leisure" },

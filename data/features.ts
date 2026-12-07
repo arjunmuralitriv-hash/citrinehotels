@@ -204,10 +204,9 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     unsure: [
       "Location kept to the stays copy's wording (Aiguamúrcia near Tarragona, an hour from Barcelona and Reus); the old map pin is wrong [TS-02].",
       "Programme prices left out (no prices on the site; TS-04 also unconfirmed).",
-      "Photo from the property's own site (downloaded 2026-12-02); the estate's written permission is still open [TS-03].",
     ],
   },
-  // the Maldives (user, 2026-12-03): copy from copy/pages/stays-<slug>.md; photos are the resorts' own, permission still to come
+  // the Maldives (user, 2026-12-03): copy from copy/pages/stays-<slug>.md; photos are the resorts' own, used with permission (client, 2026-12-07)
   {
     slug: "hondaafushi-island-resort",
     heading: "One place, up close: Hondaafushi",
@@ -219,7 +218,6 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Infinity pool", "Diving", "Snorkelling safari", "Water sports", "Veli Spa"],
     cta: "Enquire about Hondaafushi",
     image: { src: "/images/hondaafushi/hondaafushi-beach-bungalows.webp", width: 1620, height: 1080, alt: "Bungalow roofs among palms behind a white beach and turquoise shallows at Hondaafushi", position: "50% 50%" },
-    unsure: ["Photo from the resort's own site; written permission still open [HF-05]."],
   },
   {
     slug: "filitheyo-island-resort",
@@ -232,7 +230,6 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["House reef", "Diving", "Sailing and canoeing", "Filitheyo Spa", "Island hopping"],
     cta: "Enquire about Filitheyo",
     image: { src: "/images/filitheyo/filitheyo-aerial-water-villas.webp", width: 1600, height: 957, alt: "An aerial view of the green island and its curving line of water villas at Filitheyo", position: "50% 50%" },
-    unsure: ["Photo from the resort's own site; written permission still open [FT-05]."],
   },
   {
     slug: "medhufushi-island-resort",
@@ -245,7 +242,6 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Diving", "Water sports", "Surfing", "Medhufushi Spa", "Weddings on the beach"],
     cta: "Enquire about Medhufushi",
     image: { src: "/images/medhufushi/medhufushi-water-villas.webp", width: 1600, height: 900, alt: "A row of water villas over turquoise shallows at Medhufushi", position: "50% 50%" },
-    unsure: ["Photo from the resort's own site; written permission still open [MF-04]."],
   },
   {
     slug: "canareef-resort-maldives",
@@ -258,6 +254,5 @@ export const featureEntries: { slug: string; heading: string; title: string; par
     thingsToDo: ["Diving with mantas", "Two pools", "Canareef Spa", "Island tours", "Kids club"],
     cta: "Enquire about Canareef",
     image: { src: "/images/canareef/canareef-pool.webp", width: 2560, height: 1702, alt: "A long pool with palm trees and a sloping thatched roof behind, at Canareef", position: "50% 50%" },
-    unsure: ["Photo from the resort's own site; written permission still open [CR-04]."],
   },
 ];

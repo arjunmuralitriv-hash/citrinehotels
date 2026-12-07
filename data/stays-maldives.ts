@@ -2,7 +2,7 @@
  * The four Maldives stay pages (user, 2026-12-03: "build the Maldives stay pages with the photos"), kept apart from
  * data/stays.ts for length and joined to it there. Copy: copy/pages/stays-<slug>.md, from the client's fact sheets
  * (content/external/<resort>-factsheet.md); every client-placeholder part of the copy is left out. Photos: the resorts'
- * own (content/external/<slug>-photos.md); written permission is still to come (HF-05, FT-05, MF-04, CR-04).
+ * own (content/external/<slug>-photos.md); used with permission (client, 2026-12-07).
  * No role line and no parentOrganization: no line about Citrine's role here (user, 2026-12-07; HF-01). No prices.
  */
 import { childPolicy } from "./policies.ts";

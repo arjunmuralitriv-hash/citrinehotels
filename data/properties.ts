@@ -273,7 +273,7 @@ export const properties: Property[] = [
     },
   },
   // Maldives, north to south. Facts: content/external/maldives.md (client fact sheets, 2026-12-02). Photos: the resorts'
-  // own (content/external/<slug>-photos.md), permission still to come (HF-05, FT-05, MF-04, CR-04). No role yet (HF-01).
+  // own (content/external/<slug>-photos.md), used with permission (client, 2026-12-07). No role line (HF-01).
   // The place shown is the island, not the atoll (user, 2026-12-04); the atoll stays the region. Canareef keeps Addu: no source names its island.
   {
     slug: "hondaafushi-island-resort",
@@ -392,7 +392,7 @@ export const properties: Property[] = [
     // exactly as on the property's own Google listing (links to torresdeselma.com), checked 2026-12-07
     coordinates: { lat: 41.3579546, lng: 1.4593513 },
     image: {
-      // the property's own photo at full size (content/external/torres-de-selma.md); permission still open [TS-03]
+      // the property's own photo at full size (content/external/torres-de-selma.md); used with permission (client, 2026-12-07)
       src: "/images/torres/torres-aerial-estate.webp",
       width: 2560,
       height: 1707,

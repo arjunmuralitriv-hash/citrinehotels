@@ -5,7 +5,7 @@
  * (?review=1, components/ReviewMode.tsx) from public/review/register.json, which scripts/build-register.mjs writes from
  * the register. lib/verify.test.ts checks every ID here exists in the register.
  */
-import { contact, telHref, whatsappHref } from "../config/contact.ts";
+import { whatsappHref } from "../config/contact.ts";
 
 export const verifyIds: Record<string, string[]> = {
   // whole site
@@ -24,8 +24,6 @@ export const verifyIds: Record<string, string[]> = {
   "property:anubhav-resort-munnar": ["AN-01"],
   "property:mango-lantern-kollam": ["ML-02"],
   "property:vishram-village-varkala": ["VV-01"],
-  "property:lotus-desaru-beach-resort": ["LD-03"],
-  "property:torres-de-selma-catalonia": ["TS-03"], // TS-01 closed: enquiries go to Citrine's form (2026-12-01)
 
   // Vanya's page
   "vanya-nelliampathi:eyebrow": ["B-04"],
@@ -33,7 +31,6 @@ export const verifyIds: Record<string, string[]> = {
   "vanya-nelliampathi:intro": ["V-10"],
   "vanya-nelliampathi:awards": ["V-08"],
   "vanya-nelliampathi:rooms": ["V-18"],
-  "vanya-nelliampathi:roomPhoto:Bulbul": ["V-14"],
   // V-05 (the viewpoint photo's location) closed by the client: it is on Vanya's grounds (2026-12-01)
   "vanya-nelliampathi:address": ["V-11"],
   "vanya-nelliampathi:directions": ["B-10"],
@@ -54,21 +51,14 @@ export const verifyIds: Record<string, string[]> = {
   "mango-lantern-kollam:address": ["ML-08"],
   "neelagiri-heritage-calicut:rooms": ["N-06"],
   "neelagiri-heritage-calicut:address": ["N-09"],
-  // the Maldives pages: what the fact sheets leave open (copy/pages/stays-<slug>.md), and the photos' permission
-  "property:hondaafushi-island-resort": ["HF-05"],
-  "property:filitheyo-island-resort": ["FT-05"],
-  "property:medhufushi-island-resort": ["MF-04"],
-  "property:canareef-resort-maldives": ["CR-04"],
+  // the Maldives pages: what the fact sheets leave open (copy/pages/stays-<slug>.md); photo permission confirmed 2026-12-07
   "hondaafushi-island-resort:rooms": ["HF-02", "HF-07"],
-  "hondaafushi-island-resort:address": ["HF-04"],
   "filitheyo-island-resort:rooms": ["FT-02", "FT-06"],
   "filitheyo-island-resort:address": ["FT-01"],
   "medhufushi-island-resort:rooms": ["MF-05"],
   "medhufushi-island-resort:events": ["MF-03"],
-  "medhufushi-island-resort:address": ["MF-01"],
   "canareef-resort-maldives:rooms": ["CR-05", "CR-07"],
   "canareef-resort-maldives:events": ["CR-02"],
-  "canareef-resort-maldives:address": ["CR-01"],
   "canareef-resort-maldives:h1": ["CR-06"],
 
   // Lotus Desaru's page: items the client's fact sheet itself flags as unconfirmed or third-party (user, 2026-12-01)
@@ -81,7 +71,6 @@ export const verifyIds: Record<string, string[]> = {
   "torres-de-selma-catalonia:rooms": ["TS-06"], // how many guests each room sleeps
   "torres-de-selma-catalonia:events": ["TS-07"], // the largest group the estate takes
   "torres-de-selma-catalonia:cancellation": ["TS-08"], // whether the terms apply to enquiries through Citrine
-  "torres-de-selma-catalonia:address": ["TS-02"], // pin from the property's Google listing; the client to confirm
 
   // events
   "venue:wave-water-front-resort-wayanad": ["W-03"],
@@ -96,7 +85,6 @@ export const verifyIds: Record<string, string[]> = {
 /** Links tagged by where they go, wherever they appear (applied by the review script, not rendered). */
 export const verifyLinks: Record<string, string[]> = {
   [whatsappHref]: ["B-01"],
-  [telHref(contact.tollFree)]: ["B-03"],
 };
 
 /** Props for a tagged element: the IDs only, never the register's text. */

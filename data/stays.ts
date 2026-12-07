@@ -615,7 +615,8 @@ export const stayPages: StayPage[] = [
         { label: "Around Desaru", value: "Local shuttles" },
       ],
       note: "Tell us if you need a transfer when you enquire, and we will confirm the options and any charge.",
-      address: "Lot 1854, Jalan Desaru, Bandar Penawar, 81930 Kota Tinggi, Johor, Malaysia",
+      // as on the resort's own site, lotusdesaru.com (user, 2026-12-07: each property's own site wins)
+      address: "Lot 1854, Jalan Desaru, Kota Tinggi, 81930, Johor, Malaysia",
     },
     beforeYouTravel: {
       heading: "Before you travel",
@@ -648,7 +649,7 @@ export const stayPages: StayPage[] = [
       ],
     },
     faqs: [
-      { q: "Where is Lotus Desaru Beach Resort & Spa?", a: "On the beach at Desaru, on the eastern coast of Johor, Malaysia, facing the South China Sea. The address is Lot 1854, Jalan Desaru, Bandar Penawar, 81930 Kota Tinggi, Johor." },
+      { q: "Where is Lotus Desaru Beach Resort & Spa?", a: "On the beach at Desaru, on the eastern coast of Johor, Malaysia, facing the South China Sea. The address is Lot 1854, Jalan Desaru, Kota Tinggi, 81930, Johor." },
       { q: "How do I get there?", a: "By road, take the Senai–Desaru Expressway (E22). Transfers are available from Senai International Airport, Kuala Lumpur International Airport and the Desaru Coast Ferry Terminal. Tell us if you need one when you enquire." },
       { q: "What kinds of suite are there?", a: "Eight: one, two and three bedroom suites, each also in an upgraded Premier version, a four-bedroom family suite on two levels, and a three-bedroom penthouse with sea views." },
       { q: "Is there a water park?", a: "Yes. SPLASH Water Park is inside the resort, with the Giant Coconut Fall, a lazy river, water slides and a lagoon pool. There is also a main pool, an adult pool and a children’s pool." },
@@ -665,7 +666,7 @@ export const stayPages: StayPage[] = [
     ],
     schema: {
       description: "A family beach resort with a water park on the eastern coast of Johor, Malaysia, facing the South China Sea.",
-      streetAddress: "Lot 1854, Jalan Desaru, Bandar Penawar",
+      streetAddress: "Lot 1854, Jalan Desaru",
       locality: "Kota Tinggi",
       region: "Johor",
       postalCode: "81930",
@@ -695,7 +696,7 @@ export const stayPages: StayPage[] = [
       "The guesthouse is the oldest part of the estate, restored between 2016 and 2023. The rounded walls and small windows set deep in thick stone were kept; glass doors were added to bring in the light.",
     ],
     // Photos: the property's own site, downloaded at the user's go-ahead (2026-12-02; content/external/torres-de-selma.md,
-    // "Downloaded photographs"). The estate's written permission is still open [TS-03]. The two pool photos are not used (user).
+    // "Downloaded photographs"). Used with permission (client, 2026-12-07). The two pool photos are not used (user).
     hero: img("/images/torres/torres-aerial-estate.webp", 2560, 1707, "Aerial view of Torres de Selma, stone buildings on a rise among forested hills", "50% 45%", "40% 50%"),
     introImage: img("/images/torres/torres-tower-house.webp", 2560, 1440, "The old stone tower house of Torres de Selma among oak trees", "50% 50%"),
     glance: {
