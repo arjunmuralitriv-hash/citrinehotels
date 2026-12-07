@@ -74,8 +74,9 @@ export async function Reviews({ slugs, heading = "Reviews" }: { slugs: string[];
   const { findProperty, reviews } = await getSite();
   const reviewsFor = (slug: string) => reviews[slug] ?? {};
   const mixed = slugs.length > 1;
-  const videos: VideoCard[] = slugs.flatMap((slug) => (reviewsFor(slug).videos ?? []).map((v) => ({ ...v, property: mixed ? findProperty(slug)?.name : undefined })));
-  const google = (await Promise.all(slugs.map(async (slug) => ({ slug, data: await googleReviews(reviewsFor(slug).googlePlaceId) })))).filter(
+  // Homepage: one video per property and no Google blocks, so the section stays short however many places there are
+  const videos: VideoCard[] = slugs.flatMap((slug) => (reviewsFor(slug).videos ?? []).slice(0, mixed ? 1 : undefined).map((v) => ({ ...v, property: mixed ? findProperty(slug)?.name : undefined })));
+  const google = (await Promise.all((mixed ? [] : slugs).map(async (slug) => ({ slug, data: await googleReviews(reviewsFor(slug).googlePlaceId) })))).filter(
     (g): g is { slug: string; data: PlaceReviews } => !!g.data && (g.data.rating !== undefined || g.data.reviews.length > 0),
   );
   if (!videos.length && !google.length) return null;
