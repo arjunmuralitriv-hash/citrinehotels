@@ -264,12 +264,12 @@ export const properties: Property[] = [
     coordinates: { lat: 8.489801, lng: 76.9581736 },
     image: {
       // The client's own photograph, 2026-12-01 (docs/image-sources.md).
-      src: "/images/amritha/amritha-heritage-dusk.webp",
-      width: 1535,
-      height: 1024,
-      alt: "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front",
-      position: "55% 45%",
-      positionMobile: "60% 50%",
+      src: "/images/amritha/amritha-site-bungalow-dusk.webp",
+      width: 2400,
+      height: 1601,
+      alt: "Amritha Heritage lit from within at dusk, its tiled roof and verandah behind a patterned stone courtyard and lawn",
+      position: "50% 45%",
+      positionMobile: "55% 50%",
     },
   },
   // Maldives, north to south. Facts: content/external/maldives.md (client fact sheets, 2026-12-02). Photos: the resorts'

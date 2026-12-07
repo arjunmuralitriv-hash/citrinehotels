@@ -150,9 +150,10 @@ export const keralaStays: StayPage[] = [
     lede: "A hotel in the Vagamon hills, with an infinity pool on the roof.",
     eyebrow: "Vagamon, Idukki",
     intro: [
-      "Le Crown is a business class hotel in Vagamon, just off the highway at the edge of town. The restaurant is walled in glass and looks out over the mountains, a stream and a reservoir. There is an infinity pool on the roof, and every one of the 30 rooms opens onto a balcony.",
-      "It suits a team offsite as well as a few quiet days in the hills. Vagamon's meadows, pine forest and paragliding slopes are a short drive away, and in the evenings, when the mist comes in, there is a campfire and a barbecue, weather permitting.",
+      "Set against the rolling hills of Vagamon, Le Crown brings together the comfort of a well-appointed hotel and the charm of a mountain escape. Wake up to sweeping valley views, spend an unhurried afternoon by the rooftop infinity pool, or enjoy a meal at the glass-walled restaurant overlooking the landscape.",
+      "With 30 rooms, each featuring a private balcony, and dedicated spaces for meetings, celebrations and gatherings, Le Crown is as suited to a leisurely holiday as it is to a change of setting for your next corporate retreat.",
     ],
+    // intro, rooms, pool, dining and things to do: the client's copy (user, 2026-12-08)
     // photos: the hotel's own site, lecrownhotel.com (2026-12-03; content/external/le-crown-factsheet.md)
     hero: img("/images/lecrown/lecrown-dusk-lit.webp", 2000, 1100, "Le Crown Hotel in Vagamon lit up at dusk, its terraces glowing above the hills", "50% 55%"),
     introImage: img("/images/lecrown/lecrown-terrace-dusk.webp", 2000, 1100, "The open-air terrace at Le Crown at dusk, tables set along the railing above the valley", "50% 60%"),
@@ -169,14 +170,14 @@ export const keralaStays: StayPage[] = [
     rooms: {
       heading: "Rooms",
       tagline: "The Tiara collection.",
-      intro: "There are 30 rooms in five categories, and every room has a private balcony.",
+      intro: "Every room at Le Crown comes with a private balcony, offering a place to take in the fresh mountain air and the changing views of Vagamon. Choose from five room categories, each with its own character and outlook.",
       // one editorial row per category, each with the hotel's own photo of it (user, 2026-12-03)
       items: [
-        { name: "Pearl Tiara", tagline: "Above the tea valley.", text: "A king bed and a wide balcony over a valley of tea plantations and rolling hills.", facts: [{ label: "Bed", value: "King" }, { label: "The view", value: "A valley of tea plantations and hills" }], image: img("/images/lecrown/lecrown-pearl-tiara.webp", 1512, 1009, "A Pearl Tiara room at Le Crown with a king bed, an armchair and a wall of glass onto the balcony", "50% 55%") },
-        { name: "Emerald Tiara", tagline: "Where the stream runs to the lake.", text: "Wide windows, and a balcony facing a stream that winds along the valley floor into the lake.", facts: [{ label: "The view", value: "A stream winding down the valley into a lake" }], image: img("/images/lecrown/lecrown-emerald-tiara.webp", 1512, 1009, "An Emerald Tiara room at Le Crown with a king bed and glass doors onto the balcony", "50% 55%") },
-        { name: "Sapphire Tiara", tagline: "Room to breathe.", text: "Roomy and quiet, with a balcony that opens onto green mountain slopes. Our best-value room.", facts: [{ label: "The view", value: "Green mountain slopes" }], image: img("/images/lecrown/lecrown-sapphire-tiara.webp", 1512, 1009, "A Sapphire Tiara room at Le Crown with a king bed, an armchair and a balcony onto the hills", "50% 55%") },
-        { name: "Ruby Tiara", tagline: "Calm, in cream and brown.", text: "A king room in calm tones of cream, brown and white, with a sit-out that looks over a lake.", facts: [{ label: "Bed", value: "King" }, { label: "The view", value: "Over a lake" }], image: img("/images/lecrown/lecrown-ruby-tiara.webp", 1512, 1009, "A Ruby Tiara room at Le Crown in cream, brown and white, with a king bed and an armchair", "50% 55%") },
-        { name: "Diamond Tiara Suite", tagline: "The whole view, wrapped around you.", text: "A king bed, a separate living and dining area, a fully fitted bathroom, and floor-to-ceiling windows. Balconies wrap around the suite, with the lake below the mountains.", facts: [{ label: "Bed", value: "King" }, { label: "Layout", value: "Bedroom, with a living and dining area" }, { label: "The view", value: "A lake beneath the mountains" }], image: img("/images/lecrown/lecrown-diamond-tiara-bedroom.webp", 1512, 1009, "The bedroom of the Diamond Tiara Suite at Le Crown, with a king bed and windows onto the hills", "50% 55%") },
+        { name: "Pearl Tiara", tagline: "Above the tea valley.", text: "Wake up to the green expanse of tea plantations and rolling hills. Pearl Tiara offers a comfortable retreat with a king-size bed and a spacious balcony overlooking the valley.", facts: [{ label: "Bed", value: "King" }, { label: "The view", value: "A valley of tea plantations and hills" }], image: img("/images/lecrown/lecrown-pearl-tiara.webp", 1512, 1009, "A Pearl Tiara room at Le Crown with a king bed, an armchair and a wall of glass onto the balcony", "50% 55%") },
+        { name: "Emerald Tiara", tagline: "Where the stream runs to the lake.", text: "Follow the view of a stream as it winds through the valley towards the lake. Emerald Tiara brings the surrounding landscape closer, with wide windows and a private balcony.", facts: [{ label: "The view", value: "A stream winding down the valley into a lake" }], image: img("/images/lecrown/lecrown-emerald-tiara.webp", 1512, 1009, "An Emerald Tiara room at Le Crown with a king bed and glass doors onto the balcony", "50% 55%") },
+        { name: "Sapphire Tiara", tagline: "Room to breathe.", text: "A welcoming space to slow down after a day out in the hills. With a balcony overlooking the green mountain slopes, Sapphire Tiara offers a comfortable stay at excellent value.", facts: [{ label: "The view", value: "Green mountain slopes" }], image: img("/images/lecrown/lecrown-sapphire-tiara.webp", 1512, 1009, "A Sapphire Tiara room at Le Crown with a king bed, an armchair and a balcony onto the hills", "50% 55%") },
+        { name: "Ruby Tiara", tagline: "Calm, in cream and brown.", text: "Warm interiors in soft shades of cream, brown and white create a relaxed setting. Step out onto the sit-out and take in the views of the lake.", facts: [{ label: "Bed", value: "King" }, { label: "The view", value: "Over a lake" }], image: img("/images/lecrown/lecrown-ruby-tiara.webp", 1512, 1009, "A Ruby Tiara room at Le Crown in cream, brown and white, with a king bed and an armchair", "50% 55%") },
+        { name: "Diamond Tiara Suite", tagline: "The whole view, wrapped around you.", text: "For a little more room to settle in, the Diamond Tiara Suite offers a king-size bedroom, separate living and dining areas, and floor-to-ceiling windows. Its wraparound balconies open up views of the lake and surrounding mountains.", facts: [{ label: "Bed", value: "King" }, { label: "Layout", value: "Bedroom, with a living and dining area" }, { label: "The view", value: "A lake beneath the mountains" }], image: img("/images/lecrown/lecrown-diamond-tiara-bedroom.webp", 1512, 1009, "The bedroom of the Diamond Tiara Suite at Le Crown, with a king bed and windows onto the hills", "50% 55%") },
       ],
       common: { heading: "In every room", items: ["balcony", "air-conditioning", "tv", "minibar", "kettle", "safe", "wifi"], note: "Also mineral water, hot and cold water, a telephone and housekeeping. Double and twin beds are available; tell us which you need when you enquire." },
     },
@@ -198,12 +199,14 @@ export const keralaStays: StayPage[] = [
       image: img("/images/lecrown/lecrown-lobby.webp", 2000, 1100, "The lobby at Le Crown, with a reception desk, armchairs and tall windows onto the hills", "50% 50%"),
     },
     activity: {
-      heading: "An infinity pool on the roof",
-      text: "Le Crown's pool sits on the roof, its far edge level with the hills, so the water seems to run on into the valley. Swim in the morning, before the mist lifts, or at the end of a day of meetings.",
+      heading: "Take in the view from the rooftop",
+      text: "Some of Vagamon's best moments are best enjoyed at a slower pace. At Le Crown, the rooftop infinity pool offers just that. Swim with the hills in view, enjoy the cool mountain air and spend a little longer taking in the landscape.",
       image: img("/images/lecrown/lecrown-rooftop-pool.webp", 1524, 1032, "The rooftop infinity pool at Le Crown, its edge meeting the green hills", "50% 60%"),
     },
     dining: {
-      heading: "Food and drink",
+      heading: "Dining with a view",
+      intro: "Enjoy a varied selection of Chinese, Continental and pan-Indian dishes at the glass-walled restaurant. With the hills, stream and reservoir forming the backdrop, dining at Le Crown is as much about the setting as it is about the food.",
+      note: "For a more relaxed pause, drop by the coffee shop or unwind at the executive bar.",
       image: wide(img("/images/lecrown/lecrown-restaurant.webp", 1535, 1024, "The glass-walled restaurant at Le Crown, tables set before windows onto the hills", "50% 55%"), "The restaurant, walled in glass"),
       items: [
         { name: "Multi-cuisine restaurant", concept: "Chinese, Continental and pan-Indian, behind glass walls that look out over the hills" },
@@ -213,8 +216,8 @@ export const keralaStays: StayPage[] = [
     },
     recreation: {
       image: wide(img("/images/lecrown/lecrown-terrace-from-above.webp", 1535, 1024, "The curved wooden terrace at Le Crown seen from above, with parasols and tea gardens beyond", "50% 55%"), "The terrace, above the tea gardens"),
-      heading: "Things to do",
-      intro: "Kurisumala is about 4.6 km from the hotel, the Pine Forest about 5.4 km and the Adventure Park about 6.4 km. Ask us to arrange any of these when you enquire.",
+      heading: "More to experience in Vagamon",
+      intro: "From mist-covered viewpoints and forest trails to adventure activities, Vagamon has plenty to fill your days. Explore the nearby Pine Forest, visit Kurisumala or head to Kolahalamedu for paragliding.",
       items: [
         { icon: "campfire", title: "Campfire and barbecue", detail: "On cold evenings, weather permitting" },
         { icon: "spa", title: "Crown Spa", detail: "Thai and relaxation massages, on request" },
@@ -225,7 +228,7 @@ export const keralaStays: StayPage[] = [
         { icon: "garden", title: "A picnic hamper", detail: "For a day by the water" },
         { icon: "gym", title: "Gym" },
       ],
-      note: "Activities are arranged locally, and depend on availability and the weather. Rock climbing and rappelling are guided by the adventure centre in Vagamon.",
+      note: "Back at the hotel, wind down with a massage at Crown Spa, enjoy an evening around the campfire or arrange a barbecue under the open sky. Activities and experiences are subject to availability and weather conditions.",
     },
     events: {
       image: wide(img("/images/lecrown/lecrown-banquet-hall.webp", 1525, 1031, "The banquet hall at Le Crown, set theatre-style with rows of chairs facing a stage", "50% 55%"), "The banquet hall"),
@@ -442,8 +445,8 @@ export const keralaStays: StayPage[] = [
       "Amritha Heritage is a heritage hotel in Trivandrum, set in a garden in Thycaud, a kilometre from the Central railway station. The house was built in the early 1900s and has been restored: five guest rooms around a central hall, verandas and inner courtyards, teak and patterned floors.",
       "People come here to celebrate a wedding on the lawn, host a dinner or a company day, eat at Kohinoor, or simply stay a night or two in the middle of the city.",
     ],
-    hero: img("/images/amritha/amritha-heritage-dusk.webp", 1535, 1024, "Amritha Heritage, a white tiled-roof bungalow lit at dusk, with a banyan tree and a lawn in front", "55% 45%", "60% 50%"),
-    introImage: img("/images/amritha/amritha-front-day.jpg", 1700, 1132, "The front of Amritha Heritage by day, a tiled-roof bungalow behind a low white wall, with a patterned forecourt and lawn", "50% 55%"),
+    hero: img("/images/amritha/amritha-site-bungalow-dusk.webp", 2400, 1601, "Amritha Heritage lit from within at dusk, its tiled roof and verandah behind a patterned stone courtyard and lawn", "50% 45%", "55% 50%"),
+    introImage: img("/images/amritha/amritha-site-bungalow-lawn.webp", 2400, 1003, "The Amritha Heritage bungalow by day, seen across the lawn and its circular stone courtyard, framed by old trees", "50% 50%"),
     glance: {
       heading: "At a glance",
       rows: [
@@ -469,20 +472,19 @@ export const keralaStays: StayPage[] = [
       heading: "Five heritage rooms",
       intro: "Each room is styled on its own and opens onto its own veranda. They suit families in town for a wedding as well as anyone visiting the city.",
       // which room each brochure photo shows is not stated [AM-05], so one wide photo and no per-room photos
-      image: { ...img("/images/amritha/amritha-room-gabled.jpg", 1700, 1486, "A room at Amritha Heritage under a sloping timber ceiling, with a four-poster bed, a writing desk and a patterned tiled floor", "50% 55%"), caption: "One of the five heritage rooms." },
       items: [
-        { name: "The Magistrate's Chamber", tagline: "The largest room.", text: "The largest room, with a four-poster bed, a lounge corner and a desk.", facts: [{ label: "Size", value: "287 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King, and a sofa bed" }], amenities: ["desk", "kettle"] },
-        { name: "The Residency", tagline: "In the quiet wing.", text: "In a quiet wing, with a desk and a sitting area.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King" }], amenities: ["desk", "sitting-area"] },
-        { name: "The Collector's Chamber", tagline: "Teak and traditional art.", text: "Teak furniture and traditional art on the walls.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }, { label: "The view", value: "The city" }], amenities: ["minibar", "breakfast"] },
-        { name: "Royal's Chamber", tagline: "Colonial, and full of daylight.", text: "Twin beds, period furniture and plenty of daylight.", facts: [{ label: "Size", value: "194 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Beds", value: "Twin" }], amenities: ["kettle", "breakfast"] },
-        { name: "The Plantation", tagline: "Onto the garden.", text: "Looks out on the garden, in calm, quiet colours.", facts: [{ label: "Size", value: "146 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }, { label: "The view", value: "The garden" }], amenities: ["minibar", "breakfast"] },
+        { name: "The Magistrate's Chamber", tagline: "The largest room.", text: "A four-poster bed, a lounge corner and a desk.", facts: [{ label: "Size", value: "287 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King, and a sofa bed" }], amenities: ["desk", "kettle"], image: img("/images/amritha/amritha-site-room-magistrate.webp", 840, 734, "The Magistrate's Chamber at Amritha Heritage, under a pitched timber ceiling, with a teak four-poster bed and a writing desk", "50% 55%") },
+        { name: "The Residency", tagline: "In the quiet wing.", text: "A desk and a sitting area.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "3" }, { label: "Bed", value: "King" }], amenities: ["desk", "sitting-area"], image: img("/images/amritha/amritha-site-room-residency.webp", 1600, 1158, "The Residency at Amritha Heritage, under a dark timber ceiling, with a carved sunburst headboard and brass wall lamps", "50% 55%") },
+        { name: "The Collector's Chamber", tagline: "Teak and traditional art.", text: "Teak furniture and traditional art on the walls.", facts: [{ label: "Size", value: "270 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }, { label: "The view", value: "The city" }], amenities: ["minibar", "breakfast"], image: img("/images/amritha/amritha-site-room-collector.webp", 1280, 720, "The Collector's Chamber at Amritha Heritage, with a teak bed, brass wall lamps and a carved wooden day bed", "50% 55%") },
+        { name: "Royal's Chamber", tagline: "Colonial, and full of daylight.", text: "Twin beds, period furniture and plenty of daylight.", facts: [{ label: "Size", value: "194 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Beds", value: "Twin" }], amenities: ["kettle", "breakfast"], image: img("/images/amritha/amritha-site-room-royal.webp", 1280, 720, "Royal's Chamber at Amritha Heritage, a twin room with two wooden beds under red runners and brass lamps", "50% 55%") },
+        { name: "The Plantation", tagline: "Onto the garden.", text: "Looks out on the garden, in calm, quiet colours.", facts: [{ label: "Size", value: "146 sq ft" }, { label: "Sleeps", value: "2" }, { label: "Bed", value: "King" }, { label: "The view", value: "The garden" }], amenities: ["minibar", "breakfast"], image: img("/images/amritha/amritha-site-room-plantation.webp", 1280, 720, "The Plantation at Amritha Heritage, with a carved teak bed, brass wall lamps and a wooden wardrobe", "50% 55%") },
       ],
       common: { heading: "In every room", items: ["air-conditioning", "wifi", "tv", "bathroom"], note: "Room service is available." },
     },
     dining: {
       heading: "Kohinoor Restaurant",
       intro: "Kohinoor brings back the restaurant the Malayalam film world knew in the 1970s. It seats 50, for a family meal, a group or a business lunch.",
-      image: { ...img("/images/amritha/amritha-restaurant.jpg", 1700, 1275, "The restaurant at Amritha Heritage, with dining tables under a timber ceiling, white arches and a patterned floor", "50% 55%"), caption: "Kohinoor Restaurant." },
+      image: { ...img("/images/amritha/amritha-site-kohinoor-tables.webp", 2400, 1601, "Kohinoor Restaurant at Amritha Heritage, tables laid in white linen beside tall windows, on a patterned tiled floor", "50% 55%"), caption: "Kohinoor Restaurant." },
       items: [
         { name: "The menu", concept: "Kerala favourites, with Indian, Indo-Chinese and European dishes." },
         { name: "On the lawn", concept: "Dinner outside, under the trees." },
@@ -505,7 +507,7 @@ export const keralaStays: StayPage[] = [
     },
     amenities: {
       heading: "At the house",
-      image: img("/images/amritha/amritha-garden-bungalow.webp", 1536, 1024, "A table for two on the lawn at Amritha Heritage, under a green umbrella, with the bungalow behind", "50% 55%"),
+      image: img("/images/amritha/amritha-site-verandah.webp", 2400, 1601, "The pillared verandah at Amritha Heritage, with a carved teak bench and a small round table open to the garden", "50% 55%"),
     },
     activity: {
       heading: "Dinner on the lawn",

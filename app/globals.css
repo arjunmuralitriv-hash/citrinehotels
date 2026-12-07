@@ -1517,3 +1517,24 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 ::-webkit-scrollbar-corner { background: transparent; }
 /* on dark ground (the graphite band, the footer) the thumb turns light so it stays visible */
 .proof-band, #site-footer { scrollbar-color: rgb(255 255 255 / 0.32) transparent; }
+
+/* ---------- every page hero takes the "coming soon" hero's look (user, 2026-12-08: "I like the font size and things of
+   Anubhav Resort. Do that for every other page"; chose "Whole hero layout"): a full-screen photo, the words centred, the
+   eyebrow between two drawn hairlines, the name at the same display size and the same lede. Stay and events heroes
+   (.stay-hero) and the photo hero of brand, team, journal, legal and offers pages (.info-hero). The homepage hero keeps its
+   own design. Unlayered, so it wins over the layered rules above. ---------- */
+.stay-hero .hero-title, .info-hero .info-title, .info-hero .hero-plate .info-title { max-width: 14em; font-size: clamp(52px, 8.4vw, 124px); line-height: 0.98; letter-spacing: -0.03em; }
+.stay-hero .hero-lede, .info-hero .hero-plate > p:not(.eyebrow) { max-width: 30em; margin: 0; font-family: var(--font-body); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: rgb(255 255 255 / 0.9); text-wrap: balance; }
+.stay-hero .hero-copy, .info-hero .hero-plate { gap: 22px; }
+.stay-hero .hero-copy > .eyebrow, .info-hero .hero-plate > .eyebrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 14px; max-width: 100%; margin: 0; letter-spacing: 0.32em; padding-left: 0.32em; color: rgb(255 255 255 / 0.86); }
+.stay-hero .hero-copy > .eyebrow::before, .stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::before, .info-hero .hero-plate > .eyebrow::after { content: ""; flex: 0 0 clamp(24px, 7vw, 96px); height: 1px; background: rgb(255 255 255 / 0.7); }
+.stay-hero .hero-copy > .eyebrow::before, .info-hero .hero-plate > .eyebrow::before { transform-origin: right; }
+.stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::after { transform-origin: left; }
+html[data-motion] :is(.stay-hero .hero-copy, .info-hero .hero-plate) > .eyebrow::before, html[data-motion] :is(.stay-hero .hero-copy, .info-hero .hero-plate) > .eyebrow::after { animation: cs-draw 1100ms var(--easing-emphasized) 520ms backwards; }
+.stay-hero .hero-scrim { background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
+.info-hero { align-items: center; justify-content: center; text-align: center; }
+.info-hero .offers-hero-text { justify-items: center; width: 100%; padding-top: calc(var(--nav-height) + 48px); padding-bottom: 88px; }
+.info-hero .hero-plate { justify-items: center; max-width: 920px; margin-inline: auto; }
+.info-hero .hero-plate > .btn { justify-self: center; }
+.info-hero::after { background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
+@media (max-width: 767px) { .stay-hero .hero-copy > .eyebrow, .info-hero .hero-plate > .eyebrow { gap: 10px; letter-spacing: 0.2em; padding-left: 0.2em; } .stay-hero .hero-copy > .eyebrow::before, .stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::before, .info-hero .hero-plate > .eyebrow::after { flex-basis: 20px; } }
