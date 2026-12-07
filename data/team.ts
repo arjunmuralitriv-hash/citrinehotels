@@ -26,7 +26,7 @@ export const teamPage = {
   // Le Crown's reception, where guests first meet the team (user, 2026-12-06: a full-screen hero on every page)
   hero: { src: "/images/lecrown/lecrown-lobby.webp", position: "50% 55%" },
   intro:
-    "The Citrine Hotels team works from Trivandrum: the directors, and hospitality professionals in hotel management, customer service, operations and accounts, who share one aim: that every guest is comfortable, well looked after, and wants to come back.",
+    "Every stay begins with a conversation, and the people on the other end are here, in Thiruvananthapuram. They plan the stay with you, look after the places you will stay in, and keep everything running quietly in between. They share one aim: that you are comfortable, well looked after, and want to come back.",
   teamHeading: "Meet the team",
   workHeading: "Work with the team",
   // "For hotel owners" waits for the client to approve that page.
@@ -42,7 +42,7 @@ export const teamPage = {
 export const teamFaqs: Faq[] = [
   {
     q: "Who runs Citrine Hotels and Resorts?",
-    a: "Citrine Hospitality Ventures Pvt. Ltd., led by Prasad Manjali, CEO and Managing Director. The other directors are Ashwadh Prasad (Executive Director), Smitha Prasad (Director) and Samson Benedict (COO and Director).",
+    a: "Citrine Hospitality Ventures Pvt. Ltd., led by Mr Prasad Manjali, CEO and Managing Director. The other directors are Mr Ashwadh Prasad (Executive Director), Ms Smitha Prasad (Director) and Mr Samson Benedict (COO and Director).",
   },
 ];
 
@@ -54,10 +54,14 @@ export const team: TeamMember[] = [
     slug: "prasad-manjali",
     name: "Prasad Manjali",
     title: "CEO and Managing Director",
-    role: "Leads Citrine Hospitality Ventures and sets the direction for every property it looks after.",
+    role: "Founded Citrine, leads it as CEO and Managing Director, and sets the course for every place we welcome guests to.",
+    // built only from sourced facts: content/external/citrine-company-research.md and prasad-manjali-due-diligence.md
     bio: [
-      "Prasad Manjali founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Samson Benedict, and leads it as CEO and Managing Director.",
-      "He is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
+      "Mr Prasad Manjali set up Citrine Hospitality Ventures in Thiruvananthapuram in September 2018, with Mr Samson Benedict, and has led it ever since as CEO and Managing Director.",
+      "He was quick to take Citrine beyond rooms. In December 2019, with KIMS Healthcare, Citrine launched KIMS Health First, inviting visitors from overseas to Thiruvananthapuram for health check-ups; Eat by Citrine, the company's own food brand, followed.",
+      "When the pandemic closed hotels in 2020, he spoke up for the people who keep them running, asking for loan moratoriums and wage support for hospitality staff, and making the case that Wayanad would be the first destination in the state to recover.",
+      // KTM Society committee 2025-27: unverified search snippets; the user asked for it (2026-12-07) [ST-07]
+      "Today he works for the whole industry as well as for Citrine. As Secretary General of the South Kerala Hoteliers Forum he welcomed hoteliers to the Hospitality Human Resources Conclave in Thiruvananthapuram in 2025, and he serves on the committee of the Kerala Travel Mart Society.",
     ],
     photo: { ...photo("prasad-manjali-portrait", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
@@ -65,33 +69,36 @@ export const team: TeamMember[] = [
     slug: "smitha-prasad",
     name: "Smitha Prasad",
     title: "Director",
-    role: "Sits on the board of Citrine and shares in its decisions.",
+    role: "Sits on Citrine's board and shares in the decisions that shape where Citrine goes next.",
     photo: photo("smitha-prasad", "Smitha Prasad, Director, Citrine Hotels and Resorts"),
   },
   {
     slug: "ashwadh-prasad",
     name: "Ashwadh Prasad",
     title: "Executive Director",
-    role: "Sits on the board and takes an executive role in running the company.",
+    role: "Brings the board's decisions into the everyday running of the company, as Executive Director.",
     photo: photo("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"),
   },
   {
     slug: "samson-benedict",
     name: "Samson Benedict",
     title: "COO and Director",
-    role: "Responsible for operations: how the hotels and resorts are run day to day.",
-    bio: ["Samson Benedict founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Prasad Manjali, and runs its operations as Chief Operating Officer."],
+    role: "Runs operations as COO: everything that has to go right between your first enquiry and the morning you leave.",
+    bio: [
+      "Mr Samson Benedict set up Citrine Hospitality Ventures in Thiruvananthapuram in September 2018, with Mr Prasad Manjali, and has been a director from the first day.",
+      "As Chief Operating Officer he looks after how our places run day to day: the teams on the ground, the standards they keep, and the many small things a guest should never have to think about.",
+    ],
     photo: { ...photo("samson-benedict-portrait", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
   // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]
-  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager" },
-  { slug: "anu", name: "Anu", title: "Accounts" },
+  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager", role: "Keeps the central team and every property pulling in the same direction." },
+  { slug: "anu", name: "Anu", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up." },
   // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
   { slug: "anju", name: "Anju" },
   // Reservations Executives (user, 2026-12-05; "Anaswar" is the spelling)
-  { slug: "anaswar", name: "Anaswar", title: "Reservations Executive" },
-  { slug: "shivapriya", name: "Shivapriya", title: "Reservations Executive" },
+  { slug: "anaswar", name: "Anaswar", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay." },
+  { slug: "shivapriya", name: "Shivapriya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay." },
   { slug: "rajeev-mr", name: "Rajeev MR" },
 ];
 

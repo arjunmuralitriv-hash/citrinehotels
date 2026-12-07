@@ -1040,7 +1040,9 @@
   /* phones and tablets: full-screen, the whole photo in the space above the words, a blurred copy behind (user, 2026-12-06) */
   @media (max-width: 1023px) {
     .offers-hero, .info-hero { display: grid; grid-template-rows: minmax(40vw, 1fr) auto; align-items: stretch; height: 100svh; min-height: 600px; padding-top: var(--nav-height-mobile); }
-    .offers-hero > img.hero-fg { position: relative !important; inset: auto !important; height: 100% !important; z-index: 1; object-fit: contain !important; object-position: 50% 50% !important; }
+    /* the photo keeps its own shape (not boxed inside a wider frame) and its edges fade into the blurred copy */
+    .offers-hero > img.hero-fg { position: relative !important; inset: auto !important; height: 100% !important; width: auto !important; max-width: 100%; justify-self: center; z-index: 1; object-fit: cover !important; object-position: 50% 50% !important;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
     .offers-hero::after, .info-hero::after { z-index: 0; background: linear-gradient(180deg, rgb(17 17 19 / 0.3) 0%, rgb(17 17 19 / 0.1) 45%, rgb(17 17 19 / 0.6) 100%); }
     .offers-hero-text, .info-hero .offers-hero-text { z-index: 2; padding-top: 24px; padding-bottom: 40px; }
   }
@@ -1412,8 +1414,18 @@ html:not([data-js]) .pause-btn { display: none; }
 
 /* ---------- reviews (components/reviews): video cards, the video dialog, Google reviews ---------- */
 @layer components {
-  .video-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 32px 24px; list-style: none; margin: 0; padding: 0; }
-  .video-card { display: grid; gap: 14px; align-content: start; min-width: 0; }
+  /* one row that glides sideways: snapping cards, no scrollbar, glass arrows below (components/reviews/VideoReviews.tsx) */
+  .video-carousel { display: grid; gap: 28px; }
+  .video-row { --video-gap: 24px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--video-gap)) / 3); gap: var(--video-gap); list-style: none; margin: 0; padding: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .video-row::-webkit-scrollbar { display: none; }
+  .video-card { display: grid; gap: 14px; align-content: start; min-width: 0; scroll-snap-align: start; }
+  .video-nav { display: flex; justify-content: flex-end; gap: 12px; }
+  .video-nav .icon-btn { width: 48px; height: 48px; transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard); }
+  .video-nav .icon-btn:disabled { opacity: 0.35; cursor: default; }
+  @media (hover: hover) { .video-nav .icon-btn:not(:disabled):hover { transform: translateY(-1px); } }
+  .video-nav-prev svg { transform: scaleX(-1); }
+  @media (max-width: 1023px) { .video-row { grid-auto-columns: calc((100% - var(--video-gap)) / 2); } }
+  @media (prefers-reduced-motion: reduce) { .video-row { scroll-behavior: auto; } .video-nav .icon-btn { transition: none; } }
   .video-poster { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--card-radius); overflow: hidden; background: #1B1B1B; cursor: pointer; }
   .video-poster img { transition: transform var(--duration-slower) var(--easing-emphasized); }
   @media (hover: hover) { .video-poster:hover img { transform: scale(1.03); } }
@@ -1438,8 +1450,7 @@ html:not([data-js]) .pause-btn { display: none; }
   .google-credit span { font-family: Roboto, Arial, sans-serif; color: var(--text-primary); }
   /* phones: the video cards become a horizontal row that snaps */
   @media (max-width: 767px) {
-    .video-row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: calc(-1 * var(--layout-gutter-mobile)); padding-inline: var(--layout-gutter-mobile); scroll-padding-inline: var(--layout-gutter-mobile); }
-    .video-card { scroll-snap-align: start; }
+    .video-row { --video-gap: 16px; grid-auto-columns: 82%; margin-inline: calc(-1 * var(--layout-gutter-mobile)); padding-inline: var(--layout-gutter-mobile); scroll-padding-inline: var(--layout-gutter-mobile); }
     .video-dialog { width: 100vw; border-radius: 0; }
     .video-close { top: -60px; right: 12px; }
   }

@@ -1,9 +1,9 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "@/components/Img";
 import type { Video } from "@/data/reviews";
 import { getLenis } from "@/lib/motion";
-import { CloseIcon, PlayIcon } from "../icons";
+import { ArrowIcon, CloseIcon, PlayIcon } from "../icons";
 
 export type VideoCard = Video & { property?: string };
 
@@ -27,6 +27,32 @@ export function VideoReviews({ videos }: { videos: VideoCard[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const [playing, setPlaying] = useState<VideoCard | null>(null);
+  // the row scrolls sideways; the arrows show only when it overflows, and each one dims at its end
+  const row = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: true });
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const update = () => setEdge({ start: el.scrollLeft <= 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, []);
+  const page = (dir: 1 | -1) => {
+    const el = row.current;
+    const card = el?.querySelector("li");
+    if (!el || !card) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = card.getBoundingClientRect().width + gap;
+    // a whole page of cards at a time, never less than one
+    const n = Math.max(1, Math.floor((el.clientWidth + gap) / step));
+    el.scrollBy({ left: dir * n * step, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   const open = (v: VideoCard, e: React.MouseEvent<HTMLButtonElement>) => {
     opener.current = e.currentTarget;
@@ -42,7 +68,8 @@ export function VideoReviews({ videos }: { videos: VideoCard[] }) {
 
   return (
     <>
-      <ul className="video-row">
+      <div className="video-carousel">
+      <ul ref={row} className="video-row" data-no-overlap>
         {videos.map((v) => (
           <li key={v.youtubeId} className="video-card">
             <button type="button" className="video-poster" onClick={(e) => open(v, e)} aria-haspopup="dialog" aria-label={`Play ${v.kind === "Film" ? "film" : "video review"}: ${v.title}${v.property ? `, ${v.property}` : ""}`}>
@@ -63,6 +90,17 @@ export function VideoReviews({ videos }: { videos: VideoCard[] }) {
           </li>
         ))}
       </ul>
+      {!(edge.start && edge.end) && (
+        <div className="video-nav">
+          <button type="button" className="icon-btn video-nav-prev" onClick={() => page(-1)} disabled={edge.start} aria-label="Previous videos">
+            <ArrowIcon />
+          </button>
+          <button type="button" className="icon-btn" onClick={() => page(1)} disabled={edge.end} aria-label="Next videos">
+            <ArrowIcon />
+          </button>
+        </div>
+      )}
+      </div>
       <dialog
         ref={dialog}
         className="video-dialog"

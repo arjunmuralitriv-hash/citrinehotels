@@ -110,27 +110,38 @@ export const storyPage: InfoPage = {
   eyebrow: "Our story",
   // the company's own line from its 2022 site (research §5); the client may confirm or replace it (research §9, question 7)
   h1: "Hospitality beyond borders",
-  intro: "Citrine is a hospitality company from Thiruvananthapuram. We look after hotels and resorts, and welcome guests to places that each have a landscape of their own: lakes and forests, hills and tea country, city streets, beaches and islands.",
+  intro: "It began in Thiruvananthapuram in 2018, with two people and a belief about how hotels should be looked after. Since then it has taken us to forests and lakes, hill towns and tea country, heritage houses, beaches and islands, and across borders.",
   hero: { src: "/images/vanya/vanya-exterior.webp", position: "55% 40%" },
   figures: true,
+  // Storytelling (user, 2026-12-07: "something people would love to read"), built only from sourced facts:
+  // content/external/citrine-company-research.md and content/external/prasad-manjali-due-diligence.md. Gaps: CLIENT-GAPS-story.md
   sections: [
     {
       kind: "text",
       heading: "Where it began",
       paragraphs: [
-        "Citrine began in Thiruvananthapuram in 2018, founded by Prasad Manjali, our CEO and Managing Director, and Samson Benedict, our COO and Director.",
-        // the client asked for both in the history (2026-12-07); facts from content/external/citrine-company-research.md [BK], §5
-        "In December 2019, with KIMS Healthcare, we launched KIMS Health First: medical travel for visitors from overseas, with health check-ups at KIMS. Our own food brand, Eat by Citrine, followed, with outlets in Thiruvananthapuram, Wayanad and Nelliampathy.",
-        // a statement of belief for the client to approve, not a historical claim (content/CLIENT-GAPS-story.md)
-        "We believe a hotel is at its best when the people looking after it care for it as its owners do. That shapes how we work, from the welcome at the door to the way each stay is planned.",
+        "In September 2018, Mr Prasad Manjali and Mr Samson Benedict set up Citrine Hospitality Ventures in Thiruvananthapuram. They started with one conviction, and it still shapes everything we do.",
+        // a statement of belief for the client to approve, not a historical claim [ST-01]
+        "A hotel is at its best when the people looking after it care for it as its owners do. So that is how we work: we welcome the guests, lead the teams, keep the standards, and fill the rooms through our own sales, marketing and reservations, on behalf of the people who own each place.",
       ],
     },
     {
-      kind: "text",
-      heading: "What we do",
-      paragraphs: [
-        "We look after hotels and resorts on behalf of the people who own them: welcoming guests, leading the teams, keeping the standards, and filling rooms through our own sales, marketing and central reservations.",
-        "Our home is Thiruvananthapuram. Our places reach further, from forest retreats and lakeside resorts to heritage houses and islands, in more than one country.",
+      kind: "steps",
+      heading: "The story so far",
+      items: [
+        { title: "2018 · A beginning", text: "Two founders in Thiruvananthapuram, with a plan to look after hotels and resorts the way their owners would." },
+        // [BK], Brand Kerala, Dec 2019; the client asked for it in the history (2026-12-07)
+        { title: "2019 · Care beyond the room", text: "With KIMS Healthcare we launched KIMS Health First, inviting visitors from overseas to Thiruvananthapuram for health check-ups at KIMS." },
+        // [TNL], Tourism News Live, Aug 2020
+        { title: "2020 · Standing by our people", text: "When the pandemic closed hotels, Mr Prasad Manjali spoke up for the people who keep them running, asking for loan moratoriums and wage support for hospitality staff, and making the case that Wayanad would be the first destination in the state to recover." },
+        // [IMP] Dec 2020; outlets from the 2022 site [W-home2022]
+        { title: "2020 · Our own kitchen", text: "Eat by Citrine, our own food brand, began serving in Thiruvananthapuram, with outlets later in Wayanad and Nelliampathy." },
+        // the 2022 site [W-home2022]: the tagline and the divisions
+        { title: "2022 · Hospitality beyond borders", text: "We gave ourselves a line to live up to, and grew to match it: weddings, conferences and incentive trips, wellness and health travel, and food, alongside the stays." },
+        // [W-dest2024]: Torres de Selma and Lotus Desaru in the menu by August 2024
+        { title: "2024 · Further afield", text: "Places in Spain and Malaysia joined ours: an estate in the Catalan countryside, and a beach resort on the coast of Johor." },
+        // [ME] Sep 2025 (SKHF); KTM Society committee 2025-27 (unverified search snippets; user, 2026-12-07, asked for it) [ST-07]
+        { title: "2025 · For the whole industry", text: "As Secretary General of the South Kerala Hoteliers Forum, Mr Prasad Manjali welcomed hoteliers to the Hospitality Human Resources Conclave in Thiruvananthapuram, and he serves on the committee of the Kerala Travel Mart Society, which brings the world's travel trade to Kerala." },
       ],
     },
     {
@@ -146,7 +157,7 @@ export const storyPage: InfoPage = {
     {
       kind: "team",
       heading: "Our leadership",
-      intro: "Prasad Manjali, our CEO and Managing Director, is also Secretary General of the South Kerala Hoteliers Forum, working with hoteliers across the region on the future of hospitality.",
+      intro: "Citrine is still led by the people who started it, with a board and a team that has grown around them. Get to know them.",
       link: { label: "Meet the whole team", href: "/our-team" },
     },
     { kind: "places", heading: "Our places", intro: "Each with its own landscape." },

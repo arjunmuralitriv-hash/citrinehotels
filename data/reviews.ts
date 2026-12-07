@@ -87,7 +87,7 @@ export const reviews: Record<string, PropertyReviews> = {
     videos: [
       { youtubeId: "22oUKRTihfE", title: "Welcome to Lotus Desaru Beach Resort & Spa", kind: "Film", durationLabel: "1:24" },
       { youtubeId: "age6wALcWgE", title: "Lotus Desaru Beach Resort & Spa, Johor", kind: "Review", guest: "AditiPriya Vlogs", durationLabel: "15:46" },
-      { youtubeId: "Iqy5C1faL_g", title: "Lotus Desaru: two-bedroom stay, sea and water park", kind: "Review", guest: "Jejak Cuti RF", durationLabel: "15:10" },
+      { youtubeId: "Iqy5C1faL_g", title: "Lotus Desaru: two bedrooms, the sea and the water park", kind: "Review", guest: "Jejak Cuti RF", durationLabel: "15:10" },
     ],
   },
   "torres-de-selma-catalonia": {
