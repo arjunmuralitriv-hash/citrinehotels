@@ -1506,17 +1506,29 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 .proof-stars .off { color: rgb(255 255 255 / 0.22); }
 
 
-/* ---------- scrollbars (user, 2026-12-03: "make the scroll bar look good"): slim, neutral graphite on a clear track, rounded,
-   the same in every scroll area (page, menus, chat, gallery). Chrome, Edge and Firefox take the standard properties; Safari,
-   which does not support them yet, takes the -webkit- rules (Chrome ignores those once the standard ones are set). ---------- */
-:root { scrollbar-width: thin; scrollbar-color: rgb(29 29 31 / 0.32) transparent; }
+/* ---------- scrollbars (user, 2026-12-03 "make the scroll bar look good"; 2026-12-08 "thin, subtle grey", then "become creative"): a slim,
+   rounded thumb on a clear track, with no arrow buttons, the same in every scroll area. Chrome, Edge and Safari take the
+   -webkit- rules; the standard properties go to Firefox only, because Chrome drops the -webkit- rules (and draws its own
+   bar with arrows on Windows) once they are set. ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgb(29 29 31 / 0.28); border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background-color: rgb(29 29 31 / 0.5); }
+::-webkit-scrollbar-button { display: none; }
 ::-webkit-scrollbar-corner { background: transparent; }
-/* on dark ground (the graphite band, the footer) the thumb turns light so it stays visible */
-.proof-band, #site-footer { scrollbar-color: rgb(255 255 255 / 0.32) transparent; }
+/* the thumb is a sliver of the ink glass button: the graphite gradient (#3A3A3C to #1D1D1F) with a light leading edge
+   for its specular line; pale at rest, deeper on hover, full ink while dragged (user, 2026-12-08: "become creative") */
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb { background-image: linear-gradient(90deg, rgb(255 255 255 / 0.45) 0 1px, transparent 1px), linear-gradient(180deg, rgb(58 58 60 / 0.2), rgb(29 29 31 / 0.2)); }
+::-webkit-scrollbar-thumb:horizontal { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45) 0 1px, transparent 1px), linear-gradient(90deg, rgb(58 58 60 / 0.2), rgb(29 29 31 / 0.2)); }
+::-webkit-scrollbar-thumb:hover { background-image: linear-gradient(90deg, rgb(255 255 255 / 0.6) 0 1px, transparent 1px), linear-gradient(180deg, rgb(58 58 60 / 0.42), rgb(29 29 31 / 0.42)); }
+::-webkit-scrollbar-thumb:hover:horizontal { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.6) 0 1px, transparent 1px), linear-gradient(90deg, rgb(58 58 60 / 0.42), rgb(29 29 31 / 0.42)); }
+::-webkit-scrollbar-thumb:active { background-image: linear-gradient(90deg, rgb(255 255 255 / 0.7) 0 1px, transparent 1px), linear-gradient(180deg, rgb(58 58 60 / 0.88), rgb(29 29 31 / 0.88)); }
+::-webkit-scrollbar-thumb:active:horizontal { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.7) 0 1px, transparent 1px), linear-gradient(90deg, rgb(58 58 60 / 0.88), rgb(29 29 31 / 0.88)); }
+@supports not selector(::-webkit-scrollbar) {
+  :root { scrollbar-width: thin; scrollbar-color: rgb(29 29 31 / 0.22) transparent; }
+  .proof-band, #site-footer { scrollbar-color: rgb(255 255 255 / 0.3) transparent; }
+}
+/* on dark ground (the graphite band, the footer) the thumb turns to clear light glass so it stays visible */
+:is(.proof-band, #site-footer) ::-webkit-scrollbar-thumb { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.2)); }
 
 /* ---------- every page hero takes the "coming soon" hero's look (user, 2026-12-08: "I like the font size and things of
    Anubhav Resort. Do that for every other page"; chose "Whole hero layout"): a full-screen photo, the words centred, the
