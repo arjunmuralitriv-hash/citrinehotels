@@ -83,8 +83,9 @@ export const team: TeamMember[] = [
     bio: ["Samson Benedict founded Citrine Hospitality Ventures in Thiruvananthapuram in 2018, with Prasad Manjali, and runs its operations as Chief Operating Officer."],
     photo: photo("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"),
   },
-  // the user's list (2026-12-05); "CGM" kept as given, its expansion is for the client [TM-02]
-  { slug: "rajeev-vr", name: "Rajeev VR", title: "CGM" },
+  // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
+  // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]
+  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager" },
   { slug: "anu", name: "Anu", title: "Accounts" },
   // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
   { slug: "anju", name: "Anju" },

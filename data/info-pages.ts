@@ -119,6 +119,8 @@ export const storyPage: InfoPage = {
       heading: "Where it began",
       paragraphs: [
         "Citrine began in Thiruvananthapuram in 2018, founded by Prasad Manjali, our CEO and Managing Director, and Samson Benedict, our COO and Director.",
+        // the client asked for both in the history (2026-12-07); facts from content/external/citrine-company-research.md [BK], §5
+        "In December 2019, with KIMS Healthcare, we launched KIMS Health First: medical travel for visitors from overseas, with health check-ups at KIMS. Our own food brand, Eat by Citrine, followed, with outlets in Thiruvananthapuram, Wayanad and Nelliampathy.",
         // a statement of belief for the client to approve, not a historical claim (content/CLIENT-GAPS-story.md)
         "We believe a hotel is at its best when the people looking after it care for it as its owners do. That shapes how we work, from the welcome at the door to the way each stay is planned.",
       ],

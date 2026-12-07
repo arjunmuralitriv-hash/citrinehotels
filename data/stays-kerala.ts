@@ -4,6 +4,8 @@
  * each property's own site (content/external/<short>-factsheet.md); every client-placeholder part is left out. Photos:
  * the client's brochures (Mango Lantern, Neelagiri) and the ones already on the site (Le Crown). No prices, no role line.
  */
+import { contact } from "../config/contact.ts";
+import { childPolicy } from "./policies.ts";
 import type { SiteImage } from "./properties.ts";
 import type { StayPage, WidePhoto } from "./stays.ts";
 
@@ -35,6 +37,9 @@ export const keralaStays: StayPage[] = [
         { label: "Kozhikode bus station", value: "2 km" },
         { label: "Calicut International Airport", value: "26 km" },
         { label: "Spa", value: "With a steam room" },
+        // check-in, check-out and no restaurant: the client, 2026-12-07
+        { label: "Check-in", value: "From 2 pm" },
+        { label: "Check-out", value: "By 11 am" },
         { label: "Made for", value: "Business stays, corporate bookings and transit" },
       ],
     },
@@ -58,7 +63,7 @@ export const keralaStays: StayPage[] = [
         { name: "Premium Suite", tagline: "A sitting room of your own.", text: "A king bed against the stone wall, and a sitting area of its own, with two armchairs and a lamp on a wooden floor.", image: img("/images/neelagiri/neelagiri-room-wide.webp", 2560, 1786, "The Premium Suite at Neelagiri Heritage, its bed set against a stone feature wall", "50% 55%") },
       ],
     },
-    // services from the brochure's amenity icons [p3]; meals (restaurant, breakfast) are not stated [N-07]
+    // services from the brochure's amenity icons [p3]; no restaurant (client, 2026-12-07); breakfast not stated [N-07]
     included: {
       heading: "For every guest",
       items: [
@@ -69,7 +74,7 @@ export const keralaStays: StayPage[] = [
         { icon: "laundry", title: "Laundry", detail: "For your stay" },
         { icon: "doctor", title: "Doctor on call", detail: "Tell the front desk" },
       ],
-      note: { title: "Meals and the spa", detail: "Tell us what you'd like and we'll confirm what your rate includes", icon: "spa" },
+      note: { title: "Meals", detail: "There is no restaurant at the hotel. Order in‑room dining, and ask us what your rate includes", icon: "restaurant" },
     },
     amenities: {
       heading: "At the hotel",
@@ -108,12 +113,14 @@ export const keralaStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "id", title: "Health", text: "A doctor is on call. Tell the front desk if you need help." },
           { icon: "child", title: "Rooms", text: "Ask for interconnecting rooms when you enquire." },
           { icon: "campfire", title: "Smoking", text: "Ask for a smoking room when you enquire." },
           { icon: "parking", title: "Wi-Fi and parking", text: "Wi-Fi works across the hotel. Park your car at the hotel." },
           { icon: "food", title: "In-room dining", text: "Order food to your room. Ask the front desk." },
           { icon: "checkpost", title: "Late trains", text: "Tell us your train when you enquire, so we expect you." },
+          { icon: "check-in", title: "Check-in and check-out", text: "Check-in is from 2 pm, and check-out is by 11 am." },
         ],
       },
     },
@@ -126,13 +133,16 @@ export const keralaStays: StayPage[] = [
       { q: "Does the hotel have a spa?", a: "Yes. There is a spa and a steam room." },
       { q: "Are there rooms for families or groups?", a: "Yes. Interconnecting rooms are available. Ask for them when you enquire." },
       { q: "Is there Wi-Fi and parking?", a: "Yes. There is Wi-Fi across the hotel and parking at the hotel." },
-      { q: "Can I order food to my room?", a: "Yes. In-room dining is available. Ask the front desk." },
+      { q: "What are the check-in and check-out times?", a: "Check-in is from 2 pm, and check-out is by 11 am." },
+      { q: "Is there a restaurant?", a: "No. There is no restaurant at the hotel, but you can order in-room dining. Ask the front desk." },
+      { q: "How do I reach the hotel's reservations?", a: `Call ${contact.mobiles[0].label} or email ${contact.email}. From India, you can also call ${contact.tollFree.label}, toll free, ${contact.reservationHours.label}.` },
       { q: "Is there a doctor on call?", a: "Yes. A doctor is on call. Tell the front desk if you need help." },
       { q: "Are there smoking rooms?", a: "Yes. Ask for a smoking room when you enquire." },
       { q: "What are the room types?", a: "Smart Rooms, Business Suites and the Premium Suite, which has a sitting area of its own." },
       { q: "Can I stay here on the way to Wayanad?", a: "Yes. Many travellers arrive in Calicut by train before driving up to Wayanad. Our Wayanad resort, Wave Water Front Resort, overlooks Karapuzha Lake." },
+      childPolicy.faq,
     ],
-    schema: { description: "A hotel in the heart of Calicut, 150 metres from Calicut Railway Station, for business stays, corporate bookings and transit guests, with a spa and steam room.", streetAddress: "", locality: "Kozhikode", region: "Kerala", postalCode: "", petsAllowed: false, amenities: ["Spa", "Steam room", "In-room dining", "Concierge", "Laundry", "Doctor on call", "Wi-Fi", "Parking"] },
+    schema: { description: "A hotel in the heart of Calicut, 150 metres from Calicut Railway Station, for business stays, corporate bookings and transit guests, with a spa and steam room.", streetAddress: "", locality: "Kozhikode", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Spa", "Steam room", "In-room dining", "Concierge", "Laundry", "Doctor on call", "Wi-Fi", "Parking"] },
   },
   {
     slug: "le-crown-hotel-vagamon",
@@ -265,8 +275,9 @@ export const keralaStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "check-in", title: "Check-out", text: "Check out by 11 am." },
-          { icon: "child", title: "Children and extra beds", text: "Ask us about the child policy and extra mattresses when you enquire." },
+          { icon: "child", title: "Extra beds", text: "Ask us about extra mattresses when you enquire." },
           { icon: "pet", title: "Pets", text: "Do not bring pets." },
           { icon: "parking", title: "Wi-Fi and parking", text: "Wi-Fi is free in every room. Parking at the hotel is free." },
           { icon: "boat", title: "Lake fishing", text: "Bring your own fishing tackle. Ask us for a picnic hamper." },
@@ -288,8 +299,9 @@ export const keralaStays: StayPage[] = [
       { q: "Is there Wi-Fi and parking?", a: "Yes. Wi-Fi is free in every room, and parking at the hotel is free." },
       { q: "What can we do around Vagamon?", a: "We can arrange paragliding at Kolahalamedu, guided treks through forests and tea estates, rock climbing and rappelling, lake fishing and a picnic hamper. Kurisumala is about 4.6 km away, the Pine Forest about 5.4 km and the Adventure Park about 6.4 km." },
       { q: "Is there a spa?", a: "Thai and relaxation massages at Crown Spa can be arranged on request." },
-      { q: "Can we bring children?", a: "Yes. There is a children's play area. Ask us about the child policy and extra mattresses when you enquire." },
+      { q: "Can we bring children?", a: "Yes. There is a children's play area. Ask us about extra mattresses when you enquire." },
       { q: "Are pets allowed?", a: "No. The hotel does not accept pets." },
+      childPolicy.faq,
     ],
     schema: { description: "A business class hotel in Vagamon, Kerala, with 30 rooms with balconies, a rooftop infinity pool, a glass-walled multi-cuisine restaurant, a banquet hall and a board room.", streetAddress: "", locality: "Vagamon", region: "Kerala", postalCode: "685503", checkinTime: "13:00", numberOfRooms: 30, petsAllowed: false, amenities: ["Rooftop infinity pool", "Gym", "Children's play area", "Multi-cuisine restaurant", "Coffee shop", "Bar", "Banquet hall", "Board room", "Free Wi-Fi", "Free parking", "24-hour front desk"] },
   },
@@ -387,6 +399,7 @@ export const keralaStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "check-in", title: "Early arrival", text: "Ask for early check-in when you enquire. It depends on availability." },
           { icon: "check-in", title: "Check-out", text: "Check out by 11 am. Ask for late check-out at the front desk. It depends on availability." },
           { icon: "pool", title: "Pool", text: "Use the pool from 7 am to 6 pm. Wear swimwear in the pool." },
@@ -413,6 +426,7 @@ export const keralaStays: StayPage[] = [
       { q: "What do I need at check-in?", a: "A valid government photo ID for each guest." },
       { q: "Is the front desk open at night?", a: "Yes. The front desk is open 24 hours." },
       { q: "What is there to see nearby?", a: "Sambranikodi's mangrove islands are 6 km away, Thangassery Lighthouse 8 km, Ashtamudi Lake 14 km and Munroe Island 22 km." },
+      childPolicy.faq,
     ],
     schema: { description: "A lakeside family resort in Kollam, Kerala, with garden cottages, suites, a swimming pool and daily breakfast.", streetAddress: "", locality: "Kollam", region: "Kerala", postalCode: "", checkinTime: "14:00", petsAllowed: false, amenities: ["Swimming pool", "Landscaped garden", "Multi-cuisine restaurant", "Room service", "Free Wi-Fi", "Free parking", "EV charging", "24-hour front desk", "Breakfast included"] },
   },
@@ -543,6 +557,7 @@ export const keralaStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "food", title: "Banana-leaf meal", text: "Ask ahead for a traditional meal on a banana leaf." },
           { icon: "child", title: "Wedding families", text: "Ask for the heritage rooms together when you plan your event." },
           { icon: "checkpost", title: "Late trains", text: "Arriving early or late? Tell us your train when you enquire, so reception expects you." },
@@ -572,6 +587,7 @@ export const keralaStays: StayPage[] = [
       { q: "How far is the Padmanabhaswamy Temple?", a: "Sree Padmanabhaswamy Temple is 2.2 km by road." },
       { q: "Is there room service?", a: "Yes. Room service is available." },
       { q: "Can Amritha Heritage host a company meeting?", a: "Yes: conferences and seminars for a half or full day, a boardroom for 10, with Wi-Fi, audio-visual support, in-house catering and parking. Visiting colleagues can stay in the heritage rooms." },
+      childPolicy.faq,
     ],
     schema: { description: "A restored early-1900s bungalow in Thycaud, Thiruvananthapuram, with five heritage rooms, the Kohinoor restaurant, a boardroom for 10 and events for up to 200 guests.", streetAddress: "Thycaud", locality: "Thiruvananthapuram", region: "Kerala", postalCode: "695014", checkinTime: "12:00", numberOfRooms: 5, petsAllowed: false, amenities: ["Air conditioning", "Wi-Fi", "Parking", "Restaurant", "In-house catering", "Event venue", "Boardroom", "Garden"] },
   },
@@ -699,6 +715,7 @@ export const keralaStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "id", title: "Check-in age", text: "The guest checking in must be 18 or over." },
           { icon: "pet", title: "Pets", text: "Pets are welcome; owners are responsible for any damage." },
           { icon: "food", title: "Food", text: "Meals are Satvik vegetarian unless you ask for chicken or seafood." },
@@ -730,6 +747,7 @@ export const keralaStays: StayPage[] = [
       { q: "What is there to do apart from treatments?", a: "Kayaking and canoeing on the lake, birdwatching, walks along the water, and trips to Varkala Cliff, the Janardanaswamy Temple, the backwaters and a spice plantation." },
       { q: "What time is check-in?", a: "From 12 noon, earlier if the cottage is ready. Check-out is by 11 am. The guest checking in must be 18 or over." },
       { q: "How far is the airport?", a: "Trivandrum International Airport is about 50 km away. Tell us your flight and we'll arrange the transfer." },
+      childPolicy.faq,
     ],
     schema: { description: "Six Vastu wooden cottages in three acres of gardens on Edava Lake near Varkala, with Ayurveda and naturopathy treatments, a lakeside yoga shala, an open-air Satvik restaurant and kayaking.", streetAddress: "Kappil HS Road, Thottumugham", locality: "Edava", region: "Kerala", postalCode: "695311", checkinTime: "12:00", numberOfRooms: 6, petsAllowed: true, amenities: ["Air conditioning", "Wi-Fi", "Restaurant", "Ayurveda", "Yoga", "Kayaking", "Garden", "Pet friendly"] },
   },

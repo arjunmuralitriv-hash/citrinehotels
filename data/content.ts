@@ -51,8 +51,14 @@ export type Content = {
   amenities: Record<string, AmenityKey[]>;
 };
 
+/** On hold (client, 2026-12-07: "Anubhav: keep on hold, don't publish"; then the user, the same day: keep it in the menu,
+ *  its page marked as coming soon). So it keeps its coming-soon page and its place in every list; only the homepage
+ *  feature, which presents it as open, leaves it out. Delete the slug here to feature it again. */
+export const onHold = new Set(["anubhav-resort-munnar"]);
+const live = <T extends { slug: string }>(xs: T[]) => xs.filter((x) => !onHold.has(x.slug));
+
 export const localContent: Content = {
-  home: homeCopy,
+  home: { ...homeCopy, feature: { ...homeCopy.feature, entries: live(homeCopy.feature.entries) } },
   properties,
   stayPages,
   comingSoon,

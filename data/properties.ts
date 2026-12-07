@@ -288,7 +288,8 @@ export const properties: Property[] = [
     heroFact: "Beach bungalows among dense green vegetation",
     fact: "Fifty-nine bungalows set between the island's greenery and its white sand beach.",
     locationNote: "A 50-minute domestic flight from Malé, then a 10-minute speedboat ride.",
-    coordinates: { lat: 6.777778, lng: 73.121667 },
+    // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
+    coordinates: { lat: 6.7786685, lng: 73.1207721 },
     image: { src: "/images/hondaafushi/hondaafushi-beach-lagoon.webp", width: 1620, height: 1080, alt: "A long white beach curving beside a bright turquoise lagoon at Hondaafushi Island Resort", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
@@ -304,7 +305,8 @@ export const properties: Property[] = [
     heroFact: "A lush island encircled by a house reef",
     fact: "Thatched villas on the beach and over the water, ringed by a house reef.",
     locationNote: "118 km from Malé International Airport.",
-    coordinates: { lat: 3.207222, lng: 73.037222 },
+    // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
+    coordinates: { lat: 3.2123846, lng: 73.0364488 },
     image: { src: "/images/filitheyo/filitheyo-aerial-island.webp", width: 1600, height: 900, alt: "An aerial view of Filitheyo island ringed by its house reef, with a curved jetty of water villas", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
@@ -320,6 +322,8 @@ export const properties: Property[] = [
     heroFact: "In the heart of Meemu Atoll",
     fact: "Villas beside a turquoise lagoon, with a restaurant at the infinity pool.",
     locationNote: "130 km from Malé: 40 minutes by seaplane or 2 hours 30 minutes by speedboat.",
+    // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
+    coordinates: { lat: 2.8862328, lng: 73.5757058 },
     image: { src: "/images/medhufushi/medhufushi-aerial-water-villas.webp", width: 1600, height: 900, alt: "An aerial view of two lines of water villas branching from a jetty at Medhufushi Island Resort", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
@@ -335,6 +339,8 @@ export const properties: Property[] = [
     heroFact: "In Addu, the southernmost atoll",
     fact: "A 4.5 km island with three lakes, two pools and 25 dive sites in the atoll.",
     locationNote: "A 10-minute speedboat ride from Gan International Airport.",
+    // the pin exactly as on the property's own Google Maps listing (user, 2026-12-07)
+    coordinates: { lat: -0.624078, lng: 73.22532 },
     image: { src: "/images/canareef/canareef-aerial-island.webp", width: 2560, height: 1858, alt: "An aerial view of Canareef's long, narrow island between ocean surf and a turquoise lagoon", position: "50% 50%", positionMobile: "50% 50%", navVeil: 0.45 },
   },
   {
@@ -379,12 +385,11 @@ export const properties: Property[] = [
     placeLine: "Aiguamúrcia, Catalonia, Spain",
     area: "Aiguamúrcia, Catalonia",
     group: "Forest",
-    // associated with Citrine (client, 2026-12-01); never managed, operated or run by
-    role: "An associated property of Citrine Hotels and Resorts",
+    // no line about Citrine's role here (user, 2026-12-07); structured data leaves it out of Citrine's organisation (noParent)
     heroFact: "An Ayurveda retreat in the Catalan mountains",
     fact: "An Ayurveda retreat in a stone estate begun around 945.",
     locationNote: "About an hour by car from Barcelona and Reus airports.",
-    // the property's own Google listing (links to torresdeselma.com), 2026-12-05 [TS-02]
+    // exactly as on the property's own Google listing (links to torresdeselma.com), checked 2026-12-07
     coordinates: { lat: 41.3579546, lng: 1.4593513 },
     image: {
       // the property's own photo at full size (content/external/torres-de-selma.md); permission still open [TS-03]

@@ -19,10 +19,10 @@ import { getContent, getSite } from "@/lib/cms";
 import { ComingSoonPage } from "@/components/stay/ComingSoonPage";
 import { type IconSection, type ListBand as ListBandData, type Row, type StayPage, type WidePhoto } from "@/data/stays";
 import { amenityLabels } from "@/data/amenities";
-import { contact, telHref } from "@/config/contact";
+import { contact, mailHref, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
 import { absUrl, faqPage, graph, orgId } from "@/lib/schema";
-import { PhoneIcon } from "@/components/icons";
+import { MailIcon, PhoneIcon } from "@/components/icons";
 import { PageLink } from "@/components/PageLink";
 import { BeforeYouTravel } from "@/components/stay/BeforeYouTravel";
 import { StayMap } from "@/components/stay/StayMap";
@@ -674,6 +674,10 @@ export default async function StayRoute({ params }: Props) {
               <p className="text-body-lg text-fg-secondary">{stay.plan.text}</p>
               <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
                 <PhoneIcon className="size-5 flex-none" /> Call {desk.label}
+              </a>
+              {/* Citrine's main phone and email on every stay page (client, 2026-12-07, for Neelagiri) */}
+              <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={mailHref}>
+                <MailIcon className="size-5 flex-none" /> {contact.email}
               </a>
             </div>
             <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">

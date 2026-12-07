@@ -3,8 +3,9 @@
  * data/stays.ts for length and joined to it there. Copy: copy/pages/stays-<slug>.md, from the client's fact sheets
  * (content/external/<resort>-factsheet.md); every client-placeholder part of the copy is left out. Photos: the resorts'
  * own (content/external/<slug>-photos.md); written permission is still to come (HF-05, FT-05, MF-04, CR-04).
- * No role line and no parentOrganization until the client states Citrine's role (HF-01). No prices.
+ * No role line and no parentOrganization: no line about Citrine's role here (user, 2026-12-07; HF-01). No prices.
  */
+import { childPolicy } from "./policies.ts";
 import type { SiteImage } from "./properties.ts";
 import type { StayPage, WidePhoto } from "./stays.ts";
 
@@ -109,6 +110,7 @@ export const maldivesStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "beach", title: "Excursions", text: "Ask us about fishing, island hopping, dolphin watching or a sandbank trip when you enquire." },
           { icon: "boat", title: "Diving", text: "There are dive sites close to the island, and the resort's instructors take you out. Tell us if you'd like to dive." },
           { icon: "food", title: "A special occasion", text: "The kitchen can set a special menu, such as dinner on the beach. Tell us what you're celebrating." },
@@ -135,6 +137,7 @@ export const maldivesStays: StayPage[] = [
       { q: "What is in each bungalow?", a: "Air conditioning, a minibar, tea and coffee making, satellite TV, a telephone, a safe and a hair dryer." },
       { q: "Where can we eat?", a: "The Main Restaurant serves an international buffet at breakfast, lunch and dinner, and Thila Bar serves drinks. For a celebration, the kitchen can set a special menu, such as dinner on the beach." },
       { q: "What else is there to do?", a: "Water sports with and without engines, a snorkelling safari, a fitness room, and excursions: fishing, island hopping, dolphin watching and a sandbank trip." },
+      childPolicy.faq,
     ],
     schema: { description: "Beach bungalows on a forested island in Haa Dhaalu Atoll, Maldives, with diving, water sports and a spa.", streetAddress: "", locality: "", region: "Haa Dhaalu Atoll", postalCode: "", country: "MV", numberOfRooms: 59, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Infinity pool", "Spa", "Fitness room", "Diving", "Water sports", "Air conditioning"] },
   },
@@ -222,6 +225,7 @@ export const maldivesStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "beach", title: "The reef", text: "Use the marked exits to reach the house reef. The resort's map shows eight." },
           { icon: "boat", title: "Diving courses", text: "The Werner Lau Diving Centre teaches SSI, CMAS and PADI courses in several languages, and offers Nitrox. Tell us if you'd like to dive." },
           { icon: "plane", title: "The transfer", text: "The resort is 118 km from Malé. We confirm with the resort how you'll travel from the airport and how long it takes." },
@@ -248,6 +252,7 @@ export const maldivesStays: StayPage[] = [
       { q: "What is in each villa?", a: "Air conditioning, satellite TV, a CD player, a telephone, a hair dryer, tea and coffee making, a minibar, a safe and a wooden sundeck with seating." },
       { q: "Is there a pool and a spa?", a: "Yes. There is a pool, and Filitheyo Spa offers body massages, beauty treatments, hand and foot care and facials." },
       { q: "What else is there to do?", a: "Windsurfing, catamaran sailing and canoeing; volleyball, table tennis, darts, billiards and board games; a gym and a small library; and excursions: fishing, snorkelling trips and island hopping." },
+      childPolicy.faq,
     ],
     schema: { description: "Thatched beach and water villas on a leafy island ringed by a house reef in Faafu Atoll, Maldives.", streetAddress: "", locality: "", region: "Faafu Atoll", postalCode: "", country: "MV", numberOfRooms: 125, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Pool", "Spa", "Dive centre", "Gym", "Library", "Air conditioning"] },
   },
@@ -366,6 +371,7 @@ export const maldivesStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "food", title: "Meal plans", text: "Choose half board, full board or all-inclusive when you enquire." },
           { icon: "child", title: "Travelling with children", text: "Beach Villas sleep two adults and a child, and Beach Villa Suites three adults and two children. Water Villas and Lagoon Suites are for two adults." },
           { icon: "boat", title: "Diving", text: "There is no house reef. The Werner Lau Diving Centre on the island dives the many sites nearby." },
@@ -395,6 +401,7 @@ export const maldivesStays: StayPage[] = [
       { q: "Is there a spa?", a: "Yes. Medhufushi Spa stands over the lagoon at the end of its own jetty, with a twin treatment suite for couples." },
       { q: "What water sports are there?", a: "Jet skis, wakeboarding, fun tubes, banana rides, kayaks and stand-up paddle boards, with windsurfing and sailing courses. Meemu also has quiet surf points for every level." },
       { q: "What services does the resort offer?", a: "Wi-Fi, 24-hour guest services, wake-up calls, a laundry service, a souvenir shop and an air-conditioned gym." },
+      childPolicy.faq,
     ],
     schema: { description: "Water villas and thatched beach villas on an island in Meemu Atoll, Maldives, 40 minutes from Malé by seaplane.", streetAddress: "", locality: "", region: "Meemu Atoll", postalCode: "", country: "MV", numberOfRooms: 112, petsAllowed: false, noParent: true, amenities: ["Restaurant", "Bar", "Infinity pool", "Spa", "Dive centre", "Gym", "Wi-Fi", "Air conditioning"] },
   },
@@ -524,6 +531,7 @@ export const maldivesStays: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "check-in", title: "Check-out", text: "Check out by 12:00." },
           { icon: "id", title: "Power", text: "The sockets are UK type G, 220–240 V. Bring an adaptor if you need one." },
           { icon: "id", title: "Time", text: "The Maldives is GMT+5." },
@@ -554,6 +562,7 @@ export const maldivesStays: StayPage[] = [
       { q: "Which villa is on the sandy beach?", a: "Sunset Beach Villas and Jacuzzi Villas are on the sandy beach. Sunrise Villas are on the pebble beach." },
       { q: "What else is there to do?", a: "Two pools, Canareef Spa, a gym, tennis and volleyball courts, table tennis and pool tables, bicycles, a kids club, a dolphin cruise, fishing and island tours." },
       { q: "Which currencies does the resort accept?", a: "US dollars, euros and pounds sterling, and major credit cards." },
+      childPolicy.faq,
     ],
     schema: { description: "A 4.5 km island resort in Addu Atoll, the southernmost atoll of the Maldives, with 271 villas, three lakes, two pools and diving with mantas.", streetAddress: "", locality: "Addu City", region: "Addu Atoll", postalCode: "19060", country: "MV", checkinTime: "14:00", numberOfRooms: 271, petsAllowed: false, noParent: true, amenities: ["Two swimming pools", "Spa", "Dive centre", "Water sports", "Gym", "Tennis court", "Kids club", "Conference hall", "Free Wi-Fi", "Air conditioning"] },
   },

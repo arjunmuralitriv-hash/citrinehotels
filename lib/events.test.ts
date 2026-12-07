@@ -45,12 +45,12 @@ test("only Amritha has a confirmed capacity, and no capacity is worked out from 
   for (const v of eventVenues) for (const s of v.spaces) if (s.size) assert.equal(s.capacity, undefined, `${v.slug} ${s.name}`);
 });
 
-// CLAUDE.md "Associated properties": Amritha, Lotus Desaru and Torres de Selma carry exactly the associated line, never
-// managed, operated or run by; venue cards carry no role line.
-test("roles: the three associated properties have exactly the associated line, none on venue data", () => {
+// CLAUDE.md "Associated properties": Amritha and Lotus Desaru carry exactly the associated line, never managed, operated or
+// run by; Torres de Selma carries no line about Citrine's role (user, 2026-12-07); venue cards carry no role line.
+test("roles: the associated properties have exactly the associated line, Torres none, none on venue data", () => {
   for (const slug of ["amritha-heritage-thiruvananthapuram", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"]) {
     const p = properties.find((x) => x.slug === slug)!;
-    assert.equal(p.role, "An associated property of Citrine Hotels and Resorts", slug);
+    assert.equal(p.role, slug.startsWith("torres") ? undefined : "An associated property of Citrine Hotels and Resorts", slug);
     assert.doesNotMatch(JSON.stringify(p), /managed by|manages|operated by|run by/i, slug);
   }
   assert.doesNotMatch(JSON.stringify(eventVenues), /managed by|manages|operated by|run by|associated/i);

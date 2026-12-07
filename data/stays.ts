@@ -5,6 +5,7 @@
  * awards and postal address from the old site. No prices anywhere (CLAUDE.md "Prices"); every client-placeholder part of the
  * copy is left out (lib/content.test.ts checks both).
  */
+import { childPolicy } from "./policies.ts";
 import type { AmenityKey } from "./amenities.ts";
 import type { SiteImage } from "./properties.ts";
 import { maldivesStays } from "./stays-maldives.ts";
@@ -137,11 +138,7 @@ export const stayPages: StayPage[] = [
       together: {
         heading: "Staying together",
         text: "Travelling with family or a group? Additional guests can be accommodated in the room with an extra mattress, available at an additional charge.",
-        items: [
-          { label: "Children below 6 years", value: "Complimentary stay" },
-          { label: "Children aged 6–12 years", value: "Child rate applicable" },
-          { label: "Guests above 12 years", value: "Adult rate applicable" },
-        ],
+        items: childPolicy.rows,
       },
     },
     // services from the fact sheet [p2]
@@ -231,7 +228,7 @@ export const stayPages: StayPage[] = [
         items: [
           { icon: "id", title: "Photo identification", text: "Guests must carry valid government-issued photo identification, such as an Aadhaar card, passport or driving licence." },
           { icon: "check-in", title: "Check-out", text: "Check-out is by 11 am." },
-          { icon: "child", title: "Children", text: "Children below 6 years stay complimentary. Child rates apply for children aged 6–12 years, while guests above 12 years are charged at the adult rate." },
+          childPolicy.tip,
           { icon: "child", title: "Additional guests", text: "Additional adults and extra mattresses are available at an additional charge." },
           { icon: "food", title: "Outside food", text: "Outside food is not permitted at the resort." },
           { icon: "pet", title: "Pets", text: "Pets are not permitted at the property." },
@@ -257,7 +254,7 @@ export const stayPages: StayPage[] = [
       { q: "Does the resort have a swimming pool?", a: "Yes. The resort features an infinity swimming pool overlooking Karapuzha Lake." },
       { q: "How many rooms does the resort have?", a: "The resort has 21 air-conditioned rooms. Each room features a private balcony and offers a choice of twin or double beds." },
       { q: "What are the check-in and check-out timings?", a: "Check-in begins at 2 pm, and check-out is by 11 am." },
-      { q: "Are children allowed at the resort?", a: "Yes. Children below 6 years stay complimentary. Child rates apply for those aged 6–12 years, while guests above 12 years are charged at the adult rate. Please contact our reservations team for applicable rates." },
+      childPolicy.faq,
       { q: "What meal plans are available?", a: "Guests can choose between breakfast only (CP), breakfast and one main meal (MAP), or breakfast, lunch and dinner (AP)." },
       { q: "Is there Wi-Fi and parking?", a: "Yes. Wi-Fi and parking are complimentary for guests." },
       { q: "Can the resort arrange airport transfers?", a: "Yes, on request and at an additional charge. Let our reservations team know your arrival details in advance." },
@@ -331,11 +328,7 @@ export const stayPages: StayPage[] = [
       together: {
         heading: "Staying together",
         text: "Travelling with family? Additional adults and children can be accommodated in the same room, subject to occupancy limits.",
-        items: [
-          { label: "Children up to 6 years", value: "Complimentary stay" },
-          { label: "Children aged 7–12 years", value: "Child rate applicable" },
-          { label: "Guests aged 13 years and above", value: "Adult rate applicable" },
-        ],
+        items: childPolicy.rows,
       },
     },
     included: {
@@ -403,7 +396,7 @@ export const stayPages: StayPage[] = [
         items: [
           { icon: "id", title: "Photo ID", text: "Bring an original photo ID for each adult. Use a passport, an Aadhaar card, a driving licence or a voter ID. Foreign guests must show a passport and a valid visa." },
           { icon: "pool", title: "Pool", text: "The pool is open from 7 am to 7 pm. Wear swimwear made of nylon or polyester. Do not wear cotton clothes in the pool." },
-          { icon: "child", title: "Children", text: "Children aged 6 and below stay at no cost. Children aged 7 to 12 pay the child rate. Children above 12 pay the adult rate." },
+          childPolicy.tip,
           { icon: "food", title: "Food", text: "Do not bring food from outside into the resort." },
           { icon: "pet", title: "Pets", text: "Do not bring pets. The resort does not accept pets." },
           { icon: "campfire", title: "Campfire", text: "We make a campfire at no cost when the weather is good." },
@@ -430,7 +423,7 @@ export const stayPages: StayPage[] = [
       { q: "How do I get to Vanya Holiday Resort?", a: "The nearest airport is Cochin International (110 km) and the nearest railway station is Palakkad Junction (65 km). By bus, come to Thrissur (80 km). The nearest town is Nenmara, 22 km away. Cross the Pothundi forest check post before 3 pm, because the road closes after that." },
       { q: "Can I drive all the way to the resort?", a: "Only in a four-wheel-drive SUV. The last 900 metres are narrow and rough, so most guests use the paid parking near Pulayampara and take the resort’s free jeep up." },
       { q: "What time is check-in?", a: "From 2 pm. Rooms are held until 6 pm, so tell us if you will arrive later." },
-      { q: "Are children charged?", a: "Children aged 6 and under stay free. From 7 to 12 a child rate applies, and over 12 the adult rate. Ask us for the rates when you enquire." },
+      childPolicy.faq,
       { q: "What is the cancellation policy?", a: "A full refund more than 30 days before your stay, 75 % at 21 to 30 days, 50 % at 16 to 20 days, and no refund at 15 days or less. A 10 % administrative charge applies to every refund." },
       { q: "What awards has Vanya won?", a: "The SATA Award and the Metro Expedition Award for Best Jungle Resort/Lodge in 2022, and the SATA Award again in 2023." },
     ],
@@ -630,10 +623,11 @@ export const stayPages: StayPage[] = [
       tips: {
         heading: "Good to know",
         items: [
+          childPolicy.tip,
           { icon: "pool", title: "Water park and pools", text: "Ask us for the opening hours when you enquire." },
           { icon: "beach", title: "Sea sports", text: "Sea sports depend on the weather. They can carry a charge." },
           { icon: "jeep", title: "Transfers", text: "Tell us if you need an airport or ferry transfer. We will confirm the options." },
-          { icon: "child", title: "Children", text: "The water park and the children’s pool suit younger guests. Ask us about age limits." },
+          { icon: "child", title: "Younger guests", text: "The water park and the children’s pool suit younger guests. Ask us about age limits." },
           { icon: "pet", title: "House rules", text: "Do not bring pets, durians or mangosteens into the suites. Do not smoke in the suites, on balconies or in walkways." },
           { icon: "food", title: "Cooking", text: "Do not cook in the suites. This is a house rule, even though each suite has a kitchenette with a fridge, a microwave and a kettle." },
           { icon: "boat", title: "From Singapore", text: "A ferry runs from Tanah Merah in Singapore to the Desaru Coast Ferry Terminal on some days. Check the timetable before you travel." },
@@ -666,7 +660,8 @@ export const stayPages: StayPage[] = [
       { q: "Is there a gym?", a: "Yes. The fitness centre opens from 8 am to 8 pm every day and is free for resort guests." },
       { q: "What does the spa offer?", a: "Lotus Spa offers Ayurveda-inspired massages, including Abhyanga and Shirodhara, as well as body scrubs, body wraps and facials." },
       { q: "Can we cook in the suite?", a: "No. Each suite has a kitchenette with a fridge, a microwave and a kettle, but cooking in the suites is not allowed. There are eight places to eat in the resort, including a beach barbecue." },
-      { q: "Are pets allowed?", a: "No. Pets are not allowed in the suites or the grounds around them. Durians, mangosteens and smoking are not allowed either." },
+      { q: "Are pets allowed?", a: "No. Pets are not allowed in the suites or the grounds around them. Durians, mangosteens and smoking are not allowed either." },
+      childPolicy.faq,
     ],
     schema: {
       description: "A family beach resort with a water park on the eastern coast of Johor, Malaysia, facing the South China Sea.",
@@ -892,6 +887,7 @@ export const stayPages: StayPage[] = [
       country: "ES",
       numberOfRooms: 8,
       petsAllowed: false,
+      noParent: true, // no line about Citrine's role (user, 2026-12-07)
       amenities: ["Natural swimming pond", "Sauna", "Ayurveda treatment rooms", "Yoga and meditation room", "Vegetarian restaurant"],
     },
   },

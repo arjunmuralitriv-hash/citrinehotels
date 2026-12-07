@@ -157,7 +157,8 @@ test("WhatsApp goes to the right line for each property", () => {
 test("the Lotus Desaru page: no price, no role beyond associated, no outside link, no unconfirmed phone", () => {
   const lotus = stayPages.find((s) => s.slug === "lotus-desaru-beach-resort");
   assert.ok(lotus, "Lotus Desaru has a page");
-  const all = JSON.stringify(lotus);
+  // the shared child policy (client, 2026-12-07) speaks of "the room rate" but states none; it is left out of this check
+  const all = JSON.stringify(lotus, (_, v) => (v === childPolicy.tip || v === childPolicy.faq ? undefined : v));
   assert.doesNotMatch(all, /₹|\bRs\.?\s*\d|\bINR\b|\bRM\s*\d|\bMYR\b|\$\s*\d|€\s*\d|\bprices?\b|\brates?\b/i);
   assert.doesNotMatch(all, /managed by|manages|operated by|run by|outsourc|third[- ]part/i);
   assert.doesNotMatch(all, /lotusdesaru\.com|https?:\/\//i);
@@ -170,6 +171,7 @@ test("the Lotus Desaru page: no price, no role beyond associated, no outside lin
 // A photo filed under the wrong property's gallery: each photo's file name starts with its property's name
 // (le-crown-… → lecrown-…), so a misplaced entry fails here.
 import { galleries } from "../data/gallery.ts";
+import { childPolicy } from "../data/policies.ts";
 test("each gallery holds only its own property's photos", () => {
   for (const [slug, photos] of Object.entries(galleries)) {
     const prefix = slug.startsWith("le-crown") ? "lecrown" : slug.split("-")[0];

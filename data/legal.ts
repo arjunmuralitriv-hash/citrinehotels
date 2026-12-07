@@ -1,4 +1,4 @@
-import { contact } from "../config/contact.ts";
+import { contact, officeLine } from "../config/contact.ts";
 
 /**
  * The legal pages (user, 2026-12-05): Privacy Policy, Terms of Use, Cookie Policy and Cookie settings. DRAFTS for review
@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.2", updated: "5 December 2026", draft: true };
+export const legalMeta = { version: "0.3", updated: "7 December 2026", draft: true };
 /** The legal pages' hero: Hondaafushi's palms at dawn, a quiet photo (user, 2026-12-06: a full-screen hero on every page). */
 export const legalHero = { src: "/images/hondaafushi/hondaafushi-beach-palms-dawn.webp", position: "50% 60%" };
 
@@ -149,7 +149,8 @@ export const privacy: LegalDoc = {
       heading: "Complaints and grievance officer",
       blocks: [
         p("If you have a concern about how we handle your personal data, contact our grievance officer:"),
-        list("Name: [[grievance officer’s name]]", "Email: [[grievance officer’s email]]", "Address: [[postal address for grievances]]"),
+        // name and email: the client, 2026-12-07; the address is Citrine's office (user, 2026-12-06)
+        list("Name: Samson Benedict", "Email: samson@citrinehotels.com", `Address: ${officeLine}`),
         p("We acknowledge complaints and resolve them within [[the timeline the DPDP Rules set]]."),
         p("If you are not satisfied with our answer, you can complain to the Data Protection Board of India. In the European Union, you can complain to your local data protection authority (in Spain, the Agencia Española de Protección de Datos). In Malaysia, you can contact the Personal Data Protection Commissioner."),
       ],
