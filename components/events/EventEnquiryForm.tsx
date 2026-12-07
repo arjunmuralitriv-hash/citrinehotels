@@ -2,6 +2,7 @@
 import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
 import { businessOccasions, finderVenues, guestBands, weddingOccasions } from "@/data/events";
+import { Turnstile } from "../forms/Turnstile";
 import { useSite } from "../SiteData";
 import { contact, mailHref, telHref } from "@/config/contact";
 import { onChooseVenue, submitEnquiry, type SubmitResult } from "@/lib/enquiry";
@@ -58,6 +59,8 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
   const [errors, setErrors] = useState<EventEnquiryErrors>({});
   const [showSummary, setShowSummary] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [token, setToken] = useState("");
+  const [round, setRound] = useState(0);
   const [result, setResult] = useState<SubmitResult | null>(null);
   const summary = useRef<HTMLDivElement>(null);
   const resultBox = useRef<HTMLDivElement>(null);
@@ -95,7 +98,8 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     }
     setShowSummary(false);
     setBusy(true);
-    const r = await submitEnquiry(data).catch((): SubmitResult => ({ status: "failed" }));
+    const r = await submitEnquiry("event", data, token).catch((): SubmitResult => ({ status: "failed" }));
+    setRound((n) => n + 1);
     setBusy(false);
     setResult(r);
     if (r.status === "sent") trackLead("event");
@@ -299,6 +303,8 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
           This form needs JavaScript. Call {contact.tollFree.label} (toll free in India) or email {contact.email} to plan your event.
         </p>
       </noscript>
+
+      <Turnstile onToken={setToken} round={round} />
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className="btn btn-primary" disabled={busy} aria-busy={busy || undefined}>

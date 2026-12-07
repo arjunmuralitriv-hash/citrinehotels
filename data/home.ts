@@ -174,7 +174,7 @@ export const footer = {
   statement: "Places to stay, each with its own landscape.",
   /** Shown only when the page exists (data/pages.ts sitePages); the rest wait for their pages. */
   events: [
-    { label: "Weddings and events", href: "/weddings-and-events" },
+    { label: "Overview", href: "/weddings-and-events" }, // the group is already headed "Weddings & Events" (user, 2026-12-07)
     { label: "Weddings", href: "/weddings-and-events/weddings" },
     { label: "Meetings and offsites", href: "/weddings-and-events/meetings" },
     { label: "Travel trade", href: "/travel-trade" },
@@ -213,19 +213,19 @@ export const homeCopy = {
   plan,
   questions: { heading: "Questions" },
   journal: { heading: journal.heading },
-  footer: { statement: footer.statement, events: footer.events, offers: footer.offers, company: footer.company, titles: { events: "Weddings & Events", offers: "Offers & Packages", company: "Company" } },
+  footer: { statement: footer.statement, events: footer.events, offers: footer.offers, company: footer.company, titles: { events: "Weddings & Events", offers: "Offers & Packages", company: "About" } },
 };
 export type HomeCopy = typeof homeCopy;
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
-/** The four top-level labels (DESIGN.md §9.1). Our Team sits under Our Story. */
+/** The top-level labels (DESIGN.md §9.1). "About" is a menu only (user, 2026-12-07): one word for what it holds, no page of its own. */
 export const nav: NavItem[] = [
   { label: "Stays", href: "/stays" },
   { label: "Weddings & Events", href: "/weddings-and-events" },
   // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
   { label: "Offers & Packages", href: "/offers" },
-  { label: "Our Story", href: "/our-story", children: [{ label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }] },
+  { label: "About", href: "", children: [{ label: "Our Story", href: "/our-story" }, { label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }] },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -5,7 +5,7 @@ import { initials, type TeamMember } from "@/data/team";
 export function TeamPortrait({ m, sizes }: { m: TeamMember; sizes: string }) {
   return m.photo ? (
     <div className="team-photo">
-      <Image src={m.photo.src} alt={m.photo.alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: m.photo.position }} />
+      <Image src={m.photo.src} alt={m.photo.alt} fill quality={85} sizes={sizes} className="object-cover" style={{ objectPosition: m.photo.position }} />
     </div>
   ) : (
     <div className="team-photo team-initials" role="img" aria-label={m.name}>

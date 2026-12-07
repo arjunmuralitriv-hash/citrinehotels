@@ -27,16 +27,14 @@ export const getActiveProperty = () => activeProperty;
 export type SubmitResult = { status: "sent" } | { status: "not-connected" } | { status: "failed" };
 
 /**
- * THE SUBMIT HANDLER. There is no backend yet, so nothing is sent and the form says so.
- *
- * To connect it: post `data` to a Route Handler or Server Action that validates again with
- * `validateEnquiry` (the trust boundary is the server), rate-limits, and forwards the enquiry
- * (email to the reservations desk, or a CRM). Return { status: "sent" } on success and
- * { status: "failed" } on any error. Never put the guest's details in a URL.
+ * Sends an enquiry to the server (app/api/enquiry/route.ts), which checks the robot token (Cloudflare Turnstile) and the
+ * fields again. The server does not forward enquiries yet, so it answers "not-connected" and the form says so. The guest's
+ * details go in the request body, never in a URL.
  */
-export async function submitEnquiry(data: EnquiryData | EventEnquiryData): Promise<SubmitResult> {
-  void data;
-  return { status: "not-connected" };
+export async function submitEnquiry(kind: "stay" | "event", data: EnquiryData | EventEnquiryData, token: string): Promise<SubmitResult> {
+  const r = await fetch("/api/enquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, data, token }) });
+  const body = (await r.json().catch(() => null)) as SubmitResult | null;
+  return r.ok && body && (body.status === "sent" || body.status === "not-connected") ? body : { status: "failed" };
 }
 
 const VENUE = "citrine:event-venue";

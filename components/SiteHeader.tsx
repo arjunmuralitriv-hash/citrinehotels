@@ -27,7 +27,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
   const path = usePathname();
   const current = (href: string) => (path === href ? ("page" as const) : undefined);
 
-  // The "Our Story" disclosure closes on Escape and on a click or focus outside it, easing out first.
+  // The "About" disclosure closes on Escape and on a click or focus outside it, easing out first.
   useMenuClose(more);
 
   // One "Plan your stay" on screen at a time (client): while an in-page one ([data-plan]: the enquiry dock, a page's own) is

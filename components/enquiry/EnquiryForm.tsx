@@ -2,6 +2,7 @@
 import { trackLead } from "@/lib/trackers";
 import { useEffect, useId, useRef, useState } from "react";
 import { placeGroups, type Property } from "@/data/properties";
+import { Turnstile } from "../forms/Turnstile";
 import { useSite } from "../SiteData";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
 import { submitEnquiry, type EnquiryPrefill, type SubmitResult } from "@/lib/enquiry";
@@ -65,6 +66,8 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [showSummary, setShowSummary] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [token, setToken] = useState("");
+  const [round, setRound] = useState(0);
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [ready, setReady] = useState(false);
   const summary = useRef<HTMLDivElement>(null);
@@ -125,7 +128,8 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
     }
     setShowSummary(false);
     setBusy(true);
-    const r = await submitEnquiry(data).catch((): SubmitResult => ({ status: "failed" }));
+    const r = await submitEnquiry("stay", data, token).catch((): SubmitResult => ({ status: "failed" }));
+    setRound((n) => n + 1);
     setBusy(false);
     setResult(r);
     if (r.status === "sent") trackLead("stay");
@@ -288,6 +292,8 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
           This form needs JavaScript. Call {contact.tollFree.label} (toll free) or email {contact.email} to plan your stay.
         </p>
       </noscript>
+
+      <Turnstile onToken={setToken} round={round} />
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className="btn btn-primary" disabled={!ready} aria-busy={busy || undefined}>

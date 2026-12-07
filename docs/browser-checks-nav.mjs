@@ -18,7 +18,7 @@ for (const path of pages) {
     check(seen.get(h) === 200, `${path}: ${h} answers ${seen.get(h)}`);
   }
   const labels = await p.$$eval('#site-menu nav > ul > li > :first-child', (els) => els.map((e) => e.textContent.trim()));
-  check(JSON.stringify(labels) === JSON.stringify(["Stays", "Weddings & Events", "Our Story", "Contact"]), `${path}: menu labels ${labels}`);
+  check(JSON.stringify(labels) === JSON.stringify(["Stays", "Weddings & Events", "About", "Contact"]), `${path}: menu labels ${labels}`);
 }
 await b.close();
 console.log(failed ? `\n${failed} nav check(s) FAILED` : `\nall nav checks passed (${seen.size} distinct pages linked)`);

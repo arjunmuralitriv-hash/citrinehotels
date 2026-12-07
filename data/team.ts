@@ -48,6 +48,8 @@ export const teamFaqs: Faq[] = [
 
 // Shown at the files' own 1600 × 909 shape, anchored to the top: the sources already cut the top of every head, so no pixel above the face is cropped away.
 const photo = (slug: string, alt: string): SiteImage => ({ src: `/images/team/${slug}.jpg`, width: 1600, height: 909, alt, position: "50% 0%" });
+// the portraits exactly as the client sent them (WebP), not re-saved, so the only compression is the one the site serves
+const webp = (slug: string, alt: string): SiteImage => ({ ...photo(slug, alt), src: `/images/team/${slug}.webp` });
 
 export const team: TeamMember[] = [
   {
@@ -63,21 +65,21 @@ export const team: TeamMember[] = [
       // KTM Society committee 2025-27: unverified search snippets; the user asked for it (2026-12-07) [ST-07]
       "Today he works for the whole industry as well as for Citrine. As Secretary General of the South Kerala Hoteliers Forum he welcomed hoteliers to the Hospitality Human Resources Conclave in Thiruvananthapuram in 2025, and he serves on the committee of the Kerala Travel Mart Society.",
     ],
-    photo: { ...photo("prasad-manjali-portrait", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
+    photo: { ...webp("prasad-manjali", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
     slug: "smitha-prasad",
     name: "Smitha Prasad",
     title: "Director",
     role: "Sits on Citrine's board and shares in the decisions that shape where Citrine goes next.",
-    photo: { ...photo("smitha-prasad-pearls", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
+    photo: { ...webp("smitha-prasad", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
     slug: "ashwadh-prasad",
     name: "Ashwadh Prasad",
     title: "Executive Director",
     role: "Brings the board's decisions into the everyday running of the company, as Executive Director.",
-    photo: { ...photo("ashwadh-prasad-portrait", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"), width: 1025, height: 1025 }, // new portrait, cropped square (client, 2026-12-07)
+    photo: { ...webp("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"), width: 1025, height: 1025 }, // new portrait, cropped square (client, 2026-12-07)
   },
   {
     slug: "samson-benedict",
@@ -88,7 +90,7 @@ export const team: TeamMember[] = [
       "Mr Samson Benedict set up Citrine Hospitality Ventures in Thiruvananthapuram in September 2018, with Mr Prasad Manjali, and has been a director from the first day.",
       "As Chief Operating Officer he looks after how our places run day to day: the teams on the ground, the standards they keep, and the many small things a guest should never have to think about.",
     ],
-    photo: { ...photo("samson-benedict-portrait", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
+    photo: { ...webp("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
   // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]

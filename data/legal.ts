@@ -85,7 +85,7 @@ export const privacy: LegalDoc = {
       blocks: [
         list(
           "The hotel or resort you enquire about, so it can confirm and prepare your stay or event.",
-          "Companies that provide services to us, only for those services: our website host (Vercel Inc., [[the region where the site and its logs are hosted]]); [[the email or software service that receives enquiries from the website]]; and WhatsApp (Meta) when you message us there.",
+          "Companies that provide services to us, only for those services: our website host (Vercel Inc., [[the region where the site and its logs are hosted]]); [[the email or software service that receives enquiries from the website]]; Cloudflare, which checks that an enquiry is sent by a person and not a robot (it receives your IP address and browser details for that check); and WhatsApp (Meta) when you message us there.",
           "If you allow them: Google (Google Analytics and Google Maps), Microsoft (Clarity) and Meta Platforms (the Meta Pixel). Google and Meta may also use this data for their own purposes, as their privacy policies explain.",
           "Authorities, where the law requires it.",
         ),
@@ -301,6 +301,7 @@ export const cookies: LegalDoc = {
         list(
           "Google Maps. Stay pages with a map load it from Google only if you allow Google Maps; Google may then set cookies and receives your IP address. Until then the page shows a link to Google Maps instead.",
           "YouTube. Video reviews show a preview image from YouTube’s image server. The video itself loads from youtube-nocookie.com only when you press play; once it plays, YouTube may store data in your browser.",
+          "Cloudflare Turnstile. The enquiry forms load a check from Cloudflare that tells people from robots, usually without asking you anything. It sets no cookies; Cloudflare receives your IP address and browser details for the check.",
           "WhatsApp and social networks. Their links open their own apps or websites, which use their own cookies.",
         ),
         p("These companies explain what they do in their own privacy and cookie policies."),
