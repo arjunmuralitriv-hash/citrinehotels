@@ -63,7 +63,7 @@ export const privacy: LegalDoc = {
       blocks: [
         p("3.1 This Policy applies to personal data that we process when you visit the Website, send an enquiry through it, use the WhatsApp chat on it, or contact us by telephone, WhatsApp or email in connection with a stay or an event."),
         p("3.2 It does not apply to websites, applications or services of third parties that the Website links to or displays, such as WhatsApp, Google Maps, YouTube, Instagram, LinkedIn and Facebook, which are governed by their own privacy policies."),
-        p("3.3 When you stay at a Place, the Place will collect the information that Indian law (or the law of the country in which the Place is located) requires of hotel guests at check-in, such as proof of identity and, for foreign nationals, the particulars that hotels must report to the immigration authorities. That processing is described in [[the notice given to guests at check-in]]."),
+        p("3.3 When you stay at a Place, the Place may collect and process personal information required under applicable Indian laws or the laws of the country where the Place is located. This may include identity documents, residential address, nationality, passport and visa details, and other information required for guest registration. For foreign nationals, the Place may also collect and report prescribed particulars to the relevant immigration authorities, in accordance with applicable legal requirements. This processing is further explained in the guest privacy notice provided at check-in."),
       ],
     },
     {
@@ -139,7 +139,7 @@ export const privacy: LegalDoc = {
       blocks: [
         p("8.1 Our Places are located in more than one country. If you enquire about a Place outside India, we share your enquiry with that Place in that country. Our service providers, including Vercel, Cloudflare, Resend, Google, Microsoft and Meta, may process personal data outside India, including in the United States."),
         p("8.2 We transfer personal data outside India only as permitted by section 16 of the DPDP Act, and not to any country or territory that the Central Government restricts by notification. Under rule 7 of the SPDI Rules, we transfer personal data only to entities that ensure the same level of data protection as we do."),
-        p("8.3 Where the GDPR applies, we protect transfers from the European Economic Area with [[the safeguard used, for example the European Commission’s standard contractual clauses]]."),
+        p("8.3 Where the GDPR applies, we implement appropriate safeguards to protect personal data transferred outside the European Economic Area (EEA), in accordance with applicable data protection laws. These safeguards may include the European Commission’s Standard Contractual Clauses (SCCs), adequacy decisions, or other legally recognised transfer mechanisms, as applicable."),
       ],
     },
     {
