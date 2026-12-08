@@ -13,6 +13,8 @@ export type GoogleReview = {
   /** As Google words it ("2 months ago"). */
   when?: string;
   text: string;
+  /** Google's "report this review" link, which Maps Platform policy asks to show with each review. */
+  flagUri?: string;
 };
 export type PlaceReviews = { rating?: number; count?: number; mapsUri?: string; reviews: GoogleReview[] };
 
@@ -22,6 +24,7 @@ type ApiReview = {
   text?: { text?: string };
   originalText?: { text?: string };
   authorAttribution?: { displayName?: string; uri?: string; photoUri?: string };
+  flagContentUri?: string;
 };
 type ApiPlace = { rating?: number; userRatingCount?: number; googleMapsUri?: string; reviews?: ApiReview[] };
 
@@ -37,7 +40,7 @@ export function parsePlace(p: ApiPlace): PlaceReviews {
       const text = r.originalText?.text ?? r.text?.text;
       const author = r.authorAttribution?.displayName;
       return text && author
-        ? [{ author, authorUri: r.authorAttribution?.uri, photoUri: r.authorAttribution?.photoUri, rating: r.rating, when: r.relativePublishTimeDescription, text }]
+        ? [{ author, authorUri: r.authorAttribution?.uri, photoUri: r.authorAttribution?.photoUri, rating: r.rating, when: r.relativePublishTimeDescription, text, flagUri: r.flagContentUri }]
         : [];
     }).slice(0, MAX_REVIEWS),
   };

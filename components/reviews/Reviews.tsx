@@ -56,6 +56,11 @@ function GoogleBlock({ data, property }: { data: PlaceReviews; property?: string
                 </div>
               </div>
               <ReviewText text={r.text} />
+              {r.flagUri && (
+                <a className="font-ui text-label text-fg-muted underline-offset-4 hover:underline justify-self-start" href={r.flagUri} target="_blank" rel="noopener noreferrer">
+                  Report this review<span className="sr-only"> by {r.author} (opens Google)</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>

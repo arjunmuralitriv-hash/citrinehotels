@@ -15,6 +15,7 @@ const FIXTURE = {
     text: { text: `translated ${i}` },
     originalText: { text: i === 0 ? TEXT : `original ${i}` },
     authorAttribution: { displayName: `Test author ${i}`, uri: "https://example.test/a", photoUri: "https://example.test/p.jpg" },
+    flagContentUri: "https://example.test/flag",
   })),
 };
 const ok = (body: unknown) => (async () => new Response(JSON.stringify(body), { status: 200 })) as typeof fetch;
@@ -58,6 +59,7 @@ test("review text is kept exactly as returned, in Google's order, five-star revi
   assert.deepEqual(r.reviews.map((x) => x.author), [0, 2, 4].map((i) => `Test author ${i}`));
   assert.deepEqual(r.reviews.map((x) => x.rating), [5, 5, 5]);
   assert.equal(r.reviews[1].when, "3 weeks ago");
+  assert.equal(r.reviews[0].flagUri, "https://example.test/flag");
   assert.equal(parsePlace({ reviews: Array.from({ length: 9 }, () => ({ rating: 5, text: { text: "t" }, authorAttribution: { displayName: "A" } })) }).reviews.length, MAX_REVIEWS);
 });
 
