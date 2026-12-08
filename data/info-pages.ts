@@ -131,7 +131,7 @@ export const storyPage: InfoPage = {
       kind: "text",
       heading: "Where it began",
       paragraphs: [
-        "In 2016, Mr Prasad Manjali and Mr Samson Benedict started Citrine in Thiruvananthapuram, and in September 2018 they set it up as Citrine Hospitality Ventures. They started with one conviction, and it still shapes everything we do.",
+        "In 2016, Mr Prasad Manjali and Mr Samson Benedict started Citrine in Thiruvananthapuram. They began with one conviction, and it still shapes everything we do.",
         // a statement of belief for the client to approve, not a historical claim [ST-01]
         "A hotel is at its best when the people looking after it care for it as its owners do. So that is how we work: we welcome the guests, lead the teams, keep the standards, and fill the rooms through our own sales, marketing and reservations, on behalf of the people who own each place.",
       ],
