@@ -5,8 +5,8 @@ import { Box, Card, Heading, Stack, Text } from "@sanity/ui";
 const steps = [
   ["Pick what to change", "Choose it from the list on the left: a place, an offer, a job, the homepage and so on."],
   ["Change the words or photos", "Click into a box and type, or drag a photo in. Nothing is on the website yet: you are working on a private draft."],
-  ["Press Publish", "The green button at the bottom. The website updates about a minute later. Open the page to check."],
-  ["Made a mistake?", "Open the clock icon (History) at the top right of the document and restore an earlier version, then Publish."],
+  ["Press Publish", "The button at the bottom right. The website updates about a minute later. Open the page to check."],
+  ["Made a mistake?", "Before you publish: ⋯ next to Publish → Discard changes. After: ⋯ at the top right of the document → History, restore an earlier version, then Publish."],
 ];
 
 const where = [
@@ -27,6 +27,7 @@ const rules = [
   "Yellow message: a warning, for example a price outside an offer. You can still publish, but check it first.",
   "Every photo needs a short description of what it shows, for people who can't see it.",
   "Photos are shown whole: there is no cropping. Upload a good, large photo; if one sits badly on the page, ask the web team.",
+  "To take something off the website without deleting it: click Published at the top of it, then the red Unpublish button at the bottom right.",
   "Only write facts you are sure of: no guessed room counts, capacities or prices.",
 ];
 

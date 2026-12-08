@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Citrine Hotels and Resorts · Website manual</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--band:#f5f5f7;--stone:#e8e8ed;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#d2d2d7;--line-soft:#e5e5ea;
+--display:"Newsreader",Georgia,serif;--read:"Source Serif 4",Georgia,serif;--ui:"Outfit","Segoe UI",sans-serif}
+@page{size:A4;margin:18mm 18mm 20mm;
+ @bottom-left{content:"Citrine Hotels and Resorts · Website manual";font:400 8pt var(--ui);color:#6e6e73}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:400 8pt var(--ui);color:#6e6e73}}
+@page cover{margin:14mm;@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 10.5pt/1.55 var(--read);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover{page:cover;height:269mm;display:flex;flex-direction:column;gap:7mm;break-after:page}
+.cover .top{display:flex;justify-content:space-between;font:400 8pt var(--ui);color:var(--muted)}
+.cover .logo{width:62mm}
+.cover .title{font:300 30pt/1.05 var(--display);margin:0}
+.cover .sub{font:300 15pt/1.3 var(--display);color:var(--ink-2);margin:0}
+.cover .photo{flex:1;border-radius:6mm;background:var(--band) center/cover no-repeat url("file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/cover.jpg")}
+.cover .foot{display:flex;justify-content:space-between;align-items:end;gap:10mm}
+.cover .foot p{margin:0;font:400 9pt/1.5 var(--ui);color:var(--muted)}
+.cover .foot b{color:var(--ink);font-weight:500}
+.toc{break-after:page}
+.toc h2{font:300 26pt/1.05 var(--display);margin:0 0 8mm}
+.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:6mm;padding:3.2mm 0;border-bottom:1px solid var(--line-soft);font:400 11pt var(--ui)}
+.toc li::before{content:counter(t);width:8mm;color:var(--muted)}
+.toc a{color:var(--ink);text-decoration:none}
+h2,h3,h4{font-family:var(--display);font-weight:300;letter-spacing:-.01em;break-after:avoid;margin:0}
+h2.chapter{break-before:page;font-size:26pt;line-height:1.05;margin-bottom:7mm;padding-bottom:5mm;border-bottom:1px solid var(--line)}
+h3{font-size:15pt;font-weight:400;margin:8mm 0 3mm}
+h4{font:500 11pt var(--ui);margin:6mm 0 2mm}
+p{margin:0 0 3mm}
+a{color:var(--ink)}
+code{font:400 9pt ui-monospace,Consolas,monospace;background:var(--band);padding:.3mm 1.2mm;border-radius:1.5mm}
+b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:3mm 0 5mm;font:400 9.2pt/1.45 var(--ui);break-inside:auto}
+tr{break-inside:avoid}
+th{text-align:left;font-weight:500;color:var(--muted);padding:2.2mm 3mm 2.2mm 0;border-bottom:1px solid var(--line)}
+td{padding:2.4mm 3mm 2.4mm 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+td:first-child{font-weight:500}
+ol.steps{list-style:none;counter-reset:s;margin:3mm 0 5mm;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:1.6mm 0 1.6mm 10mm;break-inside:avoid}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1.2mm;width:6.4mm;height:6.4mm;border-radius:50%;background:linear-gradient(#3a3a3c,#1d1d1f);color:#fff;font:500 8.5pt/6.4mm var(--ui);text-align:center}
+ul{margin:2mm 0 4mm;padding-left:5mm}ul li{margin:1mm 0}
+.call{margin:4mm 0;padding:3.5mm 4.5mm;border-radius:3mm;background:var(--band);font:400 9.6pt/1.5 var(--ui);break-inside:avoid}
+.call--caution{background:#fff;border:1px solid var(--line);border-left:1.2mm solid #1d1d1f}
+.call--warning{background:linear-gradient(135deg,#2c2c2e,#111113);color:#fff}
+.call--warning b{color:#fff}
+figure{margin:5mm 0;break-inside:avoid}
+figure img{width:100%;border-radius:3mm;border:1px solid var(--line-soft);display:block}
+figcaption{font:400 8.5pt/1.4 var(--ui);color:var(--muted);margin-top:2mm}
+figcaption b{color:var(--ink);font-weight:500;margin-right:1.5mm}
+</style></head><body>
+<section class="cover">
+  <div class="top"><span>For the Citrine team · editors and administrators</span><span>Issue 1 · 8 December 2026</span></div>
+  <img class="logo" src="file:///C:/Users/arjun/Downloads/citrine/public/logo.png" alt="Citrine Hotels and Resorts">
+  <h1 class="title">Website manual</h1>
+  <p class="sub">How to change the words and photos of the website, publish them, and give people access</p>
+  <div class="photo"></div>
+  <div class="foot"><p>Written in ASD-STE100 Simplified Technical English:<br>short sentences, one instruction in each step.</p><p><b>Studio</b> citrinehotels.vercel.app/studio<br><b>Users</b> sanity.io/manage</p></div>
+</section>
+<section class="toc"><h2>Contents</h2><ol><li><a href="#1-read-this-first">Read this first</a></li><li><a href="#2-sign-in">Sign in</a></li><li><a href="#3-the-parts-of-the-studio">The parts of the Studio</a></li><li><a href="#4-how-a-change-gets-to-the-website">How a change gets to the website</a></li><li><a href="#5-tasks-the-homepage">Tasks: the homepage</a></li><li><a href="#6-tasks-places">Tasks: places</a></li><li><a href="#7-tasks-offers-jobs-team-and-other-pages">Tasks: offers, jobs, team and other pages</a></li><li><a href="#8-photos">Photos</a></li><li><a href="#9-messages-from-the-studio">Messages from the Studio</a></li><li><a href="#10-problems-and-what-to-do">Problems and what to do</a></li><li><a href="#11-administrator-tasks-users-and-access">Administrator tasks: users and access</a></li><li><a href="#12-for-developers">For developers</a></li></ol></section>
+<main><p>This manual tells you how to change the Citrine website. You do not need computer experience. Do the steps in the given order. Each step has one instruction.</p>
+<h2 id="1-read-this-first" class="chapter">1. Read this first</h2>
+<h3 id="11-what-sanity-is">1.1 What Sanity is</h3>
+<p>Sanity is the place where you keep the words and photos of the website. The <b>Studio</b> is the screen where you change them. The Studio is part of the website. Its address is:</p>
+<p><b>https://citrinehotels.vercel.app/studio</b></p>
+<p>(When the website moves to citrinehotels.com, the address becomes https://citrinehotels.com/studio.)</p>
+<h3 id="12-what-you-can-change">1.2 What you can change</h3>
+<table><thead><tr><th>You can change</th><th>Where in the Studio</th></tr></thead><tbody><tr><td>The words on the homepage</td><td><b>Homepage</b></td></tr><tr><td>The photos in the large homepage slideshow</td><td><b>Our places</b> → the place → <b>Main photo</b></td></tr><tr><td>A place: its card, its page, rooms, dining, photos, travel details</td><td><b>Our places</b> → the place</td></tr><tr><td>A place that is not open yet ("coming soon")</td><td><b>Our places</b> → the place → <b>Coming soon page</b></td></tr><tr><td>Wedding and meeting details of a place</td><td><b>Our places</b> → the place → <b>Weddings &amp; events</b></td></tr><tr><td>Videos and the photo gallery of a place</td><td><b>Our places</b> → the place → <b>Videos &amp; gallery</b></td></tr><tr><td>Offers and packages</td><td><b>Offers &amp; packages</b></td></tr><tr><td>Jobs on the Careers page</td><td><b>Job openings</b></td></tr><tr><td>Journal stories</td><td><b>Journal articles</b></td></tr><tr><td>Team cards and profiles</td><td><b>Team</b></td></tr><tr><td>Our Story, Partner with us, Careers page words</td><td><b>Brand pages</b></td></tr><tr><td>The questions at the bottom of the homepage</td><td><b>Homepage questions</b></td></tr></tbody></table>
+<h3 id="13-what-you-cannot-change-in-the-studio">1.3 What you cannot change in the Studio</h3>
+<ul><li>The design: colours, letters, layout and the order of the sections.</li><li>The legal pages (privacy, terms, cookies).</li><li>The words on the Weddings &amp; Events page.</li><li>The Google reviews. Google supplies them. Nobody can write or change them.</li></ul>
+<p>To change these items, speak to the web team.</p>
+<h3 id="14-safety-rules">1.4 Safety rules</h3>
+<aside class="call call--caution"><b>CAUTION:</b> Write only facts that you know are true. Do not guess room numbers, capacities, times or prices.</aside>
+<aside class="call call--caution"><b>CAUTION:</b> Do not write a price, except on an offer or a package. The website shows no other prices.</aside>
+<aside class="call call--caution"><b>CAUTION:</b> Do not write "Book now" or "Check availability". The website has no booking system. Guests send an enquiry.</aside>
+<aside class="call call--caution"><b>CAUTION:</b> Do not write "managed by", "operated by" or "run by" for a place.</aside>
+<p>The Studio checks these rules when you type. Refer to <a href="#9-messages-from-the-studio">section 9</a>.</p>
+<h2 id="2-sign-in" class="chapter">2. Sign in</h2>
+<h3 id="21-before-the-first-sign-in">2.1 Before the first sign-in</h3>
+<p>An administrator must invite you first. You get an email from Sanity. Refer to <a href="#112-invite-a-new-user">section 11.2</a>.</p>
+<ol class="steps" style="counter-reset:s 0"><li>Open the email from Sanity.</li><li>Click the link in the email.</li><li>Sign in with the same email address. Use Google, GitHub, or an email address and password.</li></ol>
+<h3 id="22-sign-in-to-the-studio">2.2 Sign in to the Studio</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Open the browser (for example Chrome).</li><li>Type <b>https://citrinehotels.vercel.app/studio</b> in the address bar.</li><li>Push the <b>Enter</b> key.</li><li>Click the sign-in method that you used before (Google, GitHub, or E-mail / password).</li><li>Sign in.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/sign-in.png" alt=""><figcaption><b>Figure 1</b> The sign-in screen.</figcaption></figure>
+<aside class="call call--note"><b>NOTE:</b> Use the same sign-in method each time. A different method can make a second account that has no access.</aside>
+<h2 id="3-the-parts-of-the-studio" class="chapter">3. The parts of the Studio</h2>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/studio-guide.jpg" alt=""><figcaption><b>Figure 2</b> The Studio after sign-in. The list is on the left. The guide "Start here" is open.</figcaption></figure>
+<table><thead><tr><th>Part</th><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td>The list</td><td>Left side</td><td>Shows all the things that you can change.</td></tr><tr><td><b>Start here: how editing works</b></td><td>Top of the list</td><td>A short guide on the screen.</td></tr><tr><td>The document</td><td>Middle</td><td>The boxes that you fill in for one item (one place, one offer).</td></tr><tr><td>Tabs</td><td>Top of a place</td><td>Divide a place into parts: <b>Basics</b>, <b>Stay page</b>, <b>Coming soon page</b>, <b>Weddings &amp; events</b>, <b>Videos &amp; gallery</b>, <b>Advanced</b>.</td></tr><tr><td><b>Publish</b></td><td>Bottom right</td><td>Sends your changes to the website.</td></tr><tr><td>The <b>⋯</b> symbol next to <b>Publish</b></td><td>Bottom right</td><td>Opens more actions: <b>Discard changes</b> (only when you have a draft), <b>Duplicate</b>, <b>Delete</b>.</td></tr><tr><td><b>Published</b> and <b>Draft</b></td><td>Top left of a document</td><td>Click <b>Published</b> to see the version that is on the website. The <b>Unpublish</b> button is there.</td></tr><tr><td>The <b>⋯</b> symbol at the top right</td><td>Top right of a document</td><td>Opens <b>History</b> (earlier versions) and other tools.</td></tr></tbody></table>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/place-basics.jpg" alt=""><figcaption><b>Figure 3</b> A place in the Studio. The tabs are at the top. Publish is at the bottom right.</figcaption></figure>
+<h3 id="31-words-used-in-this-manual">3.1 Words used in this manual</h3>
+<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Document</b></td><td>One item in the Studio, for example one place or one offer.</td></tr><tr><td><b>Field</b></td><td>One box in a document, for example <b>Name</b>.</td></tr><tr><td><b>Draft</b></td><td>Your changes before you publish them. Only Studio users see a draft.</td></tr><tr><td><b>Publish</b></td><td>Make your changes visible on the website.</td></tr><tr><td><b>Unpublish</b></td><td>Remove a document from the website. The document stays in the Studio.</td></tr></tbody></table>
+<h2 id="4-how-a-change-gets-to-the-website" class="chapter">4. How a change gets to the website</h2>
+<ol class="steps" style="counter-reset:s 0"><li>Change the words or the photos in a document.</li><li>The Studio keeps your changes as a <b>draft</b>. The website does not change yet.</li><li>Click <b>Publish</b>.</li><li>Wait approximately 1 minute.</li><li>Open the website page.</li><li>Make sure that the page shows your change.</li></ol>
+<aside class="call call--note"><b>NOTE:</b> If the page does not show the change, refresh the page. Push <b>F5</b> (Windows) or <b>Cmd + R</b> (Mac).</aside>
+<h3 id="41-cancel-your-changes-before-you-publish">4.1 Cancel your changes before you publish</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Click the <b>⋯</b> symbol next to <b>Publish</b> (bottom right).</li><li>Click <b>Discard changes</b>.</li><li>Click <b>Discard changes</b> again to confirm.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/discard.jpg" alt=""><figcaption><b>Figure 4</b> The ⋯ symbol next to Publish, with Discard changes.</figcaption></figure>
+<aside class="call call--note"><b>NOTE:</b> You can get a discarded draft back from <b>History</b>. Refer to section 4.2.</aside>
+<h3 id="42-go-back-to-an-earlier-version">4.2 Go back to an earlier version</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Open the document.</li><li>Click the <b>⋯</b> symbol at the top right of the document.</li><li>Click <b>History</b>.</li><li>Click the version that you want.</li><li>Click <b>Restore</b>.</li><li>Click <b>Publish</b>.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/history-menu.jpg" alt=""><figcaption><b>Figure 5</b> The ⋯ symbol at the top right, with History.</figcaption></figure>
+<h2 id="5-tasks-the-homepage" class="chapter">5. Tasks: the homepage</h2>
+<h3 id="51-change-the-words-on-the-homepage">5.1 Change the words on the homepage</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Homepage</b>.</li><li>Find the part of the page. The parts are in the same order as on the website.</li><li>Change the words in the field.</li><li>Click <b>Publish</b>.</li></ol>
+<table><thead><tr><th>Homepage part on the website</th><th>Field in the Studio</th></tr></thead><tbody><tr><td>The large words over the photos</td><td><b>Hero</b> → <b>Headline</b>. Each sentence starts a new line.</td></tr><tr><td>"About us" text</td><td><b>About us</b></td></tr><tr><td>The place cards</td><td><b>Choose your landscape</b></td></tr><tr><td>"Ways to stay"</td><td><b>Ways to stay</b></td></tr><tr><td>The offers row</td><td><b>Offers and packages</b></td></tr><tr><td>The story about one place</td><td><b>One place, up close</b></td></tr><tr><td>The "Plan your stay" card</td><td><b>Plan your stay</b></td></tr><tr><td>The footer</td><td><b>Footer</b></td></tr><tr><td>The title and description in Google</td><td><b>Google search listing</b></td></tr></tbody></table>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/homepage.jpg" alt=""><figcaption><b>Figure 6</b> The Homepage document in the Studio.</figcaption></figure>
+<aside class="call call--note"><b>NOTE:</b> The place cards, the offers and the questions come from their own documents. To change them, refer to <a href="#6-tasks-places">section 6</a> and <a href="#7-tasks-offers-jobs-team-and-other-pages">section 7</a>.</aside>
+<h3 id="52-change-the-photos-in-the-homepage-slideshow">5.2 Change the photos in the homepage slideshow</h3>
+<p>The large slideshow at the top of the homepage shows each place. Each slide uses the <b>Main photo</b> of a place. The same photo also shows on the card of the place.</p>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Our places</b>.</li><li>Click the place.</li><li>Click the <b>Basics</b> tab.</li><li>Go to <b>Main photo</b>.</li><li>Replace the photo. Refer to <a href="#82-replace-a-photo">section 8.2</a>.</li><li>Write the <b>Alt</b> text. It tells what the photo shows.</li><li>Click <b>Publish</b>.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/main-photo.jpg" alt=""><figcaption><b>Figure 7</b> Main photo on the Basics tab of a place.</figcaption></figure>
+<p>The words under the slideshow photo come from the same place: <b>Name</b> · <b>Location line</b> · <b>Homepage fact</b>.</p>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/site-hero.jpg" alt=""><figcaption><b>Figure 8</b> The homepage slideshow on the website. The words under the headline are Name · Location line · Homepage fact of the place.</figcaption></figure>
+<h3 id="53-change-the-questions-at-the-bottom-of-the-homepage">5.3 Change the questions at the bottom of the homepage</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Homepage questions</b>.</li><li>Click the question. To add a question, click the <b>+</b> (Create) symbol at the top of the list.</li><li>Change <b>Question</b> and <b>Answer</b>.</li><li>To change the order, change <b>Position in lists</b>. The lowest number shows first.</li><li>Click <b>Publish</b>.</li></ol>
+<aside class="call call--note"><b>NOTE:</b> The website adds the question "Where are Citrine's hotels and resorts?" itself. It uses the list of places. You cannot change this question.</aside>
+<h2 id="6-tasks-places" class="chapter">6. Tasks: places</h2>
+<h3 id="61-the-four-conditions-of-a-place">6.1 The four conditions of a place</h3>
+<table><thead><tr><th>Condition</th><th>What the website shows</th><th>What you fill in</th></tr></thead><tbody><tr><td>Card only</td><td>A card in the lists. No page.</td><td><b>Basics</b> only</td></tr><tr><td>Coming soon</td><td>A card and a short "coming soon" page</td><td><b>Basics</b> and <b>Coming soon page</b></td></tr><tr><td>Open</td><td>A card and a full page</td><td><b>Basics</b> and <b>Stay page</b></td></tr><tr><td>Not on the website</td><td>Nothing</td><td>Unpublish the place (refer to 6.6)</td></tr></tbody></table>
+<aside class="call call--note"><b>NOTE:</b> When <b>Stay page</b> has content, the website shows the full page. It does not show the coming soon page.</aside>
+<h3 id="62-add-a-new-place-that-is-not-open-yet-coming-soon">6.2 Add a new place that is not open yet (coming soon)</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Our places</b>.</li><li>Click the <b>+</b> (Create) symbol at the top of the list.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/places-list.jpg" alt=""><figcaption><b>Figure 9</b> The list Our places. The + symbol is at the top of the list.</figcaption></figure>
+<ol class="steps" style="counter-reset:s 2"><li>On the <b>Basics</b> tab, write the <b>Name</b>.</li><li>At <b>Page address</b>, click <b>Generate</b>. The Studio makes the address from the name.</li><li>Fill in all the fields that have a red message. Refer to the table below.</li><li>Add the <b>Main photo</b>. Refer to <a href="#8-photos">section 8</a>.</li><li>Click the <b>Coming soon page</b> tab.</li><li>Fill in <b>Google search listing</b>, <b>Label above the title</b>, <b>Line under the title</b>, <b>What to expect</b>, <b>Ask to be told when it opens</b> and <b>Other places to stay meanwhile</b>.</li><li>Click <b>Publish</b>.</li><li>Open the website. Make sure that the new card shows and that its page shows "coming soon".</li></ol>
+<table><thead><tr><th>Field on Basics</th><th>What to write</th><th>Example</th></tr></thead><tbody><tr><td><b>Name</b></td><td>The name of the place</td><td>Le Crown Hotel</td></tr><tr><td><b>Page address</b></td><td>Click <b>Generate</b></td><td>le-crown-hotel</td></tr><tr><td><b>Country</b></td><td>The country</td><td>India</td></tr><tr><td><b>Region</b></td><td>The state or region</td><td>Kerala</td></tr><tr><td><b>Town</b></td><td>A short town name for lists and the footer</td><td>Vagamon</td></tr><tr><td><b>Location line</b></td><td>The line under the name</td><td>Vagamon, Idukki</td></tr><tr><td><b>Area</b></td><td>The wider area</td><td>Idukki hills</td></tr><tr><td><b>Landscape</b></td><td>Select one from the list</td><td>Hills</td></tr><tr><td><b>Homepage fact</b></td><td>One fact for the homepage slideshow</td><td>Rooftop infinity pool</td></tr><tr><td><b>Card line</b></td><td>One line for the card. No price.</td><td>A hotel in the Vagamon hills…</td></tr></tbody></table>
+<aside class="call call--note"><b>NOTE:</b> The website puts places in groups: first the country, then the region. A new country or region gets its own group automatically.</aside>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/coming-soon.jpg" alt=""><figcaption><b>Figure 10</b> The Coming soon page tab of a place.</figcaption></figure>
+<h3 id="63-change-a-coming-soon-place-into-an-open-place">6.3 Change a coming soon place into an open place</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Our places</b>.</li><li>Click the place.</li><li>Click the <b>Stay page</b> tab.</li><li>Fill in the fields of the page. The fields with a red message are necessary. The other fields are optional.</li><li>Add the <b>Top photo</b> of the page.</li><li>Click <b>Publish</b>.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/stay-page.jpg" alt=""><figcaption><b>Figure 11</b> The Stay page tab of a place.</figcaption></figure>
+<ol class="steps" style="counter-reset:s 6"><li>Open the page of the place on the website.</li><li>Make sure that the full page shows.</li></ol>
+<aside class="call call--note"><b>NOTE:</b> You do not need to remove the <b>Coming soon page</b> content. The website ignores it when the <b>Stay page</b> has content. Keep it, or remove it to keep the document tidy.</aside>
+<aside class="call call--tip"><b>TIP:</b> To start quickly, copy the parts of a similar place. Open the similar place in a second browser tab. Copy the words and change them.</aside>
+<h3 id="64-change-the-details-of-an-open-place">6.4 Change the details of an open place</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Our places</b>.</li><li>Click the place.</li><li>Click the tab that has the part:</li></ol>
+<table><thead><tr><th>Part of the page</th><th>Tab → field</th></tr></thead><tbody><tr><td>Title, line under the title, introduction</td><td><b>Stay page</b> → <b>Page title</b>, <b>Line under the title</b>, <b>Introduction</b></td></tr><tr><td>The large top photo</td><td><b>Stay page</b> → <b>Top photo</b></td></tr><tr><td>Rooms</td><td><b>Stay page</b> → <b>Rooms</b> → <b>Items</b></td></tr><tr><td>Included in every stay</td><td><b>Stay page</b> → <b>Included in every stay</b></td></tr><tr><td>Dining</td><td><b>Stay page</b> → <b>Dining</b></td></tr><tr><td>How to get there, address</td><td><b>Stay page</b> → <b>Getting there</b></td></tr><tr><td>Before you travel</td><td><b>Stay page</b> → <b>Before you travel</b></td></tr><tr><td>Cancellation</td><td><b>Stay page</b> → <b>Cancellation</b></td></tr><tr><td>Questions on the page</td><td><b>Stay page</b> → <b>Questions on the page</b></td></tr><tr><td>Wedding and meeting details</td><td><b>Weddings &amp; events</b></td></tr><tr><td>Videos and gallery</td><td><b>Videos &amp; gallery</b></td></tr></tbody></table>
+<ol class="steps" style="counter-reset:s 3"><li>Make the change.</li><li>Click <b>Publish</b>.</li></ol>
+<h4 id="add-remove-or-move-a-room">Add, remove or move a room</h4>
+<ol class="steps" style="counter-reset:s 0"><li>Go to <b>Stay page</b> → <b>Rooms</b> → <b>Items</b>.</li><li>To add a room, click <b>Add item</b>.</li><li>To remove a room, click the <b>⋯</b> symbol on the room. Then click <b>Remove</b>.</li><li>To move a room, drag the handle (six dots) on the left of the room up or down.</li><li>Click <b>Publish</b>.</li></ol>
+<h3 id="65-change-the-order-of-places">6.5 Change the order of places</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Click the <b>Advanced</b> tab of a place.</li><li>Change <b>Position in lists</b>. The lowest number shows first in its region.</li><li>Do this for each place that must move.</li><li>Click <b>Publish</b> on each place.</li></ol>
+<h3 id="66-remove-a-place-from-the-website">6.6 Remove a place from the website</h3>
+<p>Use this procedure when a place leaves the group or closes for a long time.</p>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Our places</b>.</li><li>Click the place.</li><li>At the top left of the document, click <b>Published</b>. The Studio shows the version that is on the website.</li><li>At the bottom right, click the red <b>Unpublish</b> button.</li><li>If the Studio asks you to confirm, click <b>Unpublish</b>.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/unpublish.jpg" alt=""><figcaption><b>Figure 12</b> The published version of a place, with the red Unpublish button.</figcaption></figure>
+<p>The website removes the card, the page and the menu link in approximately 1 minute. The place stays in the Studio.</p>
+<aside class="call call--caution"><b>CAUTION:</b> Other documents can show the place, for example an offer or the "One place, up close" story. Before you unpublish, remove the place from these documents.</aside>
+<h4 id="put-the-place-back-on-the-website">Put the place back on the website</h4>
+<ol class="steps" style="counter-reset:s 0"><li>Open the place.</li><li>Click <b>Publish</b>.</li></ol>
+<h4 id="delete-a-place">Delete a place</h4>
+<aside class="call call--warning"><b>WARNING:</b> Delete removes the place from the Studio and from the website. Use <b>Unpublish</b> if you are not sure.</aside>
+<ol class="steps" style="counter-reset:s 0"><li>Unpublish the place (steps above).</li><li>Click the <b>⋯</b> symbol next to <b>Publish</b>.</li><li>Click <b>Delete</b>.</li><li>Click <b>Delete now</b> to confirm.</li></ol>
+<h3 id="67-weddings-and-events">6.7 Weddings and events</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Open the place.</li><li>Click the <b>Weddings &amp; events</b> tab.</li><li>Select the <b>Occasions</b> (Weddings, Celebrations, Meetings and others).</li><li>Add each hall or lawn at <b>Spaces</b>.</li><li>Write a capacity only if the place confirmed it.</li><li>Fill in <b>Source</b>. Write where the facts come from. The website does not show it.</li><li>Click <b>Publish</b>.</li></ol>
+<p>The place then shows in the venue finder on the Weddings &amp; Events page.</p>
+<aside class="call call--caution"><b>CAUTION:</b> Never calculate a capacity from a floor area. Write only a capacity that the place confirmed.</aside>
+<h3 id="68-videos-and-the-photo-gallery">6.8 Videos and the photo gallery</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Open the place.</li><li>Click the <b>Videos &amp; gallery</b> tab.</li><li>To add a YouTube video, go to <b>Reviews</b> → <b>Videos</b> → <b>Add item</b>.</li><li>Open the video on YouTube. Copy its link from the address bar or from the <b>Share</b> button. Paste the link in <b>YouTube link</b>. The website finds the video from the link.</li><li>Write a <b>Title</b>. Select a <b>Kind</b> (Film or Review).</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/video-link.jpg" alt=""><figcaption><b>Figure 13</b> A new video. Paste the YouTube link in the first box.</figcaption></figure>
+<ol class="steps" style="counter-reset:s 5"><li>To add gallery photos, go to <b>Gallery</b> and drag the photos in.</li><li>Give each photo an <b>Alt</b> text and a <b>Category</b>.</li><li>Click <b>Publish</b>.</li></ol>
+<h2 id="7-tasks-offers-jobs-team-and-other-pages" class="chapter">7. Tasks: offers, jobs, team and other pages</h2>
+<h3 id="71-add-an-offer-or-a-package">7.1 Add an offer or a package</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Offers &amp; packages</b>.</li><li>Click the <b>+</b> (Create) symbol.</li><li>Write the <b>Title</b>. At <b>Page address</b>, click <b>Generate</b>.</li><li>Select <b>Kind</b>: offer or package.</li><li>At <b>Property</b>, select the place. Leave it empty if the offer is for all places.</li><li>Fill in <b>Summary</b> and <b>Includes</b>.</li><li>Optional: fill in <b>Price</b>. Select how it shows:<ul><li><b>A percentage off</b>: write the number only (20 for 20 % off).</li><li><b>A rate</b>: select the currency and write the number only (12500).</li><li><b>My own words</b>: write the price as text (Stay 3, pay 2).</li></ul></li><li>Add a photo.</li><li>Set <b>Show on the website</b> to on only when the offer is confirmed.</li><li>Click <b>Publish</b>.</li></ol>
+<figure><img src="file:///C:/Users/arjun/Downloads/citrine/docs/manual/img/offer.jpg" alt=""><figcaption><b>Figure 14</b> An offer in the Studio.</figcaption></figure>
+<aside class="call call--note"><b>NOTE:</b> The Offers page and its menu link show only when one or more offers are on the website.</aside>
+<p>To show the offer in the homepage popup, fill in <b>Homepage popup</b>.</p>
+<p>To stop an offer, set <b>Show on the website</b> to off. Then click <b>Publish</b>.</p>
+<h3 id="72-add-a-job-opening">7.2 Add a job opening</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Job openings</b>.</li><li>Click the <b>+</b> (Create) symbol.</li><li>Fill in <b>Title</b>, <b>Page address</b> (click <b>Generate</b>), <b>Department</b> and <b>Type</b>.</li><li>At <b>Property</b>, select the place. For a job in the central team, leave it empty and fill in <b>City</b>.</li><li>Fill in <b>Summary</b>, <b>Responsibilities</b> and <b>Requirements</b>. Write one line in each box.</li><li>Set <b>Posted</b> and <b>Deadline</b>.</li><li>Set <b>Show on the website</b> to on.</li><li>Click <b>Publish</b>.</li></ol>
+<p>The job leaves the website automatically after the deadline day.</p>
+<aside class="call call--caution"><b>CAUTION:</b> Do not write the salary. The website shows no prices or pay.</aside>
+<h3 id="73-add-or-change-a-team-member">7.3 Add or change a team member</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Team</b>.</li><li>Click the person, or click <b>+</b> (Create) for a new person.</li><li>Fill in <b>Name</b>, <b>Page address</b> (click <b>Generate</b>), <b>Job title</b> and <b>What they do</b>.</li><li>Add a <b>Photo</b>. Without a photo, the card shows the initials.</li><li>Click <b>Publish</b>.</li></ol>
+<aside class="call call--caution"><b>CAUTION:</b> Write only facts that the person confirmed.</aside>
+<h3 id="74-change-our-story-partner-with-us-or-the-careers-page">7.4 Change Our Story, Partner with us or the Careers page</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Brand pages</b>.</li><li>Click the page.</li><li>Change the words in the sections.</li><li>Click <b>Publish</b>.</li></ol>
+<aside class="call call--caution"><b>CAUTION:</b> Do not change <b>Page address</b> of a page that is on the website. Links to the old address stop.</aside>
+<h3 id="75-add-a-journal-article">7.5 Add a journal article</h3>
+<ol class="steps" style="counter-reset:s 0"><li>In the list, click <b>Journal articles</b>.</li><li>Click the <b>+</b> (Create) symbol.</li><li>Fill in <b>Title</b>, <b>Page address</b> (click <b>Generate</b>), <b>Date</b> and <b>Excerpt</b>.</li><li>Add a <b>Cover</b> photo.</li><li>Write the text in <b>Body</b>. You can add photos between the paragraphs.</li><li>Click <b>Publish</b>.</li></ol>
+<h2 id="8-photos" class="chapter">8. Photos</h2>
+<h3 id="81-good-photos">8.1 Good photos</h3>
+<ul><li>Use the original photo from the camera or the photographer. Do not use a photo from WhatsApp. WhatsApp makes photos small and less clear.</li><li>Use a wide (landscape) photo, at least 2000 pixels wide, for the large photos.</li><li>Use JPG or PNG files.</li></ul>
+<h3 id="82-replace-a-photo">8.2 Replace a photo</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Go to the photo field.</li><li>Click the <b>⋯</b> symbol on the photo, or the <b>Replace</b> button.</li><li>Click <b>Upload</b>.</li><li>Select the photo on your computer.</li><li>Write the <b>Alt</b> text. It tells what the photo shows, for people who cannot see it. Example: "Rooftop infinity pool at Le Crown Hotel at sunset".</li><li>Click <b>Publish</b>.</li></ol>
+<p>You can also drag a photo from your computer onto the photo field.</p>
+<h3 id="83-photos-are-not-cut">8.3 Photos are not cut</h3>
+<p>The website shows each photo as it is. You cannot cut (crop) a photo or select its centre point in the Studio. This rule keeps the design correct.</p>
+<p>If a photo shows badly on the website (for example, the top of a building is missing on a phone), tell the web team. They can set the position of the photo.</p>
+<h2 id="9-messages-from-the-studio" class="chapter">9. Messages from the Studio</h2>
+<p>The Studio checks your words when you type. It shows a message under the field.</p>
+<table><thead><tr><th>Colour</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td>Red</td><td>An error. You cannot publish.</td><td>Change the words. Then the message goes away.</td></tr><tr><td>Yellow</td><td>A warning. You can publish.</td><td>Read the message. Make sure that the words are correct.</td></tr></tbody></table>
+<table><thead><tr><th>Message is about</th><th>Reason</th><th>What to do</th></tr></thead><tbody><tr><td>"Required"</td><td>The field is necessary.</td><td>Fill in the field.</td></tr><tr><td>"managed by", "operated by", "run by"</td><td>The website does not show the role of Citrine at a place.</td><td>Remove the words.</td></tr><tr><td>"Book now", "Check availability"</td><td>The website has no booking system.</td><td>Use "Enquire" or "Plan your stay".</td></tr><tr><td>A number of places ("seven resorts")</td><td>The website counts the places itself.</td><td>Remove the number.</td></tr><tr><td>A price</td><td>Prices show only on offers.</td><td>Remove the price, or put it in an offer.</td></tr><tr><td>A state name on a brand page</td><td>Brand pages are for all places, in all countries.</td><td>Remove the state name.</td></tr><tr><td>Too long</td><td>The text is too long for the card or heading.</td><td>Make the text shorter.</td></tr><tr><td>Alt text</td><td>Each photo needs a description.</td><td>Write what the photo shows.</td></tr></tbody></table>
+<h2 id="10-problems-and-what-to-do" class="chapter">10. Problems and what to do</h2>
+<table><thead><tr><th>Problem</th><th>Possible cause</th><th>What to do</th></tr></thead><tbody><tr><td>The website does not show my change.</td><td>You did not click <b>Publish</b>.</td><td>Open the document. Click <b>Publish</b>.</td></tr><tr><td>The website does not show my change.</td><td>The browser shows an old copy.</td><td>Wait 1 minute. Refresh the page (<b>F5</b>).</td></tr><tr><td><b>Publish</b> is grey.</td><td>A field has a red message.</td><td>Find the red message. Correct the field.</td></tr><tr><td>I cannot sign in.</td><td>You used a different sign-in method.</td><td>Use the method from the invitation.</td></tr><tr><td>I cannot sign in.</td><td>Your invitation is not accepted.</td><td>Ask an administrator to send a new invitation.</td></tr><tr><td>"You do not have access".</td><td>Your role cannot edit.</td><td>Ask an administrator to change your role to Editor or Administrator.</td></tr><tr><td>I changed something by mistake.</td><td>—</td><td>Use History. Refer to <a href="#42-go-back-to-an-earlier-version">section 4.2</a>.</td></tr><tr><td>A place disappeared from the website.</td><td>Someone unpublished it.</td><td>Open the place. Click <b>Publish</b>.</td></tr><tr><td>The Google reviews do not show.</td><td>Google does not send them at this time.</td><td>Nothing to do in the Studio. Tell the web team.</td></tr><tr><td>The Studio shows "CORS" or a blank screen at a new address.</td><td>The new address is not on the list.</td><td>An administrator adds the address. Refer to <a href="#116-when-the-website-address-changes">section 11.6</a>.</td></tr></tbody></table>
+<h2 id="11-administrator-tasks-users-and-access" class="chapter">11. Administrator tasks: users and access</h2>
+<p>Administrators do these tasks at <b>https://www.sanity.io/manage</b>. Not in the Studio.</p>
+<h3 id="111-roles">11.1 Roles</h3>
+<table><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody><tr><td><b>Administrator</b></td><td>All. Edit, publish, invite and remove users, change project settings.</td></tr><tr><td><b>Editor</b></td><td>Edit and publish all documents. Cannot change users or settings.</td></tr><tr><td><b>Viewer</b></td><td>Look only. Cannot change.</td></tr></tbody></table>
+<aside class="call call--note"><b>NOTE:</b> The roles in the list depend on the Sanity plan. Use the roles that the list shows.</aside>
+<p>Give each person the smallest role that lets them do their work. Most editors need <b>Editor</b>.</p>
+<h3 id="112-invite-a-new-user">11.2 Invite a new user</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Go to <b>https://www.sanity.io/manage</b>.</li><li>Sign in.</li><li>Click the project <b>Citrine Hotels</b>.</li><li>Click <b>Members</b>.</li><li>Click <b>Invite members</b>.</li><li>Write the email address of the person.</li><li>Select the role (refer to 11.1).</li><li>Click <b>Send invite</b>.</li><li>Tell the person to open the email and click the link. Refer to <a href="#21-before-the-first-sign-in">section 2.1</a>.</li></ol>
+<h3 id="113-give-a-person-full-control-administrator">11.3 Give a person full control (administrator)</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Do the steps in 11.2.</li><li>At step 7, select <b>Administrator</b>.</li></ol>
+<p>To change the role of a person that is already a member:</p>
+<ol class="steps" style="counter-reset:s 0"><li>Go to <b>Members</b>.</li><li>Find the person.</li><li>Click the role next to the name.</li><li>Select the new role.</li></ol>
+<aside class="call call--caution"><b>CAUTION:</b> Keep at least 2 administrators. If the only administrator leaves, nobody can manage the users.</aside>
+<h3 id="114-remove-a-user">11.4 Remove a user</h3>
+<ol class="steps" style="counter-reset:s 0"><li>Go to <b>Members</b>.</li><li>Find the person.</li><li>Click the <b>⋯</b> symbol next to the name.</li><li>Click <b>Remove from project</b>.</li><li>Confirm.</li></ol>
+<p>The person cannot open the Studio after this. Their earlier changes stay.</p>
+<h3 id="115-give-the-project-to-the-client">11.5 Give the project to the client</h3>
+<p>Use this procedure when the client takes full control from the web team.</p>
+<ol class="steps" style="counter-reset:s 0"><li>Invite the client as <b>Administrator</b> (11.3).</li><li>Make sure that the client can sign in to the Studio.</li><li>Make sure that the client sees the <b>Members</b> page at sanity.io/manage.</li><li>Optional: the client removes the web team (11.4).</li></ol>
+<aside class="call call--note"><b>NOTE:</b> The website itself runs on Vercel, and the Google reviews use Google Cloud. These are separate accounts. Give access to them separately.</aside>
+<h3 id="116-when-the-website-address-changes">11.6 When the website address changes</h3>
+<p>Do these steps when the website moves to a new address, for example citrinehotels.com.</p>
+<ol class="steps" style="counter-reset:s 0"><li>Go to <b>https://www.sanity.io/manage</b> → <b>Citrine Hotels</b> → <b>API</b>.</li><li>At <b>CORS origins</b>, click <b>Add CORS origin</b>.</li><li>Write the new address, for example <code>https://citrinehotels.com</code>.</li><li>Select <b>Allow credentials</b>.</li><li>Click <b>Save</b>.</li><li>Do steps 2 to 5 again for <code>https://www.citrinehotels.com</code>.</li><li>At <b>Webhooks</b>, click the webhook <b>Site revalidate</b>.</li><li>Change the URL to the new address, for example <code>https://citrinehotels.com/api/revalidate</code>.</li><li>Click <b>Save</b>.</li></ol>
+<aside class="call call--caution"><b>CAUTION:</b> Do not change the webhook <b>Secret</b>. The website uses the same secret. If they are different, the website does not update after <b>Publish</b>.</aside>
+<h2 id="12-for-developers" class="chapter">12. For developers</h2>
+<p>This section is for the web team. The technical setup is in <a href="#">docs/cms-setup.md</a>. Read it first.</p>
+<h3 id="121-where-things-are">12.1 Where things are</h3>
+<table><thead><tr><th>Item</th><th>File</th></tr></thead><tbody><tr><td>Document types and fields</td><td><code>sanity/schema.ts</code></td></tr><tr><td>Content rules that the Studio checks</td><td><code>sanity/rules.ts</code></td></tr><tr><td>The Studio list on the left, the icons</td><td><code>sanity.config.ts</code></td></tr><tr><td>The "Start here" guide in the Studio</td><td><code>sanity/guide.tsx</code></td></tr><tr><td>Change from Sanity documents to website data</td><td><code>lib/cms/normalize.ts</code></td></tr><tr><td>Read from Sanity on the server</td><td><code>lib/cms/fetch.ts</code> (<code>getSite()</code>); in client components <code>useSite()</code></td></tr><tr><td>The data contract and the fallback content</td><td><code>data/</code></td></tr><tr><td>The webhook that refreshes pages</td><td><code>app/api/revalidate/route.ts</code></td></tr><tr><td>The first import</td><td><code>scripts/cms-seed.ts</code>, then <code>npx sanity dataset import</code></td></tr></tbody></table>
+<h3 id="122-rules-for-changes">12.2 Rules for changes</h3>
+<ul><li>Pages read content only through <code>lib/cms</code>. They never import content from <code>data/</code>. A test checks this.</li><li>A new field must exist in three places: the type in <code>data/</code>, the field in <code>sanity/schema.ts</code>, and the mapping in <code>lib/cms/normalize.ts</code> if its shape changes. Then run <code>npm test</code>.</li><li>Editors never crop a photo or set a focal point. The Studio has no hotspot or crop, the position fields are hidden, and <code>lib/cms/normalize.ts</code> ignores hotspot and crop data. Set <code>position</code> and <code>positionMobile</code> yourself when a photo needs it.</li><li>Give every new field a plain title and a description that an editor understands. Put rarely used fields on the <b>Advanced</b> tab of a place.</li><li>Update this manual and the "Start here" guide when a field or a procedure changes.</li><li>Before a change to places, navigation or layout ships, run <code>docs/browser-checks-overlap.mjs</code>.</li></ul>
+<h3 id="123-environment-variables">12.3 Environment variables</h3>
+<p>The list is in <code>.env.example</code>. The Sanity variables are <code>NEXT_PUBLIC_SANITY_PROJECT_ID</code> (<code>qxy2gjkc</code>), <code>NEXT_PUBLIC_SANITY_DATASET</code> (<code>production</code>), <code>SANITY_REVALIDATE_SECRET</code> and, for a private dataset only, <code>SANITY_API_READ_TOKEN</code>. Never commit their values.</p>
+<aside class="call call--caution"><b>CAUTION:</b> Do not import the seed again with <code>--replace</code>. It overwrites the changes of the editors.</aside></main></body></html>

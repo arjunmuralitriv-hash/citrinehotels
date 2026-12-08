@@ -100,7 +100,7 @@ An administrator must invite you first. You get an email from Sanity. Refer to [
 4. Click the sign-in method that you used before (Google, GitHub, or E-mail / password).
 5. Sign in.
 
-> **Figure 1:** The sign-in screen. *(Picture to be added.)*
+![Figure 1: The sign-in screen.](manual/img/sign-in.png)
 
 > **NOTE:** Use the same sign-in method each time. A different method can make a second account that has no access.
 
@@ -108,7 +108,7 @@ An administrator must invite you first. You get an email from Sanity. Refer to [
 
 ## 3. The parts of the Studio
 
-> **Figure 2:** The Studio after sign-in. *(Picture to be added.)*
+![Figure 2: The Studio after sign-in. The list is on the left. The guide "Start here" is open.](manual/img/studio-guide.jpg)
 
 | Part | Where | What it does |
 | --- | --- | --- |
@@ -117,8 +117,11 @@ An administrator must invite you first. You get an email from Sanity. Refer to [
 | The document | Middle | The boxes that you fill in for one item (one place, one offer). |
 | Tabs | Top of a place | Divide a place into parts: **Basics**, **Stay page**, **Coming soon page**, **Weddings & events**, **Videos & gallery**, **Advanced**. |
 | **Publish** | Bottom right | Sends your changes to the website. |
-| The arrow next to **Publish** | Bottom right | Opens more actions: **Unpublish**, **Discard changes**, **Duplicate**, **Delete**. |
-| History (clock symbol) | Top right of a document | Shows earlier versions. You can restore one. |
+| The **⋯** symbol next to **Publish** | Bottom right | Opens more actions: **Discard changes** (only when you have a draft), **Duplicate**, **Delete**. |
+| **Published** and **Draft** | Top left of a document | Click **Published** to see the version that is on the website. The **Unpublish** button is there. |
+| The **⋯** symbol at the top right | Top right of a document | Opens **History** (earlier versions) and other tools. |
+
+![Figure 3: A place in the Studio. The tabs are at the top. Publish is at the bottom right.](manual/img/place-basics.jpg)
 
 ### 3.1 Words used in this manual
 
@@ -145,17 +148,24 @@ An administrator must invite you first. You get an email from Sanity. Refer to [
 
 ### 4.1 Cancel your changes before you publish
 
-1. Click the arrow next to **Publish**.
+1. Click the **⋯** symbol next to **Publish** (bottom right).
 2. Click **Discard changes**.
-3. Click **Discard** to confirm.
+3. Click **Discard changes** again to confirm.
+
+![Figure 4: The ⋯ symbol next to Publish, with Discard changes.](manual/img/discard.jpg)
+
+> **NOTE:** You can get a discarded draft back from **History**. Refer to section 4.2.
 
 ### 4.2 Go back to an earlier version
 
 1. Open the document.
-2. Click the clock symbol (History) at the top right.
-3. Click the version that you want.
-4. Click **Restore**.
-5. Click **Publish**.
+2. Click the **⋯** symbol at the top right of the document.
+3. Click **History**.
+4. Click the version that you want.
+5. Click **Restore**.
+6. Click **Publish**.
+
+![Figure 5: The ⋯ symbol at the top right, with History.](manual/img/history-menu.jpg)
 
 ---
 
@@ -180,6 +190,8 @@ An administrator must invite you first. You get an email from Sanity. Refer to [
 | The footer | **Footer** |
 | The title and description in Google | **Google search listing** |
 
+![Figure 6: The Homepage document in the Studio.](manual/img/homepage.jpg)
+
 > **NOTE:** The place cards, the offers and the questions come from their own documents. To change them, refer to
 > [section 6](#6-tasks-places) and [section 7](#7-tasks-offers-jobs-team-and-other-pages).
 
@@ -196,10 +208,12 @@ same photo also shows on the card of the place.
 6. Write the **Alt** text. It tells what the photo shows.
 7. Click **Publish**.
 
-> **Figure 3:** Main photo on the Basics tab. *(Picture to be added.)*
+![Figure 7: Main photo on the Basics tab of a place.](manual/img/main-photo.jpg)
 
 The words under the slideshow photo come from the same place:
 **Name** · **Location line** · **Homepage fact**.
+
+![Figure 8: The homepage slideshow on the website. The words under the headline are Name · Location line · Homepage fact of the place.](manual/img/site-hero.jpg)
 
 ### 5.3 Change the questions at the bottom of the homepage
 
@@ -231,12 +245,16 @@ The words under the slideshow photo come from the same place:
 
 1. In the list, click **Our places**.
 2. Click the **+** (Create) symbol at the top of the list.
+
+![Figure 9: The list Our places. The + symbol is at the top of the list.](manual/img/places-list.jpg)
+
 3. On the **Basics** tab, write the **Name**.
 4. At **Page address**, click **Generate**. The Studio makes the address from the name.
 5. Fill in all the fields that have a red message. Refer to the table below.
 6. Add the **Main photo**. Refer to [section 8](#8-photos).
 7. Click the **Coming soon page** tab.
-8. Fill in **Google search listing**, **Eyebrow**, **Lede**, **Expect**, **Notify** and **Meanwhile**.
+8. Fill in **Google search listing**, **Label above the title**, **Line under the title**, **What to expect**,
+   **Ask to be told when it opens** and **Other places to stay meanwhile**.
 9. Click **Publish**.
 10. Open the website. Make sure that the new card shows and that its page shows "coming soon".
 
@@ -256,7 +274,7 @@ The words under the slideshow photo come from the same place:
 > **NOTE:** The website puts places in groups: first the country, then the region. A new country or region gets its
 > own group automatically.
 
-> **Figure 4:** A new place with the Basics tab. *(Picture to be added.)*
+![Figure 10: The Coming soon page tab of a place.](manual/img/coming-soon.jpg)
 
 ### 6.3 Change a coming soon place into an open place
 
@@ -266,6 +284,9 @@ The words under the slideshow photo come from the same place:
 4. Fill in the fields of the page. The fields with a red message are necessary. The other fields are optional.
 5. Add the **Top photo** of the page.
 6. Click **Publish**.
+
+![Figure 11: The Stay page tab of a place.](manual/img/stay-page.jpg)
+
 7. Open the page of the place on the website.
 8. Make sure that the full page shows.
 
@@ -319,9 +340,11 @@ Use this procedure when a place leaves the group or closes for a long time.
 
 1. In the list, click **Our places**.
 2. Click the place.
-3. Click the arrow next to **Publish**.
-4. Click **Unpublish**.
-5. Click **Unpublish** to confirm.
+3. At the top left of the document, click **Published**. The Studio shows the version that is on the website.
+4. At the bottom right, click the red **Unpublish** button.
+5. If the Studio asks you to confirm, click **Unpublish**.
+
+![Figure 12: The published version of a place, with the red Unpublish button.](manual/img/unpublish.jpg)
 
 The website removes the card, the page and the menu link in approximately 1 minute. The place stays in the Studio.
 
@@ -338,7 +361,7 @@ The website removes the card, the page and the menu link in approximately 1 minu
 > **WARNING:** Delete removes the place from the Studio and from the website. Use **Unpublish** if you are not sure.
 
 1. Unpublish the place (steps above).
-2. Click the arrow next to **Publish**.
+2. Click the **⋯** symbol next to **Publish**.
 3. Click **Delete**.
 4. Click **Delete now** to confirm.
 
@@ -364,6 +387,9 @@ The place then shows in the venue finder on the Weddings & Events page.
 4. Open the video on YouTube. Copy its link from the address bar or from the **Share** button.
    Paste the link in **YouTube link**. The website finds the video from the link.
 5. Write a **Title**. Select a **Kind** (Film or Review).
+
+![Figure 13: A new video. Paste the YouTube link in the first box.](manual/img/video-link.jpg)
+
 6. To add gallery photos, go to **Gallery** and drag the photos in.
 7. Give each photo an **Alt** text and a **Category**.
 8. Click **Publish**.
@@ -387,6 +413,8 @@ The place then shows in the venue finder on the Weddings & Events page.
 8. Add a photo.
 9. Set **Show on the website** to on only when the offer is confirmed.
 10. Click **Publish**.
+
+![Figure 14: An offer in the Studio.](manual/img/offer.jpg)
 
 > **NOTE:** The Offers page and its menu link show only when one or more offers are on the website.
 
@@ -536,8 +564,6 @@ Give each person the smallest role that lets them do their work. Most editors ne
 7. Select the role (refer to 11.1).
 8. Click **Send invite**.
 9. Tell the person to open the email and click the link. Refer to [section 2.1](#21-before-the-first-sign-in).
-
-> **Figure 5:** The Members page at sanity.io/manage. *(Picture to be added.)*
 
 ### 11.3 Give a person full control (administrator)
 
