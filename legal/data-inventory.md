@@ -19,6 +19,7 @@ No accounts and no payments. Analytics and marketing tags (below) load only with
 |---|---|---|---|---|---|
 | `citrine-consent` | localStorage | `lib/consent.ts` | Cookie settings choices, with time and version | Strictly necessary | Until cleared |
 | `citrine-hero-paused` | sessionStorage | `components/hero/Hero.tsx` | Slideshow paused by the visitor | Strictly necessary (requested) | Tab |
+| `citrine-intro` | sessionStorage | `app/layout.tsx` (head script) | Opening logo already shown this visit | Strictly necessary (requested) | Tab |
 | `citrine-featured-closed` | sessionStorage | `components/offers/FeaturedOffer.tsx` | Featured offer closed by the visitor | Strictly necessary (requested) | Tab |
 | `citrine-featured-turn` | localStorage | `components/offers/FeaturedOffer.tsx` | Rotate the featured offer between visits | Preferences (switchable) | Until cleared |
 | `citrine-review` | cookie (session) | `components/ReviewMode.tsx` | Team review mode, only via a review link | Strictly necessary for that use | Browser session |

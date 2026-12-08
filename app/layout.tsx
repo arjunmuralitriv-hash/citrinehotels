@@ -33,8 +33,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
-/* Runs before first paint: marks that JS runs (transparent nav) and, unless reduced motion is set, that entrances may hide content. */
-const motionScript = `document.documentElement.setAttribute("data-js","");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute("data-motion","")`;
+/* Runs before first paint: marks that JS runs (transparent nav) and, unless reduced motion is set, that entrances may hide
+   content and, on the first homepage load of a visit, that the logo opener shows (components/hero/LogoOpener.tsx; it clears
+   the mark itself, and the 5 s timer does if its script never runs). */
+const motionScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-motion","");try{if(location.pathname==="/"&&!sessionStorage.getItem("citrine-intro")){sessionStorage.setItem("citrine-intro","1");d.setAttribute("data-intro","");setTimeout(function(){d.removeAttribute("data-intro")},5000)}}catch(e){}}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

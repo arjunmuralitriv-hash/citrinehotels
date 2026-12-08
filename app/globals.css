@@ -406,6 +406,14 @@
   html[data-motion] :is(.group-label, .group-items > li) { animation: hero-index-in var(--duration-slower) var(--easing-emphasized) calc(700ms + var(--i, 0) * 80ms) backwards; }
   html[data-motion] .pause-btn { animation: hero-fade var(--duration-slower) var(--easing-emphasized) 700ms backwards; }
   html[data-motion] .dock-wrap { animation: hero-rise var(--duration-reveal) var(--easing-emphasized) 820ms backwards; }
+  /* The logo opener (components/hero/LogoOpener.tsx): up only while the head script's data-intro is set; the hero's entrance
+     waits under it, paused, and runs as it lifts. White ground, the logo as rendered from the client's PDF. */
+  .intro { display: none; position: fixed; inset: 0; z-index: 2147482000; place-items: center; background: #FFFFFF; }
+  html[data-intro] .intro { display: grid; }
+  html[data-intro] .consent { visibility: hidden; } /* a popover sits in the top layer, above any z-index: it waits for the hand-over */
+  .intro .logo { width: 200px; opacity: 0; }
+  @media (min-width: 1024px) { .intro .logo { width: 260px; } }
+  html[data-intro] :is(.hero-slide:first-child img, .hero-title, .hero-place, .hero-sub, .group-label, .group-items > li, .pause-btn, .dock-wrap) { animation-play-state: paused; }
   /* Our Team: portraits lift (no fade, so LCP isn't held back), names fade up, 120 ms apart (--stagger-loose). */
   /* ---------- Our Team: editorial header signed with the butterfly, portrait grid, facts strip ---------- */
   .team-rule { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }

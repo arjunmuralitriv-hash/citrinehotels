@@ -385,6 +385,7 @@ export const terms: LegalDoc = {
 export const storageKeys = [
   { name: "citrine-consent", where: "Local storage", purpose: "Remembers your choices in Cookie settings", kind: "Strictly necessary", lasts: "Until you clear this site’s data" },
   { name: "citrine-hero-paused", where: "Session storage", purpose: "Remembers that you paused the homepage slideshow", kind: "Strictly necessary", lasts: "Until you close the tab" },
+  { name: "citrine-intro", where: "Session storage", purpose: "Remembers that the opening logo has been shown, so it plays only once a visit", kind: "Strictly necessary", lasts: "Until you close the tab" },
   { name: "citrine-featured-closed", where: "Session storage", purpose: "Remembers that you closed the featured offer", kind: "Strictly necessary", lasts: "Until you close the tab" },
   { name: "citrine-featured-turn", where: "Local storage", purpose: "Shows a different featured offer on your next visit", kind: "Preferences (you can turn it off)", lasts: "Until you clear this site’s data" },
   { name: "citrine-review", where: "Cookie", purpose: "Turns on the review mode Citrine’s team uses to check the website; set only when someone opens a review link", kind: "Strictly necessary", lasts: "Until you close the browser" },

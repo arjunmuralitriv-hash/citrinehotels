@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/hero/Hero";
+import { LogoOpener } from "@/components/hero/LogoOpener";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquiryDock } from "@/components/enquiry/EnquiryDock";
 import { Feature, Intro, Journal, Offers, Places, PlanYourStay, Proof, Questions, WaysToStay } from "@/components/sections/Sections";
@@ -41,6 +42,7 @@ export default async function Home() {
   });
   return (
     <>
+      <LogoOpener />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
