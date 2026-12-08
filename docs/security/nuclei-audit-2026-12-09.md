@@ -2,7 +2,7 @@
 
 Target: `https://citrinehotels.vercel.app` (production, Next.js 16 on Vercel). This host only: no other domains, no Sanity, Google or YouTube services. Nuclei v3.11.1 (official Windows build, SHA-256 checked against the release checksums), templates v10.5.4.
 
-**Result in one line:** nuclei found nothing above `info`. But Vercel's firewall started challenging the scanner within seconds, so the HTTP templates mostly saw Vercel's challenge page instead of the site. The HTTP part of the scan is **inconclusive**, and should be run again from an allowed IP (see "Re-running"). The TLS scan and a by-hand review of the code found no real vulnerabilities. One small hardening fix was made.
+**Result in one line:** nuclei found nothing above `info`, and every HTTP match was a false positive taken from Vercel's challenge page. Vercel's firewall challenged the scanner on all three HTTP runs, the last two even with a bypass rule for the scanning IP in place. About 97 % of the recorded responses were the challenge page, so nuclei saw little of the real site. Treat the HTTP part as **mostly blocked, not as a clean bill of health**. The TLS scan and a by-hand review of the code found no real vulnerabilities. One small hardening fix was made.
 
 ## Commands
 
@@ -13,6 +13,13 @@ nuclei -u https://citrinehotels.vercel.app -type http,ssl \
   -etags dos,fuzz,fuzzing,intrusive,bruteforce,brute-force,default-login,osint,headless,oast \
   -ni -duc -rl 10 -c 5 -timeout 10 -retries 1 -jsonl -o nuclei-results.jsonl
 ```
+
+Run 2, HTTP after the user added a Vercel firewall bypass for the scanning IP (completed): the same flags with `-type http`, 9,433 templates, 17,101 requests in 24 min.
+
+Run 3, focused and slower, every response stored (completed). Two passes with the same exclusions at `-rl 4 -c 2 -sresp`:
+
+- `-t http/exposures -t http/misconfiguration -t http/technologies`: 2,853 templates, 5,451 requests
+- `-tags nextjs,next-js,vercel,sanity,nodejs,cors,cache,headers,ssrf,redirect,xss,lfi`: 2,344 templates, 5,854 requests
 
 TLS only (completed):
 
@@ -33,7 +40,13 @@ nuclei -u citrinehotels.vercel.app:443 -type ssl -ni -duc -rl 10 -c 5 -timeout 1
 
 ## What happened to the HTTP scan
 
-Once the scan started, every request (from nuclei and from plain `curl`) got `403` with `X-Vercel-Mitigated: challenge` and Vercel's JavaScript challenge page. The first two `curl` checks before that got `200`. Vercel's bot and attack protection noticed the scanning and challenged the IP. That is a **positive result** (the platform firewall reacts to automated scanning), but it also means nuclei could not see the real responses. The run was stopped with 0 matches instead of sending about 10,000 templates at a challenge page. Getting past the challenge is not something this audit does; it has to be allowed on Vercel's side (see below).
+Once the scan started, every request (from nuclei and from plain `curl`) got `403` with `X-Vercel-Mitigated: challenge` and Vercel's JavaScript challenge page. The first two `curl` checks before that got `200`. Vercel's bot and attack protection noticed the scanning and challenged the IP. That is a **positive result** (the platform firewall reacts to automated scanning), but it also means nuclei could not see the real responses. The run was stopped with 0 matches instead of sending about 10,000 templates at a challenge page. Getting past the challenge is not something this audit does; it has to be allowed on Vercel's side.
+
+**Run 2 (bypass rule in place).** It started clean (`200`), but the challenge was back by 00:45 at the latest, about 15 minutes in. All 11 matches (10 × `http-missing-security-headers`, 1 × `tech-detect: astro`) came from the "Vercel Security Checkpoint" page, which is a 403 built with Astro. The site's own pages send HSTS, CSP, `nosniff`, Referrer-Policy and Permissions-Policy, and they are Next.js. **All 11 are false positives.**
+
+**Run 3 (stored responses).** 3,719 response files were stored, and 3,683 of them (99 %) were the challenge page. Of 9,510 recorded status lines, 9,181 were `403`. The rest were `400` (Vercel refusing malformed paths such as `\..\..\Windows\win.ini`, before the app), `404`, `405` and `308`, plus three `200`s (two for `GET /`, one for `POST /mcp`). The 21 matches were the same header and Astro false positives, again from challenge pages. A bypass rule by IP evidently doesn't exempt traffic that Vercel's managed attack/bot rules flag by its pattern (probe paths such as `/.env`), so a full nuclei pass against this deployment isn't possible as it is set up today.
+
+Seen in passing: `POST` to an unknown page (e.g. `/mcp`) answers `200` with the prerendered not-found page (`X-Matched-Path: /_not-found`), while `GET` correctly answers `404` (`proxy.ts:105`'s rewrite status is not kept for POST). Harmless (a static page, no data, no action), but it can make scanners report a false "exposed endpoint".
 
 ## Confirmed findings
 
@@ -71,7 +84,7 @@ Hardening fixed in this change (Low):
 
 ## What nuclei can't cover
 
-- The HTTP template run, this time, because of the firewall challenge (above).
+- Most of the HTTP templates, here, because Vercel's firewall answered about 97 % of the requests with its challenge page even with a bypass rule (above). The firewall itself is a real layer of protection, but templates that never reached the app prove nothing about the app.
 - Authenticated areas: the Sanity Studio's permissions and roles live in Sanity's project settings, not on this host.
 - Webhook signature cryptography and replay. Nuclei can't produce valid signatures; the code uses `next-sanity`'s HMAC check.
 - Business logic: enquiry abuse rates, Turnstile configuration, email content.
@@ -80,6 +93,9 @@ Hardening fixed in this change (Low):
 
 ## Re-running the HTTP scan
 
-1. In the Vercel dashboard, open Project → Firewall and add a temporary **bypass** rule for your own public IP. Or briefly turn off Attack Challenge Mode or bot protection. This is a change only the account owner should make.
-2. Run the first command above again from that IP.
-3. Remove the bypass rule afterwards.
+An IP bypass rule was tried (run 2 and run 3) and was not enough. To get a full pass, either:
+
+1. Scan a local production build (`npm run build && npm start`, then `nuclei -u http://localhost:3000 …`). This tests the app itself, without Vercel's firewall. Or:
+2. In the Vercel dashboard, briefly turn off Attack Challenge Mode and the managed bot/attack rulesets, run the scan, and turn them back on straight away. Only the account owner should do this. It leaves the production site exposed while the scan runs.
+
+Remove the temporary IP bypass rule added for runs 2 and 3.
