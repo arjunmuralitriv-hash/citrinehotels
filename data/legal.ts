@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.5", updated: "8 December 2026", draft: true };
+export const legalMeta = { version: "0.6", updated: "9 December 2026", draft: true };
 /** The legal pages' hero: Hondaafushi's palms at dawn, a quiet photo (user, 2026-12-06: a full-screen hero on every page). */
 export const legalHero = { src: "/images/hondaafushi/hondaafushi-beach-palms-dawn.webp", position: "50% 60%" };
 
@@ -367,7 +367,7 @@ export const terms: LegalDoc = {
       id: "law",
       heading: "15. Governing law and jurisdiction",
       blocks: [
-        p("15.1 These Terms are governed by and construed in accordance with the laws of India. Subject to section 15.2, the courts at Thiruvananthapuram, Kerala shall have exclusive jurisdiction over any dispute arising out of or in connection with these Terms or the Website. [[Choice of courts to be confirmed by counsel]]"),
+        p("15.1 These Terms shall be governed by and construed in accordance with the laws of India. Subject to Clause 15.2 and applicable statutory provisions, the courts of competent jurisdiction in Thiruvananthapuram, Kerala, India, shall have exclusive jurisdiction over disputes arising out of or in connection with these Terms or the use of the Website."),
         p("15.2 Nothing in this section limits your right, as a consumer, to file a complaint before a Consumer Disputes Redressal Commission having jurisdiction under the Consumer Protection Act, 2019, or any non-excludable right under the law of the country in which you live."),
       ],
     },
