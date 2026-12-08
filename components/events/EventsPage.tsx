@@ -281,11 +281,13 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
               </h2>
               {page.enquiry.text && <p className="text-body-lg text-fg-secondary">{page.enquiry.text}</p>}
               <ul className="grid gap-3 font-ui text-ui text-fg-primary">
-                <li>
-                  <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={telHref(contact.mobiles[0])}>
-                    <PhoneIcon className="size-5 flex-none" /> Call {contact.mobiles[0].label}
-                  </a>
-                </li>
+                {contact.mobiles.map((m) => (
+                  <li key={m.tel}>
+                    <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={telHref(m)}>
+                      <PhoneIcon className="size-5 flex-none" /> Call {m.label}
+                    </a>
+                  </li>
+                ))}
                 <li>
                   <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={telHref(contact.tollFree)}>
                     <PhoneIcon className="size-5 flex-none" /> {contact.tollFree.label} (toll free in India)

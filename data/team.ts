@@ -60,7 +60,7 @@ export const team: TeamMember[] = [
     role: "Founded Citrine, leads it as CEO and Managing Director, and sets the course for every place we welcome guests to.",
     // built only from sourced facts: content/external/citrine-company-research.md and prasad-manjali-due-diligence.md
     bio: [
-      "Mr Prasad Manjali set up Citrine Hospitality Ventures in Thiruvananthapuram in September 2018, with Mr Samson Benedict, and has led it ever since as CEO and Managing Director.",
+      "Mr Prasad Manjali started Citrine in Thiruvananthapuram in 2016 with Mr Samson Benedict, set it up as Citrine Hospitality Ventures in September 2018, and has led it ever since as CEO and Managing Director.",
       "He was quick to take Citrine beyond rooms. In December 2019, with KIMS Healthcare, Citrine launched KIMS Health First, inviting visitors from overseas to Thiruvananthapuram for health check-ups; Eat by Citrine, the company's own food brand, followed.",
       "When the pandemic closed hotels in 2020, he spoke up for the people who keep them running, asking for loan moratoriums and wage support for hospitality staff, and making the case that Wayanad would be the first destination in the state to recover.",
       // KTM Society committee 2025-27: unverified search snippets; the user asked for it (2026-12-07) [ST-07]
@@ -88,7 +88,7 @@ export const team: TeamMember[] = [
     title: "COO and Director",
     role: "Runs operations as COO: everything that has to go right between your first enquiry and the morning you leave.",
     bio: [
-      "Mr Samson Benedict set up Citrine Hospitality Ventures in Thiruvananthapuram in September 2018, with Mr Prasad Manjali, and has been a director from the first day.",
+      "Mr Samson Benedict started Citrine in Thiruvananthapuram in 2016 with Mr Prasad Manjali, and has been a director of Citrine Hospitality Ventures since it was set up in September 2018.",
       "As Chief Operating Officer he looks after how our places run day to day: the teams on the ground, the standards they keep, and the many small things a guest should never have to think about.",
     ],
     photo: { ...webp("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)

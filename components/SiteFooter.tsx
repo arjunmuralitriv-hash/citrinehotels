@@ -65,7 +65,7 @@ export async function SiteFooter() {
     title: "Reservations",
     items: [
       { label: contact.tollFree.label, href: telHref(contact.tollFree), note: `Toll free in India, ${contact.tollFreeHours.label}` },
-      { label: reservations.label, href: telHref(reservations), note: `Reservations, ${contact.reservationHours.label}` },
+      ...contact.mobiles.map((m) => ({ label: m.label, href: telHref(m), note: `Reservations, ${contact.reservationHours.label}` })),
       { label: contact.email, href: mailHref, note: "Email" },
       { label: officeLine, note: "Office" },
     ],

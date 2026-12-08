@@ -121,7 +121,7 @@ export const storyPage: InfoPage = {
   eyebrow: "Our story",
   // the company's own line from its 2022 site (research §5); the client may confirm or replace it (research §9, question 7)
   h1: "Hospitality beyond borders",
-  intro: "It began in Thiruvananthapuram in 2018, with two people and a belief about how hotels should be looked after. Since then it has taken us to forests and lakes, hill towns and tea country, heritage houses, beaches and islands, and across borders.",
+  intro: "It began in Thiruvananthapuram in 2016, with two people and a belief about how hotels should be looked after. Since then it has taken us to forests and lakes, hill towns and tea country, heritage houses, beaches and islands, and across borders.",
   hero: { src: "/images/brand/hospitality-lobby.webp", position: "50% 50%" },
   figures: true,
   // Storytelling (user, 2026-12-07: "something people would love to read"), built only from sourced facts:
@@ -131,7 +131,7 @@ export const storyPage: InfoPage = {
       kind: "text",
       heading: "Where it began",
       paragraphs: [
-        "In September 2018, Mr Prasad Manjali and Mr Samson Benedict set up Citrine Hospitality Ventures in Thiruvananthapuram. They started with one conviction, and it still shapes everything we do.",
+        "In 2016, Mr Prasad Manjali and Mr Samson Benedict started Citrine in Thiruvananthapuram, and in September 2018 they set it up as Citrine Hospitality Ventures. They started with one conviction, and it still shapes everything we do.",
         // a statement of belief for the client to approve, not a historical claim [ST-01]
         "A hotel is at its best when the people looking after it care for it as its owners do. So that is how we work: we welcome the guests, lead the teams, keep the standards, and fill the rooms through our own sales, marketing and reservations, on behalf of the people who own each place.",
       ],
@@ -140,7 +140,7 @@ export const storyPage: InfoPage = {
       kind: "steps",
       heading: "The story so far",
       items: [
-        { title: "2018 · A beginning", text: "Two founders in Thiruvananthapuram, with a plan to look after hotels and resorts the way their owners would." },
+        { title: "2016 · A beginning", text: "Two founders in Thiruvananthapuram, with a plan to look after hotels and resorts the way their owners would." },
         // [BK], Brand Kerala, Dec 2019; the client asked for it in the history (2026-12-07)
         { title: "2019 · Care beyond the room", text: "With KIMS Healthcare we launched KIMS Health First, inviting visitors from overseas to Thiruvananthapuram for health check-ups at KIMS." },
         // [TNL], Tourism News Live, Aug 2020

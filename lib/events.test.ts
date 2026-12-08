@@ -7,7 +7,8 @@ import { eventPages, paths } from "../data/event-pages.ts";
 import { emptyEventEnquiry, validateEventEnquiry, type EventEnquiryData } from "./event-enquiry-validation.ts";
 
 const strings = (o: unknown): string[] => (typeof o === "string" ? [o] : o && typeof o === "object" ? Object.values(o).flatMap(strings) : []);
-const numbers = (s: string) => s.match(/\d+(\.\d+)?/g) ?? [];
+// "1,500" is one number, 1500
+const numbers = (s: string) => (s.match(/\d{1,3}(,\d{3})+|\d+(\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, ""));
 const has = (source: string, n: string) => new RegExp(`(^|[^\\d.])${n.replace(".", "\\.")}([^\\d]|$)`).test(source);
 
 test("a venue card shows no number that is not in that venue's data", () => {
@@ -36,12 +37,22 @@ test("a guest band hides a venue only when its confirmed capacity is below the b
   const band = (label: string) => guestBands.find((b) => b.label === label)!.min;
   assert.ok(fitsBand(amritha, band("151–300")));
   assert.ok(!fitsBand(amritha, band("More than 300")));
-  assert.ok(fitsBand(lotus, band("More than 300")), "no confirmed figure: always stays, marked Ask us");
-  assert.equal(capacityLine(lotus), "Ask us");
+  const wave = eventVenues.find((v) => v.slug === "wave-water-front-resort-wayanad")!;
+  assert.ok(fitsBand(lotus, band("More than 300")));
+  assert.ok(fitsBand(wave, band("11–50")));
+  assert.ok(!fitsBand(wave, band("51–150")));
+  assert.ok(fitsBand({ ...wave, largestConfirmed: undefined }, band("More than 300")), "no confirmed figure: always stays, marked Ask us");
+  assert.equal(capacityLine({ ...wave, largestConfirmed: undefined }), "Ask us");
+  assert.equal(capacityLine(lotus), "1,500 guests");
 });
 
-test("only Amritha has a confirmed capacity, and no capacity is worked out from a floor area", () => {
-  assert.deepEqual(eventVenues.filter((v) => v.largestConfirmed).map((v) => v.slug), ["amritha-heritage-thiruvananthapuram"]);
+test("only the capacities the user confirmed, and none worked out from a floor area", () => {
+  // Amritha 200 (its own site), Wave 50 and Lotus Desaru 1,500 (user, 2026-12-09)
+  assert.deepEqual(Object.fromEntries(eventVenues.filter((v) => v.largestConfirmed).map((v) => [v.slug, v.largestConfirmed!.value])), {
+    "wave-water-front-resort-wayanad": 50,
+    "amritha-heritage-thiruvananthapuram": 200,
+    "lotus-desaru-beach-resort": 1500,
+  });
   for (const v of eventVenues) for (const s of v.spaces) if (s.size) assert.equal(s.capacity, undefined, `${v.slug} ${s.name}`);
 });
 

@@ -9,6 +9,7 @@ import { clean, grouped, toContent, type RawContent } from "./cms/normalize.ts";
 import { toDocuments, type Doc } from "./cms/seed.ts";
 import { maxLength, textError, textWarning, type Mode } from "../sanity/rules.ts";
 import { priceLabel } from "../data/offers.ts";
+import { finderVenues } from "../data/events.ts";
 
 const host = { projectId: "p", dataset: "d" };
 const raw = (docs: Doc[]): RawContent => {
@@ -81,6 +82,18 @@ test("a property added in the CMS gets a page, a sitemap entry and a place in th
   assert.ok(sitePagesOf(c).includes("/stays/new-place"));
   // a new country goes to the end, as a group of its own
   assert.equal(c.properties.at(-1)!.slug, "new-place");
+});
+
+test("a place switched to 'Weddings & events only' is a venue and nothing else", () => {
+  const docs = toDocuments(localContent, asPath);
+  const amritha = docs.find((d) => d._id === "property-amritha-heritage-thiruvananthapuram")!;
+  const only = { ...structuredClone(amritha), _id: "property-hall", slug: { _type: "slug", current: "hall" }, name: "A Hall", venueOnly: true };
+  const c = toContent(raw([...docs, only]), host);
+  assert.ok(!c.properties.some((p) => p.slug === "hall"));
+  assert.ok(!sitePagesOf(c).includes("/stays/hall"));
+  const listed = finderVenues(c).find((f) => f.venue.slug === "hall");
+  assert.equal(listed?.property.name, "A Hall");
+  assert.equal(listed?.property.place, amritha.place);
 });
 
 // Pages and components read content from lib/cms (getSite, useSite), so a publish reaches them; a direct import of a

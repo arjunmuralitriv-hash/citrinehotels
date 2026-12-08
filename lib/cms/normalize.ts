@@ -69,15 +69,18 @@ export function grouped<T extends { country: string; region: string }>(list: T[]
 export function toContent(raw: RawContent, host: ImageHost): Content {
   const slugs = new Map([...raw.properties, ...raw.team, ...raw.offers, ...raw.infoPages, ...raw.articles, ...(raw.jobs ?? [])].map((d) => [d._id.replace(/^drafts\./, ""), slugOf(d)]));
   const c = <T,>(v: unknown) => clean(v, host, slugs) as T;
-  type P = Content["properties"][number] & { page?: object; comingSoon?: object; venue?: object; reviews?: object; gallery?: Content["galleries"][string]; amenities?: Content["amenities"][string]; order?: number };
-  const props = grouped(c<P[]>(raw.properties));
+  type P = Content["properties"][number] & { page?: object; comingSoon?: object; venue?: object; reviews?: object; gallery?: Content["galleries"][string]; amenities?: Content["amenities"][string]; order?: number; venueOnly?: boolean };
+  const all = grouped(c<P[]>(raw.properties));
+  // "Weddings & events only": listed on the venue pages and nowhere else (no stay page, lists, nav or sitemap)
+  const props = all.filter((p) => !p.venueOnly);
+  const card = ({ page, comingSoon, venue, reviews, gallery, amenities, order, venueOnly, ...p }: P) => p;
   const withSlug = <K extends keyof P>(k: K) => props.flatMap((p) => (p[k] ? [{ ...(p[k] as object), slug: p.slug }] : []));
   const bySlug = <K extends keyof P>(k: K) => Object.fromEntries(props.flatMap((p) => (p[k] ? [[p.slug, p[k]]] : [])));
   // the Homepage document, section by section over the files' copy, so a section not yet filled in still reads well
   const home = raw.home ? c<Partial<Content["home"]>>(raw.home) : {};
   return {
     home: { ...homeCopy, ...Object.fromEntries(Object.entries(home).filter(([k]) => k in homeCopy)) } as Content["home"],
-    properties: props.map(({ page, comingSoon, venue, reviews, gallery, amenities, order, ...p }) => p),
+    properties: props.map(card),
     // lists the types require but an editor may leave empty, which Sanity then leaves out
     stayPages: (withSlug("page") as Content["stayPages"]).map((x) => ({ ...x, intro: x.intro ?? [], faqs: x.faqs ?? [] })),
     // a property with a full page is not also "coming soon"
@@ -86,7 +89,7 @@ export function toContent(raw: RawContent, host: ImageHost): Content {
       meanwhile: { ...x.meanwhile, slugs: x.meanwhile?.slugs ?? [] },
       expect: { ...x.expect, items: x.expect?.items ?? [] },
     })),
-    eventVenues: (withSlug("venue") as Content["eventVenues"]).map((v) => ({ ...v, occasions: v.occasions ?? [], spaces: v.spaces ?? [], facts: v.facts ?? [], glance: v.glance ?? {}, blurb: v.blurb ?? {} })),
+    eventVenues: (all.flatMap((p) => (p.venue ? [{ ...p.venue, slug: p.slug, ...(p.venueOnly && { venueOnly: card(p) }) }] : [])) as Content["eventVenues"]).map((v) => ({ ...v, occasions: v.occasions ?? [], spaces: v.spaces ?? [], facts: v.facts ?? [], glance: v.glance ?? {}, blurb: v.blurb ?? {} })),
     reviews: bySlug("reviews"),
     galleries: bySlug("gallery"),
     amenities: bySlug("amenities"),

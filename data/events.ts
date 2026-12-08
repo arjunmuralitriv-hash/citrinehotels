@@ -39,6 +39,8 @@ export type EventVenue = {
   image?: SiteImage;
   /** The venue's own enquiry line; absent = the central desk. */
   source: string;
+  /** A place listed only on the weddings and meetings pages ("Weddings & events only" in the Studio): its card details, as it is not among the properties. */
+  venueOnly?: Property;
 };
 
 /** In the site's north-to-south order within each country (finderVenues sorts by the property list). */
@@ -47,6 +49,8 @@ export const eventVenues: EventVenue[] = [
     slug: "wave-water-front-resort-wayanad",
     occasions: ["wedding", "celebration", "retreat", "offsite"],
     spaces: [],
+    // user, 2026-12-09
+    largestConfirmed: { label: "guests", value: 50 },
     facts: ["Hosts weddings, retreats and corporate gatherings", "Above Karapuzha Lake", "An infinity pool and a spa", "Rooms with private balconies"],
     glance: { weddings: "Yes", meetings: "Yes", retreats: "Yes" },
     blurb: {
@@ -117,6 +121,8 @@ export const eventVenues: EventVenue[] = [
       { name: "Jasmine", size: "10.3 × 5.3 m" },
       { name: "Lily", size: "10.3 × 5.3 m" },
     ],
+    // user, 2026-12-09; no single hall's capacity is published
+    largestConfirmed: { label: "guests", value: 1500 },
     roomsOnSite: 793,
     facts: [
       "13 halls, from meeting rooms to a ballroom with stage lights, an LED screen and a PA system",
@@ -138,38 +144,15 @@ export const eventVenues: EventVenue[] = [
     },
     source: "content/external/lotus-desaru.md",
   },
-  {
-    // No role line anywhere (user, 2026-12-02).
-    slug: "torres-de-selma-catalonia",
-    occasions: ["retreat", "offsite", "meeting"],
-    spaces: [{ name: "Practice room", note: "Above the restaurant" }],
-    roomsOnSite: 8,
-    facts: [
-      "The whole estate for your group",
-      "8 bedrooms",
-      "A practice room above the restaurant",
-      "Plant-based meals, Ayurvedic treatments, a pond and a sauna",
-      "About an hour from Barcelona and Reus airports",
-      "Adults only (18 and over)",
-    ],
-    glance: { meetings: "Practice room", retreats: "Exclusive hire for retreats" },
-    blurb: {
-      meetings: {
-        text: "For a leadership or coaching retreat, take the whole estate: 8 bedrooms, a practice room above the restaurant, plant-based meals, treatments, a pond and a sauna, an hour from Barcelona and Reus airports. Adults only.",
-        cta: "Plan your retreat here",
-      },
-    },
-    source: "content/external/torres-de-selma.md",
-  },
 ];
 
 export type FinderVenue = { venue: EventVenue; property: Property };
-/** Featured venues in property order (country, region, north to south), optionally only those with one of `of`. */
+/** Featured venues in property order (country, region, north to south), then the places listed only as venues; optionally only those with one of `of`. */
 export const finderVenues = ({ properties, eventVenues }: { properties: Property[]; eventVenues: EventVenue[] }, of?: Occasion[]): FinderVenue[] =>
-  properties.flatMap((property) => {
-    const venue = eventVenues.find((v) => v.slug === property.slug);
-    return venue && (!of || venue.occasions.some((o) => of.includes(o))) ? [{ venue, property }] : [];
-  });
+  [
+    ...properties.flatMap((property) => eventVenues.filter((v) => v.slug === property.slug).map((venue) => ({ venue, property }))),
+    ...eventVenues.flatMap((venue) => (venue.venueOnly ? [{ venue, property: venue.venueOnly }] : [])),
+  ].filter(({ venue }) => !of || venue.occasions.some((o) => of.includes(o)));
 
 /** The finder's guest bands (copy/pages/weddings-and-events.md). "Not sure yet" filters nothing. */
 export const guestBands = [
@@ -191,7 +174,7 @@ export const occasionFilters: { label: string; of: Occasion[] }[] = [
   { label: "Incentive trip", of: ["incentive"] },
 ];
 
-export const capacityLine = (v: EventVenue) => (v.largestConfirmed ? `${v.largestConfirmed.value} ${v.largestConfirmed.label}` : "Ask us");
+export const capacityLine = (v: EventVenue) => (v.largestConfirmed ? `${v.largestConfirmed.value.toLocaleString("en-IN")} ${v.largestConfirmed.label}` : "Ask us");
 /** "Weddings, celebrations and retreats". */
 export const occasionLine = (v: EventVenue) => {
   const xs = v.occasions.map((o, i) => (i ? occasions[o].toLowerCase() : occasions[o]));

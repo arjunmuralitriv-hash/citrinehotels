@@ -182,6 +182,11 @@ const stayPage = [
   ),
 ];
 
+/** A property listed only on the weddings and meetings pages needs no stay fields: they are hidden and stop being required. */
+const venueOnly = ({ document }: { document?: Record<string, unknown> }) => !!document?.venueOnly;
+const stayField = (def: FieldDefinition, required = false) =>
+  ({ ...def, hidden: venueOnly, ...(required && { validation: (r: Rule) => r.custom((v, ctx) => venueOnly(ctx) || (v !== undefined && v !== "") || "Required") }) }) as FieldDefinition;
+
 const property = defineType({
   name: "property",
   title: "Property",
@@ -200,14 +205,15 @@ const property = defineType({
     { ...order, group: "advanced", description: "Order within its region. The site keeps places grouped by country, then region, in the order each country and region first appears." },
     str("country", { required: true, group: "card" }),
     str("region", { required: true, group: "card", description: "A state or region, e.g. Kerala, Johor." }),
+    bool("venueOnly", { group: "card", title: "Weddings & events only", initialValue: false, description: "Switch on to list this place only on the Weddings & events pages (fill the Weddings & events tab). It gets no stay page and does not appear in the stays lists, menus, homepage or footer." }),
     str("place", { required: true, group: "card", title: "Town", description: "Short town, for lists and the footer." }),
-    str("short", { group: "card", title: "Short label on the homepage", description: "The hero's label, where it differs from the place." }),
+    stayField(str("short", { group: "card", title: "Short label on the homepage", description: "The hero's label, where it differs from the place." })),
     str("placeLine", { required: true, group: "card", title: "Location line", description: "Place line under the name." }),
-    str("area", { required: true, group: "card" }),
-    pick("group", landscapes, { required: true, group: "card", title: "Landscape" }),
-    str("heroFact", { required: true, group: "card", title: "Homepage fact", description: "One fact for the homepage hero." }),
-    str("fact", { required: true, group: "card", title: "Card line", description: "One line for the property card. No prices, no role line." }),
-    str("locationNote", { group: "card" }),
+    stayField(str("area", { group: "card" }), true),
+    stayField(pick("group", landscapes, { group: "card", title: "Landscape" }), true),
+    stayField(str("heroFact", { group: "card", title: "Homepage fact", description: "One fact for the homepage hero." }), true),
+    stayField(str("fact", { group: "card", title: "Card line", description: "One line for the property card. No prices, no role line." }), true),
+    stayField(str("locationNote", { group: "card" })),
     defineField({ name: "coordinates", title: "Map pin", type: "geopoint", group: "advanced", description: "Leave empty if the map pin is not certain." }),
     defineField({
       name: "googleMapsCid",
@@ -219,8 +225,8 @@ const property = defineType({
     }),
     img("image", { group: "card", title: "Main photo", description: "Without one, the card shows a plain panel." }),
     str("role", { group: "advanced", title: "Internal note on Citrine's role", description: "Never shown on the site (no 'managed by' or 'associated' tags). Start with 'An associated' to keep Citrine out of this property's structured data." }),
-    picks("amenities", amenities, { group: "card", title: "Amenities at the place", description: "Property-wide amenities, only where confirmed." }, amenityTitles),
-    defineField({ name: "page", title: "Stay page", type: "object", group: "page", fields: stayPage, options: { collapsible: true }, description: "Fill this in to give the property its page at /stays/<slug>. Without it there is no page (and nothing links to one)." }),
+    stayField(picks("amenities", amenities, { group: "card", title: "Amenities at the place", description: "Property-wide amenities, only where confirmed." }, amenityTitles)),
+    stayField(defineField({ name: "page", title: "Stay page", type: "object", group: "page", fields: stayPage, options: { collapsible: true }, description: "Fill this in to give the property its page at /stays/<slug>. Without it there is no page (and nothing links to one)." })),
     obj(
       "comingSoon",
       [

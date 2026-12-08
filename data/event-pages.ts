@@ -88,8 +88,8 @@ export const hub: EventPage = {
   faqs: [
     { q: "Can Citrine arrange an event at a venue that isn't listed?", a: "Yes. Our featured venues are a starting point. Tell us your preferred location, date, guest count and occasion, and we can find a suitable venue and coordinate the arrangements." },
     { q: "Which venues currently host weddings?", a: "Wave Water Front Resort in Wayanad, Amritha Heritage in Thiruvananthapuram and Lotus Desaru Beach Resort & Spa in Malaysia welcome weddings and celebrations. For other destinations, contact our team." },
-    { q: "How many guests can be accommodated?", a: "Amritha Heritage can host up to 200 guests indoors or outdoors. Capacity at other venues depends on the event space and layout. Share your guest count and we'll confirm suitable options." },
-    { q: "Can Citrine organise events outside India?", a: "Yes. Our featured international properties include Lotus Desaru Beach Resort & Spa in Malaysia and Torres de Selma in Spain. We can also explore other destinations based on your requirements." },
+    { q: "How many guests can be accommodated?", a: "Lotus Desaru Beach Resort & Spa can host events for up to 1,500 guests, Amritha Heritage up to 200 indoors or outdoors, and Wave Water Front Resort up to 50. Share your guest count and we'll confirm suitable options." },
+    { q: "Can Citrine organise events outside India?", a: "Yes. Our featured international venue is Lotus Desaru Beach Resort & Spa in Malaysia. We can also explore other destinations based on your requirements." },
     { q: "Can you arrange accommodation for event guests?", a: "Yes. We can coordinate room requirements and group accommodation at the selected venue, subject to availability." },
     { q: "Can you arrange catering, décor and transfers?", a: "These arrangements can be discussed as part of your event brief. The available services depend on the venue and the requirements of your event." },
     { q: "How much does an event cost?", a: "Every proposal is based on the event date, guest count, venue, accommodation, menus and required arrangements. Send us your brief and we'll prepare a proposal around it." },
@@ -243,9 +243,8 @@ export const meetings: EventPage = {
   faqs: [
     { q: "Can you plan a conference in a city where you have no featured venue?", a: "Yes. Send us the brief and we'll find the right venue and arrange it, with the same point of contact." },
     { q: "Do you have a boardroom in Thiruvananthapuram?", a: "Yes. Amritha Heritage in Thycaud has a boardroom for 10, with Wi-Fi, 1 km from the Central railway station." },
-    { q: "Where can we hold a large conference?", a: "Lotus Desaru Beach Resort & Spa in Malaysia has 13 halls, including a ballroom with stage lighting, an LED screen and a PA system. Tell us your numbers and layout and we'll confirm the right hall, or find a larger venue." },
+    { q: "Where can we hold a large conference?", a: "Lotus Desaru Beach Resort & Spa in Malaysia hosts events for up to 1,500 guests, across 13 halls including a ballroom with stage lighting, an LED screen and a PA system. Tell us your numbers and layout and we'll confirm the right hall, or find a larger venue." },
     { q: "Can you plan an incentive trip across more than one country?", a: "Yes. We plan trips across as many countries as you like as one journey, with one point of contact." },
-    { q: "Can we take a whole venue for a retreat?", a: "Yes. Torres de Selma in Catalonia can be taken whole by a group, with 8 bedrooms and a practice room. Ask us about the others." },
   ],
   serviceType: "Meetings, incentives, conferences and events (MICE)",
 };

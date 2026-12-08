@@ -33,8 +33,8 @@ export async function POST(req: NextRequest) {
 
   const env = { key: process.env.RESEND_API_KEY, from: process.env.ENQUIRY_FROM, to: process.env.ENQUIRY_TO };
   if (!env.key || !env.from) return Response.json({ status: "not-connected" });
-  const { properties } = await getContent();
-  const names = (slug: string) => properties.find((p) => p.slug === slug)?.name;
+  const { properties, eventVenues } = await getContent();
+  const names = (slug: string) => (properties.find((p) => p.slug === slug) ?? eventVenues.find((v) => v.slug === slug)?.venueOnly)?.name;
   const mail = body.kind === "event" ? eventMail(body.data as EventEnquiryData, names) : stayMail(body.data as EnquiryData, names);
   return (await sendMail(mail, env)) ? Response.json({ status: "sent" }) : failed(502);
 }

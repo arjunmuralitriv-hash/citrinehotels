@@ -17,6 +17,8 @@ export const organization = {
   "@id": orgId,
   name: "Citrine Hotels and Resorts",
   legalName: contact.company,
+  // user, 2026-12-09; the company itself was incorporated in 2018 (its CIN)
+  foundingDate: "2016",
   url: `${siteUrl}/`,
   logo: `${siteUrl}/logo.png`,
   email: contact.email,
