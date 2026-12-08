@@ -49,14 +49,14 @@ test("the key goes in a header, the field mask asks only for what is shown", asy
   assert.equal(seen!.headers["X-Goog-FieldMask"], "rating,userRatingCount,reviews,googleMapsUri");
 });
 
-test("review text is kept exactly as returned, in Google's order, five-star reviews only, at most five", async () => {
+test("review text is kept exactly as returned, in Google's order, five-star reviews only, at most three", async () => {
   const r = (await fetchPlaceReviews("place", "key", ok(FIXTURE)))!;
   assert.equal(r.rating, 4.6);
   assert.equal(r.count, 128);
   assert.ok(r.reviews.length <= MAX_REVIEWS);
   assert.equal(r.reviews[0].text, TEXT);
-  assert.deepEqual(r.reviews.map((x) => x.author), [0, 2, 4, 6].map((i) => `Test author ${i}`));
-  assert.deepEqual(r.reviews.map((x) => x.rating), [5, 5, 5, 5]);
+  assert.deepEqual(r.reviews.map((x) => x.author), [0, 2, 4].map((i) => `Test author ${i}`));
+  assert.deepEqual(r.reviews.map((x) => x.rating), [5, 5, 5]);
   assert.equal(r.reviews[1].when, "3 weeks ago");
   assert.equal(parsePlace({ reviews: Array.from({ length: 9 }, () => ({ rating: 5, text: { text: "t" }, authorAttribution: { displayName: "A" } })) }).reviews.length, MAX_REVIEWS);
 });

@@ -25,21 +25,21 @@ type ApiReview = {
 };
 type ApiPlace = { rating?: number; userRatingCount?: number; googleMapsUri?: string; reviews?: ApiReview[] };
 
-export const MAX_REVIEWS = 5;
+export const MAX_REVIEWS = 3; // user, 2026-12-08: "Just take 3 for each property"
 
-/** Up to five five-star reviews in Google's (most relevant) order; the text is the reviewer's own words where Google returns them. */
+/** Up to three five-star reviews in Google's (most relevant) order; the text is the reviewer's own words where Google returns them. */
 export function parsePlace(p: ApiPlace): PlaceReviews {
   return {
     rating: p.rating,
     count: p.userRatingCount,
     mapsUri: p.googleMapsUri,
-    reviews: (p.reviews ?? []).filter((r) => r.rating === 5).slice(0, MAX_REVIEWS).flatMap((r) => {
+    reviews: (p.reviews ?? []).filter((r) => r.rating === 5).flatMap((r) => {
       const text = r.originalText?.text ?? r.text?.text;
       const author = r.authorAttribution?.displayName;
       return text && author
         ? [{ author, authorUri: r.authorAttribution?.uri, photoUri: r.authorAttribution?.photoUri, rating: r.rating, when: r.relativePublishTimeDescription, text }]
         : [];
-    }),
+    }).slice(0, MAX_REVIEWS),
   };
 }
 
