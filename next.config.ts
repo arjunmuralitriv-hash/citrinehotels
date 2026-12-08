@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { oldSiteRedirects } from "./lib/redirects";
 
 const dev = process.env.NODE_ENV !== "production";
 // Vercel's comment toolbar on preview deployments only
@@ -41,8 +42,8 @@ const nextConfig: NextConfig = {
     { source: "/studio/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" }, ...security] },
   ],
   cacheComponents: true,
-  // copy/pages/meetings-and-events.md: the old Corporate and Offsites page moves here (301).
-  redirects: async () => [{ source: "/corporate-offsites", destination: "/weddings-and-events/meetings", statusCode: 301 }],
+  // the old WordPress site's addresses to their new pages (301)
+  redirects: async () => Object.entries(oldSiteRedirects).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
   partialPrefetching: true,
   images: {
     // every photo at 85 (user, 2026-12-08: "sharp at all times"); the sources are already compressed, so 75 showed softness.
