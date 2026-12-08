@@ -1,6 +1,6 @@
 /**
  * The Reviews section (client, 2026-12-01): video reviews and films, and Google reviews, for one property (stay pages) or
- * mixed across properties (homepage). Server component; the Google part is fetched on the server and cached for a day.
+ * mixed across properties (homepage). Server component; the Google part is fetched on the server and refreshed once every 15 days.
  * With no video and no Google data the section is not rendered at all. Nothing here is invented: no sample reviews.
  *
  * No aggregateRating in JSON-LD from these: Google does not show review rich results for reviews a business publishes
