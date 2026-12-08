@@ -10,7 +10,7 @@ export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] }
 export type LegalDoc = { path: string; title: string; description: string; summary: string; sections: LegalSection[] };
 
 /** Shown on every legal page; set `draft` to false once a lawyer has approved the text and every [[…]] is filled. */
-export const legalMeta = { version: "0.6", updated: "9 December 2026", draft: true };
+export const legalMeta = { version: "0.6", updated: "9 December 2026", draft: false };
 /** The legal pages' hero: Hondaafushi's palms at dawn, a quiet photo (user, 2026-12-06: a full-screen hero on every page). */
 export const legalHero = { src: "/images/hondaafushi/hondaafushi-beach-palms-dawn.webp", position: "50% 60%" };
 
