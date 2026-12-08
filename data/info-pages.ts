@@ -84,6 +84,8 @@ export const partnerPage: InfoPage = {
         { title: "Full management", text: "Your property. Our management. Citrine takes responsibility for the property’s day‑to‑day management, including operations, team coordination, service standards and the guest experience. You retain ownership, with key decisions and responsibilities agreed as part of the management arrangement." },
         { title: "Sales and marketing", text: "You run the property. We help bring in the business. For owners who prefer to manage their own operations, Citrine can support the commercial side of the business through sales, marketing, reservations and event opportunities." },
         { title: "Pre‑opening support", text: "From development plans to your first guests. Preparing a property for its opening takes more than completing the building. We work with owners on the concept, operational preparation, team readiness and launch, helping establish the foundations for a successful opening." },
+        // user, 2026-12-08: "Projects" means a renovation or a new hotel being built; wording drafted from that, for the client to confirm
+        { title: "Projects", text: "Renovations and new builds. Whether you are renovating an existing hotel or building a new one, we work with you through the project, bringing a hotel operator’s view to the plans so the finished property is ready to welcome guests." },
       ],
     },
     {
