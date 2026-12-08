@@ -56,7 +56,7 @@ test("Sanity's shapes become the site's: image ids, slugs, references, section k
   assert.deepEqual(v, {
     slug: "s",
     place: "a",
-    photo: { src: "https://cdn.sanity.io/images/p/d/abc123-1600x900.jpg", width: 1600, height: 900, alt: "A", position: "25% 50%", positionMobile: "25% 50%" },
+    photo: { src: "https://cdn.sanity.io/images/p/d/abc123-1600x900.jpg", width: 1600, height: 900, alt: "A" },
     sections: [{ kind: "text", heading: "H" }],
   });
 });

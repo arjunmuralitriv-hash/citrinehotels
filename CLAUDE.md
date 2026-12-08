@@ -32,6 +32,8 @@ Weddings, Events and MICE (user, 2026-12-01, go-ahead given; MICE is a major ver
 
 Reviews (user, 2026-12-01): each property gets a Reviews section with its own YouTube video reviews (played in a popover, loaded only on click from youtube-nocookie) and Google reviews pulled live via the Places API (key from the environment, never committed). Never write, invent or edit reviews.
 
+Photo framing (user, 2026-12-08, hard rule): editors never crop a photo or set its focal point or position. The Studio offers no hotspot or crop, the position fields are hidden (developer only), and `lib/cms/normalize.ts` ignores any hotspot or crop in the data.
+
 Prices (user, 2026-11-30; updated 2026-12-05): no prices anywhere on the site except on offers and packages, where editors may show a price as a percentage, a flat rate or free text. Elsewhere none, even where the client has supplied rates (e.g. `content/external/vanya-details.md`). Rates stay in `content/` as source only and never fill offer prices automatically; structured data carries no prices.
 
 Booking: there is no booking engine. Calls to action are enquiries (Plan your stay, Enquire, WhatsApp, Call); never "Check availability" or "Book now".

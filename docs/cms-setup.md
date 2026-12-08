@@ -32,6 +32,8 @@ The Studio checks the house rules on every text field as editors type (`sanity/r
 - **Required:** alt text on every photo, and the fields a page cannot do without. Names and headings have length
   limits, so cards keep their layout.
 - No colour or style fields: the design stays as built. Capacity fields ask for confirmed figures only.
+- No framing: editors upload and replace photos but cannot crop them or set a focal point. How a photo sits in its
+  frame is set by the developer only (hidden fields); the site ignores any crop or focal point that reaches the data.
 
 ## One-time setup (the account holder does this)
 

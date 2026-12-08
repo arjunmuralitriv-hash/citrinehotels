@@ -80,13 +80,13 @@ const siteImage = defineType({
   name: "siteImage",
   title: "Photo",
   type: "image",
-  options: { hotspot: true },
   fields: [
     str("alt", { required: true, description: "What the photo shows, for people who can't see it." }),
     str("caption", { description: "Shown under full-width photos only." }),
-    str("position", { description: "Optional framing on wide screens, as 'x% y%' (e.g. 50% 40%). Without it, the focal point set on the photo is used." }),
-    str("positionMobile", { description: "Optional framing on phones, as 'x% y%'." }),
-    // set by the developer for the hero's legibility, never by editors: no colour or style fields in the Studio
+    // set by the developer, never by editors (user, 2026-12-08): framing and the hero's legibility. No focal point or crop
+    // either: the Studio offers none, and the site ignores any that reach the data
+    str("position", { hidden: true }),
+    str("positionMobile", { hidden: true }),
     num("navVeil", { hidden: true }),
     num("heroShade", { hidden: true }),
     str("grade", { hidden: true }),
@@ -97,7 +97,6 @@ const galleryPhoto = defineType({
   name: "galleryPhoto",
   title: "Gallery photo",
   type: "image",
-  options: { hotspot: true },
   fields: [str("alt", { required: true, description: "What the photo shows, for people who can't see it." }), pick("category", galleryCategories, { required: true })],
 });
 

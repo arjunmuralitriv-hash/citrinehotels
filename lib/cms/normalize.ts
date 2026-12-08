@@ -36,13 +36,8 @@ export function clean(v: unknown, host: ImageHost, slugs: Map<string, string>): 
   if (typeof v._type === "string" && v._type.startsWith("kind_")) out.kind = v._type.slice(5);
   const asset = isObj(v.asset) && typeof v.asset._ref === "string" ? assetImage(v.asset._ref, host) : undefined;
   if (isObj(v.asset) && !asset) return undefined; // an image field whose upload has not finished: leave the photo out
-  if (asset) {
-    Object.assign(out, asset);
-    // the focal point set in the Studio, unless a position is typed in
-    const spot = isObj(v.hotspot) ? `${Math.round(Number(v.hotspot.x) * 100)}% ${Math.round(Number(v.hotspot.y) * 100)}%` : undefined;
-    if (spot && !v.position) out.position = spot;
-    if (spot && !v.positionMobile) out.positionMobile = spot;
-  }
+  // the whole photo, framed only by the developer's position fields: a focal point or crop is ignored (user, 2026-12-08)
+  if (asset) Object.assign(out, asset);
   for (const [k, x] of Object.entries(v)) {
     if (k.startsWith("_") || k === "asset" || k === "hotspot" || k === "crop" || k === "media") continue;
     const c = clean(x, host, slugs);
