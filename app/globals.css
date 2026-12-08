@@ -1059,7 +1059,7 @@
   /* height eases open and shut where the browser can animate to auto; the words fade and rise everywhere */
   .offer-terms::details-content { block-size: 0; overflow: clip; transition: block-size 480ms var(--easing-emphasized), content-visibility 480ms allow-discrete; }
   .offer-terms[open]::details-content { block-size: auto; }
-  .offer-terms p { margin: 0; padding: 4px 0 6px; font: 400 14px/21px var(--font-ui); color: var(--text-muted); opacity: 0; translate: 0 -6px; transition: opacity 320ms var(--easing-standard), translate 480ms var(--easing-emphasized); }
+  .offer-terms p { margin: 0; padding: 12px 0 4px; max-width: 62ch; font: 400 14px/22px var(--font-ui); color: var(--text-muted); opacity: 0; translate: 0 -6px; transition: opacity 320ms var(--easing-standard), translate 480ms var(--easing-emphasized); }
   .offer-terms[open] p { opacity: 1; translate: 0 0; transition-delay: 80ms; }
   @starting-style { .offer-terms[open] p { opacity: 0; translate: 0 -6px; } }
   .offer-cta { grid-column: 2; grid-row: 1; }
