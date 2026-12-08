@@ -11,11 +11,19 @@ export function Reveal({ children, className, stagger: gap = "--stagger-base" }:
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion() || el.getBoundingClientRect().top < innerHeight) return;
+    if (!el || prefersReducedMotion()) return;
     const items = el.querySelectorAll("[data-reveal]");
-    utils.set(items, { opacity: 0 });
+    // the observer's first report says whether the group starts on screen (left as it is) or below (hidden until 15 % shows),
+    // so nothing here measures the page while it is still laying out
+    let first = true;
     const io = new IntersectionObserver(
       ([e]) => {
+        if (first) {
+          first = false;
+          if (e.boundingClientRect.top < (e.rootBounds?.height ?? innerHeight)) return io.disconnect();
+          utils.set(items, { opacity: 0 });
+          return;
+        }
         if (!e.isIntersecting) return;
         io.disconnect();
         animate(items, { opacity: [0, 1], y: [t("--motion-reveal-distance"), 0], duration: t("--duration-reveal"), ease: ease("emphasized"), delay: stagger(t(gap)) });

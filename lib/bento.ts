@@ -74,7 +74,7 @@ const range = (a: number, b: number) => Array.from({ length: b - a }, (_, k) => 
 export const tileFlex = (ar: number, sum: number, m: number) =>
   `${ar.toFixed(4)} 1 calc((100% - ${(m - 1) * BENTO_GAP}px) * ${(ar / sum).toFixed(6)} - .5px)`;
 
-export type TileStyle = { flex: string; ar: number; wide: boolean; short: boolean };
+export type TileStyle = { flex: string; ar: number; wide: boolean; short: boolean; /** the tile's width in px at the layout width, for the photo's sizes hint */ px?: number };
 
 /** Per-tile flex, ratio and size flags for a layout (the ask tile last); used by the server render and the client filter. */
 export function bentoStyles(list: BentoItem[], width: number, mode: keyof typeof MODES = "desktop"): { tiles: TileStyle[]; ask: TileStyle } {
@@ -86,7 +86,7 @@ export function bentoStyles(list: BentoItem[], width: number, mode: keyof typeof
     const m = ars.length + (row.ask ? 1 : 0);
     const sum = ars.reduce((a, b) => a + b, 0) + (row.ask ? L.askAr : 0);
     const h = (width - (m - 1) * BENTO_GAP) / sum;
-    row.items.forEach((i, k) => (tiles[i] = { flex: tileFlex(ars[k], sum, m), ar: ars[k], wide: h * ars[k] >= 560, short: h < 270 }));
+    row.items.forEach((i, k) => (tiles[i] = { flex: tileFlex(ars[k], sum, m), ar: ars[k], wide: h * ars[k] >= 560, short: h < 270, px: Math.ceil(h * ars[k]) }));
     if (row.ask) ask = { flex: tileFlex(L.askAr, sum, m), ar: L.askAr, wide: false, short: false };
   }
   return { tiles, ask };

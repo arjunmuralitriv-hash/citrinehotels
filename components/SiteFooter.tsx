@@ -111,7 +111,7 @@ export async function SiteFooter() {
         <div className="wrap footer-close-grid">
           <div className="grid content-start gap-8">
             <span className="footer-logo">
-              <LogoFull alt="Citrine Hotels and Resorts" />
+              <LogoFull alt="Citrine Hotels and Resorts" sizes="(min-width: 1024px) 280px, 220px" />
             </span>
             <p id="footer-statement" className="footer-statement">
               {footer.statement}

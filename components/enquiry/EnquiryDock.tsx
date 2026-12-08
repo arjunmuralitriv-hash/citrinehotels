@@ -70,7 +70,8 @@ export function EnquiryDock() {
       el.classList.toggle("is-docked", d);
       document.documentElement.classList.toggle("has-dock-top", d);
     };
-    update();
+    // no measuring on mount (a forced layout while the page is still settling): at the top it can't be docked, and a
+    // restored scroll position fires a scroll event that runs the check
     const off = onSmoothScroll(update);
     addEventListener("scroll", update, { passive: true });
     addEventListener("resize", update);

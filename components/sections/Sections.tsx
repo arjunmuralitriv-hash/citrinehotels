@@ -114,7 +114,7 @@ export async function Places() {
               >
                 {p.image && (
                   <figure className="tile-media">
-                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(min-width: 1024px) 840px, 100vw" style={{ filter: p.image.grade }} />
+                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes={`(min-width: 1101px) ${t.px ?? 840}px, (min-width: 1024px) 840px, 100vw`} style={{ filter: p.image.grade }} />
                   </figure>
                 )}
                 <div className="tile-body">

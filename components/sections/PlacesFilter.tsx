@@ -27,6 +27,7 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
   const [where, setWhere] = useState(ANY);
   const [kind, setKind] = useState(ANY);
   const list = useRef<HTMLUListElement>(null);
+  const touched = useRef(false); // the tiles have been laid out in the browser at least once
   const inWhere = (label: string) => where === ANY || label === where;
   const hasKind = (k: string) => properties.some((p) => p.group === k && inWhere(whereOf(p)));
   const activeKind = kind !== ANY && hasKind(kind) ? kind : ANY;
@@ -36,16 +37,19 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
   useEffect(() => {
     const ul = list.current!;
     const relayout = () => {
+      touched.current = true;
+      const width = ul.clientWidth || 1280; // measured before any change below, so it never forces a second layout
       const tiles = [...ul.querySelectorAll<HTMLElement>(":scope > li[data-slug]")];
       const visible = tiles.filter((li) => shown.some((p) => p.slug === li.dataset.slug));
       tiles.forEach((li) => (li.hidden = !visible.includes(li)));
       const items = visible.map((li) => ({ ar: Number(li.dataset.ar), w: Number(li.dataset.w) || undefined }));
-      const { tiles: styles, ask } = bentoStyles(items, ul.clientWidth || 1280, bentoMode(innerWidth));
+      const { tiles: styles, ask } = bentoStyles(items, width, bentoMode(innerWidth));
       visible.forEach((li, k) => applyTile(li, styles[k]));
       const askLi = ul.querySelector<HTMLElement>(":scope > li[data-ask]");
       if (askLi) askLi.style.flex = ask.flex;
     };
-    relayout();
+    // the server's layout already fits a desktop screen with nothing filtered: leave it, no measuring on load
+    if (touched.current || !all || bentoMode(innerWidth) !== "desktop") relayout();
     let mode = bentoMode(innerWidth);
     const resize = () => {
       if (bentoMode(innerWidth) === mode) return; // within a mode the shares are percentages and scale
