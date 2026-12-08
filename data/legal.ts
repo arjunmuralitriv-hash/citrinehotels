@@ -269,8 +269,10 @@ export const terms: LegalDoc = {
       heading: "3. Enquiries are not bookings",
       blocks: [
         p("3.1 The Website provides information about the Places and allows you to send an enquiry. It does not accept bookings or payments."),
-        p("3.2 Sending an enquiry is free of charge and does not create a reservation or any contract for accommodation or services. A stay or event is booked only when our reservations team confirms it to you in writing, stating the rate, the applicable taxes and the booking, payment and cancellation terms. Those terms, and not these Terms, govern the booking: [[the booking and cancellation terms given with each confirmation]]."),
-        p("3.3 You agree to provide accurate and complete information in an enquiry, and to include personal data of another person only with that person’s authority."),
+        p("3.2 Submitting an enquiry through our Website is free of charge and does not constitute a reservation, booking or legally binding contract for accommodation or other services."),
+        p("3.3 A reservation for a stay or event shall be considered confirmed only when our reservations team issues written confirmation specifying the applicable rates, taxes, booking conditions, payment requirements and cancellation policy."),
+        p("3.4 All confirmed bookings are subject to the specific booking terms and cancellation conditions communicated at the time of confirmation. These property-specific terms shall govern the relevant reservation and take precedence over these general Website Terms to the extent they relate to the booking, payment, modification or cancellation of the services concerned."),
+        p("3.5 You agree to provide accurate and complete information in an enquiry, and to include personal data of another person only with that person’s authority."),
       ],
     },
     {
@@ -330,9 +332,9 @@ export const terms: LegalDoc = {
       id: "liability",
       heading: "10. Limitation of liability",
       blocks: [
-        p("10.1 To the fullest extent permitted by applicable law, Citrine shall not be liable for any indirect, incidental, special or consequential loss or damage, or for any loss of profit, business, goodwill or data, arising out of or in connection with your use of, or inability to use, the Website or your reliance on any information on it."),
-        p("10.2 Our obligations in relation to a stay or event are those stated in the written booking confirmation."),
-        p("10.3 Nothing in these Terms excludes or limits any liability that cannot be excluded or limited under applicable law, or affects your rights as a consumer under the Consumer Protection Act, 2019 or the consumer law of the country in which you live. [[Limitation wording to be confirmed by counsel]]"),
+        p("10.1 To the fullest extent permitted by applicable law, Citrine shall not be liable for any indirect, incidental, special, exemplary or consequential loss or damage, including loss of profits, revenue, business opportunities, goodwill, anticipated savings or data, arising out of or in connection with your access to, use of, or inability to use the Website, or your reliance on any information, content or material made available through it."),
+        p("10.2 Citrine’s obligations and responsibilities in relation to any accommodation, event or other service shall be governed by the applicable written booking confirmation and the specific terms and conditions communicated in connection with that booking."),
+        p("10.3 Nothing in these Terms shall exclude, restrict or limit any liability, obligation or consumer right that cannot lawfully be excluded, restricted or limited under applicable law. Nothing herein shall affect your statutory rights under the Consumer Protection Act, 2019, or applicable consumer protection legislation in the jurisdiction where you reside."),
       ],
     },
     {
