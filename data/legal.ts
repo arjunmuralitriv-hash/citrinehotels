@@ -160,8 +160,17 @@ export const privacy: LegalDoc = {
       id: "security",
       heading: "10. Security",
       blocks: [
-        p("10.1 We maintain reasonable security practices and procedures, within the meaning of section 43A of the IT Act and rule 8 of the SPDI Rules, and reasonable security safeguards under section 8(5) of the DPDP Act, appropriate to the personal data we hold. These include serving the Website only over an encrypted connection (HTTPS), verifying enquiry forms against automated abuse, and [[access controls, logging and other measures in place, for example who in the team can see enquiries and how access is controlled]]."),
-        p("10.2 No method of transmission over the internet is completely secure. If a personal data breach occurs, we will inform the Data Protection Board of India and each affected Data Principal as the DPDP Act and DPDP Rules require, report cyber-security incidents to CERT-In within the time its directions prescribe, and, where the GDPR applies, notify the competent supervisory authority within 72 hours where required."),
+        p("10.1 We maintain reasonable security practices and procedures within the meaning of Section 43A of the Information Technology Act, 2000, and Rule 8 of the SPDI Rules, 2011, together with reasonable security safeguards under Section 8(5) of the Digital Personal Data Protection Act, 2023, as applicable. These measures are designed to protect personal data against unauthorised access, disclosure, alteration, loss or misuse. They include:"),
+        list(
+          "Serving the Website exclusively over encrypted HTTPS connections.",
+          "Implementing verification mechanisms on enquiry forms to prevent automated abuse and spam submissions.",
+          "Restricting access to personal data through role-based access controls, ensuring that only authorised personnel whose responsibilities require such access can view or process enquiries.",
+          "Maintaining appropriate access permissions and authentication controls for systems containing personal data.",
+          "Monitoring and reviewing access to relevant systems through logs, where supported.",
+          "Applying appropriate administrative and technical safeguards to protect stored information and prevent unauthorised disclosure.",
+        ),
+        p("10.2 Access to guest enquiries and other personal information is limited to designated personnel involved in reservations, operations, customer support and management, strictly to the extent necessary for their assigned responsibilities."),
+        p("10.3 No method of transmission over the internet is completely secure. If a personal data breach occurs, we will inform the Data Protection Board of India and each affected Data Principal as the DPDP Act and DPDP Rules require, report cyber-security incidents to CERT-In within the time its directions prescribe, and, where the GDPR applies, notify the competent supervisory authority within 72 hours where required."),
       ],
     },
     {
