@@ -1,5 +1,7 @@
 # Sanity CMS: setup and how publishing works
 
+For editors and administrators (how to edit, publish, add places, invite users): [docs/sanity-manual.md](sanity-manual.md).
+
 The site reads its content from Sanity when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, and from the files in `data/` when
 it is not (local builds and tests need no account). The editors' Studio is part of the site, at `/studio`.
 

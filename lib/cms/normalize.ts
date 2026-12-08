@@ -7,6 +7,7 @@
  */
 import type { Content } from "../../data/content.ts";
 import { homeCopy } from "../../data/home.ts";
+import { youtubeId } from "../youtube.ts";
 
 type Doc = Record<string, unknown> & { _id: string; _type: string };
 export type RawContent = { home?: Doc | null; properties: Doc[]; team: Doc[]; offers: Doc[]; faqs: Doc[]; infoPages: Doc[]; articles: Doc[]; jobs?: Doc[] };
@@ -40,7 +41,8 @@ export function clean(v: unknown, host: ImageHost, slugs: Map<string, string>): 
   if (asset) Object.assign(out, asset);
   for (const [k, x] of Object.entries(v)) {
     if (k.startsWith("_") || k === "asset" || k === "hotspot" || k === "crop" || k === "media") continue;
-    const c = clean(x, host, slugs);
+    // editors paste a whole YouTube link; the site needs only the id
+    const c = k === "youtubeId" && typeof x === "string" ? youtubeId(x) : clean(x, host, slugs);
     if (c !== undefined && c !== null) out[k] = c;
   }
   return out;

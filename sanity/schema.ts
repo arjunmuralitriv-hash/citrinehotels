@@ -8,6 +8,7 @@ import { defineArrayMember, defineField, defineType, type FieldDefinition, type 
 import { maxLength, textError, textWarning, type Mode } from "./rules";
 import { amenityKeys, amenityLabels } from "../data/amenities";
 import { mapsCid } from "../lib/maps";
+import { youtubeId } from "../lib/youtube";
 import { occasions } from "../data/events";
 import { galleryCategories } from "../data/gallery";
 import { priceLabel, themes, type OfferPrice } from "../data/offers";
@@ -40,7 +41,7 @@ const rows = (name: string, e?: Extra) => arr(name, [str("label", { required: tr
 const labelValues = (name: string) => arr(name, [str("label", { required: true }), str("value", { required: true })], { preview: "label" });
 const link = (name: string, e?: Extra) => obj(name, [str("label", { required: true }), str("href", { required: true, description: "A path on this site (/our-story) or a full address." })], e);
 const seo = obj("seo", [str("title", { required: true, title: "Title in Google", description: "The browser tab and search result title (about 60 characters)." }), txt("description", { required: true, title: "Description in Google", description: "The search result line (about 155 characters). No prices." })], { required: true, title: "Google search listing" });
-const faqs = arr("faqs", [str("q", { title: "Question", required: true }), txt("a", { title: "Answer", required: true })], { preview: "q", description: "Only known facts, never a guess." });
+const faqs = arr("faqs", [str("q", { title: "Question", required: true }), txt("a", { title: "Answer", required: true })], { preview: "q", title: "Questions on the page", description: "Only known facts, never a guess." });
 const iconSection = (name: string) =>
   obj(name, [str("heading", { required: true }), txt("intro"), img("image"), arr("items", [pick("icon", amenities, { required: true }, amenityTitles), str("title", { required: true }), str("detail")], { preview: "title" }), txt("note")]);
 const listBand = (name: string) => obj(name, [str("heading", { required: true }), txt("intro"), img("image"), arr("items", [str("name", { required: true }), txt("concept", { required: true })], { preview: "name" }), txt("note")]);
@@ -195,7 +196,7 @@ const property = defineType({
   ],
   fields: [
     str("name", { required: true, group: "card" }),
-    { ...slugField("name"), group: "advanced" },
+    { ...slugField("name"), group: "card" },
     { ...order, group: "advanced", description: "Order within its region. The site keeps places grouped by country, then region, in the order each country and region first appears." },
     str("country", { required: true, group: "card" }),
     str("region", { required: true, group: "card", description: "A state or region, e.g. Kerala, Johor." }),
@@ -250,7 +251,7 @@ const property = defineType({
     obj(
       "reviews",
       [
-        arr("videos", [str("youtubeId", { required: true }), str("title", { required: true }), pick("kind", ["Film", "Review"], { required: true }), str("guest"), str("durationLabel")], { preview: "title" }),
+        arr("videos", [f({ title: "YouTube link", description: "Paste the video's link from YouTube (from the address bar or the Share button)." }, { name: "youtubeId", type: "string", validation: (r: Rule) => r.required().custom((v?: string) => !v || !!youtubeId(v) || "Paste a YouTube video link, e.g. https://www.youtube.com/watch?v=…") }), str("title", { required: true }), pick("kind", ["Film", "Review"], { required: true }), str("guest"), str("durationLabel")], { preview: "title" }),
         str("googlePlaceId", { description: "Google reviews are fetched live with this. Never write or edit reviews here." }),
       ],
       { group: "reviews" },
