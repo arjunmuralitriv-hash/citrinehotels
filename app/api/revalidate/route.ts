@@ -18,7 +18,8 @@ export async function POST(req: NextRequest) {
     if (!isValidSignature) return Response.json({ message: "Invalid signature" }, { status: 401 });
     revalidateTag(CMS_TAG, { expire: 0 });
     return Response.json({ revalidated: true, type: body?._type ?? null, now: Date.now() });
-  } catch (err) {
-    return Response.json({ message: err instanceof Error ? err.message : "Bad request" }, { status: 400 });
+  } catch {
+    // no parser detail to an unsigned caller
+    return Response.json({ message: "Bad request" }, { status: 400 });
   }
 }
