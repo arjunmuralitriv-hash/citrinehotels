@@ -1,6 +1,45 @@
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV !== "production";
+// Vercel's comment toolbar on preview deployments only
+const vercelLive = process.env.VERCEL_ENV === "preview" ? " https://vercel.live" : "";
+
+/**
+ * Content Security Policy: every host the site may contact, and nothing else. Hosts: Turnstile (forms), YouTube no-cookie
+ * (video reviews, on click), Google Maps (stay map), Google reviewer photos, and the GA4, Clarity and Meta tags that load
+ * only after consent (lib/trackers.ts). Add a host here before adding a new third-party script, frame or request.
+ * shortcut: 'unsafe-inline' scripts, as Next's guide gives "without nonces": nonces need every page rendered per request,
+ * which partial prerendering rules out; move to Next's SRI (experimental) once it is stable.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net${vercelLive}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com https://www.facebook.com",
+  "font-src 'self' data:",
+  "media-src 'self'",
+  `connect-src 'self' https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com https://www.facebook.com${vercelLive}`,
+  `frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://www.google.com${vercelLive}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const security = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+];
+
 const nextConfig: NextConfig = {
+  // The Studio (/studio) loads Sanity's own app and hosts, so it gets the headers but not the site's CSP, only framing rules.
+  headers: async () => [
+    { source: "/((?!studio).*)", headers: [{ key: "Content-Security-Policy", value: csp }, ...security] },
+    { source: "/studio/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" }, ...security] },
+  ],
   cacheComponents: true,
   // copy/pages/meetings-and-events.md: the old Corporate and Offsites page moves here (301).
   redirects: async () => [{ source: "/corporate-offsites", destination: "/weddings-and-events/meetings", statusCode: 301 }],
