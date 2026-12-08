@@ -191,7 +191,9 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
                   ) : (
                     <p className="py-2 font-heading text-h4 text-fg-primary">{l.label}</p>
                   )}
-                  {l.children.length > 0 && (
+                  {l.label === "Stays" ? (
+                    <MobileStays close={() => menu.current?.close()} current={current} />
+                  ) : l.children.length > 0 && (
                     <ul className="mb-2 grid border-l-2 border-line-subtle pl-4">
                       {l.children.map((c) => (
                         <li key={c.href}>
@@ -223,6 +225,44 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
         </div>
       </dialog>
     </header>
+  );
+}
+
+/**
+ * The mobile menu's Stays: every property under a small label per country, from the data (user, 2026-12-08: "Kerala,
+ * Maldives, Malaysia, Spain"). A country whose several places share one region is labelled by the region ("Kerala");
+ * otherwise by the country, so a lone place reads "Malaysia", not its state.
+ */
+function MobileStays({ close, current }: { close: () => void; current: (href: string) => "page" | undefined }) {
+  const { properties, pagePath } = useSite();
+  return (
+    <div className="mb-2 grid gap-4 border-l-2 border-line-subtle pl-4" data-no-overlap>
+      {countryGroups(properties).map((g) => {
+        const regions = new Set(g.properties.map((p) => p.region));
+        const label = regions.size === 1 && g.properties.length > 1 ? g.properties[0].region : g.country;
+        return (
+          <section key={g.country} aria-label={label}>
+            <p className="eyebrow pt-2 text-fg-muted">{label}</p>
+            <ul className="grid">
+              {g.properties.map((p) => {
+                const href = pagePath(p);
+                return (
+                  <li key={p.slug}>
+                    {href ? (
+                      <a className="block py-2 font-ui text-body-lg font-medium text-fg-secondary no-underline aria-[current=page]:underline" href={href} aria-current={current(href)} onClick={close}>
+                        {p.name}
+                      </a>
+                    ) : (
+                      <span className="block py-2 font-ui text-body-lg font-medium text-fg-secondary">{p.name}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
