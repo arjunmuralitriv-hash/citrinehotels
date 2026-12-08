@@ -7,6 +7,21 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { dataset, projectId } from "./lib/cms/env";
 import { schemaTypes } from "./sanity/schema";
+import { icons } from "@sanity/icons";
+import { Guide } from "./sanity/guide";
+
+// the sidebar in plain words, in the order editors need it (user, 2026-12-08: "make it much more easier for people to understand")
+const lists: [type: string, title: string, icon: keyof typeof icons][] = [
+  ["property", "Our places", "pin"],
+  ["offer", "Offers & packages", "tag"],
+  ["job", "Job openings", "case"],
+  ["article", "Journal articles", "document-text"],
+  ["teamMember", "Team", "users"],
+];
+const more: typeof lists = [
+  ["infoPage", "Brand pages (Our Story, Partner with us …)", "documents"],
+  ["faq", "Homepage questions", "help-circle"],
+];
 
 export default defineConfig({
   name: "citrine",
@@ -24,7 +39,14 @@ export default defineConfig({
       structure: (S) =>
         S.list()
           .title("Content")
-          .items([S.listItem().title("Homepage").id("homePage").child(S.document().schemaType("homePage").documentId("homePage")), S.divider(), ...S.documentTypeListItems().filter((i) => i.getId() !== "homePage")]),
+          .items([
+            S.listItem().title("Start here: how editing works").id("guide").icon(icons["info-outline"]).child(S.component(Guide).title("How editing works")),
+            S.divider(),
+            S.listItem().title("Homepage").id("homePage").icon(icons.home).child(S.document().schemaType("homePage").documentId("homePage")),
+            ...lists.map(([type, title, icon]) => S.documentTypeListItem(type).title(title).icon(icons[icon])),
+            S.divider(),
+            ...more.map(([type, title, icon]) => S.documentTypeListItem(type).title(title).icon(icons[icon])),
+          ]),
     }),
   ],
 });

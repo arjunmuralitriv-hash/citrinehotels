@@ -10,10 +10,12 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"lib/**/*.test.ts\"",
     "tokens": "python design-system/build_tokens.py",
-    "register": "node scripts/build-register.mjs"
+    "register": "node scripts/build-register.mjs"
   },
   "dependencies": {
     "@sanity/client": "^8.18.0",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/ui": "^4.4.14",
     "animejs": "^4.5.0",
     "lenis": "^1.3.29",
     "next": "16.4.6",

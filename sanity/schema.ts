@@ -29,8 +29,8 @@ const strs = (name: string, { long, ...e }: Extra & { long?: boolean } = {}) => 
 const obj = (name: string, fields: FieldDefinition[], e?: Extra) => f(e, { name, type: "object", fields, options: { collapsible: true } });
 const arr = (name: string, fields: FieldDefinition[], { preview, ...e }: Extra & { preview?: string } = {}) =>
   f(e, { name, type: "array", of: [defineArrayMember({ type: "object", fields, ...(preview && { preview: { select: { title: preview } } }) })] });
-const slugField = (source: string) => defineField({ name: "slug", type: "slug", options: { source, maxLength: 96 }, validation: (r) => r.required(), description: "The page address. Changing it after publishing breaks links to the old address." });
-const order = defineField({ name: "order", type: "number", description: "Lists run in this order (lowest first)." });
+const slugField = (source: string) => defineField({ name: "slug", title: "Page address", type: "slug", options: { source, maxLength: 96 }, validation: (r) => r.required(), description: "The page address. Changing it after publishing breaks links to the old address." });
+const order = defineField({ name: "order", title: "Position in lists", type: "number", description: "Lists run in this order (lowest first)." });
 
 const amenities = amenityKeys as readonly string[];
 const amenityTitles = amenityLabels as Record<string, string>;
@@ -39,7 +39,7 @@ const travelTitles = travelIconLabels as Record<string, string>;
 const rows = (name: string, e?: Extra) => arr(name, [str("label", { required: true }), str("value")], { preview: "label", ...e });
 const labelValues = (name: string) => arr(name, [str("label", { required: true }), str("value", { required: true })], { preview: "label" });
 const link = (name: string, e?: Extra) => obj(name, [str("label", { required: true }), str("href", { required: true, description: "A path on this site (/our-story) or a full address." })], e);
-const seo = obj("seo", [str("title", { required: true, description: "The browser tab and search result title (about 60 characters)." }), txt("description", { required: true, description: "The search result line (about 155 characters). No prices." })], { required: true });
+const seo = obj("seo", [str("title", { required: true, title: "Title in Google", description: "The browser tab and search result title (about 60 characters)." }), txt("description", { required: true, title: "Description in Google", description: "The search result line (about 155 characters). No prices." })], { required: true, title: "Google search listing" });
 const faqs = arr("faqs", [str("q", { title: "Question", required: true }), txt("a", { title: "Answer", required: true })], { preview: "q", description: "Only known facts, never a guess." });
 const iconSection = (name: string) =>
   obj(name, [str("heading", { required: true }), txt("intro"), img("image"), arr("items", [pick("icon", amenities, { required: true }, amenityTitles), str("title", { required: true }), str("detail")], { preview: "title" }), txt("note")]);
@@ -103,12 +103,12 @@ const galleryPhoto = defineType({
 /** data/stays.ts StayPage (without slug: the property's). */
 const stayPage = [
   seo,
-  str("h1", { title: "Page title (H1)", required: true }),
-  txt("lede", { description: "The line under the name in the hero." }),
-  str("eyebrow", { required: true, description: "The local place only (e.g. 'Ambalavayal, Wayanad'); the page adds the region and country." }),
-  strs("intro", { long: true, required: true }),
-  img("hero", { required: true }),
-  img("introImage", { description: "Beside the intro." }),
+  str("h1", { title: "Page title", required: true }),
+  txt("lede", { title: "Line under the title", description: "The line under the name in the hero." }),
+  str("eyebrow", { required: true, title: "Place label (above the title)", description: "The local place only (e.g. 'Ambalavayal, Wayanad'); the page adds the region and country." }),
+  strs("intro", { long: true, required: true, title: "Introduction (one box per paragraph)" }),
+  img("hero", { required: true, title: "Top photo" }),
+  img("introImage", { title: "Photo beside the introduction" }),
   obj("awards", [str("heading", { required: true }), str("label"), strs("paragraphs", { long: true })], { description: "Shown beside the intro. 'At a glance', when filled, sits under the awards." }),
   obj("glance", [str("heading", { required: true }), rows("rows")], { title: "At a glance" }),
   obj(
@@ -177,7 +177,7 @@ const stayPage = [
       strs("amenities"),
       bool("noParent", { description: "Leave Citrine out of this property's structured data (an associated property)." }),
     ],
-    { required: true, title: "Search engine facts", description: "Structured data for Google. Facts only." },
+    { required: true, title: "Search engine facts (rarely needed)", description: "Details Google reads behind the scenes. Facts only." },
   ),
 ];
 
@@ -186,39 +186,40 @@ const property = defineType({
   title: "Property",
   type: "document",
   groups: [
-    { name: "card", title: "Card", default: true },
-    { name: "page", title: "Page" },
-    { name: "soon", title: "Coming soon" },
-    { name: "venue", title: "Events venue" },
-    { name: "reviews", title: "Reviews & gallery" },
+    { name: "card", title: "Basics", default: true },
+    { name: "page", title: "Stay page" },
+    { name: "soon", title: "Coming soon page" },
+    { name: "venue", title: "Weddings & events" },
+    { name: "reviews", title: "Videos & gallery" },
+    { name: "advanced", title: "Advanced" },
   ],
   fields: [
     str("name", { required: true, group: "card" }),
-    { ...slugField("name"), group: "card" },
-    { ...order, group: "card", description: "Order within its region. The site keeps places grouped by country, then region, in the order each country and region first appears." },
+    { ...slugField("name"), group: "advanced" },
+    { ...order, group: "advanced", description: "Order within its region. The site keeps places grouped by country, then region, in the order each country and region first appears." },
     str("country", { required: true, group: "card" }),
     str("region", { required: true, group: "card", description: "A state or region, e.g. Kerala, Johor." }),
-    str("place", { required: true, group: "card", description: "Short town, for lists and the footer." }),
-    str("short", { group: "card", description: "The hero's label, where it differs from the place." }),
-    str("placeLine", { required: true, group: "card", description: "Place line under the name." }),
+    str("place", { required: true, group: "card", title: "Town", description: "Short town, for lists and the footer." }),
+    str("short", { group: "card", title: "Short label on the homepage", description: "The hero's label, where it differs from the place." }),
+    str("placeLine", { required: true, group: "card", title: "Location line", description: "Place line under the name." }),
     str("area", { required: true, group: "card" }),
     pick("group", landscapes, { required: true, group: "card", title: "Landscape" }),
-    str("heroFact", { required: true, group: "card", description: "One fact for the homepage hero." }),
-    str("fact", { required: true, group: "card", description: "One line for the property card. No prices, no role line." }),
+    str("heroFact", { required: true, group: "card", title: "Homepage fact", description: "One fact for the homepage hero." }),
+    str("fact", { required: true, group: "card", title: "Card line", description: "One line for the property card. No prices, no role line." }),
     str("locationNote", { group: "card" }),
-    defineField({ name: "coordinates", type: "geopoint", group: "card", description: "Leave empty if the map pin is not certain." }),
+    defineField({ name: "coordinates", title: "Map pin", type: "geopoint", group: "advanced", description: "Leave empty if the map pin is not certain." }),
     defineField({
       name: "googleMapsCid",
       type: "string",
-      group: "card",
+      group: "advanced",
       title: "Google Maps link",
       description: "Gives the stay page its Google map and Get directions link. Search the property on google.com/maps, open its own listing, and paste the link from the browser's address bar (a short 'maps.app.goo.gl' share link won't work). Leave empty if unsure which listing is the property's.",
       validation: (r) => r.custom((v) => !v || !!mapsCid(v) || "Paste the long link from the address bar of the property's Google Maps page."),
     }),
-    img("image", { group: "card", description: "Without one, the card shows a plain panel." }),
-    str("role", { group: "card", description: "Never shown on the site (no 'managed by' or 'associated' tags). Start with 'An associated' to keep Citrine out of this property's structured data." }),
-    picks("amenities", amenities, { group: "card", description: "Property-wide amenities, only where confirmed." }, amenityTitles),
-    defineField({ name: "page", type: "object", group: "page", fields: stayPage, options: { collapsible: true }, description: "Fill this in to give the property its page at /stays/<slug>. Without it there is no page (and nothing links to one)." }),
+    img("image", { group: "card", title: "Main photo", description: "Without one, the card shows a plain panel." }),
+    str("role", { group: "advanced", title: "Internal note on Citrine's role", description: "Never shown on the site (no 'managed by' or 'associated' tags). Start with 'An associated' to keep Citrine out of this property's structured data." }),
+    picks("amenities", amenities, { group: "card", title: "Amenities at the place", description: "Property-wide amenities, only where confirmed." }, amenityTitles),
+    defineField({ name: "page", title: "Stay page", type: "object", group: "page", fields: stayPage, options: { collapsible: true }, description: "Fill this in to give the property its page at /stays/<slug>. Without it there is no page (and nothing links to one)." }),
     obj(
       "comingSoon",
       [
@@ -268,8 +269,8 @@ const teamMember = defineType({
     str("name", { required: true }),
     slugField("name"),
     order,
-    str("title", { description: "Leave empty until the client gives one; never guessed." }),
-    txt("role", { description: "What the role covers, in a sentence." }),
+    str("title", { title: "Job title", description: "Leave empty until the client gives one; never guessed." }),
+    txt("role", { title: "What they do", description: "What the role covers, in a sentence." }),
     strs("bio", { long: true, description: "Only facts already confirmed." }),
     img("photo", { description: "Without one, the card shows the initials." }),
   ],
@@ -308,9 +309,9 @@ const offer = defineType({
     str("length"),
     picks("themes", themes),
     img("image"),
-    bool("live", { initialValue: false, description: "Only once the client has confirmed it. Off: a draft, never shown on the live site." }),
-    bool("placeholder", { description: "A generic sample, until replaced." }),
-    obj("featured", [str("badge", { required: true }), img("featureImage")], { description: "Show in the homepage popup (taken in turn with any others)." }),
+    bool("live", { initialValue: false, title: "Show on the website", description: "Only once the client has confirmed it. Off: a draft, never shown on the live site." }),
+    bool("placeholder", { title: "Sample only", description: "A generic sample, until replaced." }),
+    obj("featured", [str("badge", { required: true }), img("featureImage")], { title: "Homepage popup", description: "Show in the homepage popup (taken in turn with any others)." }),
   ],
   orderings: [{ title: "Site order", name: "order", by: [{ field: "order", direction: "asc" }] }],
   preview: { select: { title: "title", subtitle: "kind", media: "image" } },
@@ -336,7 +337,7 @@ const job = defineType({
     defineField({ name: "deadline", type: "date", validation: (r) => r.required(), description: "The last day to apply. The opening leaves the site after this day." }),
     f({ description: "Optional: the job's post on LinkedIn, shown as 'Apply on LinkedIn'." }, { name: "linkedin", type: "url", validation: (r: Rule) => r.uri({ scheme: ["https"] }) }),
     f({ description: "Optional: where applications go. Empty: the main inbox." }, { name: "applyEmail", type: "email" }),
-    bool("live", { initialValue: false, description: "Off: a draft, never shown on the site." }),
+    bool("live", { initialValue: false, title: "Show on the website", description: "Off: a draft, never shown on the site." }),
   ],
   orderings: [{ title: "Deadline", name: "deadline", by: [{ field: "deadline", direction: "asc" }] }],
   preview: { select: { title: "title", subtitle: "deadline" }, prepare: ({ title, subtitle }) => ({ title, subtitle: subtitle ? `Apply by ${subtitle}` : undefined }) },
@@ -359,14 +360,14 @@ const infoPage = defineType({
   type: "document",
   description: "A brand page at /<slug> (Our Story, Partner with us …), built from sections.",
   fields: [
-    str("h1", { title: "Title (H1)", required: true }),
+    str("h1", { title: "Page title", required: true }),
     slugField("h1"),
     seo,
-    str("eyebrow", { required: true }),
+    str("eyebrow", { required: true, title: "Label above the title" }),
     txt("intro", { required: true }),
     img("hero", { required: true }),
     obj("heroCta", [str("label", { required: true }), str("href", { required: true })], { title: "Hero button", description: "Optional. An enquiry action, never 'Book now'." }),
-    bool("figures", { description: "Show a strip of figures under the hero (places, countries, landscapes), counted from the properties." }),
+    bool("figures", { title: "Show the figures strip", description: "Show a strip of figures under the hero (places, countries, landscapes), counted from the properties." }),
     defineField({
       name: "sections",
       type: "array",
