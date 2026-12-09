@@ -123,6 +123,7 @@ body{margin:0;color:var(--ink);font:400 10.5pt/1.55 var(--read);-webkit-print-co
 .toc a{color:var(--ink);text-decoration:none}
 h2,h3,h4{font-family:var(--display);font-weight:300;letter-spacing:-.01em;break-after:avoid;margin:0}
 h2.chapter{break-before:page;font-size:26pt;line-height:1.05;margin-bottom:7mm;padding-bottom:5mm;border-bottom:1px solid var(--line)}
+main>p+h2.chapter{break-before:auto;margin-top:8mm} /* an intro before the first chapter shares its page */
 h3{font-size:15pt;font-weight:400;margin:8mm 0 3mm}
 h4{font:500 11pt var(--ui);margin:6mm 0 2mm}
 p{margin:0 0 3mm}
