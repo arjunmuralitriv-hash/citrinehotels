@@ -1,6 +1,6 @@
 # Handover: Citrine Hotels and Resorts website
 
-Audited 9 December 2026 at commit `eefc5df`. Search and speed fixes made on 10 December 2026; every test below re-run at commit `b2d8144` on `main` on 10 December. Owner after handover: Citrine (website administrator).
+Audited 9 December 2026 at commit `eefc5df`. Search and speed fixes made on 10 December 2026; every test below re-run at commit `b2d8144` on `main` on 10 December. A contact page (`/contact`) and a large-wedding question were added afterwards at commit `a5f77a8`; they were checked with the unit tests, the build, the no-overlap check, axe and on the live site, and the AEO score below includes them. Page counts elsewhere in this document are from `b2d8144` (37 pages; there are now 38). Owner after handover: Citrine (website administrator).
 
 The site is live at https://citrinehotels.vercel.app (Vercel project `citrinehotels`) and deploys automatically from the `main` branch. Content is edited in Sanity Studio at `/studio` (project `qxy2gjkc`, dataset `production`). Editors' guide: `docs/manual/Citrine-Website-Manual.pdf`. Developer setup: `README.md` and `docs/cms-setup.md`.
 
@@ -15,9 +15,9 @@ The site is built, tested and ready to hand over. The search and speed fixes of 
 | Best practices and security | 79 | 79 | 78 | Lighthouse 100 on all 14 runs. Security headers present. Rate limit tested live. No bot check until the Turnstile keys are set. |
 | Technical SEO | 83 | 97 | 70 | 37 of 37 pages answer 200, 0 dead links, one-hop redirects, structured data on every page, titles and descriptions within limits. Not on the final domain, no Search Console. |
 | On-page SEO and content | 74 | 87 | 71 | Unique titles and descriptions, one h1 per page, no image without alt text, a share image on every page. No journal, no links from other sites. |
-| AEO (answer engines) | 77 | 86 | 73 | 19 pages with questions and FAQ markup; founders and coming-soon places stated everywhere. Two facts wait for Citrine. |
+| AEO (answer engines) | 80 | 89 | 73 | 20 pages with questions and FAQ markup; a contact page; founders and coming-soon places stated everywhere. Two facts wait for Citrine. |
 | GEO (generative engines) | 72 | 89 | 62 | 15 AI crawlers allowed, complete `/llms.txt`, founders in the markup, real publish dates. Few mentions on other sites yet. |
-| Overall | 79 | | 74 | Weighted mean, see section 5. |
+| Overall | 80 | | 74 | Weighted mean, see section 5. |
 
 "Ready now" is the score on the criteria a website change can meet before launch (section 5). The full score also counts what only comes after launch: the final domain, Search Console, field data, and other sites linking to Citrine.
 
@@ -241,11 +241,11 @@ Measured on the live site on 10 December 2026, at commit `b2d8144`, with scripts
 
 | Check | Result |
 |---|---|
-| Question-and-answer content | Visible "Questions" sections with matching FAQ markup on 19 pages: the homepage, 13 stay pages, 3 event pages, `/offers` and `/our-team`. 169 questions in all. |
+| Question-and-answer content | Visible "Questions" sections with matching FAQ markup on 20 pages: the homepage, 13 stay pages, 3 event pages, `/offers`, `/our-team` and `/contact`. 173 questions in all. |
 | "Where are Citrine's hotels?" | Answered on the homepage in one paragraph, by country and place. |
-| "Can Citrine host a wedding for 500 guests?" | Answered by capacity on `/weddings-and-events`: Lotus Desaru up to 1,500, Amritha Heritage up to 200, Wave up to 50, and other venues on request. The figure 500 is not on the page. |
+| "Can Citrine host a wedding for 500 guests?" | Answered on `/weddings-and-events/weddings` by the question "Can you host a large wedding?": Lotus Desaru up to 1,500, Amritha Heritage up to 200, Wave up to 50, and a venue found on request for a larger wedding in India. Only confirmed capacities are stated. |
 | "Is there a Citrine resort in the Maldives?" | Answered: four resorts, named on the homepage, in `/llms.txt` and on their own pages. |
-| "How do I contact Citrine reservations?" | Answered in the footer of every page, in `/llms.txt` and in the Organization markup. There is no contact page; `/contact` redirects to the homepage. |
+| "How do I contact Citrine reservations?" | Answered on `/contact` (ContactPage and FAQPage markup), in the footer of every page, in `/llms.txt` and in the Organization markup. The old site's `/contact/` now leads to the contact page. |
 | "Who founded Citrine?" | Answered on `/our-story`, two profiles, the Organization markup (`founder`) and `/llms.txt`: Prasad Manjali and Samson Benedict, 2016. |
 | Facts that differ between pages | Two, both waiting for Citrine to confirm the right version: the wording of Vanya's awards (three versions) and the spelling of Nelliampathi (three spellings). Anubhav Resort is now marked "coming soon" in the homepage answer and `/llms.txt` too. |
 | Presence in answer surfaces today | None measured. The site is not indexed on its final domain. |
@@ -339,18 +339,18 @@ Ready now (leaving out the final domain and Search Console): 73 of 75 = **97**.
 
 Ready now (leaving out authority): 74 of 85 = **87**.
 
-**AEO: 77** (9 December: 73)
+**AEO: 80** (9 December: 73)
 
 | Criterion | Weight | Score | Evidence |
 |---|---|---|---|
-| Visible question-and-answer content | 25 | 23 | 19 pages, 169 questions. |
+| Visible question-and-answer content | 25 | 23 | 20 pages, 173 questions. |
 | Valid markup for it | 15 | 13 | All valid; no Google FAQ display since May 2026. |
-| The five key questions answered | 25 | 22 | 5 of 5 answerable; founders now in markup and `/llms.txt`; the 500-guest wedding still needs the engine to infer from capacities. |
+| The five key questions answered | 25 | 23 | 5 of 5 answered directly; founders in markup and `/llms.txt`; the large-wedding question answered with confirmed capacities. |
 | Facts agree across pages | 15 | 11 | Two differences left, both waiting for Citrine (Vanya's award wording, the spelling of Nelliampathi). |
-| Contact, address and hours for voice answers | 10 | 8 | Present; no contact page. |
+| Contact, address and hours for voice answers | 10 | 10 | A contact page with every number, its hours, WhatsApp, email and the office address. |
 | Presence in answer surfaces | 10 | 0 | At launch. |
 
-Ready now (leaving out presence): 77 of 90 = **86**.
+Ready now (leaving out presence): 80 of 90 = **89**.
 
 **GEO: 72** (9 December: 62)
 
@@ -366,7 +366,7 @@ Ready now (leaving out presence): 77 of 90 = **86**.
 
 Ready now (leaving out the two off-site criteria): 67 of 75 = **89**.
 
-**Overall: 79** (9 December: 74). Weights: technical SEO 20 %; performance, accessibility, best practices and security, and on-page SEO 15 % each; AEO and GEO 10 % each.
+**Overall: 80** (9 December: 74). Weights: technical SEO 20 %; performance, accessibility, best practices and security, and on-page SEO 15 % each; AEO and GEO 10 % each.
 
 ## 6. Launch steps
 
