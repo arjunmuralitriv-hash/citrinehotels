@@ -58,6 +58,7 @@ export async function GET() {
     `- WhatsApp: ${contact.whatsapp.label}`,
     `- Email: ${contact.email} (replies ${contact.replyTime})`,
     `- Office: ${officeLine}, India`,
+    `- Every way to reach us, and each place's WhatsApp line: ${url("/contact")}`,
     "",
     "## Policies",
     "",

@@ -23,7 +23,7 @@ async function known(path: string) {
 }
 
 /** Top-level routes of their own: never the brand-page catch-all, so never checked here (lib/content.test.ts keeps it whole). */
-export const ownRoutes = ["offers", "our-team", "weddings-and-events", "privacy", "terms", "cookies", "cookie-settings", "journal", "studio", "api", "stays"];
+export const ownRoutes = ["contact", "offers", "our-team", "weddings-and-events", "privacy", "terms", "cookies", "cookie-settings", "journal", "studio", "api", "stays"];
 
 export async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/$/, "") || "/";

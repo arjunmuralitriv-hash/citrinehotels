@@ -35,7 +35,6 @@ export const oldSiteRedirects: Record<string, string> = {
   // company pages
   "/about": "/our-story",
   "/team": "/our-team",
-  "/contact": "/",
   "/gallery": "/",
   "/testimonial": "/",
   "/blog": "/",

@@ -179,6 +179,7 @@ export const weddings: EventPage = {
   faqs: [
     { q: "Where can we hold our wedding?", a: "Our featured wedding venues are Amritha Heritage in Thiruvananthapuram, Wave Water Front Resort in Wayanad and Lotus Desaru Beach Resort & Spa in Malaysia. If you want somewhere else, send us the brief and we'll find and arrange the venue." },
     { q: "How many guests can Amritha Heritage take for a wedding?", a: "Up to 200 guests, across the garden lawn, the courtyard and the central hall. Kohinoor Restaurant & Lounge seats 50." },
+    { q: "Can you host a large wedding?", a: "Yes. Lotus Desaru Beach Resort & Spa in Malaysia hosts events for up to 1,500 guests. In India, Amritha Heritage takes up to 200 and Wave Water Front Resort up to 50, so for a larger wedding in India send us the brief and we'll find the right venue and arrange it." },
     { q: "Can our family stay at the venue?", a: "Amritha Heritage has 5 heritage rooms, and Lotus Desaru has suites of up to four bedrooms that sleep as many as 8. Tell us how many rooms you need and we'll hold them together, at the venue or nearby." },
     { q: "Do you arrange the mandap and the food?", a: "Yes. The mandap is decorated to your design, and the menu is written with you. At Amritha Heritage, Kohinoor caters, and a traditional banana-leaf meal can be arranged." },
     { q: "When is the best time for a wedding in Kerala?", a: "October to March is the usual choice for outdoor ceremonies, when it is drier and cooler. June to September brings the monsoon, so plan an indoor option." },

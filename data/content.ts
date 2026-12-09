@@ -87,6 +87,7 @@ export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon"
     "/our-team",
     ...c.team.map((m) => `/our-team/${m.slug}`),
     ...c.infoPages.map((p) => p.path),
+    "/contact",
     "/weddings-and-events",
     "/weddings-and-events/weddings",
     "/weddings-and-events/meetings",
