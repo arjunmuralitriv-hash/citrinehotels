@@ -1,7 +1,7 @@
 // Date range picker logic (lib/dates.ts). Run with `npm test`.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDays, addMonths, isPast, isYmd, monthGrid, moveFocus, nights, nightsLabel, pick, rangeLabel, rangeState } from "./dates.ts";
+import { addDays, addMonths, isPast, isYmd, longDay, monthGrid, monthLabel, moveFocus, nights, nightsLabel, pick, rangeLabel, rangeState } from "./dates.ts";
 
 test("days and months add across month and year ends", () => {
   assert.equal(addDays("2026-12-31", 1), "2027-01-01");
@@ -77,4 +77,11 @@ test("only real dates count as dates", () => {
   assert.ok(isYmd("2028-02-29"));
   assert.ok(!isYmd("2027-02-29"));
   assert.ok(!isYmd("12/01/2026"));
+});
+
+test("day labels read in Indian English, the same on every call (formatters are reused)", () => {
+  assert.equal(longDay("2026-12-01"), "Tuesday 1 December 2026");
+  assert.equal(longDay("2026-12-01"), "Tuesday 1 December 2026");
+  assert.equal(rangeLabel({ from: "2026-12-01", to: "2026-12-02" }), "Tue 1 Dec – Wed 2 Dec");
+  assert.equal(monthLabel("2027-01-15"), "January 2027");
 });

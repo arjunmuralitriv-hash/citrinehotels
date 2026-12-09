@@ -134,7 +134,8 @@ export function DateRange({ id, labelId, value, onChange, min, single = false, n
             goTo(to);
           }}
         >
-          {months.map((m) => (
+          {/* drawn only while open: a closed phone calendar would otherwise build 12 months of days as the page starts */}
+          {open && months.map((m) => (
             <div key={m} className="dp-month">
               <h3 className="dp-month-name" id={`${id}-${m}`}>
                 {monthLabel(m)}

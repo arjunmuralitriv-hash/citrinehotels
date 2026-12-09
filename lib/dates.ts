@@ -68,7 +68,14 @@ export function rangeState(day: Ymd, r: Range): "start" | "end" | "in" | "single
   if (day > r.from && day < r.to) return "in";
 }
 
-const fmt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-IN", opts);
+// one formatter per option set: building one is costly, and a calendar labels hundreds of days as the page starts
+const fmts = new Map<string, Intl.DateTimeFormat>();
+const fmt = (opts: Intl.DateTimeFormatOptions) => {
+  const k = JSON.stringify(opts);
+  let f = fmts.get(k);
+  if (!f) fmts.set(k, (f = new Intl.DateTimeFormat("en-IN", opts)));
+  return f;
+};
 /** "Mon 1 Dec" (en-IN order, day name, no mm/dd/yyyy). */
 export const shortDay = (s: Ymd) => {
   const d = fromYmd(s);
