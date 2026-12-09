@@ -23,6 +23,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Citrine Hotels and Resorts", template: "%s · Citrine Hotels and Resorts" },
   applicationName: "Citrine Hotels and Resorts",
+  // the share card for pages without their own (a page's openGraph replaces this whole)
+  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", images: [{ url: "/logo.png", width: 1121, height: 451, alt: "Citrine Hotels and Resorts" }] },
+  twitter: { card: "summary_large_image" },
+  // a Vercel preview deployment stays out of search (app/robots.ts closes it too)
+  ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),
   // Search Console and Bing Webmaster Tools: their verification codes from Vercel's environment; no tag until set.
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
