@@ -33,7 +33,7 @@ async function Glance({ page }: { page: EventPage }) {
         <h2 id="glance-title" className="font-heading text-h2 text-fg-primary">
           {page.glance!.heading}
         </h2>
-        <div className="glance-scroll" tabIndex={0} role="region" aria-labelledby="glance-title">
+        <div className="glance-scroll" tabIndex={0} role="region" aria-label="At a glance, table">
           <table className="glance">
             <thead>
               <tr>

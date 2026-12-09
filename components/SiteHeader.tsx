@@ -103,7 +103,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
   };
 
   return (
-    <header className={`site-header${solid ? " is-solid" : ""}`}>
+    <header className={`site-header${solid ? " is-solid" : ""}`} onFocus={() => document.documentElement.classList.remove("header-hidden")}>
       <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute left-4 top-4 z-10">
         Skip to content
       </a>

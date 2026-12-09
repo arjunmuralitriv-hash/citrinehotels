@@ -56,6 +56,7 @@ export function FeatureCarousel({ entries: all }: { entries: FeatureEntry[] }) {
     <div
       ref={root}
       className="feature-carousel"
+      role="group"
       data-running={running || undefined}
       // keyboard focus holds it (a mouse click on Next or Play must not)
       onFocus={(ev) => ev.target.matches(":focus-visible") && setHeld(true)}

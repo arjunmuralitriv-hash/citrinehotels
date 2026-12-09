@@ -117,6 +117,9 @@
   /* WCAG 2.2 "Focus Not Obscured": keep focused elements clear of the phone bar at the bottom and, on desktop, the docked
      enquiry bar under the header. */
   html.has-dock { scroll-padding-bottom: calc(var(--space-20) + env(safe-area-inset-bottom)); }
+  html[data-consent-open] { scroll-padding-bottom: var(--consent-h, 0px); }
+  /* room below the footer, so its last links can scroll clear of the banner */
+  html[data-consent-open] body { padding-bottom: var(--consent-h, 0px); }
   @media (min-width: 1024px) {
     html { scroll-padding-top: var(--nav-height); }
     html.has-dock-top { scroll-padding-top: calc(var(--nav-height) + 110px); }
@@ -832,7 +835,7 @@
   .cs-photo img { object-fit: cover; }
   .cs-scrim { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
   .cs-copy { position: relative; display: grid; justify-items: center; gap: 22px; max-width: 920px; padding: calc(var(--nav-height) + 48px) 24px 88px; }
-  .cs-copy .eyebrow { color: rgb(255 255 255 / 0.86); }
+  .cs-copy .eyebrow { color: #FFFFFF; }
   .cs-title { margin: 0; font-family: var(--font-display); font-size: clamp(52px, 8.4vw, 124px); line-height: 0.98; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
   .cs-mark { display: flex; align-items: center; gap: 18px; margin: 4px 0 0; font: 500 13px/1 var(--font-ui); letter-spacing: 0.42em; text-transform: uppercase; padding-left: 0.42em; color: #FFFFFF; }
   .cs-rule { display: block; width: clamp(40px, 9vw, 96px); height: 1px; background: rgb(255 255 255 / 0.7); }
@@ -1186,7 +1189,7 @@
   .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0; padding: 0; }
   .footer-legal a { color: #BDBDBD; text-decoration: none; }
   .footer-legal a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
-  .footer-social { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .footer-social { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .footer-icon { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border-radius: 999px; font: 500 0.875rem/1 var(--font-ui); text-decoration: none; color: #D4D4D4; transition: background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard); }
   .footer-icon svg { width: 20px; height: 20px; }
   .footer-icon:hover { background: rgb(255 255 255 / 0.08); color: #FFFFFF; }
@@ -1596,7 +1599,7 @@ html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 .stay-hero .hero-title, .info-hero .info-title, .info-hero .hero-plate .info-title { max-width: 14em; font-size: clamp(52px, 8.4vw, 124px); line-height: 0.98; letter-spacing: -0.03em; }
 .stay-hero .hero-lede, .info-hero .hero-plate > p:not(.eyebrow) { max-width: 30em; margin: 0; font-family: var(--font-body); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; color: rgb(255 255 255 / 0.9); text-wrap: balance; }
 .stay-hero .hero-copy, .info-hero .hero-plate { gap: 22px; }
-.stay-hero .hero-copy > .eyebrow, .info-hero .hero-plate > .eyebrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 14px; max-width: 100%; margin: 0; letter-spacing: 0.32em; padding-left: 0.32em; color: rgb(255 255 255 / 0.86); }
+.stay-hero .hero-copy > .eyebrow, .info-hero .hero-plate > .eyebrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 14px; max-width: 100%; margin: 0; letter-spacing: 0.32em; padding-left: 0.32em; color: #FFFFFF; }
 .stay-hero .hero-copy > .eyebrow::before, .stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::before, .info-hero .hero-plate > .eyebrow::after { content: ""; flex: 0 0 clamp(24px, 7vw, 96px); height: 1px; background: rgb(255 255 255 / 0.7); }
 .stay-hero .hero-copy > .eyebrow::before, .info-hero .hero-plate > .eyebrow::before { transform-origin: right; }
 .stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::after { transform-origin: left; }
@@ -1608,3 +1611,6 @@ html[data-motion] :is(.stay-hero .hero-copy, .info-hero .hero-plate) > .eyebrow:
 .info-hero .hero-plate > .btn { justify-self: center; }
 .info-hero::after { background: radial-gradient(ellipse 60% 42% at 50% 48%, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 100%), linear-gradient(180deg, rgb(0 0 0 / 0.42) 0%, rgb(0 0 0 / 0.18) 34%, rgb(0 0 0 / 0.30) 66%, rgb(17 17 19 / 0.86) 100%); }
 @media (max-width: 767px) { .stay-hero .hero-copy > .eyebrow, .info-hero .hero-plate > .eyebrow { gap: 10px; letter-spacing: 0.2em; padding-left: 0.2em; } .stay-hero .hero-copy > .eyebrow::before, .stay-hero .hero-copy > .eyebrow::after, .info-hero .hero-plate > .eyebrow::before, .info-hero .hero-plate > .eyebrow::after { flex-basis: 20px; } }
+
+/* Small text over photographs (WCAG 1.4.3): a soft shadow keeps it readable over the brightest part of any photo an editor uploads. */
+:is([role="tab"].place, .hero-copy > .eyebrow, .hero-plate > .eyebrow, .cs-copy .eyebrow, .cs-mark) { text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 0 14px rgb(0 0 0 / 0.35); }

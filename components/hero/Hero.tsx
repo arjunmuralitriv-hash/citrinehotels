@@ -419,7 +419,7 @@ export function Hero() {
                           role="tab"
                           id={`hero-tab-${place.slug}`}
                           className="place"
-                          aria-label={`${place.name}, ${place.place}`}
+                          aria-label={`${label}: ${place.name}`}
                           aria-selected={i === current}
                           aria-controls="hero-panel"
                           tabIndex={i === current ? 0 : -1}

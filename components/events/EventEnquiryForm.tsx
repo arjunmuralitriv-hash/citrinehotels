@@ -89,7 +89,9 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const found = validateEventEnquiry(data, localDate(0));
+    const all = validateEventEnquiry(data, localDate(0));
+    // until the kind is chosen only that field is on screen, so only it is listed
+    const found: EventEnquiryErrors = data.kind ? all : { kind: all.kind };
     setErrors(found);
     if (Object.keys(found).length) {
       setShowSummary(true);

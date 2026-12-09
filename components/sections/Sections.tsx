@@ -196,9 +196,9 @@ export async function Offers() {
   const shown = visibleOffers(offers);
   if (!shown.length) return null;
   return (
-    <section aria-labelledby="offers-title" className="section border-t border-line-subtle">
+    <section aria-labelledby="home-offers-title" className="section border-t border-line-subtle">
       <div className="wrap">
-        <Heading id="offers-title" title={home.offers.heading} />
+        <Heading id="home-offers-title" title={home.offers.heading} />
         <ul className="offer-grid" data-no-overlap>
           {shown.slice(0, 3).map((o) => (
             <OfferCard key={o.id} offer={o} />

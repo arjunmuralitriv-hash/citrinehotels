@@ -102,10 +102,10 @@ export default async function Offers() {
           if (!list.length) return null;
           const used = themes.filter((t) => list.some((o) => o.themes?.includes(t)));
           return (
-            <section key={g.kind} className="section border-t border-line-subtle" aria-labelledby={`${g.kind}s-title`}>
+            <section key={g.kind} className="section border-t border-line-subtle" aria-labelledby={`${g.kind}-group-title`}>
               <div className="wrap grid gap-8 lg:gap-10">
                 <div className="grid max-w-narrow gap-3">
-                  <h2 id={`${g.kind}s-title`} className="font-heading text-h2 text-fg-primary">{g.heading}</h2>
+                  <h2 id={`${g.kind}-group-title`} className="font-heading text-h2 text-fg-primary">{g.heading}</h2>
                   <p className="text-body-lg text-fg-secondary">{g.lede}</p>
                 </div>
                 <OffersBrowser label={g.heading.toLowerCase()} facets={list.map((o) => ({ id: o.id, themes: o.themes ?? [] }))} themes={used}>

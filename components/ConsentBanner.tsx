@@ -31,12 +31,14 @@ export function ConsentBanner() {
     if (open && !el.matches(":popover-open")) el.showPopover();
     if (!open && el.matches(":popover-open")) el.hidePopover();
     document.documentElement.toggleAttribute("data-consent-open", open);
+    // keep keyboard focus clear of the banner (WCAG 2.2 Focus Not Obscured): scrolling into view leaves its height free
+    document.documentElement.style.setProperty("--consent-h", open ? `${el.offsetHeight + 24}px` : "0px");
   }, [open]);
 
   return (
-    <div ref={pop} popover="manual" className="consent glass" role="region" aria-labelledby="consent-title">
+    <div ref={pop} popover="manual" className="consent glass" role="region" aria-labelledby="consent-banner-title">
       <div className="grid gap-2">
-        <p id="consent-title" className="font-heading text-h5 text-fg-primary">
+        <p id="consent-banner-title" className="font-heading text-h5 text-fg-primary">
           Cookies on this website
         </p>
         <p className="text-body-sm text-fg-secondary">
