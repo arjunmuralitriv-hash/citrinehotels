@@ -57,7 +57,7 @@ export async function SiteFooter() {
     },
     { id: "footer-events", title: footer.titles.events, items: live(footer.events) },
     { id: "footer-offers", title: footer.titles.offers, items: live(footer.offers) },
-    { id: "footer-company", title: footer.titles.company, items: [...live(footer.company), { label: "Contact us", href: "/contact" }] },
+    { id: "footer-company", title: footer.titles.company, items: live(footer.company) },
   ].filter((g) => g.items.length > 0 || g.sections?.length);
   const reach: Group = {
     id: "footer-reservations",
