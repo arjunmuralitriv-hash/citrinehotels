@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { siteDataOf, siteOf } from "@/data/content";
-import { fetchContent } from "./fetch";
+import { fetchContent, fetchPageDates } from "./fetch";
 import { openJobs } from "@/data/jobs";
 
 /** The tag every CMS read carries; app/api/revalidate expires it when the team publishes. */
@@ -23,6 +23,14 @@ export async function getSite() {
   return { ...c, ...siteOf(siteDataOf(c)) };
 }
 export type ServerSite = Awaited<ReturnType<typeof getSite>>;
+
+/** Each CMS page's last publish date (lib/cms/fetch.ts fetchPageDates), cached like the content. */
+export async function getPageDates() {
+  "use cache";
+  cacheTag(CMS_TAG);
+  cacheLife("max");
+  return fetchPageDates();
+}
 
 /** The open positions (data/jobs.ts openJobs): cached like the content, but for an hour at most, so a job leaves the page soon after its deadline even with no publish. */
 export async function getOpenJobs() {

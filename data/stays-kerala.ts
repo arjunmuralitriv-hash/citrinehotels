@@ -437,7 +437,7 @@ export const keralaStays: StayPage[] = [
     slug: "amritha-heritage-thiruvananthapuram",
     seo: {
       title: "Amritha Heritage: Heritage Hotel in Trivandrum",
-      description: "A restored early-1900s bungalow in Thycaud, 1 km from Trivandrum Central: five heritage rooms, Kohinoor restaurant and events for up to 200 guests. Enquire now.",
+      description: "A restored early-1900s bungalow in Thycaud, 1 km from Trivandrum Central: five heritage rooms, Kohinoor restaurant and events for up to 200 guests.",
     },
     h1: "Amritha Heritage",
     lede: "A restored early-1900s bungalow in a garden, in the middle of Trivandrum.",

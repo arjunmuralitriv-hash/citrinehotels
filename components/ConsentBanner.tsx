@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { allConsent, noConsent, onConsent, readConsent, saveConsent, savedConsent } from "@/lib/consent";
+import { allConsent, CONSENT_KEY, CONSENT_VERSION, noConsent, onConsent, readConsent, saveConsent, savedConsent } from "@/lib/consent";
 import { applyTrackers, needsReload } from "@/lib/trackers";
 
 /**
@@ -9,9 +9,16 @@ import { applyTrackers, needsReload } from "@/lib/trackers";
  * popover, so it sits above the page without moving it, and the featured-offer popup waits while it is open. While it is
  * up, the WhatsApp button and the phone bar step aside (globals.css), so nothing overlaps it.
  */
+/**
+ * Opens the banner while the HTML is still being read, so it paints with the page instead of after the JavaScript (it
+ * was the largest thing on a phone screen, so a late banner made a slow LCP). The same test as savedConsent(), in a line.
+ */
+const early = `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})||"null");if((!s||s.v!==${CONSENT_VERSION})&&location.pathname!=="/cookie-settings")document.currentScript.previousElementSibling.showPopover()}catch(e){}})()`;
+
 export function ConsentBanner() {
   const pop = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
+  // null until the first check: the banner may already be open (early), so nothing is hidden before React has looked
+  const [open, setOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -27,7 +34,7 @@ export function ConsentBanner() {
 
   useEffect(() => {
     const el = pop.current;
-    if (!el) return;
+    if (!el || open === null) return;
     if (open && !el.matches(":popover-open")) el.showPopover();
     if (!open && el.matches(":popover-open")) el.hidePopover();
     document.documentElement.toggleAttribute("data-consent-open", open);
@@ -36,6 +43,7 @@ export function ConsentBanner() {
   }, [open]);
 
   return (
+    <>
     <div ref={pop} popover="manual" className="consent glass" role="region" aria-labelledby="consent-banner-title">
       <div className="grid gap-2">
         <p id="consent-banner-title" className="font-heading text-h5 text-fg-primary">
@@ -60,5 +68,7 @@ export function ConsentBanner() {
         </a>
       </div>
     </div>
+    <script dangerouslySetInnerHTML={{ __html: early }} />
+    </>
   );
 }

@@ -184,3 +184,10 @@ test("no property shows a role tag", () => {
   for (const s of stayPages) assert.doesNotMatch(JSON.stringify({ ...s, schema: undefined }), /managed by|associated property/i, s.slug);
   for (const f of ["data/home.ts", "data/events.ts", "data/event-pages.ts", "data/features.ts"]) assert.doesNotMatch(readFileSync(f, "utf8").replace(/\/\/.*$/gm, ""), /managed by|associated property/i, f);
 });
+
+test("the places answer marks a coming-soon place, so it is never listed as open", () => {
+  const p = properties[0];
+  const a = homeFaqs(properties, faqItems, [p.slug]).find((f) => f.q.startsWith("Where are"))!.a;
+  assert.match(a, /\(coming soon\)/);
+  assert.doesNotMatch(faqs.find((f) => f.q.startsWith("Where are"))!.a, /coming soon/);
+});

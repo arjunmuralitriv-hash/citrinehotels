@@ -58,7 +58,7 @@ export type Property = {
 export const landscapes: Landscape[] = ["Water", "City", "Forest", "Hills", "Garden", "Beach"];
 
 export const propertyPath = (p: Property) => `/stays/${p.slug}`;
-// Whether a property has a page: siteOf(...).pagePath (data/content.ts), which follows the CMS.
+// Whether a property has a page: siteOf(...).pagePath (data/site.ts), which follows the CMS.
 
 /**
  * Copy: copy/pages/home.md (reviewed). Facts: content/properties.md. Kept grouped by country, then region

@@ -19,6 +19,12 @@ export const organization = {
   legalName: contact.company,
   // user, 2026-12-09; the company itself was incorporated in 2018 (its CIN)
   foundingDate: "2016",
+  // the two founders, as the Our Story page and their bios state (user, 2026-12-09)
+  founder: [
+    { "@type": "Person", name: "Prasad Manjali", jobTitle: "CEO and Managing Director", url: `${siteUrl}/our-team/prasad-manjali` },
+    { "@type": "Person", name: "Samson Benedict", jobTitle: "COO and Director", url: `${siteUrl}/our-team/samson-benedict` },
+  ],
+  foundingLocation: { "@type": "Place", name: "Thiruvananthapuram, Kerala, India" },
   url: `${siteUrl}/`,
   logo: `${siteUrl}/logo.png`,
   email: contact.email,
@@ -61,3 +67,14 @@ export function jobPosting(j: Job, where: { locality: string; region?: string; c
   };
 }
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** A plain page (brand, legal, coming soon): the brand, the site, the page and its breadcrumb, for search and answer engines. */
+export function webPage(p: { path: string; name: string; description: string; crumb: string; type?: string; image?: string; dateModified?: string; about?: object }) {
+  const url = `${siteUrl}${p.path}`;
+  return graph(
+    organization,
+    website,
+    { "@type": p.type ?? "WebPage", "@id": `${url}#page`, url, name: p.name, description: p.description, inLanguage: "en", isPartOf: { "@id": `${siteUrl}/#website` }, about: p.about ?? { "@id": orgId }, ...(p.image && { primaryImageOfPage: absUrl(p.image) }), ...(p.dateModified && { dateModified: p.dateModified }) },
+    { "@type": "BreadcrumbList", itemListElement: [{ name: "Home", item: `${siteUrl}/` }, { name: p.crumb, item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })) },
+  );
+}

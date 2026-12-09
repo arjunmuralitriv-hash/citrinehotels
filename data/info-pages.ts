@@ -39,8 +39,8 @@ const ownerMail = `mailto:${contact.email}?subject=${encodeURIComponent("Partner
 export const partnerPage: InfoPage = {
   path: "/partner-with-us",
   seo: {
-    title: "Partner with Citrine Hotels and Resorts · For hotel and resort owners",
-    description: "Own a hotel or resort, or preparing to open one? Citrine works alongside owners to manage operations, strengthen sales and create better guest experiences. Let's explore a partnership.",
+    title: "Partner with Citrine · For hotel and resort owners",
+    description: "Own a hotel or resort, or opening one? Citrine works with owners to run operations, grow sales and create better guest experiences. Let's talk.",
   },
   // copy: the client's text (user, 2026-12-08); the portfolio list is the places' own data, never typed in
   eyebrow: "Partner with Citrine",

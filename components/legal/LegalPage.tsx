@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { legalHero, legalLinks, legalMeta, type LegalBlock } from "@/data/legal";
 import { PhotoHero } from "@/components/PhotoHero";
+import { JsonLd } from "@/components/JsonLd";
+import { webPage } from "@/lib/schema";
 
 /** `[[…]]` in the drafts: a fact Citrine or its lawyer must give, shown as "To confirm" until it is filled in. */
 function Text({ s }: { s: string }) {
@@ -61,6 +63,7 @@ function Block({ b }: { b: LegalBlock }) {
 export function LegalPage({ path, title, summary, sections = [], children }: { path: string; title: string; summary: string; sections?: { id: string; heading: string; blocks: LegalBlock[] }[]; children?: React.ReactNode }) {
   return (
     <>
+      <JsonLd data={webPage({ path, name: title, description: summary, crumb: title, image: legalHero.src, dateModified: new Date(`${legalMeta.updated} UTC`).toISOString().slice(0, 10) })} />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <PhotoHero id="legal-title" image={legalHero} eyebrow="Legal" title={title} intro={summary} />

@@ -15,7 +15,7 @@ import { Gallery } from "@/components/gallery/Gallery";
 import { galleryFor } from "@/data/gallery";
 import type { Property } from "@/data/properties";
 import type { ServerSite } from "@/lib/cms";
-import { getContent, getSite } from "@/lib/cms";
+import { getContent, getSite, getPageDates } from "@/lib/cms";
 import { ComingSoonPage } from "@/components/stay/ComingSoonPage";
 import { type IconSection, type ListBand as ListBandData, type Row, type StayPage, type WidePhoto } from "@/data/stays";
 import { amenityLabels } from "@/data/amenities";
@@ -170,13 +170,14 @@ function IconGrid({ id, data, slug }: { id: string; data: IconSection; slug: str
 /** Region page path from the property's data (country, then region); breadcrumbs link it only once the page exists. */
 const regionCrumb = (p: Property) => [p.region, `/stays/${p.country.toLowerCase()}/${p.region.toLowerCase()}`];
 
-function schema(stay: StayPage, property: Property, { pageExists }: ServerSite) {
+function schema(stay: StayPage, property: Property, { pageExists }: ServerSite, dateModified?: string) {
   const { name, coordinates } = property;
   const url = `${siteUrl}/stays/${stay.slug}`;
   const s = stay.schema;
   return graph(
     {
-      "@type": "Resort",
+      // a hotel or heritage bungalow in town is a Hotel to search engines; the rest are resorts
+      "@type": /\b(hotel|bungalow)\b/i.test(s.description) ? "Hotel" : "Resort",
       "@id": `${url}#resort`,
       name,
       url,
@@ -196,6 +197,8 @@ function schema(stay: StayPage, property: Property, { pageExists }: ServerSite) 
       // an associated property is not part of Citrine's organisation (copy/pages/stays-lotus-desaru-beach-resort.md)
       ...(!property.role?.startsWith("An associated") && !s.noParent && { parentOrganization: { "@id": orgId } }),
     },
+    // the page itself, with the date its content was last published (a freshness signal for search and answer engines)
+    { "@type": "WebPage", "@id": `${url}#page`, url, name: stay.seo.title, inLanguage: "en", about: { "@id": `${url}#resort` }, ...(dateModified && { dateModified }) },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -726,7 +729,7 @@ export default async function StayRoute({ params }: Props) {
       </main>
       <SiteFooter />
       <EnquirySheet whatsapp={false} />
-      <JsonLd data={schema(stay, property, site)} />
+      <JsonLd data={schema(stay, property, site, (await getPageDates())[`/stays/${stay.slug}`])} />
     </>
   );
 }

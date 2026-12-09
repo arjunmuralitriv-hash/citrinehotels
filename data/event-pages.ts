@@ -47,7 +47,7 @@ export const hub: EventPage = {
   path: "/weddings-and-events",
   seo: {
     title: "Wedding and Event Venues, Wherever You Need Them · Citrine",
-    description: "Weddings, conferences, offsites and incentive trips, planned by one team. Choose one of our featured venues, or send a brief and we'll find the right one, wherever it needs to be.",
+    description: "Weddings, conferences, offsites and incentive trips, planned by one team. Choose a featured venue, or send a brief and we'll find the right one, anywhere.",
   },
   label: "Weddings & Events",
   // the client's copy (user, 2026-12-08); its "source" is written "find" (CLAUDE.md "Weddings, Events and MICE")

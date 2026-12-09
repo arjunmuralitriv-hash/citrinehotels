@@ -102,21 +102,9 @@ export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon"
   ];
 }
 
-/** What client components need (small enough to send to the browser), plus the page list. */
-export type SiteData = { properties: Property[]; eventVenues: EventVenue[]; sitePages: string[]; hero: HomeCopy["hero"] };
+// the client-side lookups live in site.ts, which imports no content, so the seed never ships to the browser
+export { siteOf, type Site, type SiteData } from "./site.ts";
+import type { SiteData } from "./site.ts";
 
 export const siteDataOf = (c: Content): SiteData => ({ properties: c.properties, eventVenues: c.eventVenues, sitePages: sitePagesOf(c), hero: c.home.hero });
 
-/** Lookups over a SiteData, the same on the server and in the browser. */
-export function siteOf<T extends SiteData>(d: T) {
-  const pageExists = (href: string) => d.sitePages.includes(href.replace(/[?#].*$/, ""));
-  return {
-    ...d,
-    pageExists,
-    /** The property's page, or undefined while it has none: nothing links to a page that would 404. */
-    pagePath: (p: Property) => (pageExists(propertyPath(p)) ? propertyPath(p) : undefined),
-    findProperty: (slug: string) => d.properties.find((p) => p.slug === slug),
-    countries: [...new Set(d.properties.map((p) => p.country))],
-  };
-}
-export type Site = ReturnType<typeof siteOf<SiteData>>;

@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { teamFaqs, teamPage, type TeamMember } from "@/data/team";
 import { getSite } from "@/lib/cms";
 import { contact } from "@/config/contact";
-import { siteUrl } from "@/config/site";
+import { shareImage, siteUrl } from "@/config/site";
 import { absUrl, faqPage, graph, orgId, organization } from "@/lib/schema";
 
 // Title, description and copy from copy/pages/our-team.md.
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: teamPage.title },
   description: teamPage.description,
   alternates: { canonical: "/our-team" },
-  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title: teamPage.title, description: teamPage.description, url: "/our-team" },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title: teamPage.title, description: teamPage.description, url: "/our-team", images: [shareImage] },
 };
 
 const Arrow = () => <span aria-hidden="true">→</span>;

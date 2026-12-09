@@ -314,7 +314,7 @@ export async function PlanYourStay() {
 /* FAQ: native disclosures, so it works without JavaScript and keeps the screen short */
 export async function Questions() {
   const site = await getSite();
-  const faqs = homeFaqs(site.properties, site.faqs);
+  const faqs = homeFaqs(site.properties, site.faqs, site.comingSoon.map((c) => c.slug));
   return (
     <section aria-labelledby="faq-title" className="section">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-8">

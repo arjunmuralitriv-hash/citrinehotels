@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useMemo } from "react";
-import { siteOf, type Site, type SiteData } from "@/data/content";
+import { siteOf, type Site, type SiteData } from "@/data/site";
 
 const Ctx = createContext<SiteData | null>(null);
 

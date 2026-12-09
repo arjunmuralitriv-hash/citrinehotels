@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { properties, findProperty, offers, faqs } = await getSite();
+  const { properties, findProperty, offers, faqs, comingSoon } = await getSite();
   const featured = featuredOffers(offers).map((offer) => {
     const p = offer.property ? findProperty(offer.property) : undefined;
     return { offer, place: p && `${p.name}, ${p.area}` };
@@ -61,7 +61,7 @@ export default async function Home() {
       <SiteFooter />
       <EnquirySheet />
       {featured.length > 0 && <FeaturedOffer items={featured} />}
-      <JsonLd data={graph(organization, website, faqPage(homeFaqs(properties, faqs)))} />
+      <JsonLd data={graph(organization, website, faqPage(homeFaqs(properties, faqs, comingSoon.map((c) => c.slug))))} />
     </>
   );
 }

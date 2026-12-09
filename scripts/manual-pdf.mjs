@@ -1,6 +1,6 @@
 /**
- * The client's PDF of the website manual, from docs/sanity-manual.md (the one source): node scripts/manual-pdf.mjs
- * → docs/manual/Citrine-Website-Manual.pdf. Set in the proposal's look (Newsreader, Source Serif 4, Outfit; white, grey,
+ * The client's PDFs, each from its one Markdown source: node scripts/manual-pdf.mjs → docs/manual/Citrine-Website-Manual.pdf
+ * (docs/sanity-manual.md); node scripts/manual-pdf.mjs handover → docs/audit/Citrine-Website-Handover.pdf (docs/HANDOVER.md). Set in the proposal's look (Newsreader, Source Serif 4, Outfit; white, grey,
  * ink, graphite). Pictures: a line "![Figure N: caption](manual/img/file.jpg)" (path relative to docs/) becomes a
  * captioned figure. Printed by the installed Chrome (CHROME=path to override).
  * Handles only the Markdown the manual uses: headings, paragraphs, lists, tables, quotes, bold, italic, code, links.
@@ -10,7 +10,13 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const md = readFileSync("docs/sanity-manual.md", "utf8").replace(/\r\n/g, "\n");
+const docs = {
+  manual: { src: "docs/sanity-manual.md", dir: "docs/manual", html: "manual", file: "Citrine-Website-Manual", name: "Website manual", sub: "How to change the words and photos of the website, publish them, and give people access", audience: "For the Citrine team · editors and administrators", foot: "<p>Written in ASD-STE100 Simplified Technical English:<br>short sentences, one instruction in each step.</p><p><b>Studio</b> citrinehotels.vercel.app/studio<br><b>Users</b> sanity.io/manage</p>" },
+  handover: { src: "docs/HANDOVER.md", dir: "docs/audit", html: "handover", file: "Citrine-Website-Handover", name: "Website handover", sub: "Every test and how it passed, the scores and how they are worked out, and the steps to launch", audience: "For Citrine · the website administrator", foot: "<p>Scores are this audit's own rubric, set out in section 5,<br>so that each number can be worked out again.</p><p><b>Site</b> citrinehotels.vercel.app<br><b>Code</b> github.com/arjunmuralitriv-hash/citrinehotels</p>" },
+};
+const doc = docs[process.argv[2] ?? "manual"];
+if (!doc) throw new Error(`unknown document: ${process.argv[2]} (${Object.keys(docs).join(", ")})`);
+const md = readFileSync(doc.src, "utf8").replace(/\r\n/g, "\n");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inline = (s) =>
   esc(s)
@@ -84,17 +90,18 @@ while (i < lines.length) {
 }
 
 const meta = Object.fromEntries([...md.matchAll(/^\| (Status|Last updated) \| (.*) \|$/gm)].map((m) => [m[1], m[2]]));
+const dated = [meta.Status, meta["Last updated"] ?? md.match(/^Audited (\d+ \w+ \d{4})/m)?.[1]].filter(Boolean).join(" · ");
 const logo = pathToFileURL(resolve("public/logo.png")).href;
 const cover = pathToFileURL(resolve("docs/manual/img/cover.jpg")).href;
 const coverImg = existsSync(new URL(cover)) ? cover : "";
 
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Citrine Hotels and Resorts · Website manual</title>
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Citrine Hotels and Resorts · ${doc.name}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Outfit:wght@400;500;600&display=swap">
 <style>
 :root{--band:#f5f5f7;--stone:#e8e8ed;--ink:#1d1d1f;--ink-2:#424245;--muted:#6e6e73;--line:#d2d2d7;--line-soft:#e5e5ea;
 --display:"Newsreader",Georgia,serif;--read:"Source Serif 4",Georgia,serif;--ui:"Outfit","Segoe UI",sans-serif}
 @page{size:A4;margin:18mm 18mm 20mm;
- @bottom-left{content:"Citrine Hotels and Resorts · Website manual";font:400 8pt var(--ui);color:#6e6e73}
+ @bottom-left{content:"Citrine Hotels and Resorts · ${doc.name}";font:400 8pt var(--ui);color:#6e6e73}
  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:400 8pt var(--ui);color:#6e6e73}}
 @page cover{margin:14mm;@bottom-left{content:none}@bottom-right{content:none}}
 *{box-sizing:border-box}
@@ -141,19 +148,20 @@ figcaption{font:400 8.5pt/1.4 var(--ui);color:var(--muted);margin-top:2mm}
 figcaption b{color:var(--ink);font-weight:500;margin-right:1.5mm}
 </style></head><body>
 <section class="cover">
-  <div class="top"><span>For the Citrine team · editors and administrators</span><span>${esc(meta.Status ?? "")} · ${esc(meta["Last updated"] ?? "")}</span></div>
+  <div class="top"><span>${doc.audience}</span><span>${esc(dated)}</span></div>
   <img class="logo" src="${logo}" alt="Citrine Hotels and Resorts">
-  <h1 class="title">Website manual</h1>
-  <p class="sub">How to change the words and photos of the website, publish them, and give people access</p>
+  <h1 class="title">${doc.name}</h1>
+  <p class="sub">${doc.sub}</p>
   <div class="photo"></div>
-  <div class="foot"><p>Written in ASD-STE100 Simplified Technical English:<br>short sentences, one instruction in each step.</p><p><b>Studio</b> citrinehotels.vercel.app/studio<br><b>Users</b> sanity.io/manage</p></div>
+  <div class="foot">${doc.foot}</div>
 </section>
 <section class="toc"><h2>Contents</h2><ol>${toc.map((t) => `<li><a href="#${slug(t)}">${inline(t.replace(/^\d+\.\s*/, ""))}</a></li>`).join("")}</ol></section>
 <main>${out.join("\n")}</main></body></html>`;
 
-writeFileSync("docs/manual/manual.html", html);
+const htmlPath = `${doc.dir}/${doc.html}.html`;
+writeFileSync(htmlPath, html);
 const chrome = process.env.CHROME ?? ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].find(existsSync);
 if (!chrome) throw new Error("Chrome not found: set CHROME to its path");
-const pdf = resolve("docs/manual/Citrine-Website-Manual.pdf");
-execFileSync(chrome, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000", `--print-to-pdf=${pdf}`, pathToFileURL(resolve("docs/manual/manual.html")).href], { stdio: "ignore" });
+const pdf = resolve(`${doc.dir}/${doc.file}.pdf`);
+execFileSync(chrome, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=15000", `--print-to-pdf=${pdf}`, pathToFileURL(resolve(htmlPath)).href], { stdio: "ignore" });
 console.log(`${pdf}`);

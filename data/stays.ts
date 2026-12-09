@@ -282,7 +282,7 @@ export const stayPages: StayPage[] = [
     slug: "vanya-nelliampathi",
     seo: {
       title: "Vanya, Award-Winning Jungle Resort in Nelliyampathy",
-      description: "SATA Award winner for Best Jungle Resort/Lodge, 2022 and 2023. Forest, birdsong, a pool, safaris and campfires in Nelliampathi. Send an enquiry for your dates.",
+      description: "SATA Award winner for Best Jungle Resort/Lodge, 2022 and 2023. Forest, birdsong, a pool, safaris and campfires in Nelliampathi. Enquire for your dates.",
     },
     // user, 2026-12-01
     h1: "Vanya Holiday Resort",

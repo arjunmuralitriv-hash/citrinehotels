@@ -10,7 +10,7 @@ import type { Site } from "./content.ts";
 export const seo = {
   title: "Citrine Hotels and Resorts · Lake, Forest and Hill Stays",
   description:
-    "Hotels and resorts where the landscape comes first: by a lake, by the sea, in a forest, among tea hills. Tell us your dates and a person plans your stay.",
+    "Hotels and resorts where the landscape comes first: by a lake, by the sea, in a forest, among tea hills. Tell us your dates and we will plan your stay.",
 };
 
 export const hero = {
@@ -124,8 +124,10 @@ export type Faq = { q: string; a: string };
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0]);
 
 /** "Citrine's collection includes properties across India, Malaysia and Spain. In India, Kerala: Wayanad, … and Varkala. In Malaysia, Johor: Lotus Desaru …", from the data. */
-function whereAnswer(properties: Property[]) {
-  const groups = placeGroups(properties).map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => p.place) : g.properties.map((p) => p.name))}.`);
+function whereAnswer(properties: Property[], soon: string[]) {
+  // a place whose page is "coming soon" says so, so no answer engine lists it as open
+  const named = (p: Property, s: string) => (soon.includes(p.slug) ? `${s} (coming soon)` : s);
+  const groups = placeGroups(properties).map((g) => `In ${g.label}: ${list(g.properties.length > 1 ? g.properties.map((p) => named(p, p.place)) : g.properties.map((p) => named(p, p.name)))}.`);
   const countries = [...new Set(properties.map((p) => (p.country === "Maldives" ? "the Maldives" : p.country)))];
   return [`Citrine's collection includes properties across ${list(countries)}.`, ...groups].join(" ");
 }
@@ -133,9 +135,9 @@ function whereAnswer(properties: Property[]) {
 const whereQ = "Where are Citrine's hotels and resorts?";
 
 /** The homepage FAQs as shown: the editable ones, with "Where are …" second, its answer built from the properties. */
-export const homeFaqs = (properties: Property[], items: Faq[]): Faq[] => {
+export const homeFaqs = (properties: Property[], items: Faq[], soon: string[] = []): Faq[] => {
   const rest = items.filter((f) => f.q !== whereQ);
-  return [...rest.slice(0, 1), { q: whereQ, a: whereAnswer(properties) }, ...rest.slice(1)];
+  return [...rest.slice(0, 1), { q: whereQ, a: whereAnswer(properties, soon) }, ...rest.slice(1)];
 };
 
 /** The editable homepage FAQs (the CMS's starting set). Every answer is a known fact; an answer still holding a placeholder would be left out. */

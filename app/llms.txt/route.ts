@@ -11,7 +11,8 @@ import { privacy, terms, cookies } from "@/data/legal";
  */
 export async function GET() {
   const site = await getSite();
-  const { properties, countries, pagePath, infoPages, articles, offers, findProperty } = site;
+  const { properties, countries, pagePath, infoPages, articles, offers, findProperty, comingSoon } = site;
+  const soon = new Set(comingSoon.map((c) => c.slug));
   const url = (path: string) => `${siteUrl}${path}`;
   const link = (name: string, path?: string) => (path ? `[${name}](${url(path)})` : name);
   const lines: string[] = [];
@@ -20,13 +21,13 @@ export async function GET() {
   add(
     "# Citrine Hotels and Resorts",
     "",
-    `> A hospitality company from Thiruvananthapuram, India, started in 2016. Its places to stay are in ${countries.join(", ").replace(/, ([^,]*)$/, " and $1")}, and it plans weddings, meetings and events at its own venues and wherever a client needs them.`,
+    `> A hospitality company from Thiruvananthapuram, India, started in 2016. Its places to stay are in ${countries.join(", ").replace(/, ([^,]*)$/, " and $1")}, and it plans weddings, meetings and events at its own venues and wherever a client needs them. It was founded by Mr Prasad Manjali (CEO and Managing Director) and Mr Samson Benedict (COO and Director).`,
     "",
     "## Places to stay",
   );
   for (const country of countries) {
     add("", `### ${country}`, "");
-    for (const p of properties.filter((x) => x.country === country)) add(`- ${link(p.name, pagePath(p))}: ${p.placeLine.includes(p.region) ? p.placeLine : `${p.placeLine}, ${p.region}`}. ${p.fact}`);
+    for (const p of properties.filter((x) => x.country === country)) add(`- ${link(p.name, pagePath(p))}: ${p.placeLine.includes(p.region) ? p.placeLine : `${p.placeLine}, ${p.region}`}. ${soon.has(p.slug) ? "Coming soon to Citrine. " : ""}${p.fact}`);
   }
 
   add("", "## Weddings, meetings and events", "");

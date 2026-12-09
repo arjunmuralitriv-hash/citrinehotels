@@ -4,13 +4,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
-import { getOpenJobs, getSite } from "@/lib/cms";
+import { getOpenJobs, getPageDates, getSite } from "@/lib/cms";
 import type { InfoPage as Page, InfoSection } from "@/data/info-pages";
 import { JobList, type JobView } from "@/components/careers/JobList";
 import { JsonLd } from "@/components/JsonLd";
 import { applyHref, longDate } from "@/data/jobs";
 import { contact } from "@/config/contact";
-import { jobPosting } from "@/lib/schema";
+import { jobPosting, webPage } from "@/lib/schema";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 
@@ -209,9 +209,16 @@ async function Figures() {
 }
 
 /** A brand page: a photo hero, then its sections (data/info-pages.ts). */
+/** The page's structured data, dated by its last publish in the CMS. */
+async function PageLd({ page }: { page: Page }) {
+  const dateModified = (await getPageDates())[page.path];
+  return <JsonLd data={webPage({ path: page.path, name: page.seo.title, description: page.seo.description, crumb: page.h1.replace(/\.$/, ""), type: page.path === "/our-story" ? "AboutPage" : "WebPage", image: page.hero.src, dateModified })} />;
+}
+
 export function InfoPage({ page }: { page: Page }) {
   return (
     <>
+      <PageLd page={page} />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <PhotoHero id="info-title" image={page.hero} eyebrow={page.eyebrow} title={page.h1} intro={page.intro}>

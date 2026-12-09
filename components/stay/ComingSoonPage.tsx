@@ -7,6 +7,8 @@ import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { getSite } from "@/lib/cms";
 import { vAttr } from "@/data/verify";
+import { JsonLd } from "@/components/JsonLd";
+import { webPage } from "@/lib/schema";
 import type { ComingSoon } from "@/data/coming-soon";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
@@ -23,6 +25,8 @@ export async function ComingSoonPage({ page }: { page: ComingSoon }) {
   const others = page.meanwhile.slugs.flatMap((s) => findProperty(s) ?? []);
   return (
     <>
+      {/* the place is not open, so no Hotel or Resort node (that would read as bookable): the page is about it, coming soon */}
+      <JsonLd data={webPage({ path: `/stays/${p.slug}`, name: page.seo.title, description: page.seo.description, crumb: p.name, image: hero?.src, about: { "@type": "Place", name: p.name, address: { "@type": "PostalAddress", addressLocality: p.place, addressRegion: p.region, addressCountry: p.country } } })} />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <section id="hero" className="cs-hero on-photo" aria-labelledby="cs-title">

@@ -10,7 +10,7 @@ import { teamPage, type TeamMember } from "@/data/team";
 import { PhotoHero } from "@/components/PhotoHero";
 import { getContent } from "@/lib/cms";
 import { contact, officeLine } from "@/config/contact";
-import { siteUrl } from "@/config/site";
+import { shareImage, siteUrl } from "@/config/site";
 import { absUrl, graph, orgId, organization } from "@/lib/schema";
 
 /**
@@ -31,14 +31,15 @@ const heading = (m: TeamMember) => (m.title ? `${m.name}, ${m.title}` : m.name);
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const m = await findMember((await params).slug);
   if (!m) return {};
-  const title = `${heading(m)} · Citrine Hotels Team`;
+  // the team suffix only while the title stays inside the ~60 characters a results page shows
+  const title = `${heading(m)} · ${heading(m).length > 38 ? "Citrine" : "Citrine Hotels Team"}`;
   const description = m.bio?.[0] ?? `${heading(m)}, part of the Citrine Hotels and Resorts team in ${contact.office.split(",")[0]}.`;
   const path = `/our-team/${m.slug}`;
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { type: "profile", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title, description, url: path, ...(m.photo && { images: [{ url: m.photo.src, width: m.photo.width, height: m.photo.height, alt: m.photo.alt }] }) },
+    openGraph: { type: "profile", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title, description, url: path, images: [m.photo ? { url: m.photo.src, width: m.photo.width, height: m.photo.height, alt: m.photo.alt } : shareImage] },
   };
 }
 

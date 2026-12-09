@@ -35,6 +35,34 @@ const pagesQuery = `{
   "articles": *[_type == "article"]{ "slug": slug.current }
 }`;
 
+const datesQuery = `{
+  "home": *[_id == "homePage" || _type == "faq"]._updatedAt,
+  "properties": *[_type == "property"]{ "slug": slug.current, _updatedAt },
+  "team": *[_type == "teamMember"]{ "slug": slug.current, _updatedAt },
+  "offers": *[_type == "offer"]._updatedAt,
+  "infoPages": *[_type == "infoPage"]{ "slug": slug.current, _updatedAt },
+  "articles": *[_type == "article"]{ "slug": slug.current, _updatedAt }
+}`;
+type Dated = { slug: string; _updatedAt: string };
+const latest = (xs: string[]) => xs.reduce((a, b) => (b > a ? b : a), "") || undefined;
+
+/** When each CMS-built page last changed (its documents' last publish), for the sitemap; none without a project. */
+export async function fetchPageDates(): Promise<Record<string, string | undefined>> {
+  if (!client) return {};
+  const r = await client.fetch<{ home: string[]; properties: Dated[]; team: Dated[]; offers: string[]; infoPages: Dated[]; articles: Dated[] }>(datesQuery);
+  return {
+    "/": latest(r.home),
+    "/offers": latest(r.offers),
+    "/our-team": latest(r.team.map((d) => d._updatedAt)),
+    ...Object.fromEntries([
+      ...r.properties.map((d) => [`/stays/${d.slug}`, d._updatedAt]),
+      ...r.team.map((d) => [`/our-team/${d.slug}`, d._updatedAt]),
+      ...r.infoPages.map((d) => [`/${d.slug}`, d._updatedAt]),
+      ...r.articles.map((d) => [`/journal/${d.slug}`, d._updatedAt]),
+    ]),
+  };
+}
+
 /** Just the list of pages that exist (data/content.ts sitePagesOf), for the proxy: one small query. */
 export async function fetchSitePages(): Promise<string[]> {
   if (!client) return sitePagesOf(localContent);

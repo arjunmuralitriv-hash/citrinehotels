@@ -5,7 +5,7 @@
  */
 export type Consent = { analytics: boolean; marketing: boolean; maps: boolean; prefs: boolean };
 export type ConsentKey = keyof Consent;
-const KEY = "citrine-consent";
+export const CONSENT_KEY = "citrine-consent";
 const EVENT = "citrine:consent";
 /** Bump when the choices offered change, so every visitor is asked again. */
 export const CONSENT_VERSION = 2;
@@ -15,7 +15,7 @@ export const allConsent: Consent = { analytics: true, marketing: true, maps: tru
 /** The saved choice, or null if the visitor has not chosen yet (or chose under an older version). */
 export function savedConsent(): Consent | null {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    const s = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
     if (!s || typeof s !== "object" || s.v !== CONSENT_VERSION) return null;
     return { analytics: s.analytics === true, marketing: s.marketing === true, maps: s.maps === true, prefs: s.prefs === true };
   } catch {
@@ -26,7 +26,7 @@ export function savedConsent(): Consent | null {
 export const readConsent = (): Consent => savedConsent() ?? noConsent;
 
 export function saveConsent(c: Consent) {
-  localStorage.setItem(KEY, JSON.stringify({ ...c, v: CONSENT_VERSION, at: new Date().toISOString() }));
+  localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...c, v: CONSENT_VERSION, at: new Date().toISOString() }));
   window.dispatchEvent(new CustomEvent(EVENT));
 }
 

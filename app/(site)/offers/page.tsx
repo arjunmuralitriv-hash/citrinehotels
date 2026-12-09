@@ -12,14 +12,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { CheckIcon } from "@/components/icons";
 import { featuredOffer, offersPage as page, themes, visibleOffers } from "@/data/offers";
 import { getSite } from "@/lib/cms";
-import { siteUrl } from "@/config/site";
+import { shareImage, siteUrl } from "@/config/site";
 import { faqPage, graph, organization } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: page.title },
   description: page.description,
   alternates: { canonical: "/offers" },
-  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title: page.title, description: page.description, url: "/offers" },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", title: page.title, description: page.description, url: "/offers", images: [shareImage] },
 };
 
 const groups = [

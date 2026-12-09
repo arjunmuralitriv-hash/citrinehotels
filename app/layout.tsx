@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Outfit, Source_Serif_4 } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { siteUrl } from "@/config/site";
+import { shareImage, siteUrl } from "@/config/site";
 
 // Self-hosted at build time (reference-direction.md §3.2): Newsreader for display and headings, Source Serif 4 for
 // reading, Outfit for UI. The hashed families plug into --font-display, --font-body and --font-ui (app/globals.css).
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title: { default: "Citrine Hotels and Resorts", template: "%s · Citrine Hotels and Resorts" },
   applicationName: "Citrine Hotels and Resorts",
   // the share card for pages without their own (a page's openGraph replaces this whole)
-  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", images: [{ url: "/logo.png", width: 1121, height: 451, alt: "Citrine Hotels and Resorts" }] },
+  openGraph: { type: "website", locale: "en_IN", siteName: "Citrine Hotels and Resorts", images: [shareImage] },
   twitter: { card: "summary_large_image" },
   // a Vercel preview deployment stays out of search (app/robots.ts closes it too)
   ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),

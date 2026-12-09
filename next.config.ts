@@ -42,8 +42,13 @@ const nextConfig: NextConfig = {
     { source: "/studio/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'" }, ...security] },
   ],
   cacheComponents: true,
-  // the old WordPress site's addresses to their new pages (301)
-  redirects: async () => Object.entries(oldSiteRedirects).map(([source, destination]) => ({ source, destination, statusCode: 301 as const })),
+  // the old WordPress site's addresses to their new pages (301), in one hop: its links end in "/", so each address is matched
+  // with and without it; Next's own slash redirect is off (it ran first and made two hops) and the last rule does its job
+  skipTrailingSlashRedirect: true,
+  redirects: async () => [
+    ...Object.entries(oldSiteRedirects).flatMap(([source, destination]) => [source, `${source}/`].map((s) => ({ source: s, destination, statusCode: 301 as const }))),
+    { source: "/:path+/", destination: "/:path+", statusCode: 308 as const },
+  ],
   partialPrefetching: true,
   images: {
     // every photo at 85 (user, 2026-12-08: "sharp at all times"); the sources are already compressed, so 75 showed softness.

@@ -150,7 +150,7 @@ export const maldivesStays: StayPage[] = [
     slug: "filitheyo-island-resort",
     seo: {
       title: "Filitheyo Island Resort, Faafu Atoll, Maldives · Citrine",
-      description: "Thatched villas on the beach and over the lagoon, on a leafy island ringed by its own house reef in Faafu Atoll. Diving with Werner Lau, spa, sailing. Enquire.",
+      description: "Thatched villas on the beach and over the lagoon, on a leafy island ringed by its own house reef in Faafu Atoll. Diving with Werner Lau, spa, sailing.",
     },
     h1: "Filitheyo Island Resort",
     // intro to plan card: the client's copy (user, 2026-12-08)
