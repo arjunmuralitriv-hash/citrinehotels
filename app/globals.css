@@ -854,9 +854,10 @@
   .cs-expect li { display: grid; align-content: start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--border-default); }
   .cs-expect h3, .cs-expect p { margin: 0; }
   .cs-num { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--text-muted); font-variant-numeric: lining-nums; }
-  .cs-notify { display: grid; align-content: end; gap: 16px; min-height: 360px; padding: 40px; border-radius: var(--card-radius); color: #FFFFFF;
-    /* the place, fading into graphite behind the words */
-    background: linear-gradient(180deg, rgb(17 17 19 / 0.15) 0%, rgb(17 17 19 / 0.55) 45%, #111113 88%), var(--cs-photo, none) 50% 40% / cover no-repeat, #111113; }
+  .cs-notify { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; gap: 16px; min-height: 360px; padding: 40px; border-radius: var(--card-radius); color: #FFFFFF; background: #111113; }
+  /* the place (a next/image, so it is served from this site and sized for the card), fading into graphite behind the words */
+  .cs-notify-photo { z-index: -2; object-fit: cover; object-position: 50% 40%; }
+  .cs-notify::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(17 17 19 / 0.15) 0%, rgb(17 17 19 / 0.55) 45%, #111113 88%); }
   .cs-notify h2, .cs-notify p { margin: 0; }
   .cs-mark-sm { gap: 14px; font-size: 11px; color: rgb(255 255 255 / 0.8); }
   .cs-mark-sm .cs-rule { width: 40px; transform-origin: left; }
@@ -1157,6 +1158,13 @@
   .footer-action:hover { background: #FFFFFF; transform: translateX(4px); }
   .footer-action:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .footer-action:hover { transform: none; } }
+  /* the reservations card holds several numbers, so the card stays put and each number is the link */
+  .footer-action-group { align-items: flex-start; }
+  .footer-action-group:hover { transform: none; }
+  .footer-action-group svg { margin-top: 2px; }
+  .footer-action-group a { display: block; width: fit-content; color: inherit; text-decoration: none; padding: 2px 0; border-radius: 4px; }
+  .footer-action-group a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer-action-group a:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
 
   .footer-ink { background: #111113; color: #D4D4D4; padding-top: 80px; }
   @media (min-width: 1024px) { .footer-ink { padding-top: 104px; } }

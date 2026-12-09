@@ -77,7 +77,8 @@ export async function ComingSoonPage({ page }: { page: ComingSoon }) {
         {/* the graphite card beside the form, which works without JavaScript (every "Tell me first" falls back here) */}
         <section id="plan-your-stay" className="section pt-0" aria-labelledby="cs-notify">
           <div className="wrap grid gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="cs-notify lg:col-span-5" style={hero && ({ "--cs-photo": `url(${hero.src})` } as React.CSSProperties)}>
+            <div className="cs-notify lg:col-span-5">
+              {hero && <Image src={hero.src} alt="" aria-hidden fill sizes="(min-width: 1024px) 40vw, 100vw" className="cs-notify-photo" />}
               <p className="cs-mark cs-mark-sm">
                 <span aria-hidden="true" className="cs-rule" />
                 Coming soon

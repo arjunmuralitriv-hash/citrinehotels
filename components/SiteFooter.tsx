@@ -48,7 +48,6 @@ export async function SiteFooter() {
   const { countries, pagePath, properties, pageExists, home } = await getSite();
   const footer = home.footer;
   const live = (xs: { label: string; href: string }[]) => xs.filter((x) => pageExists(x.href));
-  const [reservations] = contact.mobiles;
   const groups: Group[] = [
     {
       id: "footer-stays",
@@ -65,7 +64,8 @@ export async function SiteFooter() {
     title: "Reservations",
     items: [
       { label: contact.tollFree.label, href: telHref(contact.tollFree), note: `Toll free in India, ${contact.tollFreeHours.label}` },
-      ...contact.mobiles.map((m) => ({ label: m.label, href: telHref(m), note: `Reservations, ${contact.reservationHours.label}` })),
+      // one label over all the reservation mobiles, not repeated on each (user, 2026-12-09)
+      ...contact.mobiles.map((m, i) => ({ label: m.label, href: telHref(m), note: i === 0 ? `Reservations, ${contact.reservationHours.label}` : undefined })),
       { label: contact.email, href: mailHref, note: "Email" },
       { label: officeLine, note: "Office" },
     ],
@@ -129,13 +129,18 @@ export async function SiteFooter() {
             </li>
             <li>
               {/* Call, not WhatsApp, until the client confirms the number takes WhatsApp (copy/verify-register.md B-01) */}
-              <a className="footer-action" href={telHref(reservations)}>
+              {/* every reservation mobile, under one label (user, 2026-12-09); each number is its own link */}
+              <div className="footer-action footer-action-group">
                 <PhoneIcon />
                 <span>
-                  Call {reservations.label}
+                  {contact.mobiles.map((m) => (
+                    <a key={m.label} href={telHref(m)}>
+                      Call {m.label}
+                    </a>
+                  ))}
                   <small>Reservations, {contact.reservationHours.label}</small>
                 </span>
-              </a>
+              </div>
             </li>
             <li>
               <a className="footer-action" href={mailHref}>
