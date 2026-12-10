@@ -8,7 +8,7 @@
  */
 import { getSite } from "@/lib/cms";
 import { googleReviews } from "@/lib/google-reviews";
-import type { PlaceReviews } from "@/lib/google-places";
+import { MAX_REVIEWS, type PlaceReviews } from "@/lib/google-places";
 import { VideoReviews, type VideoCard } from "./VideoReviews";
 import { ReviewText } from "./ReviewText";
 
@@ -84,6 +84,13 @@ export async function Reviews({ slugs }: { slugs: string[] }) {
   const google = (await Promise.all((mixed ? [] : slugs).map(async (slug) => ({ slug, data: await googleReviews(reviewsFor(slug).googlePlaceId) })))).filter(
     (g): g is { slug: string; data: PlaceReviews } => !!g.data && (g.data.rating !== undefined || g.data.reviews.length > 0),
   );
+  // while the live reviews are unavailable (no key, quota, outage), a stay page shows the reviews copied from its Google listing
+  for (const slug of mixed ? [] : slugs) {
+    const { googleQuotes: quotes, googlePlaceId } = reviewsFor(slug);
+    if (google.some((g) => g.slug === slug) || !quotes?.length) continue;
+    const mapsUri = googlePlaceId ? `https://www.google.com/maps/place/?q=place_id:${googlePlaceId}` : undefined;
+    google.push({ slug, data: { mapsUri, reviews: quotes.slice(0, MAX_REVIEWS).map((q) => ({ author: q.author, rating: q.rating, when: q.when, text: q.text })) } });
+  }
   if (!videos.length && !google.length) return null;
   const heading = videos.length ? "Reviews and videos" : "Reviews";
 

@@ -259,6 +259,11 @@ const property = defineType({
       [
         arr("videos", [f({ title: "YouTube link", description: "Paste the video's link from YouTube (from the address bar or the Share button)." }, { name: "youtubeId", type: "string", validation: (r: Rule) => r.required().custom((v?: string) => !v || !!youtubeId(v) || "Paste a YouTube video link, e.g. https://www.youtube.com/watch?v=…") }), str("title", { required: true }), pick("kind", ["Film", "Review"], { required: true }), str("guest"), str("durationLabel")], { preview: "title" }),
         str("googlePlaceId", { description: "Google reviews are fetched live with this. Never write or edit reviews here." }),
+        arr("googleQuotes", [txt("text", { required: true }), str("author", { required: true }), num("rating"), str("when", { description: "As Google shows it, e.g. 2 months ago." })], {
+          preview: "author",
+          title: "Google reviews (copied)",
+          description: "Up to three reviews copied word for word from this property's Google listing, with the reviewer's name. Shown only while the live Google reviews are unavailable. Never write, shorten or reword a review.",
+        }),
       ],
       { group: "reviews" },
     ),

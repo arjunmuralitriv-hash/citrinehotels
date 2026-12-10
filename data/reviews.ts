@@ -13,7 +13,11 @@ export type Video = {
   durationLabel?: string;
 };
 
-export type PropertyReviews = { videos?: Video[]; googlePlaceId?: string };
+/** A Google review copied word for word from the property's own Google listing (user, 2026-12-10), shown while the live
+ * reviews are unavailable. Never write, shorten or reword one. */
+export type GoogleQuote = { text: string; author: string; rating?: number; when?: string };
+
+export type PropertyReviews = { videos?: Video[]; googlePlaceId?: string; googleQuotes?: GoogleQuote[] };
 
 // Place IDs: each property's own Google Maps listing, matched by its pin (2026-12-07). Videos: on YouTube, naming the
 // property, embeddable; titles shortened from the uploader's own, the channel shown as the guest. No listing yet for Anubhav.
