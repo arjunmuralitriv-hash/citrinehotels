@@ -63,7 +63,7 @@ change them. The Studio is part of the website. Its address is:
 - The design: colours, letters, layout and the order of the sections.
 - The legal pages (privacy, terms, cookies).
 - The words on the Weddings & Events page.
-- The Google reviews. Google supplies them. Nobody can write or change them.
+- The live Google reviews. Google supplies them. Nobody can write or change them. (You can copy reviews from Google. Refer to [section 6.9](#69-copy-google-reviews).)
 
 To change these items, speak to the web team.
 
@@ -394,6 +394,24 @@ The place then shows in the venue finder on the Weddings & Events page.
 7. Give each photo an **Alt** text and a **Category**.
 8. Click **Publish**.
 
+### 6.9 Copy Google reviews
+
+Google does not send its reviews to the website at this time. You can copy up to three reviews for each place.
+
+> **WARNING:** Copy each review word for word. Do not write, shorten, correct or change a review. Copy only real reviews from the Google listing of that place.
+
+1. Open the place on Google Maps. Click **Reviews**. Find a five-star review.
+2. In the Studio, open the place. Click the **Videos & gallery** tab.
+3. Go to **Reviews** → **Google reviews (copied)** → **Add item**.
+4. Paste the text of the review in **Text**.
+5. Write the name of the reviewer in **Author**, as Google shows it.
+6. Write `5` in **Rating**.
+7. In **When**, write the date as Google shows it, for example "2 months ago".
+8. Do steps 1 to 7 again for the second and third review.
+9. Click **Publish**.
+
+The place page shows the reviews with the name of the reviewer and a link to the Google listing. If Google starts to send its reviews again, the website shows the live reviews instead.
+
 ---
 
 ## 7. Tasks: offers, jobs, team and other pages
@@ -532,7 +550,7 @@ The Studio checks your words when you type. It shows a message under the field.
 | "You do not have access". | Your role cannot edit. | Ask an administrator to change your role to Editor or Administrator. |
 | I changed something by mistake. | — | Use History. Refer to [section 4.2](#42-go-back-to-an-earlier-version). |
 | A place disappeared from the website. | Someone unpublished it. | Open the place. Click **Publish**. |
-| The Google reviews do not show. | Google does not send them at this time. | Nothing to do in the Studio. Tell the web team. |
+| The Google reviews do not show. | Google does not send them at this time. | Copy up to three reviews. Refer to [section 6.9](#69-copy-google-reviews). |
 | The Studio shows "CORS" or a blank screen at a new address. | The new address is not on the list. | An administrator adds the address. Refer to [section 11.6](#116-when-the-website-address-changes). |
 
 ---
