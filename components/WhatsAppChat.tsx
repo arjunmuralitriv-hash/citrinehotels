@@ -16,7 +16,8 @@ export const WHATSAPP_POPOVER = "whatsapp-chat";
 
 /**
  * WhatsApp (user, 2026-12-03). The button starts as the WhatsApp mark, grows to show its label once the guest scrolls,
- * and fades out when the footer reaches the middle of the screen (the footer has its own contact links). Its label and
+ * and fades out when the footer reaches the middle of the screen (the footer has its own contact links). It drops its
+ * label, or steps away, rather than cover a link or button of the page. Its label and
  * first questions follow the page: a stay page asks about that stay, the weddings page about a wedding. The chat asks
  * which service, a few questions for it and a name, then opens WhatsApp with the message written: a stay on that
  * place's line, everything else on the main line. A native popover, so Esc and a click outside close it.
@@ -37,22 +38,48 @@ export function WhatsAppChat() {
   const [sent, setSent] = useState("");
   const [today, setToday] = useState("");
   const pop = useRef<HTMLDivElement>(null);
+  const fab = useRef<HTMLButtonElement>(null);
   const id = useId();
 
   useEffect(() => setToday(localDate(0)), []);
 
-  // icon → label after a little scroll → gone once the footer is half way up the screen
+  // icon → label after a little scroll → gone once the footer is half way up the screen. It never covers a link or button
+  // of the page (user, 2026-12-11): over one it drops its label, and if even the round icon would cover it, it steps away.
   useEffect(() => {
     let nearFooter = false;
-    const update = () => setPhase(nearFooter ? "hidden" : scrollY > 160 ? "full" : "icon");
+    let frame = 0;
+    // a control of the page under the button's corner, sampled across the given width from its fixed right edge
+    const covers = (width: number) => {
+      const b = fab.current;
+      if (!b) return false;
+      const r = b.getBoundingClientRect();
+      for (let x = r.right - 4; x > r.right - width; x -= 20)
+        for (const y of [r.top + 6, r.top + r.height / 2, r.bottom - 6]) {
+          const under = document.elementsFromPoint(x, y).find((e) => !b.contains(e));
+          if (under?.closest("a, button, input, select, textarea, summary, label, [role=tab]")) return true;
+        }
+      return false;
+    };
+    const update = () => {
+      frame = 0;
+      if (nearFooter) return setPhase("hidden");
+      const full = 76 + (fab.current?.querySelector(".wa-fab-label")?.scrollWidth ?? 160); // icon, gap and padding around the label
+      setPhase(covers(56) ? "hidden" : scrollY > 160 && !covers(full) ? "full" : "icon");
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
     const footer = document.getElementById("site-footer");
     const io = footer && new IntersectionObserver(([e]) => ((nearFooter = e.isIntersecting || e.boundingClientRect.top < 0), update()), { rootMargin: "0px 0px -50% 0px" });
     if (footer) io!.observe(footer);
-    addEventListener("scroll", update, { passive: true });
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
     update();
     return () => {
       io?.disconnect();
-      removeEventListener("scroll", update);
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
     };
   }, [path]);
 
@@ -167,7 +194,7 @@ export function WhatsAppChat() {
 
   return (
     <>
-      <button type="button" className="wa-fab btn btn-primary" data-phase={phase} popoverTarget={WHATSAPP_POPOVER} aria-label={`${ctx.label} on WhatsApp`} tabIndex={phase === "hidden" ? -1 : undefined}>
+      <button ref={fab} type="button" className="wa-fab btn btn-primary" data-phase={phase} popoverTarget={WHATSAPP_POPOVER} aria-label={`${ctx.label} on WhatsApp`} tabIndex={phase === "hidden" ? -1 : undefined}>
         <WhatsAppIcon />
         <span className="wa-fab-label" aria-hidden>
           {ctx.label}
