@@ -6,7 +6,7 @@ import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { JsonLd } from "@/components/JsonLd";
 import { getSite } from "@/lib/cms";
-import { contact, mailHref, officeLine, telHref, whatsappFor, whatsappHref } from "@/config/contact";
+import { contact, mailHref, officeLine, telHref, waHref, whatsappFor } from "@/config/contact";
 import { shareImage } from "@/config/site";
 import { faqPage, graph, webPage } from "@/lib/schema";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 // every answer comes from config/contact.ts, so a changed number or hour changes here too
 const faqs = [
-  { q: "How do I contact Citrine Hotels and Resorts?", a: `Call ${contact.tollFree.label} (toll free in India, ${contact.tollFreeHours.label}), call the reservations desk on ${contact.mobiles[0].label} (${contact.reservationHours.label}), WhatsApp ${contact.whatsapp.label}, or email ${contact.email}.` },
+  { q: "How do I contact Citrine Hotels and Resorts?", a: `Call ${contact.tollFree.label} (toll free in India, ${contact.tollFreeHours.label}), call or WhatsApp the reservations desk on ${contact.mobiles.map((m) => m.label).join(", ")} (calls ${contact.reservationHours.label}, WhatsApp any time), or email ${contact.email}.` },
   { q: "How quickly will Citrine reply?", a: `Our team replies to enquiries ${contact.replyTime}.` },
   { q: "Where is Citrine's office?", a: `${contact.company}, ${officeLine}, India.` },
 ];
@@ -34,8 +34,8 @@ export default async function Contact() {
   const { countries, properties, pagePath, pageExists } = await getSite();
   const ways = [
     { title: "Toll free in India", links: [{ label: contact.tollFree.label, href: telHref(contact.tollFree) }], note: `Open ${contact.tollFreeHours.label}` },
-    { title: "Reservations desk", links: contact.mobiles.map((m) => ({ label: m.label, href: telHref(m) })), note: contact.reservationHours.label },
-    { title: "WhatsApp", links: [{ label: contact.whatsapp.label, href: whatsappHref }], note: "Message us any time" },
+    // the desk numbers are also its WhatsApp lines, so each number offers both
+    { title: "Call or WhatsApp", links: contact.mobiles.map((m) => ({ label: m.label, href: telHref(m), wa: waHref(m) })), note: `Calls ${contact.reservationHours.label}, WhatsApp any time` },
     { title: "Email", links: [{ label: contact.email, href: mailHref }], note: `We reply ${contact.replyTime}` },
   ];
   const more = [
@@ -59,9 +59,16 @@ export default async function Contact() {
               {ways.map((w) => (
                 <li key={w.title}>
                   <h3 className="font-heading text-h4 text-fg-primary">{w.title}</h3>
-                  {w.links.map((l) => (
-                    <a key={l.href} className="text-link justify-self-start break-words" href={l.href}>{l.label}</a>
-                  ))}
+                  {w.links.map((l) =>
+                    "wa" in l ? (
+                      <span key={l.href} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                        <a className="text-link break-words" href={l.href} aria-label={`Call ${l.label}`}>{l.label}</a>
+                        <a className="text-link text-body-sm" href={l.wa} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${l.label}`}>WhatsApp <Arrow /></a>
+                      </span>
+                    ) : (
+                      <a key={l.href} className="text-link justify-self-start break-words" href={l.href}>{l.label}</a>
+                    ),
+                  )}
                   <p className="text-body-sm text-fg-muted">{w.note}</p>
                 </li>
               ))}

@@ -17,6 +17,7 @@ export const contact = {
   reservationHours: { label: "9 am to 6 pm", opens: "09:00", closes: "18:00" },
   /** The toll-free line is answered round the clock (user, 2026-12-08). */
   tollFreeHours: { label: "24/7", opens: "00:00", closes: "23:59" },
+  /** The reservation desk; every one of these numbers is also on WhatsApp (user, 2026-12-10). */
   mobiles: [
     { label: "+91 73567 77860", tel: "+917356777860" },
     { label: "+91 73567 77861", tel: "+917356777861" },
@@ -42,6 +43,8 @@ export const contact = {
 
 export const telHref = (p: Phone) => `tel:${p.tel}`;
 export const whatsappHref = `https://wa.me/${contact.whatsapp.number}`;
+/** wa.me link for a desk number (they are all on WhatsApp). */
+export const waHref = (p: Phone) => `https://wa.me/${p.tel.replace("+", "")}`;
 export const mailHref = `mailto:${contact.email}`;
 const a = contact.officeAddress;
 export const officeLine = `${a.street}, ${a.locality} ${a.postalCode}, ${a.region}`;
