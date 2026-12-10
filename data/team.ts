@@ -101,7 +101,8 @@ export const team: TeamMember[] = [
   { slug: "anju", name: "Anju" },
   // Reservations Executives (user, 2026-12-05; "Anaswar" is the spelling)
   { slug: "anaswar", name: "Anaswar", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay." },
-  { slug: "shivapriya", name: "Shivapriya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay." },
+  // spelling "Siva Priya" and portrait from the user (2026-12-10), cut square from head to chest
+  { slug: "siva-priya", name: "Siva Priya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("siva-priya", "Siva Priya, Reservations Executive, Citrine Hotels and Resorts"), width: 1025, height: 1025 } },
   { slug: "rajeev-mr", name: "Rajeev MR" },
 ];
 
