@@ -19,7 +19,7 @@ const rows = (pairs: [string, unknown][]) =>
     .filter(([, v]) => v)
     .map(([k, v]) => `${k}: ${v}`)
     .join("\n");
-const notes = (v: unknown) => (clip(v, 4000).trim() ? `\n\nNotes:\n${clip(v, 4000).trim()}` : "");
+const notes = (v: unknown) => (clip(v, 4000).trim() ? `\n\nNotes (written by the guest):\n${clip(v, 4000).trim()}` : "");
 
 export function stayMail(d: EnquiryData, names: Names): Mail {
   const place = d.property ? (names(d.property) ?? d.property) : "Any of our places";

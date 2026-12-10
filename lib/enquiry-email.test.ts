@@ -8,7 +8,7 @@ const names = (s: string) => ({ "le-crown-hotel-vagamon": "Le Crown Hotel" })[s]
 test("a stay enquiry reads as an email: the place by name, the dates, the guest, their notes; empty lines left out", () => {
   const m = stayMail({ property: "le-crown-hotel-vagamon", checkIn: "2027-01-10", checkOut: "2027-01-12", adults: "2", children: "0", name: "Asha\r\nBcc: x@y.z", mobile: "+91 98470 00000", notes: "Late arrival" }, names);
   assert.equal(m.subject, "Stay enquiry: Le Crown Hotel, 2027-01-10 to 2027-01-12 (Asha Bcc: x@y.z)");
-  assert.match(m.text, /^Place: Le Crown Hotel\nCheck-in: 2027-01-10\nCheck-out: 2027-01-12\nAdults: 2\nChildren: 0\nName: Asha Bcc: x@y.z\nMobile: \+91 98470 00000\n\nNotes:\nLate arrival\n/);
+  assert.match(m.text, /^Place: Le Crown Hotel\nCheck-in: 2027-01-10\nCheck-out: 2027-01-12\nAdults: 2\nChildren: 0\nName: Asha Bcc: x@y.z\nMobile: \+91 98470 00000\n\nNotes \(written by the guest\):\nLate arrival\n/);
   assert.equal(m.replyTo, undefined);
 });
 
@@ -17,7 +17,7 @@ test("an event enquiry names the venue, keeps the company, and replies go to the
   assert.equal(m.subject, "Event enquiry: Conference, 2027-03-01 (Acme)");
   assert.match(m.text, /Venue: Citrine to suggest/);
   assert.match(m.text, /Transfers: Yes, from TRV airport/);
-  assert.doesNotMatch(m.text, /Layout:|Notes:/);
+  assert.doesNotMatch(m.text, /Layout:|Notes/);
   assert.equal(m.replyTo, "ravi@acme.in");
 });
 

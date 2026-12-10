@@ -1,6 +1,30 @@
 "use client";
 import type { EnquiryData } from "./enquiry-validation";
 import type { EventEnquiryData } from "./event-enquiry-validation";
+import { useState } from "react";
+import { basicMobile, type MobileCheck } from "./enquiry-validation";
+
+/**
+ * The mobile check a form uses: the quick shape check, then the country rules (lib/phone.ts, about 25 KB) once `load`
+ * runs, on the form's first focus, so pages that never open a form never fetch them.
+ */
+export function useMobileCheck(): [MobileCheck, () => void] {
+  const [check, setCheck] = useState<MobileCheck>(() => basicMobile);
+  const load = () => {
+    if (check === basicMobile) import("./phone").then((m) => setCheck(() => m.isMobile)).catch(() => {});
+  };
+  return [check, load];
+}
+
+/** A short side-to-side shake for a field just found invalid; none under reduced motion. */
+export function shake(el: Element) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.animate([0, -6, 5, -3, 2, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 360, easing: "ease-out" });
+}
+
+/** Shake every field marked invalid inside `root`, once the new errors are on screen. */
+export const shakeInvalid = (root: HTMLElement | null) =>
+  requestAnimationFrame(() => root?.querySelectorAll<HTMLElement>('[aria-invalid="true"], [data-invalid]').forEach(shake));
 
 /** A room enquiry arrives as a note ("Room: Bulbul") the guest can see and edit; the form has no room field. */
 export type EnquiryPrefill = Partial<Pick<EnquiryData, "property" | "checkIn" | "checkOut" | "adults" | "children" | "notes">>;
@@ -24,7 +48,7 @@ export const setActiveProperty = (slug: string) => {
 };
 export const getActiveProperty = () => activeProperty;
 
-export type SubmitResult = { status: "sent" } | { status: "not-connected" } | { status: "failed" };
+export type SubmitResult = { status: "sent" } | { status: "not-connected" } | { status: "failed" } | { status: "invalid"; errors: Record<string, string> };
 
 /**
  * Sends an enquiry to the server (app/api/enquiry/route.ts), which checks the robot token (Cloudflare Turnstile) and the
@@ -34,6 +58,7 @@ export type SubmitResult = { status: "sent" } | { status: "not-connected" } | { 
 export async function submitEnquiry(kind: "stay" | "event", data: EnquiryData | EventEnquiryData, token: string): Promise<SubmitResult> {
   const r = await fetch("/api/enquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind, data, token }) });
   const body = (await r.json().catch(() => null)) as SubmitResult | null;
+  if (body?.status === "invalid" && body.errors && typeof body.errors === "object") return body;
   return r.ok && body && (body.status === "sent" || body.status === "not-connected") ? body : { status: "failed" };
 }
 

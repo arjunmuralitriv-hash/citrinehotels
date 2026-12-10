@@ -42,6 +42,8 @@ test("no tinted colour in app/ or components/", () => {
       if (/var\(/.test(c)) continue;
       // hex-looking strings that are not colours: ids, hashes in URLs (#main, #plan-your-stay)
       if (c.startsWith("#") && !/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c)) continue;
+      // the one exception: the error red on form fields (user, 2026-12-10: "the red colors" for invalid entries)
+      if (c.toUpperCase() === "#B42318") continue;
       const s = spread(c);
       if (s !== null && s > 2) hits.push(`${f}: ${c}`);
     }

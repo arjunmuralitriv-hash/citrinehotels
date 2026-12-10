@@ -5,7 +5,7 @@ import { businessOccasions, finderVenues, guestBands, weddingOccasions } from "@
 import { Turnstile } from "../forms/Turnstile";
 import { useSite } from "../SiteData";
 import { contact, mailHref, telHref } from "@/config/contact";
-import { onChooseVenue, submitEnquiry, type SubmitResult } from "@/lib/enquiry";
+import { onChooseVenue, shake, shakeInvalid, submitEnquiry, useMobileCheck, type SubmitResult } from "@/lib/enquiry";
 import { localDate } from "@/lib/enquiry-validation";
 import { emptyEventEnquiry, validateEventEnquiry, type EventEnquiryData, type EventEnquiryErrors, type EventEnquiryField, type EventKind } from "@/lib/event-enquiry-validation";
 import { AlertIcon, InfoIcon, PhoneIcon } from "../icons";
@@ -64,6 +64,8 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
   const [result, setResult] = useState<SubmitResult | null>(null);
   const summary = useRef<HTMLDivElement>(null);
   const resultBox = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const [mobileCheck, loadMobileCheck] = useMobileCheck();
   const kind = data.kind;
   const business = kind === "business";
   // the guest's own date, read only in the browser (a prerender may not read the clock)
@@ -76,7 +78,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     setData((d) => {
       const next = { ...d, ...v };
       setErrors((e) => {
-        const found = validateEventEnquiry(next, today);
+        const found = validateEventEnquiry(next, today, mobileCheck);
         const out = { ...e };
         for (const f of Object.keys(v) as EventEnquiryField[]) if (e[f]) out[f] = found[f];
         return out;
@@ -85,17 +87,22 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     });
     setResult(null);
   };
-  const check = (f: EventEnquiryField) => setErrors((e) => ({ ...e, [f]: validateEventEnquiry(data, today)[f] }));
+  const check = (f: EventEnquiryField, el?: Element | null) => {
+    const err = validateEventEnquiry(data, today, mobileCheck)[f];
+    setErrors((e) => ({ ...e, [f]: err }));
+    if (err && el) shake(el);
+  };
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const all = validateEventEnquiry(data, localDate(0));
+    const all = validateEventEnquiry(data, localDate(0), mobileCheck);
     // until the kind is chosen only that field is on screen, so only it is listed
     const found: EventEnquiryErrors = data.kind ? all : { kind: all.kind };
     setErrors(found);
     if (Object.keys(found).length) {
       setShowSummary(true);
       requestAnimationFrame(() => summary.current?.focus());
+      shakeInvalid(form.current);
       return;
     }
     setShowSummary(false);
@@ -103,6 +110,14 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
     const r = await submitEnquiry("event", data, token).catch((): SubmitResult => ({ status: "failed" }));
     setRound((n) => n + 1);
     setBusy(false);
+    if (r.status === "invalid") {
+      // the server's fuller checks (country rules for the number, a mail domain that exists) found something
+      setErrors(r.errors as EventEnquiryErrors);
+      setShowSummary(true);
+      requestAnimationFrame(() => summary.current?.focus());
+      shakeInvalid(form.current);
+      return;
+    }
     setResult(r);
     if (r.status === "sent") trackLead("event");
     requestAnimationFrame(() => resultBox.current?.focus());
@@ -130,7 +145,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
         className="field-input"
         value={data[f]}
         onChange={(e) => setValues({ [f]: e.target.value })}
-        onBlur={() => check(f)}
+        onBlur={(e) => check(f, e.currentTarget)}
         aria-invalid={errors[f] ? true : undefined}
         aria-describedby={described(f)}
         {...props}
@@ -141,7 +156,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
   const area = (f: EventEnquiryField) => (
     <div className="field">
       {labelEl(f)}
-      <textarea id={fid(f)} name={f} rows={3} className="field-input" value={data[f]} onChange={(e) => setValues({ [f]: e.target.value })} onBlur={() => check(f)} aria-invalid={errors[f] ? true : undefined} aria-describedby={described(f)} />
+      <textarea id={fid(f)} name={f} rows={3} className="field-input" value={data[f]} onChange={(e) => setValues({ [f]: e.target.value })} onBlur={(e) => check(f, e.currentTarget)} aria-invalid={errors[f] ? true : undefined} aria-describedby={described(f)} />
       {errorEl(f)}
     </div>
   );
@@ -175,7 +190,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
   const two = "grid gap-5 md:grid-cols-2";
 
   return (
-    <form noValidate method="post" onSubmit={onSubmit} className="grid gap-5" aria-describedby={`${id}-note`}>
+    <form ref={form} noValidate method="post" onSubmit={onSubmit} onFocus={loadMobileCheck} className="grid gap-5" aria-describedby={`${id}-note`}>
       {showSummary && errorList.length > 0 && (
         <div ref={summary} tabIndex={-1} className="alert alert-error" role="alert">
           <p className="font-ui text-label">Please check {errorList.length === 1 ? "one field" : `${errorList.length} fields`}:</p>

@@ -5,7 +5,7 @@ import { placeGroups, type Property } from "@/data/properties";
 import { Turnstile } from "../forms/Turnstile";
 import { useSite } from "../SiteData";
 import { contact, mailHref, telHref, whatsappHref } from "@/config/contact";
-import { submitEnquiry, type EnquiryPrefill, type SubmitResult } from "@/lib/enquiry";
+import { shake, shakeInvalid, submitEnquiry, useMobileCheck, type EnquiryPrefill, type SubmitResult } from "@/lib/enquiry";
 import { localDate, validateEnquiry, type EnquiryData, type EnquiryErrors, type EnquiryField } from "@/lib/enquiry-validation";
 import { AlertIcon, WhatsAppIcon, InfoIcon, PhoneIcon } from "../icons";
 import { Listbox, type Options } from "../forms/Listbox";
@@ -72,6 +72,8 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   const [ready, setReady] = useState(false);
   const summary = useRef<HTMLDivElement>(null);
   const resultBox = useRef<HTMLDivElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const [mobileCheck, loadMobileCheck] = useMobileCheck();
 
   // Dates default to tonight → tomorrow in the guest's own time zone, so they are set on the client.
   useEffect(() => {
@@ -88,7 +90,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   }, [prefill]);
 
   const fid = (f: EnquiryField) => `${id}-${f}`;
-  const check = (next: EnquiryData, f: EnquiryField) => setErrors((e) => ({ ...e, [f]: validateEnquiry(next, localDate(0))[f] }));
+  const check = (next: EnquiryData, f: EnquiryField) => setErrors((e) => ({ ...e, [f]: validateEnquiry(next, localDate(0), mobileCheck)[f] }));
   const set = (f: EnquiryField) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const next = { ...data, [f]: e.target.value };
     setData(next);
@@ -96,13 +98,16 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
     if (errors[f]) check(next, f); // clear an error as soon as it is fixed; new errors wait for blur
     if (f === "checkIn" && errors.checkOut) check(next, "checkOut");
   };
-  const blur = (f: EnquiryField) => () => check(data, f);
+  const blur = (f: EnquiryField) => (e: React.FocusEvent<HTMLElement>) => {
+    check(data, f);
+    if (validateEnquiry(data, localDate(0), mobileCheck)[f]) shake(e.currentTarget);
+  };
   /** For the house controls, which hand back values rather than change events. */
   const setValues = (v: Partial<EnquiryData>) => {
     setData((d) => {
       const next = { ...d, ...v };
       setErrors((e) => {
-        const found = validateEnquiry(next, localDate(0));
+        const found = validateEnquiry(next, localDate(0), mobileCheck);
         const out = { ...e };
         for (const f of Object.keys(v) as EnquiryField[]) if (e[f] || (f === "children" && e.adults)) out[f === "children" ? "adults" : f] = found[f === "children" ? "adults" : f];
         return out;
@@ -113,17 +118,18 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   };
   const setValue = (f: EnquiryField, value: string) => setValues({ [f]: value });
   const pickErrors = (fs: EnquiryField[]) => {
-    const found = validateEnquiry(data, localDate(0));
+    const found = validateEnquiry(data, localDate(0), mobileCheck);
     return Object.fromEntries(fs.filter((f) => found[f] && data.checkIn).map((f) => [f, found[f]]));
   };
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const found = validateEnquiry(data, localDate(0));
+    const found = validateEnquiry(data, localDate(0), mobileCheck);
     setErrors(found);
     if (Object.keys(found).length) {
       setShowSummary(true);
       requestAnimationFrame(() => summary.current?.focus());
+      shakeInvalid(form.current);
       return;
     }
     setShowSummary(false);
@@ -131,6 +137,14 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
     const r = await submitEnquiry("stay", data, token).catch((): SubmitResult => ({ status: "failed" }));
     setRound((n) => n + 1);
     setBusy(false);
+    if (r.status === "invalid") {
+      // the server's fuller checks (country rules for the number) found something the quick check let through
+      setErrors(r.errors as EnquiryErrors);
+      setShowSummary(true);
+      requestAnimationFrame(() => summary.current?.focus());
+      shakeInvalid(form.current);
+      return;
+    }
     setResult(r);
     if (r.status === "sent") trackLead("stay");
     requestAnimationFrame(() => resultBox.current?.focus());
@@ -163,7 +177,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   const two = layout === "inline" ? "md:grid-cols-2" : "sm:grid-cols-2";
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-5" aria-describedby={`${id}-note`}>
+    <form ref={form} noValidate onSubmit={onSubmit} onFocus={loadMobileCheck} className="grid gap-5" aria-describedby={`${id}-note`}>
       {showSummary && errorList.length > 0 && (
         <div ref={summary} tabIndex={-1} className="alert alert-error" role="alert">
           <p className="font-ui text-label">Please check {errorList.length === 1 ? "one field" : `${errorList.length} fields`}:</p>

@@ -49,6 +49,8 @@
   --shadow-xl: 0 30px 70px rgba(0, 0, 0, 0.18);
 
   /* roles: ink marks links, focus and markers (prototype --brand) */
+  /* the one colour outside the neutrals: errors on form fields (user, 2026-12-10); 6.9:1 on white */
+  --color-error: #B42318;
   --text-primary: #1B1B1B; --text-secondary: #4A4A4A; --text-muted: #666666;
   --text-brand: #1B1B1B; --text-brand-hover: #000000; --text-inverse-brand: #FFFFFF; --text-inverse-highlight: #FFFFFF;
   --surface-page: #FFFFFF; --surface-raised: #FFFFFF; --surface-subtle: #F5F5F5; --surface-warm: #F5F5F5; --surface-brand-tint: #F5F5F5; --surface-brand: #1B1B1B;
@@ -480,11 +482,11 @@
   }
   textarea.field-input { height: auto; min-height: 104px; padding-block: var(--space-3); resize: vertical; }
   .field-input:hover { border-color: var(--color-ink-500); }
-  .field-input[aria-invalid="true"] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
-  .field-error { display: flex; gap: var(--space-2); align-items: start; font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-primary); }
+  .field-input[aria-invalid="true"] { border-color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
+  .field-error { display: flex; gap: var(--space-2); align-items: start; font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-error); }
   .field-error svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
   .alert { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--surface-subtle); color: var(--text-primary); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
-  .alert-error { border-color: var(--text-primary); }
+  .alert-error { border-color: var(--color-error); box-shadow: inset 3px 0 0 var(--color-error); }
   .alert a { color: inherit; font-weight: 600; }
 
   /* ---------- house form controls (components/forms): listbox, date range, guests. Top-layer popovers in white frosted
@@ -496,7 +498,7 @@
     transition: border-color var(--duration-fast) var(--easing-standard);
   }
   .lb-trigger:hover, .dp-trigger:hover { border-color: var(--color-ink-500); }
-  :is(.lb-trigger, .dp-trigger)[data-invalid="true"] { border-color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--text-primary); }
+  :is(.lb-trigger, .dp-trigger)[data-invalid="true"] { border-color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
   :is(.lb-trigger, .dp-trigger)[aria-expanded="true"] { border-color: var(--text-primary); }
   .lb-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lb-value.is-placeholder { color: var(--text-muted); }
