@@ -95,14 +95,15 @@ export const team: TeamMember[] = [
   },
   // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
   // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]
-  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager", role: "Keeps the central team and every property pulling in the same direction.", photo: { ...webp("rajeev-vr", "Rajeev VR, Corporate General Manager, Citrine Hotels and Resorts"), width: 1025, height: 1025 } }, // portrait from the user (2026-12-08), cut square from head to chest
-  { slug: "anu", name: "Anu", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up." },
+  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager", role: "Keeps the central team and every property pulling in the same direction.", photo: { ...webp("rajeev-vr", "Rajeev VR, Corporate General Manager, Citrine Hotels and Resorts"), width: 1254, height: 1254 } }, // portrait from the user (2026-12-08), framed like Prasad Manjali's (2026-12-10)
+  // "Anu S" and portrait from the user (2026-12-10)
+  { slug: "anu-s", name: "Anu S", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up.", photo: { ...webp("anu-s", "Anu S, Accounts, Citrine Hotels and Resorts"), width: 1025, height: 1025 } },
   // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
   { slug: "anju", name: "Anju" },
-  // Reservations Executives (user, 2026-12-05; "Anaswar" is the spelling)
-  { slug: "anaswar", name: "Anaswar", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay." },
-  // spelling "Siva Priya" and portrait from the user (2026-12-10), cut square from head to chest
-  { slug: "siva-priya", name: "Siva Priya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("siva-priya", "Siva Priya, Reservations Executive, Citrine Hotels and Resorts"), width: 1025, height: 1025 } },
+  // Reservations Executives (user, 2026-12-05); full names "Anashwar S Raj" and "Siva Priya" with portraits (user, 2026-12-10)
+  { slug: "anashwar-s-raj", name: "Anashwar S Raj", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("anashwar-s-raj", "Anashwar S Raj, Reservations Executive, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  // spelling "Siva Priya" and portrait from the user (2026-12-10), framed like Prasad Manjali's (ground widened at the sides)
+  { slug: "siva-priya", name: "Siva Priya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("siva-priya", "Siva Priya, Reservations Executive, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
   { slug: "rajeev-mr", name: "Rajeev MR" },
 ];
 
