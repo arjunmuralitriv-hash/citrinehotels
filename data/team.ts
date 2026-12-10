@@ -99,7 +99,7 @@ export const team: TeamMember[] = [
   // "Anu S" (user, 2026-12-10); no portrait, at the user's request (2026-12-10), so the card shows her initials
   { slug: "anu-s", name: "Anu S", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up." },
   // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
-  { slug: "anju", name: "Anju" },
+  { slug: "anju", name: "Anju", photo: { ...webp("anju", "Anju, Citrine Hotels and Resorts"), width: 1254, height: 1254 } }, // portrait from the user (2026-12-10)
   // Reservations Executives (user, 2026-12-05); full names "Anashwar S Raj" and "Siva Priya" with portraits (user, 2026-12-10)
   { slug: "anashwar-s-raj", name: "Anashwar S Raj", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("anashwar-s-raj", "Anashwar S Raj, Reservations Executive, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
   // spelling "Siva Priya" and portrait from the user (2026-12-10), framed like Prasad Manjali's (ground widened at the sides)
