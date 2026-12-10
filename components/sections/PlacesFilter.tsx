@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { countryGroups, type Property } from "@/data/properties";
 import { useSite } from "@/components/SiteData";
 import { bentoMode, bentoStyles, type TileStyle } from "@/lib/bento";
+import { Listbox } from "@/components/forms/Listbox";
 
 // "Where" (country, with its region where it has one) leads and "Landscape" refines; both only list what the data holds.
 const ANY = "any";
@@ -60,8 +61,8 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
     return () => removeEventListener("resize", resize);
   });
 
-  const tab = (label: React.ReactNode, pressed: boolean, onClick: () => void, disabled = false) => (
-    <button type="button" className="tab" aria-pressed={pressed} aria-disabled={disabled || undefined} onClick={() => !disabled && onClick()}>
+  const tab = (label: React.ReactNode, pressed: boolean, onClick: () => void) => (
+    <button type="button" className="tab" aria-pressed={pressed} onClick={onClick}>
       {label}
     </button>
   );
@@ -79,12 +80,11 @@ export function PlacesFilter({ heading, children }: { heading: React.ReactNode; 
               </li>
             ))}
           </ul>
-          <ul className="tabs tabs-kind" aria-label="Filter by landscape" data-no-overlap>
-            <li>{tab("Any landscape", activeKind === ANY, () => setKind(ANY))}</li>
-            {kinds.map((k) => (
-              <li key={k}>{tab(k, activeKind === k, () => setKind(k), !hasKind(k))}</li>
-            ))}
-          </ul>
+          {/* one row of choices (Hick's law): landscape is a single menu listing only what the chosen place has */}
+          <span id="places-kind-label" className="sr-only">
+            Landscape
+          </span>
+          <Listbox id="places-kind" labelId="places-kind-label" className="kind-pick" value={activeKind} onChange={setKind} options={[{ value: ANY, label: "Any landscape" }, ...kinds.filter(hasKind).map((k) => ({ value: k, label: k }))]} />
         </div>
       </div>
       <p className="sr-only" aria-live="polite">

@@ -75,11 +75,13 @@ const scrollToId = async (page, sel, extra = 0) => {
 
   // filter
   await scrollToId(page, "#stays");
-  await page.getByRole("button", { name: "Hills", exact: true }).click();
+  await page.locator("#places-kind").click();
+  await page.getByRole("option", { name: "Hills", exact: true }).click();
   await sleep(300);
   log("Hills filter visible tiles:", await page.evaluate(() => [...document.querySelectorAll(".bento > li[data-slug]")].filter((l) => getComputedStyle(l).display !== "none").length));
   await shot(page, "06b-places-filtered");
-  await page.getByRole("button", { name: "Any landscape", exact: true }).click();
+  await page.locator("#places-kind").click();
+  await page.getByRole("option", { name: "Any landscape", exact: true }).click();
 
   // enquiry sheet from the nav
   await page.evaluate(() => window.scrollTo(0, 0));

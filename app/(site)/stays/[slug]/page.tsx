@@ -276,7 +276,7 @@ export default async function StayRoute({ params }: Props) {
               regionCrumb(property),
             ].map(([label, href]) => (
               <li key={href} className="flex gap-2">
-                <PageLink className="underline-offset-4 hover:underline" href={href} fallback={label}>
+                <PageLink className="-my-3.5 py-3.5 underline-offset-4 hover:underline" href={href} fallback={label}>
                   {label}
                 </PageLink>
                 <span aria-hidden="true">/</span>
@@ -675,15 +675,15 @@ export default async function StayRoute({ params }: Props) {
                 {stay.plan.heading}
               </h2>
               <p className="text-body-lg text-fg-secondary">{stay.plan.text}</p>
-              <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
+              <a className="-my-3 flex items-center gap-3 py-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={telHref(desk)}>
                 <PhoneIcon className="size-5 flex-none" /> Call {desk.label}
               </a>
               {/* Citrine's main phone and email on every stay page (client, 2026-12-07, for Neelagiri) */}
-              <a className="flex items-center gap-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={mailHref}>
+              <a className="-my-3 flex items-center gap-3 py-3 font-ui text-ui text-fg-primary underline-offset-4 hover:underline" href={mailHref}>
                 <MailIcon className="size-5 flex-none" /> {contact.email}
               </a>
             </div>
-            <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
+            <div className="self-start rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
               <EnquiryForm layout="inline" prefill={{ property: stay.slug }} whatsapp={false} />
             </div>
           </div>

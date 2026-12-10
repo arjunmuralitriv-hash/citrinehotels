@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { clean, mailDomainOk, pick } from "./enquiry-input.ts";
-import { isMobile, mobileE164 } from "./phone.ts";
+import { chunkMobile, isMobile, mobileE164 } from "./phone.ts";
 import { basicMobile, isEmail, localDate, mobileError, validateEnquiry } from "./enquiry-validation.ts";
 import { emptyEventEnquiry, validateEventEnquiry } from "./event-enquiry-validation.ts";
 
@@ -9,6 +9,10 @@ test("mobile numbers: real mobiles by country rules; no + means India; landlines
   for (const n of ["+91 98765 43210", "9876543210", "+34 612 345 678", "+60 12-345 6789", "+44 7911 123456", "+971 50 123 4567"]) assert.ok(isMobile(n), n);
   for (const n of ["+91 12345 67890", "+91 98765 4321", "12345678", "0471 2345678", "+1 555 0000", "abc"]) assert.ok(!isMobile(n), n);
   assert.equal(mobileE164("98765 43210"), "+919876543210");
+  // chunked for reading once valid; anything else stays exactly as typed
+  assert.equal(chunkMobile("9876543210"), "+91 98765 43210");
+  assert.equal(chunkMobile("+447911123456"), "+44 7911 123456");
+  assert.equal(chunkMobile("98765 4321"), "98765 4321");
   // the quick check the forms use before the country rules load
   assert.ok(basicMobile("+91 98765 43210") && !basicMobile("12-34"));
   assert.match(mobileError("+91 12345 67890", isMobile)!, /doesn't look like a mobile number/);

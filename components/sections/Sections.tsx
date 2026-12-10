@@ -277,7 +277,7 @@ export async function Proof() {
 /* 7. Plan your stay: the full enquiry */
 export async function PlanYourStay() {
   const { plan } = (await getSite()).home;
-  const row = "flex items-center gap-3 text-fg-primary underline-offset-4 hover:underline";
+  const row = "-my-3 flex items-center gap-3 py-3 text-fg-primary underline-offset-4 hover:underline"; // 44 px tall rows (Fitts's law)
   return (
     <section id="plan-your-stay" aria-labelledby="plan-title" className="section bg-surface-subtle">
       <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
@@ -285,7 +285,7 @@ export async function PlanYourStay() {
           <Reveal>
             <Heading id="plan-title" label={plan.heading} title={plan.title} lede={plan.text} />
           </Reveal>
-          <ul className="grid gap-4 font-ui text-ui">
+          <ul className="grid gap-6 font-ui text-ui">
             <li>
               <a className={row} href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon className="size-5 flex-none" /> WhatsApp us: {contact.whatsapp.label}

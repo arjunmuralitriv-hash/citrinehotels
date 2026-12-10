@@ -73,7 +73,7 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
   const summary = useRef<HTMLDivElement>(null);
   const resultBox = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [mobileCheck, loadMobileCheck] = useMobileCheck();
+  const [mobileCheck, loadMobileCheck, chunkMobile] = useMobileCheck();
 
   // Dates default to tonight → tomorrow in the guest's own time zone, so they are set on the client.
   useEffect(() => {
@@ -99,8 +99,11 @@ export function EnquiryForm({ prefill, layout = "sheet", whatsapp = true }: { pr
     if (f === "checkIn" && errors.checkOut) check(next, "checkOut");
   };
   const blur = (f: EnquiryField) => (e: React.FocusEvent<HTMLElement>) => {
-    check(data, f);
-    if (validateEnquiry(data, localDate(0), mobileCheck)[f]) shake(e.currentTarget);
+    // a valid number is shown back in its groups ("+91 98765 43210"), easier to check at a glance than ten digits in a row
+    const next = f === "mobile" ? { ...data, mobile: chunkMobile(data.mobile) } : data;
+    if (next !== data) setData(next);
+    check(next, f);
+    if (validateEnquiry(next, localDate(0), mobileCheck)[f]) shake(e.currentTarget);
   };
   /** For the house controls, which hand back values rather than change events. */
   const setValues = (v: Partial<EnquiryData>) => {

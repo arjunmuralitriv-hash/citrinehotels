@@ -156,7 +156,7 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
           <ol className="flex flex-wrap gap-2 font-ui text-label text-fg-muted">
             {crumbs.map(([label, href]) => (
               <li key={href} className="flex gap-2">
-                <PageLink className="underline-offset-4 hover:underline" href={href} fallback={label}>
+                <PageLink className="-my-3.5 py-3.5 underline-offset-4 hover:underline" href={href} fallback={label}>
                   {label}
                 </PageLink>
                 <span aria-hidden="true">/</span>
@@ -283,24 +283,24 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
               <ul className="grid gap-3 font-ui text-ui text-fg-primary">
                 {contact.mobiles.map((m) => (
                   <li key={m.tel}>
-                    <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={telHref(m)}>
+                    <a className="-my-3 flex items-center gap-3 py-3 underline-offset-4 hover:underline" href={telHref(m)}>
                       <PhoneIcon className="size-5 flex-none" /> Call {m.label}
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={telHref(contact.tollFree)}>
+                  <a className="-my-3 flex items-center gap-3 py-3 underline-offset-4 hover:underline" href={telHref(contact.tollFree)}>
                     <PhoneIcon className="size-5 flex-none" /> {contact.tollFree.label} (toll free in India)
                   </a>
                 </li>
                 <li>
-                  <a className="flex items-center gap-3 underline-offset-4 hover:underline" href={mailHref}>
+                  <a className="-my-3 flex items-center gap-3 py-3 underline-offset-4 hover:underline" href={mailHref}>
                     <MailIcon className="size-5 flex-none" /> {contact.email}
                   </a>
                 </li>
               </ul>
             </div>
-            <div className="rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
+            <div className="self-start rounded-card bg-surface-raised p-6 md:p-8 lg:col-span-7 lg:col-start-6">
               <EventEnquiryForm kind={page.form} />
             </div>
           </div>

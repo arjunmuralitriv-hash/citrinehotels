@@ -65,7 +65,7 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
   const summary = useRef<HTMLDivElement>(null);
   const resultBox = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [mobileCheck, loadMobileCheck] = useMobileCheck();
+  const [mobileCheck, loadMobileCheck, chunkMobile] = useMobileCheck();
   const kind = data.kind;
   const business = kind === "business";
   // the guest's own date, read only in the browser (a prerender may not read the clock)
@@ -145,7 +145,11 @@ export function EventEnquiryForm({ kind: fixed }: { kind?: EventKind }) {
         className="field-input"
         value={data[f]}
         onChange={(e) => setValues({ [f]: e.target.value })}
-        onBlur={(e) => check(f, e.currentTarget)}
+        onBlur={(e) => {
+          // a valid number is shown back in its groups ("+91 98765 43210")
+          if (f === "mobile" && chunkMobile(data.mobile) !== data.mobile) setValues({ mobile: chunkMobile(data.mobile) });
+          check(f, e.currentTarget);
+        }}
         aria-invalid={errors[f] ? true : undefined}
         aria-describedby={described(f)}
         {...props}

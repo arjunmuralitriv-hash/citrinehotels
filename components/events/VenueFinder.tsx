@@ -62,7 +62,7 @@ export function VenueFinder({ choices, blurb, ctaHref }: { choices: Occasion[]; 
                     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 440px, 100vw" style={{ objectPosition: image.position, filter: image.grade }} />
                   </figure>
                 )}
-                <div className="grid gap-3">
+                <div className="venue-body">
                   <p className="font-ui text-label text-fg-muted">{p.placeLine}</p>
                   <h3 className="font-heading text-h4 text-fg-primary">{p.name}</h3>
                   <p className="font-ui text-ui text-fg-secondary">{occasionLine(v)}</p>
@@ -75,17 +75,20 @@ export function VenueFinder({ choices, blurb, ctaHref }: { choices: Occasion[]; 
                       ))}
                     </ul>
                   )}
-                  <p className="font-ui text-ui text-fg-primary">Capacity: {v.largestConfirmed ? capacityLine(v) : "ask us"}</p>
-                  <div className="venue-links">
-                    {pagePath(p) && (
-                      <a className="text-link" href={pagePath(p)}>
-                        See the venue<span className="sr-only">: {p.name}</span>
+                  {/* capacity and links sit at the foot of every card, so they line up across a row */}
+                  <div className="venue-foot">
+                    <p className="font-ui text-ui text-fg-primary">Capacity: {v.largestConfirmed ? capacityLine(v) : "ask us"}</p>
+                    <div className="venue-links">
+                      {pagePath(p) && (
+                        <a className="text-link" href={pagePath(p)}>
+                          See the venue<span className="sr-only">: {p.name}</span>
+                        </a>
+                      )}
+                      <a className="text-link" href={ctaHref} onClick={() => chooseVenue(p.slug)}>
+                        {text?.cta ?? "Plan your event here"}
+                        <span className="sr-only">: {p.name}</span>
                       </a>
-                    )}
-                    <a className="text-link" href={ctaHref} onClick={() => chooseVenue(p.slug)}>
-                      {text?.cta ?? "Plan your event here"}
-                      <span className="sr-only">: {p.name}</span>
-                    </a>
+                    </div>
                   </div>
                 </div>
               </li>

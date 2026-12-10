@@ -9,3 +9,9 @@ export const mobileE164 = (v: string) => {
   return p?.isValid() ? p.number : null;
 };
 export const isMobile = (v: string) => mobileE164(v) !== null;
+
+/** Chunking (Miller's law): a valid number in its country's groups, "+91 98765 43210"; anything else as typed. */
+export const chunkMobile = (v: string) => {
+  const p = parsePhoneNumberFromString(v, "IN");
+  return p?.isValid() ? p.formatInternational() : v;
+};

@@ -8,12 +8,13 @@ import { basicMobile, type MobileCheck } from "./enquiry-validation";
  * The mobile check a form uses: the quick shape check, then the country rules (lib/phone.ts, about 25 KB) once `load`
  * runs, on the form's first focus, so pages that never open a form never fetch them.
  */
-export function useMobileCheck(): [MobileCheck, () => void] {
-  const [check, setCheck] = useState<MobileCheck>(() => basicMobile);
+/** The quick check, a loader for the country rules, and (once loaded) a formatter that groups a valid number for reading. */
+export function useMobileCheck(): [MobileCheck, () => void, (v: string) => string] {
+  const [phone, setPhone] = useState<typeof import("./phone") | null>(null);
   const load = () => {
-    if (check === basicMobile) import("./phone").then((m) => setCheck(() => m.isMobile)).catch(() => {});
+    if (!phone) import("./phone").then(setPhone).catch(() => {});
   };
-  return [check, load];
+  return [phone?.isMobile ?? basicMobile, load, phone?.chunkMobile ?? ((v) => v)];
 }
 
 /** A short side-to-side shake for a field just found invalid; none under reduced motion. */
