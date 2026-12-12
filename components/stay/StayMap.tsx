@@ -23,7 +23,7 @@ export function StayMap({ cid, query, name }: { cid?: string; query?: string; na
       {maps === false && (
         <div className="stay-map-off">
           <p className="text-body text-fg-secondary">The map comes from Google, which may set cookies. It shows once you allow it.</p>
-          <button type="button" className="btn btn-primary" onClick={() => saveConsent({ ...readConsent(), maps: true })}>
+          <button type="button" className="btn btn-secondary" onClick={() => saveConsent({ ...readConsent(), maps: true })}>
             Show Google Maps
           </button>
           <a className="text-link" href={listing} target="_blank" rel="noopener noreferrer">

@@ -51,7 +51,7 @@ export async function OfferCard({ offer: o }: { offer: Offer }) {
             // without JavaScript: the place's own "Plan your stay", or the homepage's
             href={o.property && pageExists(`/stays/${o.property}`) ? `/stays/${o.property}#plan-your-stay` : "/#plan-your-stay"}
             note={`${o.kind === "offer" ? "Offer" : "Package"}: ${o.title}`}
-            className="btn btn-primary offer-cta"
+            className="btn btn-secondary offer-cta"
           >
             Enquire<span className="sr-only"> about {o.title}</span>
           </EnquireLink>

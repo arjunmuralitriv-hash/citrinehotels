@@ -129,8 +129,8 @@ Screens 2 to 6 are five text-only screens in a row (93 to 173 words each, no pho
 
 In order of effect:
 
-1. **One dark button per screen.** On cards in a list (offers on the home page and the Offers page, venue cards), make "Enquire about …" a clear-glass or text-link action and keep the dark button for the one main action of the screen. This brings back a single focus point on Offers screen 5 and Home screen 7.
-2. **"Show Google Maps" as a quiet button.** It is a consent switch, not the page's goal. Make it clear glass so the stay enquiry stays the strongest action on a stay page.
+1. **One dark button per screen.** On cards in a list (offers on the home page and the Offers page, venue cards), make "Enquire about …" a clear-glass or text-link action and keep the dark button for the one main action of the screen. This brings back a single focus point on Offers screen 5 and Home screen 7. *Done 13 December 2026: offer and package cards now use the clear-glass button.*
+2. **"Show Google Maps" as a quiet button.** It is a consent switch, not the page's goal. Make it clear glass so the stay enquiry stays the strongest action on a stay page. *Done 13 December 2026.*
 3. **An enquiry point in the middle of long pages.** On stay pages, a short "Plan your stay" line after the rooms (screen 6 on desktop), so the visitor who decides there can act without scrolling ten more screens.
 4. **A photograph in the text-only stretches.** One existing photograph between screens 5 and 7 of the events pages, and one or two on Partner with us, so attention does not drop just before the form.
 5. **Shorten the phone home page.** The place list takes seven phone screens. Showing the places as a horizontal row of cards (as the offers already are) would put "Ways to stay", the offers and the enquiry much higher.
