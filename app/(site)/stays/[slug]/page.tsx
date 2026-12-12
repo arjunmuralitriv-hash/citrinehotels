@@ -456,6 +456,13 @@ export default async function StayRoute({ params }: Props) {
                 </dl>
               </div>
             )}
+            {/* a way to act for the guest who decides at the rooms, without scrolling to the form */}
+            <div className="rooms-plan">
+              <p className="text-body-lg text-fg-primary">Seen a room you like?</p>
+              <EnquireLink property={stay.slug} plan className="btn btn-secondary">
+                Plan your stay
+              </EnquireLink>
+            </div>
           </div>
         </section>
 

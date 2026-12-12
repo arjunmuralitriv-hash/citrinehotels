@@ -95,6 +95,7 @@ export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon"
     "/terms",
     "/cookies",
     "/cookie-settings",
+    "/rewards",
     ...c.stayPages.map((s) => `/stays/${s.slug}`),
     ...c.comingSoon.map((s) => `/stays/${s.slug}`),
     // only while something is on them: drafts stay off the live site (data/offers.ts)

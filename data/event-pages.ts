@@ -33,6 +33,8 @@ export type EventPage = {
   finder: { heading: string; lede?: string };
   glance?: { heading: string };
   steps: { heading: string; items: { title: string; text: string }[] };
+  /** A wide photograph before "How it works", so the page does not run as text from the venues to the form. */
+  band?: SiteImage;
   brief: { heading: string; text: string };
   /** The child pages put the brief panel before "How it works", as their copy does. */
   briefFirst?: boolean;
@@ -71,6 +73,7 @@ export const hub: EventPage = {
     heading: "More than a venue. A team behind the occasion.",
     text: "An event involves more than finding a beautiful place. It takes coordination between venues, accommodation, catering, transport and the people responsible for making everything happen. Citrine brings these arrangements together through one point of contact, whether your event is at one of our featured properties or at a venue found specifically for your brief.",
   },
+  band: { src: "/images/amritha/amritha-site-kohinoor-tables.webp", width: 2400, height: 1601, alt: "Kohinoor Restaurant at Amritha Heritage, tables laid in white linen beside tall windows", position: "50% 55%" },
   steps: {
     heading: "From the first conversation to the event day",
     items: [
@@ -161,6 +164,7 @@ export const weddings: EventPage = {
     },
   },
   finder: { heading: "Featured wedding venues in Kerala and beyond" },
+  band: { src: "/images/events/events-wedding-lawn-night.webp", width: 1536, height: 1024, alt: "A garden lawn set for an evening wedding, with a flower-covered mandap, rows of dressed chairs and strings of lights", position: "50% 60%" },
   steps: {
     heading: "How it works",
     items: [
@@ -226,6 +230,7 @@ export const meetings: EventPage = {
     text: "Reward a team with a trip that moves. Days on a beach in Desaru, Malaysia, then the hills of Kerala. Or a quiet week in the Catalan mountains for a leadership group. Citrine plans the whole journey as one trip, across as many countries as it takes, with one point of contact from the first flight to the last night.",
   },
   finder: { heading: "Featured venues for MICE" },
+  band: { src: "/images/lotus/lotus-hall-lian-hua.webp", width: 1535, height: 1025, alt: "The Lian Hua hall at Lotus Desaru Beach Resort & Spa, set theatre-style with rows of covered chairs, a lectern and a head table", position: "50% 55%" },
   steps: {
     heading: "How it works",
     items: [

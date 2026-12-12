@@ -95,7 +95,7 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
           <button type="button" className="icon-btn icon-btn-plain featured-close" aria-label="Close" autoFocus onClick={() => close()}>
             <CloseIcon />
           </button>
-          <p className="eyebrow text-fg-muted">{offer.featured?.badge ?? "Featured package"}</p>
+          <p className="font-ui text-label text-fg-secondary">{offer.featured?.badge ?? "Featured package"}</p>
           <div className="grid gap-3">
             <h2 id="featured-title" className="balance font-display text-h2 text-fg-primary">
               {offer.title}

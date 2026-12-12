@@ -56,7 +56,6 @@ export default async function Offers() {
           {hero && <Image src={hero.src} alt="" fill priority quality={85} sizes="100vw" className="hero-fg object-cover" style={{ objectPosition: hero.position }} />}
           <div className="wrap offers-hero-text">
             <div className="hero-plate">
-              <p className="eyebrow">{word(shown.length, "offer or package", "offers and packages")}{places > 0 && ` · ${word(places, "place", "places")}`}</p>
               <h1 id="offers-title" className="info-title">{page.h1}</h1>
               <p className="max-w-narrow text-body-lg">{page.intro}</p>
             </div>
@@ -70,7 +69,7 @@ export default async function Offers() {
                 {spot && <Image src={spot.src} alt={spot.alt} fill quality={85} sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" style={{ objectPosition: spot.position }} />}
               </div>
               <div className="grid content-center gap-6">
-                <p className="eyebrow text-fg-muted">{star.featured?.badge}</p>
+                {star.featured?.badge && <p className="font-ui text-label text-fg-secondary">{star.featured.badge}</p>}
                 <div className="grid gap-3">
                   <h2 id="spotlight-title" className="balance font-display text-h2 text-fg-primary">{star.title}</h2>
                   {starPlace && <p className="font-ui text-label text-fg-secondary">{starPlace.name}, {starPlace.place}</p>}

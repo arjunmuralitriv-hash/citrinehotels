@@ -111,7 +111,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
         <Link href="/" className="flex flex-none items-center" aria-label="Citrine Hotels and Resorts, home">
           <LogoFull />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden lg:block" data-no-overlap>
+        <nav aria-label="Main" className="ml-auto hidden min-[1400px]:block" data-no-overlap>
           <ul className="flex gap-8">
             {shownNav.map((l) => (
               <li key={l.label} className="relative flex items-center gap-2">
@@ -151,16 +151,16 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
             ))}
           </ul>
         </nav>
-        <a className="header-tel hidden lg:inline" href={telHref(contact.tollFree)}>
+        <a className="header-tel hidden min-[1400px]:inline" href={telHref(contact.tollFree)}>
           {contact.tollFree.label}
         </a>
-        <Link href={plan?.href ?? "/#plan-your-stay"} onClick={plan ? undefined : enquire} className="btn btn-primary header-plan hidden lg:inline-flex">
+        <Link href={plan?.href ?? "/#plan-your-stay"} onClick={plan ? undefined : enquire} className="btn btn-primary header-plan hidden lg:ml-auto lg:inline-flex min-[1400px]:ml-0">
           {plan?.label ?? "Plan your stay"}
         </Link>
         <a
           href="#site-footer"
           onClick={openMenu}
-          className="menu-btn icon-btn icon-btn-plain ml-auto lg:hidden"
+          className="menu-btn icon-btn icon-btn-plain ml-auto lg:ml-2 min-[1400px]:hidden"
           aria-label="Menu"
           aria-haspopup="dialog"
           aria-expanded={menuOpen}

@@ -228,6 +228,8 @@ export const nav: NavItem[] = [
   { label: "Weddings & Events", href: "/weddings-and-events" },
   // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
   { label: "Offers & Packages", href: "/offers" },
+  // user, 2026-12-13; content to follow from the client
+  { label: "Citrine Rewards", href: "/rewards" },
   { label: "About", href: "", children: [{ label: "Our Story", href: "/our-story" }, { label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }, { label: "Careers", href: "/careers" }] },
   { label: "Contact", href: "/contact" },
 ];

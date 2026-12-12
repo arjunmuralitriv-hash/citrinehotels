@@ -170,7 +170,7 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
 
         <section className="section" aria-label="Introduction">
           <div className="wrap">
-            <p className="max-w-[40em] text-body-lg text-fg-secondary">{page.lede}</p>
+            <p className="event-lede">{page.lede}</p>
           </div>
         </section>
 
@@ -261,6 +261,13 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
         </section>
 
         {page.glance && <Glance page={page} />}
+        {page.band && (
+          <div className="wrap">
+            <figure className="event-band">
+              <Image src={page.band.src} alt={page.band.alt} fill sizes="(min-width: 1440px) 1280px, 100vw" quality={85} className="object-cover" style={{ objectPosition: page.band.position }} />
+            </figure>
+          </div>
+        )}
         {page.briefFirst ? (
           <>
             <Brief page={page} />

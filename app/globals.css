@@ -890,6 +890,7 @@
   .room-tagline { margin: -6px 0 0; font-family: var(--font-heading); font-size: 20px; line-height: 1.35; color: var(--text-secondary); }
   .rooms-together { display: grid; gap: 24px 64px; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border-subtle); }
   @media (min-width: 1024px) { .rooms-together { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+  .rooms-plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--border-subtle); }
   .rooms-together h3, .rooms-together p { margin: 0; }
   .together-list { display: grid; margin: 0; }
   @media (min-width: 768px) { .together-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } }
@@ -1058,8 +1059,6 @@
   .offer-media img { transition: transform var(--duration-slower) var(--easing-emphasized); }
   @media (hover: hover) { .offer-card:hover .offer-media img { transform: scale(1.035); } }
   /* ink glass on the photo: what it is, and how long */
-  .offer-badge { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); padding: 6px 12px; border-radius: 999px; background: rgb(17 17 19 / 0.42); -webkit-backdrop-filter: blur(14px) saturate(1); backdrop-filter: blur(14px) saturate(1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18); color: #FFFFFF; font: 500 12px/16px var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
-  @media (prefers-reduced-transparency: reduce) { .offer-badge { background: #1D1D1F; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .offer-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .offer-place { display: flex; align-items: center; gap: 6px; margin: 0; font: 500 13px/18px var(--font-ui); letter-spacing: 0.02em; color: var(--text-muted); }
   /* the price (offers only): ink, the UI face, wraps rather than overflows; its note sits under it */
@@ -1549,10 +1548,15 @@ html:not([data-js]) .pause-btn { display: none; }
   .venue-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .venue-facts li { border: 1px solid var(--border-subtle); border-radius: 999px; padding: 6px 14px; font: 500 14px/20px var(--font-ui); color: var(--text-primary); }
   .glance-scroll { overflow-x: auto; }
+  /* the events pages' opening paragraph: set as a lead, not a block of body text */
+  .event-lede { max-width: 34em; font: 400 clamp(22px, 2.1vw, 30px)/1.45 var(--font-heading); color: var(--text-primary); text-wrap: pretty; }
+  .event-band { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--card-radius); margin: 0; }
+  @media (min-width: 768px) { .event-band { aspect-ratio: 21 / 9; } }
   .glance-scroll:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
   .glance { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--type-body-size); line-height: var(--type-body-leading); }
   .glance th, .glance td { text-align: left; vertical-align: top; padding: 16px 24px 16px 0; border-bottom: 1px solid var(--border-subtle); }
-  .glance thead th { font: 500 14px/20px var(--font-ui); color: var(--text-muted); }
+  .glance thead th { font: 500 13px/18px var(--font-ui); color: var(--text-muted); padding-bottom: 14px; border-bottom-color: var(--border-default); }
+  .glance tbody th, .glance tbody td { padding-block: 24px; }
   .glance tbody th { font: 400 20px/28px var(--font-heading); color: var(--text-primary); }
   .glance td { color: var(--text-secondary); }
   .venue-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font: 500 15px/22px var(--font-ui); }

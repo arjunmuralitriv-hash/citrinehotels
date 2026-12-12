@@ -13,17 +13,16 @@ import { OfferPrice } from "./OfferPrice";
 export async function OfferCard({ offer: o }: { offer: Offer }) {
   const { findProperty, pageExists } = await getSite();
   const place = o.property ? findProperty(o.property) : undefined;
-  const label = `${o.kind === "offer" ? "Offer" : "Package"}${o.length ? ` · ${o.length}` : ""}`;
   return (
     <li className="offer-card" data-kind={o.kind} data-themes={(o.themes ?? []).join("|")}>
       <div className="offer-media">
         {o.image && <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />}
-        <span className="offer-badge">{label}</span>
       </div>
       <div className="offer-body">
         <p className="offer-place">
           <PinIcon className="size-4 flex-none" aria-hidden="true" />
           {place ? `${place.name}, ${place.place}` : "Any of our places"}
+          {o.length && ` · ${o.length}`}
         </p>
         {!o.live && <p className="offer-draft">Draft for the client: not shown on the live site</p>}
         <h3 className="balance font-display text-h3 text-fg-primary">{o.title}</h3>
