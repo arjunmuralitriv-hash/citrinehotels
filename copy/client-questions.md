@@ -205,3 +205,22 @@ The page shows only the four names and titles the site states. For each person w
 5. Are the titles still correct as written ("CEO & Managing Director", "Executive Director", "Director, Citrine", "COO & Director")?
 6. Should anyone else appear (general managers of the properties, head of sales, reservations lead)? If yes: name, title, bio, portrait.
 7. LinkedIn profile links, if each person wants them shown.
+
+## Waiting on the client after the review meeting of 18 December 2026
+
+Nothing below shows on the site until it arrives; the sections are left out rather than shown empty.
+
+| Item | From | Where it goes | Notes |
+| --- | --- | --- | --- |
+| Our Story 2016–2026: the journey, year by year, with photo captions | Prasad M | `/our-story`, a timeline section (Studio: Our Story) | Only what the client states; the dates in `research/citrine-timeline.md` are research, not copy |
+| Awards and recognitions | Samson B | `/our-story`, after the journey | Proof wanted for SATA 2022 and Metro MSME 2021 (question 4 above); no award is shown without it |
+| Citrine Rewards: how it works, tiers, joining | Prasad M | `/rewards` (placeholder page today) | No points values or prices until the client gives them |
+| Leadership bios | Prasad M | `/our-team/<name>` (Studio: Team) | Short; hobbies, years of experience, F&B and international background (e.g. Dubai); no other hotel names |
+| Unit head and staff bios and photos | Rajeev VR | `/our-team` (Studio: Team) | Unit heads at most 200 characters, no other hotel names; square photos |
+| Which leadership portraits go "on top" | Prasad M | `/our-story` | The four directors now sit in one row (two by two on tablets); confirm this is what was meant |
+| Active offers and packages, and which are holiday packages | Client | Studio: Offers (tick **Holiday package**) | The four package drafts (honeymoon, family, wellness, weekend) need their terms before they read as real |
+| Vishram Village room and cottage photos, yoga photo | Samson B | Studio: Vishram Village | The current ones were called poor in the meeting |
+| Mango Lantern room photos, and a larger original of the garden pavilion | Samson B | Studio: Mango Lantern | `mango.jpg` is only 1200 × 500 and is now the hero |
+| Citrine Capital web address | Client | `NEXT_PUBLIC_CITRINE_CAPITAL_URL` on Vercel | Until set, "Buying or selling a hotel?" writes to the contact email |
+| GTM web address | Client | `config/site.ts` (`groupSites`) | gtmt.in is used (research §3; it answered on 18 Dec as "GTM HOME"); confirm |
+| Calicut (Neelagiri Heritage) hero: greenery and planters on the building, a better shop display | Client | Studio: Neelagiri Heritage | Needs an edited or new photo; an AI edit would show the building as it is not, so the client should approve or reshoot |
