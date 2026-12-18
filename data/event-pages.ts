@@ -35,6 +35,10 @@ export type EventPage = {
   steps: { heading: string; items: { title: string; text: string }[] };
   /** A wide photograph before "How it works", so the page does not run as text from the venues to the form. */
   band?: SiteImage;
+  /** A last wide photograph with one line under it, just before the enquiry (review meeting 2026-12-18). */
+  closing?: { image: SiteImage; caption: string };
+  /** Attribution the photographs' licences ask for, shown small at the foot of the page. */
+  credits?: { text: string; href: string; licence: string; licenceHref: string }[];
   brief: { heading: string; text: string };
   /** The child pages put the brief panel before "How it works", as their copy does. */
   briefFirst?: boolean;
@@ -57,13 +61,13 @@ export const hub: EventPage = {
   h1: "The right setting. Every detail taken care of.",
   lede: "A wedding by the water. A celebration on a garden lawn. A conference overlooking the sea. A leadership retreat in the hills. Whatever brings people together, Citrine helps you find the right setting and bring the occasion to life. We work with a selection of distinctive venues across India and overseas, and can find additional locations when your plans call for something different. From the venue and guest accommodation to menus, décor, transfers and event-day coordination, one team brings the arrangements together. You focus on the occasion. We'll take care of what goes into making it happen.",
   hero: {
-    // user, 2026-12-01: a Lotus Desaru hall laid for a banquet (which hall is not stated)
-    src: "/images/lotus/lotus-banquet-hall.webp",
-    width: 1672,
-    height: 941,
-    alt: "A banquet hall at Lotus Desaru Beach Resort & Spa, laid with round tables in red and white and a red carpet leading to a stage under a lit ceiling",
-    position: "50% 50%",
-    positionMobile: "50% 50%",
+    // review meeting 2026-12-18 (Prasad M): a destination beach wedding instead of the banquet hall; Wikimedia Commons, CC BY-SA 4.0 (docs/image-sources.md)
+    src: "/images/events/events-beach-wedding-arch.webp",
+    width: 2400,
+    height: 2067,
+    alt: "A wedding arch draped in white fabric and greenery on a beach at sunrise, lanterns either side of the aisle",
+    position: "50% 45%",
+    positionMobile: "55% 50%",
   },
   primary: "Plan your event",
   choices: ["wedding", "celebration", "meeting", "conference", "offsite", "incentive", "retreat"],
@@ -98,6 +102,15 @@ export const hub: EventPage = {
     { q: "How much does an event cost?", a: "Every proposal is based on the event date, guest count, venue, accommodation, menus and required arrangements. Send us your brief and we'll prepare a proposal around it." },
     { q: "How soon will Citrine respond to an enquiry?", a: `Our team aims to respond ${contact.replyTime} with initial ideas and the next steps.` },
   ],
+  closing: {
+    // review meeting 2026-12-18: an international travel trade fair at the foot of the page; ITB Berlin 2013, CC0
+    image: { src: "/images/events/events-travel-trade-fair.webp", width: 2400, height: 1596, alt: "Rows of national and exhibitor flags outside the ITB Berlin travel trade fair", position: "50% 40%" },
+    caption: "Conferences, congresses and trade fairs, at home or abroad: tell us where your team needs to be.",
+  },
+  credits: [
+    { text: "Beach wedding: Sunny Beach Weddings, Wikimedia Commons", href: "https://commons.wikimedia.org/wiki/File:Sunrise_Wedding_by_Sunny_Beach_Weddings.jpg", licence: "CC BY-SA 4.0", licenceHref: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    { text: "Auditorium: Discott, Wikimedia Commons", href: "https://commons.wikimedia.org/wiki/File:CTICC_-_main_auditorium_1.JPG", licence: "CC BY-SA 3.0", licenceHref: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  ],
   serviceType: "Wedding, event and MICE planning",
 };
 
@@ -115,7 +128,8 @@ export const paths = [
     text: "Bring your team together somewhere different. Whether you are organising a board meeting, a conference, a leadership offsite or an incentive trip, Citrine coordinates the venue and arrangements around your agenda.",
     href: "/weddings-and-events/meetings",
     cta: "Plan a meeting or offsite",
-    image: { src: "/images/events/events-conference-ballroom.webp", width: 720, height: 480, alt: "A conference in a chandeliered ballroom, guests at round tables facing a speaker on stage", position: "50% 50%" },
+    // review meeting 2026-12-18: a large convention-centre interior; Wikimedia Commons, CC BY-SA 3.0 (credited on the page)
+    image: { src: "/images/events/events-convention-auditorium.webp", width: 2400, height: 1800, alt: "A large convention-centre auditorium with tiered red seating under rows of ceiling lights", position: "50% 55%" },
   },
 ];
 

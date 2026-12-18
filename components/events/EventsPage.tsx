@@ -280,6 +280,16 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
           </>
         )}
 
+        {page.closing && (
+          <div className="wrap pb-16 lg:pb-24">
+            <figure className="grid gap-4">
+              <div className="event-band">
+                <Image src={page.closing.image.src} alt={page.closing.image.alt} fill sizes="(min-width: 1440px) 1280px, 100vw" quality={85} className="object-cover" style={{ objectPosition: page.closing.image.position }} />
+              </div>
+              <figcaption className="max-w-narrow text-body-lg text-fg-secondary">{page.closing.caption}</figcaption>
+            </figure>
+          </div>
+        )}
         <section id="plan-your-event" className="section bg-surface-subtle" aria-labelledby="plan-title" data-plan>
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="grid content-start gap-5 lg:col-span-4">
@@ -333,6 +343,18 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
             </div>
           </div>
         </section>
+        {page.credits && (
+          <p className="wrap pb-8 text-body-sm text-fg-muted">
+            Photographs:{" "}
+            {page.credits.map((c, i) => (
+              <span key={c.href}>
+                {i > 0 && "; "}
+                <a className="underline" href={c.href} rel="noopener">{c.text}</a>, <a className="underline" href={c.licenceHref} rel="license noopener">{c.licence}</a>
+              </span>
+            ))}
+            .
+          </p>
+        )}
       </main>
       <SiteFooter />
       <JsonLd
