@@ -147,7 +147,7 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
               <h2 id={id} className="info-h2">{s.heading}</h2>
               {s.intro && <p className="text-body-lg text-fg-secondary">{s.intro}</p>}
             </div>
-            <ul className="team-grid" data-no-overlap>
+            <ul className="team-grid team-grid-lead" data-no-overlap>
               {leaders.map((m, k) => (
                 <TeamCard key={m.slug} m={m} i={k} />
               ))}
