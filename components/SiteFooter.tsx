@@ -3,6 +3,7 @@ import { legalLinks } from "@/data/legal";
 import { contact, mailHref, officeLine, telHref } from "@/config/contact";
 import { LogoFull } from "./Logo";
 import { vAttr } from "@/data/verify";
+import { groupSites } from "@/config/site";
 import { ChevronIcon, MailIcon, PhoneIcon } from "./icons";
 
 /** The year, cached so the static page can prerender it (Cache Components rejects a bare new Date() at prerender). */
@@ -32,7 +33,7 @@ const FacebookIcon = () => (
 );
 const social: Record<string, () => React.JSX.Element> = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon, Facebook: FacebookIcon };
 
-type Item = { label: string; href?: string; note?: string };
+type Item = { label: string; href?: string; note?: string; external?: boolean };
 /** A link group; `sections` splits it under small labels (stays by country). */
 type Group = { id: string; title: string; items: Item[]; sections?: { label: string; items: Item[] }[] };
 
@@ -57,7 +58,8 @@ export async function SiteFooter() {
     },
     { id: "footer-events", title: footer.titles.events, items: live(footer.events) },
     { id: "footer-offers", title: footer.titles.offers, items: live(footer.offers) },
-    { id: "footer-company", title: footer.titles.company, items: live(footer.company) },
+    // the group's other sites go out of the site, so they are not checked against its pages (config/site.ts)
+    { id: "footer-company", title: footer.titles.company, items: [...live(footer.company), ...groupSites.map((g) => ({ ...g, external: true }))] },
   ].filter((g) => g.items.length > 0 || g.sections?.length);
   const reach: Group = {
     id: "footer-reservations",
@@ -94,8 +96,9 @@ export async function SiteFooter() {
         <li key={x.label}>
           {x.note && <span className="footer-note">{x.note}</span>}
           {x.href ? (
-            <a className="footer-link" href={x.href}>
+            <a className="footer-link" href={x.href} {...(x.external && { target: "_blank", rel: "noopener" })}>
               {x.label}
+              {x.external && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           ) : (
             <span className="footer-plain">{x.label}</span>

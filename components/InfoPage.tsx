@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { PhotoHero } from "@/components/PhotoHero";
 import { TeamCard } from "@/components/team/TeamCard";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -10,6 +11,9 @@ import { JobList, type JobView } from "@/components/careers/JobList";
 import { JsonLd } from "@/components/JsonLd";
 import { applyHref, longDate } from "@/data/jobs";
 import { contact } from "@/config/contact";
+import { citrineCapitalUrl } from "@/config/site";
+import { PartnerArt, artFor } from "@/components/partner/PartnerArt";
+import { PartnerVisuals } from "@/components/partner/PartnerVisuals";
 import { jobPosting, webPage } from "@/lib/schema";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
@@ -41,11 +45,36 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
               <h2 id={id} className="info-h2">{s.heading}</h2>
               {s.intro && <p className="text-body-lg text-fg-secondary">{s.intro}</p>}
             </div>
+            {/* option C: the models as one blueprint strip, built left to right (components/partner) */}
+            {s.style === "panels" && s.items.some((c) => artFor(c.title)) && (
+              <ul className="art-strip" aria-hidden="true">
+                {s.items.map((c, k) => {
+                  const art = artFor(c.title);
+                  return (
+                    art && (
+                      <li key={c.title} style={{ "--s": k } as React.CSSProperties}>
+                        <PartnerArt kind={art} />
+                        <p>
+                          <span>{String(k + 1).padStart(2, "0")}</span>
+                          {c.title}
+                        </p>
+                      </li>
+                    )
+                  );
+                })}
+              </ul>
+            )}
             <ul className={s.style === "panels" ? "info-panels" : s.style === "numbered" ? "info-cards info-numbered" : "info-cards"} data-no-overlap>
               {s.items.map((c) => {
                 const link = c.link && (c.link.href.startsWith("#") || pageExists(c.link.href)) ? c.link : undefined;
+                const art = s.style === "panels" ? artFor(c.title) : undefined;
                 return (
                   <li key={c.title}>
+                    {art && (
+                      <div className="art-tile">
+                        <PartnerArt kind={art} />
+                      </div>
+                    )}
                     <h3 className={s.style === "panels" ? undefined : "font-heading text-h4 text-fg-primary"}>{c.title}</h3>
                     <p className="text-body text-fg-secondary">{c.text}</p>
                     {link && (
@@ -186,6 +215,42 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
   }
 }
 
+// owners who want to buy or sell write to us until Citrine Capital has an address (config/site.ts, PLACEHOLDER(capital-url))
+const propertyMail = `mailto:${contact.email}?subject=${encodeURIComponent("Buying or selling a hotel property")}`;
+
+/**
+ * Buying or selling a hotel or resort: sends people to Citrine Capital (review meeting, 2026-12-18: "a section in partner
+ * with us for buying or selling properties that navigates to Citrine Capital"). Copy drafted for the client to confirm.
+ */
+function CapitalBand() {
+  return (
+    <section className="section pb-0" aria-labelledby="capital-title">
+      <div className="wrap">
+        <div className="capital-band">
+          <div className="grid content-start gap-4">
+            <h2 id="capital-title" className="info-h2">Buying or selling a hotel?</h2>
+            <p className="text-body-lg text-fg-secondary">
+              If you are looking to buy a hotel or resort, or thinking of selling one, Citrine Capital can help, from finding the right property to bringing buyer and seller together.
+            </p>
+            {citrineCapitalUrl ? (
+              <a className="btn btn-primary justify-self-start" href={citrineCapitalUrl} target="_blank" rel="noopener">
+                Visit Citrine Capital<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <a className="btn btn-primary justify-self-start" href={propertyMail}>
+                Talk to us about a property
+              </a>
+            )}
+          </div>
+          <div className="art-tile">
+            <PartnerArt kind="management" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Figures counted from the places, so they hold as places are added (never typed into copy: CLAUDE.md). */
 async function Figures() {
   const { countries, properties } = await getSite();
@@ -230,8 +295,12 @@ export function InfoPage({ page }: { page: Page }) {
         </PhotoHero>
         {page.figures && <Figures />}
         {page.sections.map((s, i) => (
-          <Section key={i} s={s} i={i} />
+          <Fragment key={i}>
+            {page.path === "/partner-with-us" && s.kind === "ask" && <CapitalBand />}
+            <Section s={s} i={i} />
+          </Fragment>
         ))}
+        {page.path === "/partner-with-us" && <PartnerVisuals />}
       </main>
       <SiteFooter />
       <EnquirySheet />
