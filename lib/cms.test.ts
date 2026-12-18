@@ -84,6 +84,20 @@ test("a property added in the CMS gets a page, a sitemap entry and a place in th
   assert.equal(c.properties.at(-1)!.slug, "new-place");
 });
 
+// the CMS training (2026-12-19) adds Indimasi from Basics only, then as coming soon: neither step may break the site
+test("a place with only its Basics is a card; with a coming soon page it gets that page", () => {
+  const docs = toDocuments(localContent, asPath);
+  const vanya = docs.find((d) => d._id === "property-vanya-nelliampathi")!;
+  const basics = Object.fromEntries(["_type", "country", "region", "group", "image"].map((k) => [k, structuredClone(vanya[k])]));
+  const card = { ...basics, _id: "property-indimasi", name: "Indimasi Healing Village", slug: { _type: "slug", current: "indimasi-healing-village" }, place: "Poovathoor", placeLine: "Poovathoor, Thiruvananthapuram", area: "Thiruvananthapuram", heroFact: "A healing village", fact: "A healing village near Thiruvananthapuram", order: 99 };
+  let c = toContent(raw([...docs, card]), host);
+  assert.ok(c.properties.some((p) => p.slug === "indimasi-healing-village"));
+  assert.ok(!sitePagesOf(c).includes("/stays/indimasi-healing-village"));
+  const soon = structuredClone(docs.find((d) => d._id === "property-anubhav-resort-munnar")!.comingSoon);
+  c = toContent(raw([...docs, { ...card, comingSoon: soon }]), host);
+  assert.ok(sitePagesOf(c).includes("/stays/indimasi-healing-village"));
+});
+
 test("a place switched to 'Weddings & events only' is a venue and nothing else", () => {
   const docs = toDocuments(localContent, asPath);
   const amritha = docs.find((d) => d._id === "property-amritha-heritage-thiruvananthapuram")!;
