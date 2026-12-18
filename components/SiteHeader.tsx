@@ -108,7 +108,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
           <LogoFull />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden min-[1400px]:block" data-no-overlap>
-          <ul className="flex gap-8">
+          <ul className="flex gap-6 min-[1680px]:gap-8">
             {shownNav.map((l) => (
               <li key={l.label} className="relative flex items-center gap-2">
                 {l.label === "Stays" ? (
@@ -125,7 +125,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
             ))}
           </ul>
         </nav>
-        <a className="header-tel hidden min-[1400px]:inline" href={telHref(contact.tollFree)}>
+        <a className="header-tel hidden min-[1680px]:inline" href={telHref(contact.tollFree)}>
           {contact.tollFree.label}
         </a>
         <Link href={plan?.href ?? "/#plan-your-stay"} onClick={plan ? undefined : enquire} className="btn btn-primary header-plan hidden lg:ml-auto lg:inline-flex min-[1400px]:ml-0">
@@ -221,7 +221,7 @@ function NavMore({ label, hasPage, items, current }: { label: string; hasPage: b
           {label} <ChevronIcon className="size-3" />
         </summary>
       )}
-      <ul className="absolute right-0 top-full z-10 mt-4 max-h-[70vh] min-w-48 overflow-y-auto rounded-md border p-2" data-lenis-prevent data-no-overlap>
+      <ul className="absolute right-0 top-full z-10 mt-4 max-h-[70vh] min-w-64 overflow-y-auto rounded-md border p-2" data-lenis-prevent data-no-overlap>
         {items.map((c) => (
           <li key={c.href}>
             <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-black/5 aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
