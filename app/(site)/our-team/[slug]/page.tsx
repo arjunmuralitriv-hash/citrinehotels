@@ -150,7 +150,7 @@ export default async function TeamProfile({ params }: Props) {
                 <p className="text-body text-white/75">Tell us where and when, and we reply {contact.replyTime}.</p>
               </div>
               <EnquireLink property="" href="/#plan-your-stay" className="btn btn-secondary">
-                Plan your stay
+                Book now
               </EnquireLink>
             </div>
           </div>

@@ -23,12 +23,8 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
-  const more = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
   const current = (href: string) => (path === href ? ("page" as const) : undefined);
-
-  // The "About" disclosure closes on Escape and on a click or focus outside it, easing out first.
-  useMenuClose(more);
 
   // One "Plan your stay" on screen at a time (client): while an in-page one ([data-plan]: the enquiry dock, a page's own) is
   // in view, the header's collapses and the phone bar's steps aside. Hidden buttons are inert, so they can't be tabbed to.
@@ -124,29 +120,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
                     </a>
                   )
                 )}
-                {l.label !== "Stays" && l.children.length > 0 && (
-                  <details ref={more} className={l.href ? "nav-more -mr-2" : "nav-more"}>
-                    {l.href ? (
-                      <summary className="menu-btn grid size-11 cursor-pointer list-none place-items-center rounded-full hover:bg-black/5" aria-label={`More in ${l.label}`}>
-                        <ChevronIcon className="size-4" />
-                      </summary>
-                    ) : (
-                      // no page of its own yet: the label opens its menu
-                      <summary className="nav-link flex cursor-pointer list-none items-center gap-1.5">
-                        {l.label} <ChevronIcon className="size-3" />
-                      </summary>
-                    )}
-                    <ul className="absolute right-0 top-full z-10 mt-4 min-w-48 rounded-md border p-2">
-                      {l.children.map((c) => (
-                        <li key={c.href}>
-                          <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-black/5 aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
-                            {c.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
+                {l.label !== "Stays" && l.children.length > 0 && <NavMore label={l.label} hasPage={!!l.href} items={l.children} current={current} />}
               </li>
             ))}
           </ul>
@@ -155,7 +129,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
           {contact.tollFree.label}
         </a>
         <Link href={plan?.href ?? "/#plan-your-stay"} onClick={plan ? undefined : enquire} className="btn btn-primary header-plan hidden lg:ml-auto lg:inline-flex min-[1400px]:ml-0">
-          {plan?.label ?? "Plan your stay"}
+          {plan?.label ?? "Book now"}
         </Link>
         <a
           href="#site-footer"
@@ -215,7 +189,7 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
               </a>
             ) : (
               <button type="button" className="btn btn-primary w-full" onClick={enquire}>
-                Plan your stay
+                Book now
               </button>
             )}
             <a className="btn btn-secondary w-full" href={telHref(contact.tollFree)}>
@@ -225,6 +199,38 @@ export function SiteHeader({ plan }: { plan?: { label: string; href: string } } 
         </div>
       </dialog>
     </header>
+  );
+}
+
+/**
+ * A header menu under a label ("About", "Testimonials"): a native <details>, so it opens without JavaScript; each has its
+ * own close handling (useMenuClose). A label with a page of its own keeps its link and opens the menu from a chevron.
+ */
+function NavMore({ label, hasPage, items, current }: { label: string; hasPage: boolean; items: { label: string; href: string }[]; current: (href: string) => "page" | undefined }) {
+  const d = useRef<HTMLDetailsElement>(null);
+  useMenuClose(d);
+  return (
+    <details ref={d} className={hasPage ? "nav-more -mr-2" : "nav-more"}>
+      {hasPage ? (
+        <summary className="menu-btn grid size-11 cursor-pointer list-none place-items-center rounded-full hover:bg-black/5" aria-label={`More in ${label}`}>
+          <ChevronIcon className="size-4" />
+        </summary>
+      ) : (
+        // no page of its own: the label opens its menu
+        <summary className="nav-link flex cursor-pointer list-none items-center gap-1.5">
+          {label} <ChevronIcon className="size-3" />
+        </summary>
+      )}
+      <ul className="absolute right-0 top-full z-10 mt-4 max-h-[70vh] min-w-48 overflow-y-auto rounded-md border p-2" data-lenis-prevent data-no-overlap>
+        {items.map((c) => (
+          <li key={c.href}>
+            <a className="block rounded-md px-4 py-3 font-ui text-ui text-fg-primary no-underline hover:bg-black/5 aria-[current=page]:underline" href={c.href} aria-current={current(c.href)}>
+              {c.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 

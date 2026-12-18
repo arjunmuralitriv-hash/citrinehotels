@@ -23,7 +23,7 @@ const where = [
 ];
 
 const rules = [
-  "Red message: the website's rules stop this from being published (for example “Book now”, “managed by”, or a count like “seven resorts”). Change the words and it goes away.",
+  "Red message: the website's rules stop this from being published (for example “Check availability”, “managed by”, or a count like “seven resorts”). Change the words and it goes away.",
   "Yellow message: a warning, for example a price outside an offer. You can still publish, but check it first.",
   "Every photo needs a short description of what it shows, for people who can't see it.",
   "Photos are shown whole: there is no cropping. Upload a good, large photo; if one sits badly on the page, ask the web team.",

@@ -121,7 +121,7 @@ export function EnquiryDock() {
         <div className="wrap">
           <form
             className="dock glass"
-            aria-label="Plan your stay"
+            aria-label="Book now"
             onSubmit={(e) => {
               e.preventDefault();
               openEnquiry({ property, ...dates, ...guests });
@@ -167,7 +167,7 @@ export function EnquiryDock() {
             </div>
             <div className="dock-actions">
               <button type="submit" className="btn btn-primary">
-                Plan your stay
+                Book now
               </button>
             </div>
           </form>
@@ -184,9 +184,9 @@ export function EnquiryDock() {
         </div>
       </div>
 
-      <div ref={bar} className="mbar glass" role="region" aria-label="Plan your stay">
+      <div ref={bar} className="mbar glass" role="region" aria-label="Book now">
         <button type="button" className="btn btn-primary" onClick={() => openEnquiry()}>
-          Plan your stay
+          Book now
         </button>
         <button type="button" className="icon-btn" popoverTarget={WHATSAPP_POPOVER} aria-label="Chat with us on WhatsApp">
           <WhatsAppIcon />

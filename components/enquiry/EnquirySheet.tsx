@@ -32,7 +32,7 @@ export function EnquirySheet({ whatsapp = true }: { whatsapp?: boolean }) {
         <div className="flex items-start justify-between gap-4">
           <div className="grid gap-2">
             <h2 id="enquiry-title" className="font-heading text-h4 text-fg-primary">
-              Plan your stay
+              Book now
             </h2>
             <p className="text-body-sm text-fg-secondary">Tell us where and when, and how to reach you.</p>
           </div>

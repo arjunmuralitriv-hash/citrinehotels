@@ -172,7 +172,7 @@ async function Section({ s, i }: { s: InfoSection; i: number }) {
               </div>
               {s.cta === "enquire" ? (
                 <EnquireLink property="" href="/#plan-your-stay" className="btn btn-secondary">
-                  Plan your stay
+                  Book now
                 </EnquireLink>
               ) : (
                 <a className="btn btn-secondary" href={s.cta.href}>

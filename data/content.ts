@@ -12,7 +12,7 @@ import { galleries, type GalleryPhoto } from "./gallery.ts";
 import { faqItems, homeCopy, type Faq, type HomeCopy } from "./home.ts";
 import { jobs, type Job } from "./jobs.ts";
 import { careersPage, partnerPage, storyPage, type InfoPage } from "./info-pages.ts";
-import { offers, visibleOffers, type Offer } from "./offers.ts";
+import { holidayPackages, offers, visibleOffers, type Offer } from "./offers.ts";
 import { properties, propertyPath, type Property, type SiteImage } from "./properties.ts";
 import { reviews, type PropertyReviews } from "./reviews.ts";
 import { stayPages, type StayPage } from "./stays.ts";
@@ -100,6 +100,7 @@ export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon"
     ...c.comingSoon.map((s) => `/stays/${s.slug}`),
     // only while something is on them: drafts stay off the live site (data/offers.ts)
     ...(visibleOffers(c.offers).length ? ["/offers"] : []),
+    ...(holidayPackages(c.offers).length ? ["/holidays"] : []),
     ...(c.articles.length ? ["/journal", ...c.articles.map((a) => `/journal/${a.slug}`)] : []),
   ];
 }
@@ -108,5 +109,12 @@ export function sitePagesOf(c: Pick<Content, "team" | "stayPages" | "comingSoon"
 export { siteOf, type Site, type SiteData } from "./site.ts";
 import type { SiteData } from "./site.ts";
 
-export const siteDataOf = (c: Content): SiteData => ({ properties: c.properties, eventVenues: c.eventVenues, sitePages: sitePagesOf(c), hero: c.home.hero });
+const hasReviews = (r?: PropertyReviews) => !!(r && (r.videos?.length || r.googlePlaceId || r.googleQuotes?.length));
+export const siteDataOf = (c: Content): SiteData => ({
+  properties: c.properties,
+  eventVenues: c.eventVenues,
+  sitePages: sitePagesOf(c),
+  hero: c.home.hero,
+  reviewed: c.properties.filter((p) => hasReviews(c.reviews[p.slug])).map((p) => p.slug),
+});
 

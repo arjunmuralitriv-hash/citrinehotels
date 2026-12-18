@@ -139,7 +139,7 @@ test("today's content keeps the Studio's content rules", () => {
 
 test("the rules catch what the site never says", () => {
   assert.ok(textError("Managed by Citrine Hotels and Resorts", "default"));
-  assert.ok(textError("Book now", "default"));
+  assert.equal(textError("Book now", "default"), undefined, "the enquiry button's label (2026-12-18)");
   assert.ok(textError("Check availability", "offer"));
   assert.ok(textError("Seven places to stay", "brand"));
   assert.ok(textWarning("Hotels across Kerala", "brand"));

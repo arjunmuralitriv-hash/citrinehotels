@@ -31,7 +31,7 @@ export const teamPage = {
   workHeading: "Work with the team",
   // "For hotel owners" waits for the client to approve that page.
   work: [
-    { lead: "Planning a stay?", links: [{ label: "See all our stays", href: "/stays" }, { label: "Plan your stay", href: "/#plan-your-stay", enquire: true }] },
+    { lead: "Planning a stay?", links: [{ label: "See all our stays", href: "/stays" }, { label: "Book now", href: "/#plan-your-stay", enquire: true }] },
     { lead: "Planning an event or an offsite?", links: [{ label: "Weddings and events", href: "/weddings-and-events" }, { label: "Corporate and offsites", href: "/weddings-and-events/meetings" }] },
     { lead: "A travel agent?", links: [{ label: "Travel trade", href: "/travel-trade" }] },
     { lead: "Want to join the team?", links: [{ label: "Careers at Citrine", href: "/careers" }] },

@@ -20,7 +20,7 @@ export default function Rewards() {
       <main id="main" tabIndex={-1}>
         <PhotoHero id="rewards-title" image={journalHero} title="Citrine Rewards" intro="Details are coming soon.">
           <EnquireLink property="" href="/#plan-your-stay" className="btn btn-secondary">
-            Plan your stay
+            Book now
           </EnquireLink>
         </PhotoHero>
       </main>

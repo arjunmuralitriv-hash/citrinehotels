@@ -320,7 +320,8 @@ export const keralaStays: StayPage[] = [
       "When you're ready to explore, the backwaters, mangrove islands and coastline of Kollam are all within reach. And when the day is done, there's always the comfort of returning to your own quiet corner of the garden.",
       "A collection of garden cottages and suites, surrounded by greenery and complemented by a swimming pool and landscaped grounds.",
     ],
-    hero: img("/images/mango/mango-cottage.webp", 1151, 1059, "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", "50% 45%"),
+    // review meeting, 2026-12-18 (Prasad M): the gallery's first photo leads, and the cottage takes its place in the gallery
+    hero: img("/images/mango/mango.jpg", 1200, 500, "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", "50% 50%"),
     // the old Citrine site's listing (2026-12-03): the lakeside the copy describes [ML-14]
     introImage: img("/images/mango/mango-lakeside-boat.webp", 1200, 500, "The water's edge at Mango Lantern, with a small boat moored below lamp posts and a railing", "50% 55%"),
     glance: {

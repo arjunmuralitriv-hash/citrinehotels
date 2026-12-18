@@ -5,7 +5,8 @@ import type { HomeCopy } from "./home.ts";
 import { propertyPath, type Property } from "./properties.ts";
 
 /** What client components need (small enough to send to the browser), plus the page list. */
-export type SiteData = { properties: Property[]; eventVenues: EventVenue[]; sitePages: string[]; hero: HomeCopy["hero"] };
+/** `reviewed`: the properties with reviews to show (videos, a Google listing or copied quotes), for the Testimonials menu. */
+export type SiteData = { properties: Property[]; eventVenues: EventVenue[]; sitePages: string[]; hero: HomeCopy["hero"]; reviewed: string[] };
 
 /** Lookups over a SiteData, the same on the server and in the browser. */
 export function siteOf<T extends SiteData>(d: T) {

@@ -36,7 +36,7 @@ Photo framing (user, 2026-12-08, hard rule): editors never crop a photo or set i
 
 Prices (user, 2026-11-30; updated 2026-12-05): no prices anywhere on the site except on offers and packages, where editors may show a price as a percentage, a flat rate or free text. Elsewhere none, even where the client has supplied rates (e.g. `content/external/vanya-details.md`). Rates stay in `content/` as source only and never fill offer prices automatically; structured data carries no prices.
 
-Booking: there is no booking engine. Calls to action are enquiries (Plan your stay, Enquire, WhatsApp, Call); never "Check availability" or "Book now".
+Booking: there is no booking engine. Calls to action are enquiries (Book now, Enquire, WhatsApp, Call); never "Check availability" or anything promising instant confirmation. "Book now" (review meeting, 2026-12-18, Prasad M) is the label of the main enquiry button, which used to read "Plan your stay"; it still opens the enquiry form.
 
 Colour balance (decided by the user): the 60-30-10 rule, now neutral: about 60 % white, about 30 % neutral greys and ink (bands, footer, text, lines), about 10 % emphasis from ink and glass actions. The earlier pink/amber mapping is superseded. Photographs are content and sit outside the count.
 

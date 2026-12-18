@@ -176,7 +176,7 @@ export const storyPage: InfoPage = {
       link: { label: "Meet the whole team", href: "/our-team" },
     },
     { kind: "places", heading: "Our places", intro: "Each with its own landscape." },
-    { kind: "ask", heading: "Plan your stay", text: `Tell us where and when, and our team will reply ${contact.replyTime}.`, cta: "enquire" },
+    { kind: "ask", heading: "Book now", text: `Tell us where and when, and our team will reply ${contact.replyTime}.`, cta: "enquire" },
   ],
 };
 

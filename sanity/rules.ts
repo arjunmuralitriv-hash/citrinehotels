@@ -9,7 +9,8 @@ export type Mode = "default" | "offer" | "brand";
 
 const price = /₹|\bRs\.?\s?\d|\bINR\b|\bUSD\b|\bMYR\b|\$\s?\d|€\s?\d|£\s?\d|\bRM\s?\d|\bper night\b|\bper person\b|\btariff\b/i;
 const role = /\b(managed|operated|run) by\b/i;
-const booking = /\b(book now|book your stay|check availability|reserve now)\b/i;
+// "Book now" is the enquiry button's label (review meeting, 2026-12-18); availability and reservation promises stay out (no booking engine)
+const booking = /\b(check availability|reserve now|instant booking|confirmed instantly)\b/i;
 const count = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+(properties|hotels|resorts|places|destinations|stays)\b/i;
 const state = /\bKerala\b/;
 
@@ -17,7 +18,7 @@ const state = /\bKerala\b/;
 export function textError(v: unknown, mode: Mode): string | undefined {
   if (typeof v !== "string") return undefined;
   if (role.test(v)) return 'No role lines: never "managed by", "operated by" or "run by".';
-  if (booking.test(v)) return 'No booking language: there is no booking engine, so use "Enquire" or "Plan your stay".';
+  if (booking.test(v)) return 'No booking language: there is no booking engine, so use "Enquire" or "Book now", which opens the enquiry.';
   if (mode === "brand" && count.test(v)) return "Don't write how many places there are: the site counts them itself, and the number changes.";
   return undefined;
 }

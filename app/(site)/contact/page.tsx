@@ -74,7 +74,7 @@ export default async function Contact() {
               ))}
             </ul>
             <EnquireLink property="" href="/#plan-your-stay" className="btn btn-primary justify-self-start">
-              Plan your stay
+              Book now
             </EnquireLink>
           </div>
         </section>

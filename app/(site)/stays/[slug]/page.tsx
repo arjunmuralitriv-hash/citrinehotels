@@ -259,7 +259,7 @@ export default async function StayRoute({ params }: Props) {
             )}
             <div className="flex flex-wrap justify-center gap-3">
               <EnquireLink property={stay.slug} plan className="btn btn-primary">
-                Plan your stay
+                Book now
               </EnquireLink>
               <a className="btn btn-secondary" href={telHref(desk)}>
                 Call {desk.label}
@@ -268,7 +268,9 @@ export default async function StayRoute({ params }: Props) {
           </div>
         </section>
 
-        <nav aria-label="Breadcrumb" className="wrap pt-6">
+        {/* the breadcrumb, and a way down to the reviews (review meeting, 2026-12-18: testimonials reachable from every place) */}
+        <div className="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pt-6">
+        <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap gap-2 font-ui text-label text-fg-muted">
             {[
               ["Home", "/"],
@@ -287,6 +289,12 @@ export default async function StayRoute({ params }: Props) {
             </li>
           </ol>
         </nav>
+        {site.reviewed.includes(stay.slug) && (
+          <a className="text-link font-ui text-label" href="#reviews">
+            Reviews and testimonials <span aria-hidden="true">↓</span>
+          </a>
+        )}
+        </div>
 
         {/* Intro and awards */}
         <section className="section" aria-labelledby={stay.awards ? "awards-title" : "glance-title"}>
@@ -460,7 +468,7 @@ export default async function StayRoute({ params }: Props) {
             <div className="rooms-plan">
               <p className="text-body-lg text-fg-primary">Seen a room you like?</p>
               <EnquireLink property={stay.slug} plan className="btn btn-secondary">
-                Plan your stay
+                Book now
               </EnquireLink>
             </div>
           </div>

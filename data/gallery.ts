@@ -112,9 +112,9 @@ export const galleries: Record<string, GalleryPhoto[]> = {
     { src: "/images/lecrown/lecrown-board-room.webp", width: 1524, height: 1032, alt: "The board room at Le Crown, a long table with orange chairs and a screen", category: "Events" },
   ],
   "mango-lantern-kollam": [
-    { src: "/images/mango/mango.jpg", width: 1200, height: 500, alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", category: "Grounds & views" },
-    // the client's brochure (2026-12-03)
+    // the client's brochure (2026-12-03); first since the pavilion photo became the hero (review meeting, 2026-12-18)
     { src: "/images/mango/mango-cottage.webp", width: 1151, height: 1059, alt: "A garden cottage at Mango Lantern with a gabled roof and glass doors among tropical plants", category: "Rooms" },
+    { src: "/images/mango/mango.jpg", width: 1200, height: 500, alt: "A lit pavilion in the garden at Mango Lantern, Kollam, at dusk", category: "Grounds & views" },
     { src: "/images/mango/mango-room.webp", width: 1071, height: 755, alt: "A room at Mango Lantern with a double bed, a padded headboard and a green armchair", category: "Rooms" },
     // the old Citrine site's listing (2026-12-03)
     { src: "/images/mango/mango-pool-night.webp", width: 1200, height: 500, alt: "The swimming pool at Mango Lantern lit at night, edged by flowering shrubs", category: "Pool & leisure" },

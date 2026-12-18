@@ -114,7 +114,7 @@ export const proof = {
 };
 
 export const plan = {
-  heading: "Plan your stay",
+  heading: "Book now",
   title: "Tell us where and when. We'll do the rest.",
   text: "Share your travel plans with us, and a dedicated Citrine representative will take care of the next steps. We'll check your dates with your chosen property and get back to you with the available options and corresponding prices.",
 };
@@ -183,7 +183,7 @@ export const footer = {
   ],
   // Partner with us: general content until the client answers (research/partner-with-us-plan.md §7)
   /** Offers stand as their own group (user, 2026-12-05), not under Company. */
-  offers: [{ label: "Offers and packages", href: "/offers" }],
+  offers: [{ label: "Offers and packages", href: "/offers" }, { label: "Holidays", href: "/holidays" }],
   company: [
     { label: "Our story", href: "/our-story" },
     { label: "Our team", href: "/our-team" },
@@ -222,14 +222,23 @@ export type HomeCopy = typeof homeCopy;
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
-/** The top-level labels (DESIGN.md §9.1). "About" is a menu only (user, 2026-12-07): one word for what it holds, no page of its own. */
+/**
+ * The top-level labels (DESIGN.md §9.1). "About" is a menu only (user, 2026-12-07): one word for what it holds, no page
+ * of its own. Review meeting, 2026-12-18 (Prasad M): Home first, Holidays as its own header (holiday packages, also
+ * under Offers & Packages), and Testimonials as a menu of the places with reviews, each opening that place's reviews.
+ */
 export const nav: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "Stays", href: "/stays" },
+  // shown only while a holiday package is live (data/offers.ts `holiday`)
+  { label: "Holidays", href: "/holidays" },
   { label: "Weddings & Events", href: "/weddings-and-events" },
   // user, 2026-12-03; shown only while /offers has something live (data/offers.ts)
   { label: "Offers & Packages", href: "/offers" },
   // user, 2026-12-13; content to follow from the client
   { label: "Citrine Rewards", href: "/rewards" },
+  // a menu only: its items are the places with reviews (SiteData `reviewed`), filled in by shownNavFor
+  { label: "Testimonials", href: "" },
   { label: "About", href: "", children: [{ label: "Our Story", href: "/our-story" }, { label: "Our Team", href: "/our-team" }, { label: "Partner with us", href: "/partner-with-us" }, { label: "Careers", href: "/careers" }] },
   { label: "Contact", href: "/contact" },
 ];
@@ -239,9 +248,10 @@ export type ShownNavItem = { label: string; href: string | null; children: { lab
 /**
  * The nav as the header and the mobile menu show it: built from data/pages.ts so it never links to a page that does not
  * exist yet. A missing page keeps its label (as the opener of its menu) but loses its link; missing children are left
- * out. Stays lists the properties that have a page; Contact points to the footer's contact band until /contact exists.
+ * out. Stays lists the properties that have a page; Testimonials the ones with reviews, each to its Reviews section;
+ * Contact points to the footer's contact band until /contact exists.
  */
-export const shownNavFor = ({ properties, pageExists, pagePath }: Pick<Site, "properties" | "pageExists" | "pagePath">): ShownNavItem[] =>
+export const shownNavFor = ({ properties, pageExists, pagePath, reviewed }: Pick<Site, "properties" | "pageExists" | "pagePath" | "reviewed">): ShownNavItem[] =>
   nav
     .map((l) => ({
       label: l.label,
@@ -249,7 +259,9 @@ export const shownNavFor = ({ properties, pageExists, pagePath }: Pick<Site, "pr
       children:
         l.label === "Stays"
           ? properties.flatMap((p) => (pagePath(p) ? [{ label: p.name, href: pagePath(p)! }] : []))
-          : (l.children ?? []).filter((c) => pageExists(c.href)),
+          : l.label === "Testimonials"
+            ? properties.flatMap((p) => (reviewed.includes(p.slug) && pagePath(p) ? [{ label: p.name, href: `${pagePath(p)}#reviews` }] : []))
+            : (l.children ?? []).filter((c) => pageExists(c.href)),
     }))
     .filter((l) => l.href || l.children.length);
 

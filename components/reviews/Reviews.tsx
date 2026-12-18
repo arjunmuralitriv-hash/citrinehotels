@@ -95,7 +95,7 @@ export async function Reviews({ slugs }: { slugs: string[] }) {
   const heading = videos.length ? "Reviews and videos" : "Reviews";
 
   return (
-    <section className="section" aria-labelledby="reviews-title">
+    <section id="reviews" className="section scroll-mt-24" aria-labelledby="reviews-title">
       <div className="wrap grid gap-12">
         <h2 id="reviews-title" className="font-heading text-h2 text-fg-primary">
           {heading}

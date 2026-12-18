@@ -33,6 +33,8 @@ export type Offer = {
   live: boolean;
   /** A sample, live until the client replaces it through the CMS (user, 2026-12-03). Generic: no place, no price. */
   placeholder?: boolean;
+  /** A holiday package: shown on /holidays as well as /offers (review meeting, 2026-12-18). */
+  holiday?: boolean;
   /**
    * A homepage popup package (components/offers/FeaturedOffer). With more than one, the popup takes them in turn, one
    * per visit (user, 2026-12-04: "alternate between them"); /offers puts the first in its spotlight. `badge` is
@@ -77,6 +79,7 @@ export const offers: Offer[] = [
   // Torres de Selma: content/external/torres-de-selma.md (programmes and what each includes)
   {
     id: "torres-weekend-retreat",
+    holiday: true,
     // a second popup package, so the popup alternates (user, 2026-12-04); remove `featured` to take it out of turn
     featured: { badge: "Featured package", featureImage: pic("/images/torres/torres-aerial-mountain.webp", 2560, 1707, "The Torres de Selma estate on its terraces, with a forested mountain behind", "50% 50%") },
     length: "3 days", themes: ["Wellness", "Short breaks"],
@@ -168,6 +171,7 @@ export const offers: Offer[] = [
   },
   {
     id: "honeymoon",
+    holiday: true,
     themes: ["Couples"],
     kind: "package",
     title: "Honeymoon package",
@@ -180,6 +184,7 @@ export const offers: Offer[] = [
   },
   {
     id: "family",
+    holiday: true,
     themes: ["Family"],
     kind: "package",
     title: "Family holiday package",
@@ -192,6 +197,7 @@ export const offers: Offer[] = [
   },
   {
     id: "wellness",
+    holiday: true,
     themes: ["Wellness"],
     kind: "package",
     title: "Ayurveda and wellness package",
@@ -204,6 +210,7 @@ export const offers: Offer[] = [
   },
   {
     id: "weekend",
+    holiday: true,
     length: "Two nights", themes: ["Short breaks"],
     kind: "package",
     title: "Weekend getaway",
@@ -226,6 +233,15 @@ export const nextFeatured = (last: number | null, count: number) => (count ? (la
 export const showDrafts = process.env.NEXT_PUBLIC_SHOW_DRAFTS === "1";
 /** What the site shows: the live entries, plus the drafts where drafts are switched on. */
 export const visibleOffers = (list = offers, drafts = showDrafts) => list.filter((o) => o.live || drafts);
+/** The holiday packages /holidays shows (the same entries stay on /offers). */
+export const holidayPackages = (list = offers, drafts = showDrafts) => visibleOffers(list, drafts).filter((o) => o.holiday);
+
+export const holidaysPage = {
+  title: "Holiday Packages · Citrine Hotels and Resorts",
+  description: "Holiday packages at Citrine's places to stay, by destination. Send an enquiry and we'll confirm the details for your dates.",
+  h1: "Holidays",
+  intro: "Holiday packages across our places, by destination. Choose one and send an enquiry, and we'll confirm the details for your dates.",
+};
 
 export const offersPage = {
   title: "Offers and Packages · Citrine Hotels and Resorts",
@@ -240,7 +256,7 @@ export const offersPage = {
       { title: "We confirm", text: "We check with the place, then confirm what is included and the rate for your dates." },
     ],
   },
-  ask: { heading: "Not sure which suits you?", text: "Tell us where and when, and we'll suggest the right stay.", cta: "Plan your stay" },
+  ask: { heading: "Not sure which suits you?", text: "Tell us where and when, and we'll suggest the right stay.", cta: "Book now" },
   // only what the page itself does: no promises on combining offers, refunds or availability
   faqs: [
     { q: "How is the rate confirmed?", a: "Rates depend on your dates, your room and how many are travelling. Send an enquiry and we'll confirm the rate for you." },

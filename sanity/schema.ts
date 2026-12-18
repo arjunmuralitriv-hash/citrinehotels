@@ -323,6 +323,7 @@ const offer = defineType({
     img("image"),
     bool("live", { initialValue: false, title: "Show on the website", description: "Only once the client has confirmed it. Off: a draft, never shown on the live site." }),
     bool("placeholder", { title: "Sample only", description: "A generic sample, until replaced." }),
+    bool("holiday", { initialValue: false, title: "Holiday package", description: "Also show it on the Holidays page (it stays on Offers and Packages too)." }),
     obj("featured", [str("badge", { required: true }), img("featureImage")], { title: "Homepage popup", description: "Show in the homepage popup (taken in turn with any others)." }),
   ],
   orderings: [{ title: "Site order", name: "order", by: [{ field: "order", direction: "asc" }] }],
@@ -378,7 +379,7 @@ const infoPage = defineType({
     str("eyebrow", { required: true, title: "Label above the title" }),
     txt("intro", { required: true }),
     img("hero", { required: true }),
-    obj("heroCta", [str("label", { required: true }), str("href", { required: true })], { title: "Hero button", description: "Optional. An enquiry action, never 'Book now'." }),
+    obj("heroCta", [str("label", { required: true }), str("href", { required: true })], { title: "Hero button", description: "Optional. An enquiry action, such as 'Book now' (it opens the enquiry; there is no booking engine)." }),
     bool("figures", { title: "Show the figures strip", description: "Show a strip of figures under the hero (places, countries, landscapes), counted from the properties." }),
     defineField({
       name: "sections",

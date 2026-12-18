@@ -92,7 +92,11 @@ test("header and mobile-menu links never 404", () => {
   const hrefs = shownNav.flatMap((l) => [l.href, ...l.children.map((c) => c.href)]).filter((h): h is string => !!h);
   for (const h of hrefs) assert.ok(h.startsWith("#") || pageExists(h), `nav links to a missing page: ${h}`);
   // labels without a page stay as menu openers, and nothing the client asked for drops out
-  assert.deepEqual(shownNav.map((l) => l.label), ["Stays", "Weddings & Events", ...(pageExists("/offers") ? ["Offers & Packages"] : []), "Citrine Rewards", "About", "Contact"]);
+  // review meeting, 2026-12-18: Home, Holidays and Testimonials join the header
+  assert.deepEqual(shownNav.map((l) => l.label), ["Home", "Stays", ...(pageExists("/holidays") ? ["Holidays"] : []), "Weddings & Events", ...(pageExists("/offers") ? ["Offers & Packages"] : []), "Citrine Rewards", "Testimonials", "About", "Contact"]);
+  // Testimonials: each place with reviews, straight to its Reviews section
+  const t = shownNav.find((l) => l.label === "Testimonials")!;
+  assert.ok(t.children.length > 0 && t.children.every((c) => /^\/stays\/[^/#]+#reviews$/.test(c.href)), "Testimonials lists places' reviews");
   assert.ok(hrefs.includes("/our-team"));
 });
 
