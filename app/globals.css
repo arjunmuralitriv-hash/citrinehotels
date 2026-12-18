@@ -1688,3 +1688,22 @@ html[data-motion] .draw-art.is-drawn .art-hook { animation: art-hook 4.5s ease-i
 .capital-band { display: grid; gap: 32px; align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: 24px; background: linear-gradient(160deg, #F5F5F5 0%, #E8E8E8 100%); }
 @media (min-width: 1024px) { .capital-band { grid-template-columns: minmax(min(100%, 22rem), 6fr) minmax(min(100%, 18rem), 5fr); } }
 .capital-band .art-tile { aspect-ratio: 16 / 10; }
+
+/* ---------- Touch screens: what can be tapped says so at rest (review meeting, 2026-12-18) ----------
+   Phones and tablets have no hover, so the hover cues above never show there. On any screen without hover: links that
+   draw their underline on hover keep a faint one, whole-card links press in as a card, photos that open a viewer carry
+   an expand badge, and every tap answers at once (a press state, and the system's tap highlight in a neutral grey). */
+@media (hover: none) {
+  html { -webkit-tap-highlight-color: rgb(0 0 0 / 0.08); }
+  :is(a, summary, [role="tab"], button:not(.btn, .icon-btn)):active { opacity: 0.7; transition: opacity 0s; }
+  .footer-link, .footer-top { background-size: 100% 1px; background-image: linear-gradient(rgb(245 245 247 / 0.35), rgb(245 245 247 / 0.35)); }
+  :is(.stays-grid li a, .venue-card h3 a, .footer-action-group a) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; }
+  .team-card-more { color: var(--fg-primary); }
+  /* stretched-link cards (the link covers the card): the whole card presses */
+  :is(.tile:has(.tile-link:active), .card:has(.card-link:active), .team-card-link:active, .path-card:has(a:active), .offer-card:has(a:active)) { transform: scale(0.985); opacity: 1; transition: transform 80ms ease-out; }
+  .tile-link:active, .card-link:active, .team-card-link:active { opacity: 1; }
+  .tile-name .tile-link::before { content: "→"; order: 2; float: right; margin-left: 8px; opacity: 0.8; }
+  /* photos that open the viewer */
+  .gallery-item::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 999px; background: rgb(255 255 255 / 0.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D1D1F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); pointer-events: none; }
+  .gallery-item:active img { transform: scale(0.98); }
+}
