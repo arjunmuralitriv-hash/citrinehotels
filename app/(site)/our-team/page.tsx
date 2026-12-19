@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { EnquirySheet } from "@/components/enquiry/EnquirySheet";
 import { EnquireLink } from "@/components/enquiry/EnquireLink";
 import { JsonLd } from "@/components/JsonLd";
-import { teamFaqs, teamPage, type TeamMember } from "@/data/team";
+import { teamFaqs, teamGroups, teamPage, type TeamMember } from "@/data/team";
 import { getSite } from "@/lib/cms";
 import { contact } from "@/config/contact";
 import { shareImage, siteUrl } from "@/config/site";
@@ -46,6 +46,9 @@ const schema = (team: TeamMember[]) => graph(
 export default async function OurTeam() {
   const { team, properties, countries, pageExists } = await getSite();
   const work = teamPage.work.map((w) => ({ ...w, links: w.links.filter((l) => pageExists(l.href)) })).filter((w) => w.links.length);
+  // one grid per group, in hierarchy order; anyone without a known group comes last, so nobody drops off the page
+  const known = new Set<string>(teamGroups);
+  const groups = [...teamGroups.map((g) => ({ name: g as string, members: team.filter((m) => m.group === g) })), { name: "The team", members: team.filter((m) => !m.group || !known.has(m.group)) }].filter((g) => g.members.length);
   const facts = [
     { value: word(team.filter((m) => m.title?.includes("Director")).length, "director", "directors"), label: "lead the company" },
     { value: word(properties.length, "place", "places"), label: `in ${word(countries.length, "country", "countries")}` },
@@ -67,11 +70,16 @@ export default async function OurTeam() {
               <p className="font-ui text-ui text-fg-muted">{word(team.length, "person", "people")}</p>
             </div>
             {/* One calm reveal, in CSS from first paint (globals.css .team-grid), so the portraits never wait for JavaScript. */}
-            <ul className="team-grid" data-no-overlap>
-              {team.map((m, i) => (
-                <TeamCard key={m.slug} m={m} i={i} />
-              ))}
-            </ul>
+            {groups.map((g) => (
+              <div key={g.name} className="grid gap-6" data-no-overlap>
+                <h3 className="font-heading text-h5 text-fg-primary">{g.name}</h3>
+                <ul className="team-grid" data-no-overlap>
+                  {g.members.map((m) => (
+                    <TeamCard key={m.slug} m={m} i={team.indexOf(m)} />
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
 

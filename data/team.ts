@@ -14,9 +14,15 @@ export type TeamMember = {
   title?: string;
   role?: string;
   bio?: string[];
+  /** Which heading on Our Team the member sits under (`teamGroups`); without one, they come last under "The team". */
+  group?: TeamGroup;
   /** Shown in a 4 : 5 portrait frame, anchored to the top (`position`). Today 1600 × 909 landscape files from the current site; portrait replacements are coming (user, 2026-12-04). Without one, the card shows the initials. */
   photo?: SiteImage;
 };
+
+/** Our Team runs by hierarchy, one titled grid per group, in this order (user, 2026-12-19). */
+export const teamGroups = ["Leadership", "Executive Director", "Corporate team", "Unit heads", "Sales and Marketing", "Reservations", "Accounts"] as const;
+export type TeamGroup = (typeof teamGroups)[number];
 
 export const teamPage = {
   title: "Citrine Hotels Team · Meet Our Directors and People",
@@ -43,7 +49,7 @@ export const teamPage = {
 export const teamFaqs: Faq[] = [
   {
     q: "Who runs Citrine Hotels and Resorts?",
-    a: "Citrine Hospitality Ventures Pvt. Ltd., led by Mr Prasad Manjali, CEO and Managing Director. The other directors are Mr Ashwadh Prasad (Executive Director), Ms Smitha Prasad (Director) and Mr Samson Benedict (COO and Director).",
+    a: "Citrine Hospitality Ventures Pvt. Ltd., led by Mr Prasad Manjali, CEO and Managing Director. The other directors are Mr Ashwadh Prasad (Executive Director), Ms Smitha Prasad (Joint Managing Director) and Mr Samson Benedict (COO and Director).",
   },
 ];
 
@@ -54,7 +60,7 @@ const webp = (slug: string, alt: string): SiteImage => ({ ...photo(slug, alt), s
 
 export const team: TeamMember[] = [
   {
-    slug: "prasad-manjali",
+    slug: "prasad-manjali", group: "Leadership",
     name: "Prasad Manjali",
     title: "CEO and Managing Director",
     role: "Founded Citrine, leads it as CEO and Managing Director, and sets the course for every place we welcome guests to.",
@@ -69,21 +75,21 @@ export const team: TeamMember[] = [
     photo: { ...webp("prasad-manjali", "Prasad Manjali, CEO and Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
-    slug: "smitha-prasad",
+    slug: "smitha-prasad", group: "Leadership",
     name: "Smitha Prasad",
-    title: "Director",
+    title: "Joint Managing Director", // user, 2026-12-19
     role: "Sits on Citrine's board and shares in the decisions that shape where Citrine goes next.",
-    photo: { ...webp("smitha-prasad", "Smitha Prasad, Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
+    photo: { ...webp("smitha-prasad", "Smitha Prasad, Joint Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
-    slug: "ashwadh-prasad",
+    slug: "ashwadh-prasad", group: "Executive Director",
     name: "Ashwadh Prasad",
     title: "Executive Director",
     role: "Brings the board's decisions into the everyday running of the company, as Executive Director.",
     photo: { ...webp("ashwadh-prasad", "Ashwadh Prasad, Executive Director, Citrine Hotels and Resorts"), width: 1025, height: 1025 }, // new portrait, cropped square (client, 2026-12-07)
   },
   {
-    slug: "samson-benedict",
+    slug: "samson-benedict", group: "Corporate team",
     name: "Samson Benedict",
     title: "COO and Director",
     role: "Runs operations as COO: everything that has to go right between your first enquiry and the morning you leave.",
@@ -93,19 +99,18 @@ export const team: TeamMember[] = [
     ],
     photo: { ...webp("samson-benedict", "Samson Benedict, COO and Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
-  // the user's list (2026-12-05); CGM is Corporate General Manager (client, 2026-12-07). Surnames are to be spelt out
-  // (client, 2026-12-07), but what "VR" and "MR" stand for is not known yet, so the names stay as given [TM-09]
-  { slug: "rajeev-vr", name: "Rajeev VR", title: "Corporate General Manager", role: "Keeps the central team and every property pulling in the same direction.", photo: { ...webp("rajeev-vr", "Rajeev VR, Corporate General Manager, Citrine Hotels and Resorts"), width: 1254, height: 1254 } }, // portrait from the user (2026-12-08), framed like Prasad Manjali's (2026-12-10)
+  // names, titles and bios as the user gave them (2026-12-19), replacing the earlier one-line roles; slugs kept so links still work.
+  // CGM is Corporate General Manager (client, 2026-12-07). Portraits from the user (2026-12-08 and 12-10).
+  { slug: "rajeev-vr", group: "Corporate team", name: "Rajeev V.R.", title: "Corporate General Manager", bio: ["A hospitality leader with 30+ years of experience in luxury hotels, resorts and multi-property management. Corporate General Manager at Citrine Hotels & Resorts since August 2026, driving operational excellence, revenue growth and guest satisfaction."], photo: { ...webp("rajeev-vr", "Rajeev V.R., Corporate General Manager, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  // unit heads (user, 2026-12-19); no portraits yet, so the cards show initials
+  { slug: "sarath", group: "Unit heads", name: "Sarath", title: "Unit Head, Wave Wayanad", bio: ["A hospitality professional with 24 years of experience, including 15 years in the Gulf and 9 years in Kerala. With Citrine for 2+ years, skilled in hotel operations, guest relations and team coordination."] },
+  { slug: "kiran-menon", group: "Unit heads", name: "Kiran Menon", title: "Operations Manager, Vanya Nelliyampathy", bio: ["Kiran Menon is a hospitality professional with 17+ years of experience in resort operations, guest relations and team leadership. Associated with Vanya since 2023, bringing expertise in resort management, Front Office, Reservations and F&B operations."] },
+  { slug: "anashwar-s-raj", group: "Sales and Marketing", name: "Anaswar S. Raj", title: "Sales and Marketing", bio: ["An MBA graduate in Marketing & HR, working as Business Development Executive. Skilled in sales, customer relations, business development and revenue growth, with a focus on hospitality excellence."], photo: { ...webp("anashwar-s-raj", "Anaswar S. Raj, Sales and Marketing, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  { slug: "anju", group: "Sales and Marketing", name: "Anju Sabari Seenath", title: "Sales and Marketing", bio: ["A Business Development Executive with 11 years of cabin crew experience at Air India. Brings strong expertise in customer service, guest relations, communication and hospitality management."], photo: { ...webp("anju", "Anju Sabari Seenath, Sales and Marketing, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  { slug: "rajeev-mr", group: "Reservations", name: "Rajeev M.R.", title: "Reservations", bio: ["A travel and tourism professional with 17+ years of experience, including 14 years in the UAE and 3 years in India. Specialised in tour guiding, travel coordination, operations and customer relations."], photo: { ...webp("rajeev-mr", "Rajeev M.R., Reservations, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  { slug: "siva-priya", group: "Reservations", name: "Siva Priya A.P.", title: "Reservations", bio: ["A Reservations Executive at Citrine Hospitality, holding a BA in Tourism Studies. Experienced in hotel bookings, MICE, sales and client relations, with a strong focus on seamless guest experiences."], photo: { ...webp("siva-priya", "Siva Priya A.P., Reservations, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
   // "Anu S" (user, 2026-12-10); no portrait, at the user's request (2026-12-10), so the card shows her initials
-  { slug: "anu-s", name: "Anu S", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up." },
-  // no role given (user, 2026-12-05): flagged for the client, not guessed [TM-01]
-  { slug: "anju", name: "Anju", photo: { ...webp("anju", "Anju, Citrine Hotels and Resorts"), width: 1254, height: 1254 } }, // portrait from the user (2026-12-10)
-  // Reservations Executives (user, 2026-12-05); full names "Anashwar S Raj" and "Siva Priya" with portraits (user, 2026-12-10)
-  { slug: "anashwar-s-raj", name: "Anashwar S Raj", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("anashwar-s-raj", "Anashwar S Raj, Reservations Executive, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
-  // spelling "Siva Priya" and portrait from the user (2026-12-10), framed like Prasad Manjali's (ground widened at the sides)
-  { slug: "siva-priya", name: "Siva Priya", title: "Reservations Executive", role: "Often the first voice you hear when you call or write to plan a stay.", photo: { ...webp("siva-priya", "Siva Priya, Reservations Executive, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
-  // portrait from the user (2026-12-10); no job title given yet
-  { slug: "rajeev-mr", name: "Rajeev MR", photo: { ...webp("rajeev-mr", "Rajeev MR, Citrine Hotels and Resorts"), width: 1254, height: 1254 } },
+  { slug: "anu-s", group: "Accounts", name: "Anu S", title: "Accounts", role: "Looks after the accounts, so that every booking, bill and payment adds up." },
 ];
 
 export const findMember = (slug: string) => team.find((m) => m.slug === slug);

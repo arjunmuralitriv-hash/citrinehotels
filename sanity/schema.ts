@@ -13,6 +13,7 @@ import { occasions } from "../data/events";
 import { galleryCategories } from "../data/gallery";
 import { priceLabel, themes, type OfferPrice } from "../data/offers";
 import { landscapes } from "../data/properties";
+import { teamGroups } from "../data/team";
 import { travelIcons, travelIconLabels } from "../lib/travel-icons";
 
 type Extra = { description?: string; hidden?: boolean; group?: string; readOnly?: boolean; required?: boolean; title?: string; initialValue?: boolean };
@@ -282,6 +283,7 @@ const teamMember = defineType({
     slugField("name"),
     order,
     str("title", { title: "Job title", description: "Leave empty until the client gives one; never guessed." }),
+    pick("group", teamGroups, { title: "Group on Our Team", description: "The heading the card sits under. Groups run in this order; within one, by Position in lists." }),
     txt("role", { title: "What they do", description: "What the role covers, in a sentence." }),
     strs("bio", { long: true, description: "Only facts already confirmed." }),
     img("photo", { description: "Without one, the card shows the initials." }),
