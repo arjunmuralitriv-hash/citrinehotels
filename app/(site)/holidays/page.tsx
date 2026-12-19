@@ -33,7 +33,7 @@ export default async function Holidays() {
   if (!shown.length) notFound();
   const where = (slug?: string) => (slug && findProperty(slug)?.country) || ANYWHERE;
   const destinations = [...new Set(shown.map((o) => where(o.property)))].sort((a, b) => Number(a === ANYWHERE) - Number(b === ANYWHERE));
-  const hero = shown.find((o) => o.image)?.image;
+  const hero = page.hero;
 
   return (
     <>

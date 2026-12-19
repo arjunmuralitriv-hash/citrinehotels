@@ -240,6 +240,8 @@ export const holidaysPage = {
   title: "Holiday Packages · Citrine Hotels and Resorts",
   description: "Holiday packages at Citrine's places to stay, by destination. Send an enquiry and we'll confirm the details for your dates.",
   h1: "Holidays",
+  // its own photo (user, 2026-12-19), not the first package's (a dim treatment room)
+  hero: pic("/images/hondaafushi/hondaafushi-hanging-chair-beach.webp", 1600, 1066, "A white hanging chair beneath palm trees on a sunny beach, Hondaafushi", "50% 55%"),
   intro: "Holiday packages across our places, by destination. Choose one and send an enquiry, and we'll confirm the details for your dates.",
 };
 
