@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { capacityLine, finderVenues } from "@/data/events";
-import { paths, type EventPage } from "@/data/event-pages";
+import { moreVenues, paths, type EventPage } from "@/data/event-pages";
 import { getSite } from "@/lib/cms";
 import { contact, mailHref, telHref } from "@/config/contact";
 import { siteUrl } from "@/config/site";
@@ -245,6 +245,30 @@ export async function EventsPage({ page, hub = false }: { page: EventPage; hub?:
               {page.finder.lede && <p className="text-body-lg text-fg-secondary">{page.finder.lede}</p>}
             </div>
             <VenueFinder choices={page.choices} blurb={page.blurb} ctaHref={FORM} />
+            {moreVenues.length > 0 && (
+              <div className="grid gap-6 border-t border-line-subtle pt-10">
+                <div className="grid max-w-narrow gap-2">
+                  <h3 className="font-heading text-h3 text-fg-primary">More hotels for your occasion</h3>
+                  <p className="text-body text-fg-secondary">We also arrange weddings, meetings and events at these hotels. Send your brief and we&rsquo;ll suggest the right one.</p>
+                </div>
+                <ul className="more-venues" data-no-overlap>
+                  {Object.entries(Object.groupBy(moreVenues, (v) => v.town))
+                    .sort(([a], [b]) => a.localeCompare(b))
+                    .map(([town, list]) => (
+                      <li key={town}>
+                        <p className="font-ui text-label text-fg-muted">{town}</p>
+                        <ul>
+                          {list!.map((v) => (
+                            <li key={v.name} className="text-body text-fg-primary">
+                              {v.name}
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
             {hub && (
               /* the graphite card, as "Not sure yet?" on the homepage (user, 2026-12-02) */
               <div className="ask-card">

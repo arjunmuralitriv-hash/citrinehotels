@@ -1548,6 +1548,9 @@ html:not([data-js]) .pause-btn { display: none; }
   .venue-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .venue-facts li { border: 1px solid var(--border-subtle); border-radius: 999px; padding: 6px 14px; font: 500 14px/20px var(--font-ui); color: var(--text-primary); }
   .glance-scroll { overflow-x: auto; }
+  .more-venues { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 28px 40px; }
+  .more-venues > li { display: grid; align-content: start; gap: 8px; min-width: 0; }
+  .more-venues li li { overflow-wrap: anywhere; }
   /* the events pages' opening paragraph: set as a lead, not a block of body text */
   .event-lede { max-width: 34em; font: 400 clamp(22px, 2.1vw, 30px)/1.45 var(--font-heading); color: var(--text-primary); text-wrap: pretty; }
   .event-band { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--card-radius); margin: 0; }

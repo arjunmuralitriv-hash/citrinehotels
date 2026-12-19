@@ -28,7 +28,8 @@ window.noOverlap = ({ stress = false } = {}) => {
       // text no one can see (a closed dropdown at opacity 0, display: none, visibility: hidden) cannot overlap anything
       if (!n.textContent.trim() || !n.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       // squeezed: a column too narrow for one word breaks it across lines ("C / h / o / o / s / e")
-      for (const m of n.textContent.matchAll(/\S{2,}/g)) {
+      // a hyphen is a normal place to break a line ("Limited- / time"), as a space is
+      for (const m of n.textContent.matchAll(/[^\s\-\u2010]{2,}/g)) {
         const w = document.createRange();
         w.setStart(n, m.index);
         w.setEnd(n, m.index + m[0].length);

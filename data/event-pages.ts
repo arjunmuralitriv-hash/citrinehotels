@@ -270,3 +270,29 @@ export const meetings: EventPage = {
 };
 
 export const eventPages = [hub, weddings, meetings];
+
+/**
+ * More hotels for MICE and destination weddings (user, 2026-12-19; the client has agreed to name them). Names and towns
+ * only: no photos, capacities or services, since none are confirmed. Shown by town on every events page.
+ */
+export const moreVenues: { name: string; town: string }[] = [
+  { name: "Grand Hyatt Kochi Bolgatty", town: "Kochi" },
+  { name: "Le Méridien Kochi", town: "Kochi" },
+  { name: "Ramada Resort by Wyndham", town: "Kochi" },
+  { name: "Gokulam Park Hotel & Convention Centre", town: "Kochi" },
+  { name: "Kumarakom Lake Resort", town: "Kumarakom" },
+  { name: "The Leela Kovalam", town: "Kovalam" },
+  { name: "Uday Samudra Leisure Beach Hotel & Spa", town: "Kovalam" },
+  { name: "Hyatt Regency", town: "Thrissur" },
+  { name: "Poovar Island Resort", town: "Poovar" },
+  { name: "Taj Bekal Resort & Spa", town: "Bekal" },
+  { name: "The Gateway Bekal", town: "Bekal" },
+  { name: "Taj Wayanad Resort & Spa", town: "Wayanad" },
+  { name: "Blanket Hotel & Spa", town: "Munnar" },
+  { name: "Scenic Munnar, IHCL SeleQtions", town: "Munnar" },
+  { name: "Samroha", town: "Athirappilly" },
+  { name: "Gokulam Grand", town: "Kozhikode" },
+  { name: "O by Tamara", town: "Thiruvananthapuram" },
+  { name: "Hyatt Regency", town: "Thiruvananthapuram" },
+  { name: "Lemon Tree Premier", town: "Thiruvananthapuram" },
+];
