@@ -20,7 +20,9 @@ test("no internal link in the built pages 404s", { skip: !existsSync(built("/"))
         if (href.length > 1 && href.startsWith("#") && !ids.has(href.slice(1))) dead.push(`${path} → ${href} (no such id)`);
         continue;
       }
-      if (pageExists(href) || existsSync(`public${href.replace(/[?#].*$/, "")}`)) continue;
+      const bare = href.replace(/[?#].*$/, "");
+      // a page the build made from CMS content (a place added in the Studio) counts, as data/pages.ts cannot list it
+      if (pageExists(href) || existsSync(`public${bare}`) || (bare.startsWith("/") && existsSync(built(bare)))) continue;
       dead.push(`${path} → ${href}`);
     }
   }
