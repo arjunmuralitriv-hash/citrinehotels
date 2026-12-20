@@ -15,7 +15,8 @@ export async function OfferCard({ offer: o }: { offer: Offer }) {
   const place = o.property ? findProperty(o.property) : undefined;
   return (
     <li className="offer-card" data-kind={o.kind} data-themes={(o.themes ?? []).join("|")}>
-      <div className="offer-media">
+      {/* the frame takes the photo's own shape, so the whole photo shows (user, 2026-12-20) */}
+      <div className="offer-media" style={o.image && { aspectRatio: `${o.image.width} / ${o.image.height}` }}>
         {o.image && <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 430px, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: o.image.position }} />}
       </div>
       <div className="offer-body">

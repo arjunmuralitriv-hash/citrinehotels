@@ -40,9 +40,9 @@ export default async function Offers() {
   if (!shown.length) notFound();
   const star = featuredOffer(shown);
   const rest = shown.filter((o) => o !== star);
-  const hero = star?.featured?.featureImage ?? star?.image ?? shown.find((o) => o.image)?.image;
-  // the hero takes the wide feature photo, the spotlight the package's own, so the two never repeat
-  const spot = star && (star.image && star.image.src !== hero?.src ? star.image : star.featured?.featureImage ?? star.image);
+  // the page's own photo, never a package's (user, 2026-12-20: heroes "jumbled up with the first package")
+  const hero = page.hero;
+  const spot = star && (star.featured?.featureImage ?? star.image);
   const places = new Set(shown.map((o) => o.property).filter(Boolean)).size;
   const starPlace = star?.property ? findProperty(star.property) : undefined;
   const enquireHref = (slug?: string) => (slug && pageExists(`/stays/${slug}`) ? `/stays/${slug}#plan-your-stay` : "/#plan-your-stay");
@@ -65,7 +65,7 @@ export default async function Offers() {
         {star && (
           <section className="section" aria-labelledby="spotlight-title">
             <div className="wrap offer-spotlight">
-              <div className="offer-spotlight-media">
+              <div className="offer-spotlight-media" style={spot && { aspectRatio: `${spot.width} / ${spot.height}` }}>
                 {spot && <Image src={spot.src} alt={spot.alt} fill quality={85} sizes="(min-width: 1024px) 740px, 100vw" className="object-cover" style={{ objectPosition: spot.position }} />}
               </div>
               <div className="grid content-center gap-6">

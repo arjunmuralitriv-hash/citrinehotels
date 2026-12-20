@@ -249,6 +249,8 @@ export const offersPage = {
   title: "Offers and Packages · Citrine Hotels and Resorts",
   description: "Current offers and packages at Citrine's places to stay. Send an enquiry and we'll confirm the details for your dates.",
   h1: "Offers and packages",
+  // its own photo (user, 2026-12-20), not the featured package's
+  hero: pic("/images/medhufushi/medhufushi-aerial-island.webp", 1600, 900, "An aerial view of the island and its reef, with the water-villa jetties, Medhufushi", "50% 50%"),
   intro: "What we're offering now, across our places. Send an enquiry for any of them and we'll confirm the details for your dates.",
   steps: {
     heading: "How it works",
