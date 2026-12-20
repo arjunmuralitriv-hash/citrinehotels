@@ -27,6 +27,7 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
   const [turn, setTurn] = useState(0);
   const { offer, place } = items[turn] ?? items[0];
   const photo = offer.featured?.featureImage ?? offer.image;
+  const badge = offer.featured?.badge ?? "Featured package";
 
   useEffect(() => {
     const el = dialog.current;
@@ -86,16 +87,18 @@ export function FeaturedOffer({ items }: { items: { offer: Offer; place?: string
       data-lenis-prevent
     >
       <div className="featured-card">
+        <button type="button" className="icon-btn icon-btn-plain featured-close" aria-label="Close" autoFocus onClick={() => close()}>
+          <CloseIcon />
+        </button>
         {photo && (
-          <div className="featured-photo">
-            <Image src={photo.src} alt={photo.alt} fill quality={85} sizes="(min-width: 768px) 520px, 100vw" className="object-cover" style={{ objectPosition: photo.position }} />
+          // the whole photo at its own shape, as on the cards (user, 2026-12-20); a tall one is capped and shown whole inside
+          <div className="featured-photo" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+            <Image src={photo.src} alt={photo.alt} fill quality={85} sizes="(min-width: 768px) 520px, 100vw" className="object-contain" />
           </div>
         )}
         <div className="featured-body">
-          <button type="button" className="icon-btn icon-btn-plain featured-close" aria-label="Close" autoFocus onClick={() => close()}>
-            <CloseIcon />
-          </button>
-          <p className="font-ui text-label text-fg-secondary">{offer.featured?.badge ?? "Featured package"}</p>
+          {/* not when the title already says it ("Nelliampathi Deal of the Day" under "Deal of the Day") */}
+          {!offer.title.toLowerCase().includes(badge.toLowerCase()) && <p className="font-ui text-label text-fg-secondary">{badge}</p>}
           <div className="grid gap-3">
             <h2 id="featured-title" className="balance font-display text-h2 text-fg-primary">
               {offer.title}

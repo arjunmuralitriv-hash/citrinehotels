@@ -1109,17 +1109,18 @@
   .featured-pop { margin: auto; padding: 0; border: 0; background: transparent; width: min(400px, calc(100vw - 32px)); max-width: none; max-height: none; overflow: visible; color: var(--text-primary); }
   .featured-pop::backdrop { background: rgb(17 17 19 / 0.45); -webkit-backdrop-filter: blur(8px) saturate(0.7); backdrop-filter: blur(8px) saturate(0.7); }
   .featured-card {
-    display: grid; grid-template-columns: 1fr; border-radius: 20px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column; max-height: calc(100dvh - 32px); border-radius: 20px; overflow: hidden;
     background: rgb(var(--glass-light) / 0.92); -webkit-backdrop-filter: blur(30px) saturate(0.7); backdrop-filter: blur(30px) saturate(0.7);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 40px 100px -24px rgb(0 0 0 / 0.5);
   }
-  .featured-photo { position: relative; height: 180px; overflow: hidden; background: var(--surface-subtle, #f2f2f2); }
-  .featured-photo img { transform-origin: 50% 60%; }
-  .featured-body { position: relative; display: grid; align-content: start; gap: 12px; padding: 22px 26px 26px; }
+  /* the photo's own shape (set inline), never taller than 45% of the screen, so the text below always has room */
+  .featured-photo { position: relative; flex: none; width: 100%; max-height: 45dvh; overflow: hidden; background: #ECECEC; }
+  /* the text scrolls inside the card when the screen is short */
+  .featured-body { display: grid; align-content: start; gap: 12px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 26px 26px; }
   .featured-body .font-display { font-size: 1.75rem; line-height: 1.15; padding-right: 8px; }
-  #featured-summary { font-size: 16px; line-height: 24px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  #featured-summary { font-size: 16px; line-height: 24px; }
   .featured-includes { display: none; }
-  .featured-close { position: absolute; top: calc(-180px + 12px); right: 12px; width: 36px; height: 36px; background: rgb(255 255 255 / 0.85); }
+  .featured-close { position: absolute; z-index: 1; top: 12px; right: 12px; width: 36px; height: 36px; background: rgb(255 255 255 / 0.85); box-shadow: 0 1px 4px rgb(0 0 0 / 0.18); }
   /* over the photo it keeps its white disc on hover: the plain icon button's faint grey hover would leave the cross on the photo, where it vanished */
   .featured-close:hover { background: #FFFFFF; }
   .featured-close::before { content: ""; position: absolute; inset: -4px; } /* 44 px target, 36 px disc */
@@ -1129,18 +1130,17 @@
   /* phones: lower on the screen, and a shorter photo */
   @media (max-width: 767px) {
     .featured-pop { width: min(360px, calc(100vw - 32px)); margin: auto auto calc(16px + env(safe-area-inset-bottom)); }
-    .featured-card { border-radius: 18px; }
-    .featured-photo { height: 132px; }
+    .featured-card { border-radius: 18px; max-height: calc(100dvh - 32px - env(safe-area-inset-bottom)); }
+    .featured-photo { max-height: 38dvh; }
     .featured-body { padding: 18px 20px 20px; gap: 10px; }
     .featured-body .font-display { font-size: 1.5rem; }
     #featured-summary { font-size: 15px; line-height: 22px; }
-    .featured-close { top: calc(-132px + 10px); right: 10px; }
+    .featured-close { top: 10px; right: 10px; }
     .featured-actions .btn { height: 44px; padding-inline: 20px; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .featured-pop[open]::backdrop { animation: featured-fade 600ms var(--easing-standard) both; }
     .featured-pop[open] .featured-card { animation: featured-in 800ms var(--easing-emphasized) both; }
-    .featured-pop[open] .featured-photo img { animation: featured-settle 9s cubic-bezier(0.19, 1, 0.22, 1) both; }
     .featured-pop[open] .featured-body > :not(.featured-close) { animation: featured-rise 800ms var(--easing-emphasized) both; }
     .featured-pop[open] .featured-body > :nth-child(2) { animation-delay: 220ms; }
     .featured-pop[open] .featured-body > :nth-child(3) { animation-delay: 290ms; }
@@ -1154,7 +1154,6 @@
   @keyframes featured-in { from { opacity: 0; transform: translateY(28px) scale(0.975); } }
   @keyframes featured-out { to { opacity: 0; transform: translateY(14px) scale(0.985); } }
   @keyframes featured-rise { from { opacity: 0; transform: translateY(12px); } }
-  @keyframes featured-settle { from { transform: scale(1.12); } }
   @media (prefers-reduced-transparency: reduce) { .featured-card { background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none; } .featured-pop::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(17 17 19 / 0.6); } }
 
   .offer-draft { justify-self: start; align-self: start; padding: 2px 10px; border: 1px dashed var(--border-default); border-radius: 999px; font: 500 12px/20px var(--font-ui); color: var(--text-muted); }
