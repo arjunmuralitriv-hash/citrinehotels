@@ -37,6 +37,8 @@ const security = [
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  // the stylesheet (about 36 KB) arrives inside the HTML, so it no longer blocks the first paint (Lighthouse, 21 Dec)
+  experimental: { inlineCss: true },
   // The Studio (/studio) loads Sanity's own app and hosts, so it gets the headers but not the site's CSP, only framing rules.
   headers: async () => [
     { source: "/((?!studio).*)", headers: [{ key: "Content-Security-Policy", value: csp }, ...security] },

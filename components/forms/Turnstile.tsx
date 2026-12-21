@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { TURNSTILE_ACTION } from "@/lib/turnstile";
 
 type Api = {
   render: (el: HTMLElement, o: Record<string, unknown>) => string;
@@ -48,6 +49,7 @@ export function Turnstile({ onToken, round }: { onToken: (token: string) => void
         api = t;
         id.current = t.render(el.current, {
           sitekey: SITE_KEY,
+          action: TURNSTILE_ACTION,
           size: "flexible",
           appearance: "interaction-only",
           callback: (token: string) => cb.current(token),

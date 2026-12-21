@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   if (!body || typeof body !== "object" || !body.data || typeof body.data !== "object" || Object.values(body.data).some((v) => typeof v !== "string")) return failed(400);
   if (body.kind !== "stay" && body.kind !== "event") return failed(400);
   const ip = req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (!(await verifyTurnstile(body.token, process.env.TURNSTILE_SECRET_KEY, ip))) return failed(403);
+  if (!(await verifyTurnstile(body.token, process.env.TURNSTILE_SECRET_KEY, ip, fetch, req.nextUrl.hostname))) return failed(403);
 
   const raw = body.data as Record<string, unknown>;
   const event = body.kind === "event";

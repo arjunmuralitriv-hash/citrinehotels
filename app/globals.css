@@ -296,6 +296,8 @@
     transform: scaleX(0); transform-origin: right; transition: transform var(--duration-slow) var(--easing-emphasized);
   }
   .nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+  /* the current page's line gives way to the link under the cursor, and comes back when the cursor leaves the nav */
+  nav:has(.nav-link:hover) .nav-link[aria-current="page"]:not(:hover)::after { transform: scaleX(0); transform-origin: right; }
   .menu-btn { color: var(--text-primary); }
   .nav-more summary::-webkit-details-marker, .faq summary::-webkit-details-marker { display: none; }
   .nav-more summary svg { transition: transform var(--duration-fast) var(--easing-standard); }
