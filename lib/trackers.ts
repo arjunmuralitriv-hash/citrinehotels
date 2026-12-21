@@ -2,14 +2,17 @@
 import type { Consent } from "./consent";
 
 /**
- * Analytics and marketing tags (user, 2026-12-05): GA4, Microsoft Clarity and the Meta Pixel. Each is OFF until its ID
- * is set on Vercel (NEXT_PUBLIC_GA4_ID, NEXT_PUBLIC_CLARITY_ID, NEXT_PUBLIC_META_PIXEL_ID) AND the visitor has agreed to
- * its group in the cookie banner: GA4 and Clarity under Analytics, the Pixel under Marketing. IDs are checked against
+ * Analytics and marketing tags (user, 2026-12-05; Tag Manager 2026-12-21): GA4, Google Tag Manager, Microsoft Clarity and
+ * the Meta Pixel. Each is OFF until its ID is set on Vercel (NEXT_PUBLIC_GA4_ID, NEXT_PUBLIC_GTM_ID, NEXT_PUBLIC_CLARITY_ID,
+ * NEXT_PUBLIC_META_PIXEL_ID) AND the visitor has agreed to its group in the cookie banner: GA4, Tag Manager and Clarity
+ * under Analytics, the Pixel under Marketing. Tags inside the Tag Manager container get Google's consent mode, so an
+ * advertising tag there stays off without Marketing. IDs are checked against
  * their published formats before they go into a script URL.
  */
 const id = (v: string | undefined, format: RegExp) => (v && format.test(v) ? v : undefined);
 export const trackerIds = {
   ga4: id(process.env.NEXT_PUBLIC_GA4_ID, /^G-[A-Z0-9]{4,20}$/),
+  gtm: id(process.env.NEXT_PUBLIC_GTM_ID, /^GTM-[A-Z0-9]{4,12}$/),
   clarity: id(process.env.NEXT_PUBLIC_CLARITY_ID, /^[a-z0-9]{6,20}$/),
   metaPixel: id(process.env.NEXT_PUBLIC_META_PIXEL_ID, /^\d{6,20}$/),
 };
@@ -31,14 +34,15 @@ const adConsent = (on: boolean) => {
 };
 
 /** Which tags are on this page now, so a withdrawn consent can reload the page without them. */
-export const loaded = { ga4: false, clarity: false, metaPixel: false };
+export const loaded = { ga4: false, gtm: false, clarity: false, metaPixel: false };
 
 /** Loads the tags the visitor's choice and the configured IDs allow. Safe to call again on every change. */
 export function applyTrackers(c: Consent) {
-  const { ga4, clarity, metaPixel } = trackerIds;
-  if (ga4 && c.analytics && !loaded.ga4) {
-    loaded.ga4 = true;
+  const { ga4, gtm, clarity, metaPixel } = trackerIds;
+  // the shared dataLayer and consent defaults, once, before GA4 or the Tag Manager container loads
+  const google = () => {
     const win = w();
+    if (win.gtag) return win;
     win.dataLayer = win.dataLayer || [];
     // gtag must push the arguments object itself
     win.gtag = function () {
@@ -46,10 +50,22 @@ export function applyTrackers(c: Consent) {
       win.dataLayer!.push(arguments);
     };
     win.gtag("consent", "default", { analytics_storage: "granted", ...adConsent(c.marketing) });
-    win.gtag("js", new Date());
-    win.gtag("config", ga4);
+    return win;
+  };
+  const googleOn = loaded.ga4 || loaded.gtm;
+  if (ga4 && c.analytics && !loaded.ga4) {
+    loaded.ga4 = true;
+    const win = google();
+    win.gtag!("js", new Date());
+    win.gtag!("config", ga4);
     script(`https://www.googletagmanager.com/gtag/js?id=${ga4}`);
-  } else if (loaded.ga4) w().gtag?.("consent", "update", adConsent(c.marketing));
+  }
+  if (gtm && c.analytics && !loaded.gtm) {
+    loaded.gtm = true;
+    google().dataLayer!.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    script(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+  }
+  if (googleOn) w().gtag?.("consent", "update", adConsent(c.marketing));
 
   if (clarity && c.analytics && !loaded.clarity) {
     loaded.clarity = true;
@@ -79,10 +95,11 @@ export function applyTrackers(c: Consent) {
 }
 
 /** True when a tag on the page has lost its consent: the page must reload to drop it. */
-export const needsReload = (c: Consent) => (loaded.ga4 && !c.analytics) || (loaded.clarity && !c.analytics) || (loaded.metaPixel && !c.marketing);
+export const needsReload = (c: Consent) => ((loaded.ga4 || loaded.gtm) && !c.analytics) || (loaded.clarity && !c.analytics) || (loaded.metaPixel && !c.marketing);
 
-/** An enquiry was sent: a conversion for GA4 and the Pixel, if they are on. No personal data is sent with it. */
+/** An enquiry was sent: a conversion for GA4, Tag Manager and the Pixel, if they are on. No personal data is sent with it. */
 export function trackLead(kind: "stay" | "event") {
   w().gtag?.("event", "generate_lead", { enquiry_type: kind });
+  if (loaded.gtm) w().dataLayer?.push({ event: "generate_lead", enquiry_type: kind }); // a Tag Manager trigger reads this
   w().fbq?.("track", "Lead", { content_category: kind });
 }

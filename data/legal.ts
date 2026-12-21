@@ -126,7 +126,7 @@ export const privacy: LegalDoc = {
         list(
           "(a) To the Place you enquire about, so that it can confirm and prepare your stay or event.",
           `(b) To service providers who process personal data on our behalf under a contract that requires them to protect it and to use it only on our instructions (Data Processors): our website host, Vercel Inc. (United States), whose servers may be located in or outside India; Cloudflare, Inc., for the bot check on enquiry forms; Resend, Inc. (United States), the email service that delivers enquiries from the Website, which delivers them only to our reservations team and our Chief Operating Officer; and WhatsApp (Meta Platforms) when you message us on WhatsApp.`,
-          "(c) If you consent, to Google LLC (Google Analytics and Google Maps), Microsoft Corporation (Clarity) and Meta Platforms, Inc. (Meta Pixel). Google and Meta may also process this data as independent controllers for their own purposes, as their privacy policies explain.",
+          "(c) If you consent, to Google LLC (Google Analytics, Google Tag Manager and Google Maps), Microsoft Corporation (Clarity) and Meta Platforms, Inc. (Meta Pixel). Google and Meta may also process this data as independent controllers for their own purposes, as their privacy policies explain.",
           "(d) To courts, government agencies, law-enforcement and regulatory authorities, where we are required to do so by law or by a lawful order.",
           "(e) To a successor entity in the event of a merger, amalgamation, demerger or transfer of all or part of our business, subject to that entity being bound by obligations no less protective than this Policy.",
         ),
@@ -442,6 +442,7 @@ export const cookies: LegalDoc = {
             head: ["Tool", "Group", "What it does", "Cookies it sets"],
             rows: [
               ["Google Analytics", "Analytics", "Counts visits and shows how the Website is used and how visitors found it", "_ga, _ga_<id>"],
+              ["Google Tag Manager", "Analytics", "Loads the Google tags we use, under the same consent; it sets no cookies of its own", "None"],
               ["Microsoft Clarity", "Analytics", "Heatmaps and recordings of how pages are used, without what you type into forms", "_clck, _clsk"],
               ["Meta Pixel", "Marketing", "Shows our advertisements to visitors on Facebook and Instagram and measures them", "_fbp"],
             ],
@@ -487,7 +488,7 @@ export const cookieSettings = {
   summary: "Choose what this website may store in your browser and what it may load from other companies. Nothing beyond the strictly necessary loads until you allow it. Your choice is saved in this browser and applies straight away.",
   options: [
     { key: "necessary", title: "Strictly necessary", text: "Remembers your choices here and things you ask for, such as pausing the slideshow. These are always on.", fixed: true },
-    { key: "analytics", title: "Analytics", text: "Google Analytics and Microsoft Clarity: how the website is used, so we can improve it.", fixed: false },
+    { key: "analytics", title: "Analytics", text: "Google Analytics, Google Tag Manager and Microsoft Clarity: how the website is used, so we can improve it.", fixed: false },
     { key: "marketing", title: "Marketing", text: "The Meta Pixel: shows our places to you in ads on Facebook and Instagram, and measures those ads.", fixed: false },
     { key: "maps", title: "Google Maps", text: "Shows the map on stay pages. Google may set cookies and receives your IP address when the map loads.", fixed: false },
     { key: "prefs", title: "Preferences", text: "Shows a different featured offer on each visit.", fixed: false },
