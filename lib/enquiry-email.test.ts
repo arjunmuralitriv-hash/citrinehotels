@@ -33,8 +33,9 @@ test("sending: nothing without a key; both inboxes by default; a failed or unrea
   assert.equal(await sendMail(m, { key: "k", from: "Citrine <e@citrinehotels.com>" }, ok), true);
   assert.equal(sent?.url, "https://api.resend.com/emails");
   assert.equal(sent?.auth, "Bearer k");
-  assert.deepEqual(sent?.body.to, defaultRecipients);
-  assert.deepEqual(defaultRecipients, ["crs@citrinehotels.com", "samson@citrinehotels.com"]);
+  assert.deepEqual(sent?.body.to, ["crs@citrinehotels.com"]);
+  assert.deepEqual(sent?.body.cc, ["samson@citrinehotels.com"]);
+  assert.deepEqual(defaultRecipients, { to: ["crs@citrinehotels.com"], cc: ["samson@citrinehotels.com"] });
   const bad = (async () => new Response("{}", { status: 422 })) as unknown as typeof fetch;
   const down = (async () => { throw new Error("offline"); }) as unknown as typeof fetch;
   assert.equal(await sendMail(m, { key: "k", from: "e@x.y" }, bad), false);

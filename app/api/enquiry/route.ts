@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   // the team gets the number in full international form, ready to call or WhatsApp
   data.mobile = mobileE164(data.mobile) ?? data.mobile;
 
-  const env = { key: process.env.RESEND_API_KEY, from: process.env.ENQUIRY_FROM, to: process.env.ENQUIRY_TO };
+  const env = { key: process.env.RESEND_API_KEY, from: process.env.ENQUIRY_FROM, to: process.env.ENQUIRY_TO, cc: process.env.ENQUIRY_CC };
   if (!env.key || !env.from) return Response.json({ status: "not-connected" });
   const { properties, eventVenues } = await getContent();
   const names = (slug: string) => (properties.find((p) => p.slug === slug) ?? eventVenues.find((v) => v.slug === slug)?.venueOnly)?.name;

@@ -6,7 +6,8 @@ import type { EventEnquiryData } from "./event-enquiry-validation";
  * fetch, no SDK. With no RESEND_API_KEY nothing is sent and the route answers "not-connected", as before (.env.example).
  * Plain text only, so nothing a guest types can become markup; each value is cut to a sane length.
  */
-export const defaultRecipients = ["crs@citrinehotels.com", "samson@citrinehotels.com"];
+/** Every enquiry goes to reservations, with Samson in CC (user, 2026-12-21). ENQUIRY_TO and ENQUIRY_CC override each. */
+export const defaultRecipients = { to: ["crs@citrinehotels.com"], cc: ["samson@citrinehotels.com"] };
 
 export type Mail = { subject: string; text: string; replyTo?: string };
 type Names = (slug: string) => string | undefined;
@@ -63,14 +64,16 @@ export function eventMail(d: EventEnquiryData, names: Names): Mail {
 const RESEND = "https://api.resend.com/emails";
 
 /** Sends one email; false if it could not be sent (the form then offers phone and WhatsApp). */
-export async function sendMail(m: Mail, env: { key?: string; from?: string; to?: string }, post: typeof fetch = fetch): Promise<boolean> {
+export async function sendMail(m: Mail, env: { key?: string; from?: string; to?: string; cc?: string }, post: typeof fetch = fetch): Promise<boolean> {
   if (!env.key || !env.from) return false;
-  const to = env.to ? env.to.split(",").map((s) => s.trim()).filter(Boolean) : defaultRecipients;
+  const list = (v: string | undefined, fallback: string[]) => (v ? v.split(",").map((s) => s.trim()).filter(Boolean) : fallback);
+  const to = list(env.to, defaultRecipients.to);
+  const cc = list(env.cc, defaultRecipients.cc);
   try {
     const r = await post(RESEND, {
       method: "POST",
       headers: { authorization: `Bearer ${env.key}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: env.from, to, subject: m.subject, text: m.text, ...(m.replyTo && { reply_to: m.replyTo }) }),
+      body: JSON.stringify({ from: env.from, to, ...(cc.length && { cc }), subject: m.subject, text: m.text, ...(m.replyTo && { reply_to: m.replyTo }) }),
       signal: AbortSignal.timeout(10000),
     });
     return r.ok;
