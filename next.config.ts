@@ -35,6 +35,9 @@ const security = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
 ];
 
+/** Domains that open straight on one stay page; each must also be added to the Vercel project (Settings > Domains). */
+const propertyDomains = [{ host: "(www\\.)?wavewayanad\\.com", page: "/stays/wave-water-front-resort-wayanad" }];
+
 const nextConfig: NextConfig = {
   agentRules: false,
   // the stylesheet (about 36 KB) arrives inside the HTML, so it no longer blocks the first paint (Lighthouse, 21 Dec)
@@ -49,9 +52,14 @@ const nextConfig: NextConfig = {
   // with and without it; Next's own slash redirect is off (it ran first and made two hops) and the last rule does its job
   skipTrailingSlashRedirect: true,
   redirects: async () => [
+    // a page link followed on a property domain continues on the main site; files, Next's own paths and the API stay put
+    ...propertyDomains.map(({ host }) => ({ source: "/:path((?!_next|api)[^.]+)", has: [{ type: "host" as const, value: host }], destination: "https://citrinehotels.com/:path", permanent: true })),
     ...Object.entries(oldSiteRedirects).flatMap(([source, destination]) => [source, `${source}/`].map((s) => ({ source: s, destination, statusCode: 301 as const }))),
     { source: "/:path+/", destination: "/:path+", statusCode: 308 as const },
   ],
+  // a property's own domain shows its stay page at its own address (user, 2026-12-21: wavewayanad.com, in place of masked
+  // forwarding, which the site's frame-ancestors rule would leave blank); the page's canonical stays on citrinehotels.com
+  rewrites: async () => ({ beforeFiles: propertyDomains.map(({ host, page }) => ({ source: "/", has: [{ type: "host" as const, value: host }], destination: page })), afterFiles: [], fallback: [] }),
   partialPrefetching: true,
   images: {
     // every photo at 85 (user, 2026-12-08: "sharp at all times"); the sources are already compressed, so 75 showed softness.
