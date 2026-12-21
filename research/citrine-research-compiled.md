@@ -248,7 +248,7 @@ House rule: the Our Team page uses only the four current names. These are listed
 | Claim (who said it, when) | Outside confirmation |
 |---|---|
 | "A leading hospitality management company" (site, 2025) [W-home2025]; "leading hospitality management firm" (Kerala Link, 2024) [KL] | Its role as a management company is borne out by owner testimonials on its 2022 site (Hills & Blues / Vanya; Contour Group; The Ladder Group) [W-home2022] and by OTA names such as "The Terrace by Ladder Mgd by Citrine" [BKG], "Sunview Beach Resort by Citrine" [TRIP] and "VANYA by Citrine" [TA]. **"Leading" is not supported.** |
-| "Hospitality beyond borders" (site tagline, 2022) [W-home2022] | Spain and Malaysia listings from 2024 [W-dest2024]; Facebook intro mentions India, Malaysia and Spain (search snippet) [FB]. Citrine's role at those two is not stated anywhere (see `CLAUDE.md`). |
+| "Hospitality beyond borders" (site tagline, 2022) [W-home2022] | Spain and Malaysia listings from 2024 [W-dest2024]; Facebook intro mentions India, Malaysia and Spain (search snippet) [FB]. Citrine's role at those two is not stated anywhere (see `docs/site-rules.md`). |
 | Oversees 14 hotels and resorts (Kerala Link, 2024) [KL] | The 2025 site's booking menu lists 14 properties [W-home2025]. These are company-controlled sources only. **Do not use a count** (house rule: counts come from data). |
 | SATA "Leading Hospitality Company" 2022 and Metro MSME Awards 2021 (site) [W-home2025]; "International Awards ... twice and MSME Awards thrice" (Kerala Link) [KL] | **Not found** in any SATA winners coverage or MSME award listing searched. The two company statements also disagree on counts. |
 | Partnered with local authorities and business leaders "over the last few years" (About, 2023) [W-about2023] | Partly supported: KIMS tie-up 2019 [BK]; leadership role in South Kerala Hoteliers Forum [ME]. |
@@ -328,7 +328,7 @@ What can be said truthfully, each point tied to its source. House rules still ap
 1. **Who we are.**
    - Citrine Hospitality Ventures is a hospitality company based in Thiruvananthapuram, incorporated in 2018 [T1].
    - It looks after hotels and resorts on behalf of their owners and handles their sales, marketing and operations. This rests on owner testimonials on the 2022 site [W-home2022]; get the client's wording.
-   - Do not claim that Citrine manages every property (`CLAUDE.md`).
+   - Do not claim that Citrine manages every property (`docs/site-rules.md`).
 2. **Beyond one place.** From its home in Kerala, Citrine now presents places in other countries, including Spain and Malaysia [W-dest2024]. This fits the brand-scope rule. The 2022 tagline "Hospitality beyond borders" [W-home2022] is the company's own and could return if the client likes it.
 3. **More than rooms.**
    - MICE planning and arranging events [W-home2022], [W-home2025].

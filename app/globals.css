@@ -1,8 +1,4 @@
-/* Hallmark · v2 · redesign: revised direction · built: the project · system: prototypes/revised-direction.html (CLAUDE.md "DESIGN DIRECTION CONFIRMED") · genre: editorial · hero: Seven Landscapes mechanics, revised look */
-/* Hallmark critique · the page is white, grey and ink; the logo and the photographs are the only colour, actions are clear or ink glass */
-/* Hallmark waive 7b · pure white is the page colour (CLAUDE.md, 60-30-10 neutral) */
-/* Hallmark waive 67, 63 · tracked-caps labels and the hero place line's middle dots are the prototype's roles */
-/* Hallmark waive 11, F5 · tile photo scale on hover and the circular WhatsApp/Call glass buttons are prototype components */
+/* Design: prototypes/revised-direction.html (docs/site-rules.md "DESIGN DIRECTION CONFIRMED"). The page is white, grey and ink; the logo and the photographs are the only colour; actions are clear or ink glass. */
 /* Citrine global styles. Spacing, radii and motion come from design-system/tokens.css; colour and type follow the
    revised direction (prototypes/revised-direction.html, research/reference-direction.md §3) and are set below. */
 @import "tailwindcss" source(none);
@@ -24,7 +20,7 @@
 @source "../components";
 
 /*
- * Colour (CLAUDE.md "Colour and glass"): white, neutral greys and ink only; no pink, yellow, orange or amber in the UI.
+ * Colour (docs/site-rules.md "Colour and glass"): white, neutral greys and ink only; no pink, yellow, orange or amber in the UI.
  * The design system's coloured ramps are replaced by greys of the same luminance, so every contrast pair it checked still
  * holds, and the roles that carried the brand hue (links, actions, rules, focus) are ink. Unlayered, so these win over the
  * imported token files without editing them. lib/neutral.test.ts fails if a tinted colour appears in app/ or components/.
@@ -197,7 +193,7 @@
      guaranteed by the minimum tint opacity, not by the backdrop. */
   .glass, .btn-primary, .btn-secondary, .icon-btn:not(.icon-btn-plain) {
     --g-tint: var(--glass-light); --g-a: var(--glass-light-a); --g-blur: 14px;
-    /* colourless glass (CLAUDE.md): light glass mutes the photo behind it rather than boosting it, so a turquoise lagoon
+    /* colourless glass (docs/site-rules.md): light glass mutes the photo behind it rather than boosting it, so a turquoise lagoon
        (the Maldives pages) cannot tint it mint; ink glass keeps the plain colour (user, 2026-12-03) */
     --g-sat: 0.7;
     position: relative; isolation: isolate; overflow: hidden;
@@ -433,7 +429,7 @@
   /* ---------- Our Team: editorial header signed with the butterfly, portrait grid, facts strip ---------- */
   .team-rule { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
   .team-rule > * { margin: 0; }
-  /* wraps from data: four across on a wide screen, then three, two, one; never squeezed (CLAUDE.md "No overlap") */
+  /* wraps from data: four across on a wide screen, then three, two, one; never squeezed (docs/site-rules.md "No overlap") */
   .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 56px 32px; list-style: none; margin: 0; padding: 0; }
   .team-card { display: grid; }
   .team-card-link { display: grid; align-content: start; gap: 20px; color: inherit; text-decoration: none; border-radius: var(--card-radius); }
@@ -633,7 +629,7 @@
 
   /* ---------- properties: filters and the bento (prototype .tabs, .bento, .tile) ---------- */
   /* The heading keeps at least 22rem (its two lines at h2 size); the filters take what is left and wrap, so a long list
-     of places can never squeeze the heading (CLAUDE.md "No overlap"). */
+     of places can never squeeze the heading (docs/site-rules.md "No overlap"). */
   .section-head { display: grid; grid-template-columns: minmax(min(100%, 22rem), 1fr) minmax(0, auto); align-items: end; gap: 16px 40px; margin-bottom: 40px; }
   /* the block sits at the right; its two rows share one left edge, so "All places" and "Any landscape" line up */
   /* one row (Hick's law): the place tabs, then the landscape menu; wraps, never squeezes */
@@ -724,7 +720,7 @@
   /* ---------- WhatsApp (WhatsAppChat): the mark alone, then the label once the guest scrolls, gone near the footer ---------- */
   .wa-fab { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-sticky); height: 56px; min-width: 56px; gap: 0; padding-inline: 16px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
     transition: padding var(--duration-slow) var(--easing-standard), gap var(--duration-slow) var(--easing-standard), opacity var(--duration-slow) var(--easing-standard), transform var(--duration-slow) var(--easing-standard), visibility 0s; }
-  /* the real WhatsApp mark (user, 2026-12-03), in the button's own colour: the logo and photos are the only colour (CLAUDE.md) */
+  /* the real WhatsApp mark (user, 2026-12-03), in the button's own colour: the logo and photos are the only colour (docs/site-rules.md) */
   .wa-fab svg { width: 24px; height: 24px; flex: none; }
   .wa-fab-label { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width var(--duration-slow) var(--easing-standard), opacity var(--duration-fast) linear; }
   .wa-fab[data-phase="full"] { gap: 10px; padding-inline: 18px 24px; }
@@ -1592,7 +1588,7 @@ html { scrollbar-gutter: stable; }
 html.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: hidden; }
 
 /* ---------- "Why guests come back" (Sections.tsx Proof): an editorial graphite band (user, 2026-12-03: "more premium").
-   Unlayered so the band's white type wins over the heading's ink utility. Neutral graphite only (CLAUDE.md colour). ---------- */
+   Unlayered so the band's white type wins over the heading's ink utility. Neutral graphite only (docs/site-rules.md colour). ---------- */
 .proof-band { background: linear-gradient(160deg, #2C2C2E 0%, #161618 55%, #111113 100%); color: #FFFFFF; }
 .proof-band .text-fg-primary { color: #FFFFFF; }
 .proof-band .eyebrow { color: rgb(255 255 255 / 0.56); }
@@ -1663,7 +1659,7 @@ html[data-motion] :is(.stay-hero .hero-copy, .info-hero .hero-plate) > .eyebrow:
 
 /* ---------- Partner with us: line drawings (components/partner), three styles to choose from (?visuals=a|b|c) ----------
    A, the default: ink blueprint tiles on each panel. B: light tiles with ink lines. C: one blueprint strip, the four
-   models built left to right, above plain panels. Colourless throughout (CLAUDE.md, colour and glass). */
+   models built left to right, above plain panels. Colourless throughout (docs/site-rules.md, colour and glass). */
 .partner-art { display: block; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .partner-art .art-faint { opacity: 0.45; }
 .partner-art .art-win { fill: currentColor; fill-opacity: 0.22; stroke: currentColor; }

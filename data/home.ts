@@ -1,6 +1,6 @@
 /**
  * Homepage copy, loaded from copy/pages/home.md (reviewed by the copy session) with names from copy/naming.md.
- * Brand-level copy names no state and no count (CLAUDE.md, brand scope); lists of places come from data/properties.ts.
+ * Brand-level copy names no state and no count (docs/site-rules.md, brand scope); lists of places come from data/properties.ts.
  * Anything the copy marks as a CLIENT placeholder is left out, never rendered; lib/content.test.ts checks both.
  */
 import { featureEntries } from "./features.ts";
@@ -94,7 +94,7 @@ export const proof = {
   // no awards in this band (user, 2026-12-03); one review per open property, up to three, side by side
   quotesTitle: "In our guests' words",
   // Reproduced as captured (copy/pages/home.md). The client is asked for permission to show these names.
-  // `rating` (1–5) shows as stars: only a rating the review itself carried, never assumed (CLAUDE.md "Reviews"); the old
+  // `rating` (1–5) shows as stars: only a rating the review itself carried, never assumed (docs/site-rules.md "Reviews"); the old
   // site showed none for these two, so they have none until the client gives the source and its rating [B-09].
   quotes: [
     {

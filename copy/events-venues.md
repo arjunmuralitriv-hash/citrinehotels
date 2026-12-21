@@ -2,7 +2,7 @@
 
 Shared by `pages/weddings-and-events.md`, `pages/weddings.md` and `pages/meetings-and-events.md`. The build reads one `eventVenues` list. Cards, the finder, the "At a glance" table and the `EventVenue` structured data all come from it. No page hard-codes a venue, a count or a capacity.
 
-**Rules** (`CLAUDE.md`, "Weddings, Events and MICE"):
+**Rules** (`docs/site-rules.md`, "Weddings, Events and MICE"):
 - A card shows **only confirmed facts**. An unconfirmed number is never written; the field stays empty and the card says "Ask us".
 - No prices.
 - No role line on any card. Role lines belong to the property pages. Torres de Selma never carries one.

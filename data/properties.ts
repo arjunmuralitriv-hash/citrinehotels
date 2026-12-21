@@ -1,5 +1,5 @@
 /**
- * Every property in Citrine's portfolio, grouped country, then region, then property (CLAUDE.md, brand scope).
+ * Every property in Citrine's portfolio, grouped country, then region, then property (docs/site-rules.md, brand scope).
  * Nothing in the site assumes how many there are or where they are. Shaped like CMS documents (plain data, image as { src, width, height, alt }) so it can move to a CMS later.
  */
 
@@ -258,7 +258,7 @@ export const properties: Property[] = [
     heroFact: "A restored early-1900s bungalow in the city",
     fact: "A restored century-old bungalow with five rooms and a garden for events.",
     locationNote: "1 km from Thiruvananthapuram Central station; 10 km from the airport.",
-    // CLAUDE.md "Associated properties" (2026-12-01): the same line for Amritha, Lotus Desaru and Torres de Selma
+    // docs/site-rules.md "Associated properties" (2026-12-01): the same line for Amritha, Lotus Desaru and Torres de Selma
     role: "An associated property of Citrine Hotels and Resorts",
     // the property's own site schema (content/external/amritha-heritage-web.md)
     coordinates: { lat: 8.489801, lng: 76.9581736 },

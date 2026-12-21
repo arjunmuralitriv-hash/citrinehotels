@@ -2,7 +2,7 @@
 
 Sections follow `research/homepage-flow.md` (sections 0–9). `[CLIENT: …]` marks a fact we do not have; see `client-questions.md`.
 
-Brand scope (`CLAUDE.md`): the homepage is brand level, so its title, meta, H1, hero lines, section names and footer line name no state and no count. Country, region and place names appear only as facts about properties, and every list, map and count on this page is generated from the property data, grouped by country, then region, so it holds for the three countries in the group today and for more or fewer properties. The Kerala-wide search terms belong to the region page `/stays/india/kerala/` (`region-kerala.md`).
+Brand scope (`docs/site-rules.md`): the homepage is brand level, so its title, meta, H1, hero lines, section names and footer line name no state and no count. Country, region and place names appear only as facts about properties, and every list, map and count on this page is generated from the property data, grouped by country, then region, so it holds for the three countries in the group today and for more or fewer properties. The Kerala-wide search terms belong to the region page `/stays/india/kerala/` (`region-kerala.md`).
 
 | Field | Value |
 |---|---|

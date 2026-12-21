@@ -9,7 +9,7 @@ test("content files hold no [CLIENT: or [VERIFY: placeholder", () => {
   for (const f of files) assert.doesNotMatch(readFileSync(f, "utf8"), /\[(CLIENT|VERIFY):/, f);
 });
 
-// Brand scope (CLAUDE.md): brand-level copy names no state and no count; places and counts come from the data.
+// Brand scope (docs/site-rules.md): brand-level copy names no state and no count; places and counts come from the data.
 import { faqItems, footer, hero, homeFaqs, intro, nav, places, seo } from "../data/home.ts";
 import { teamPage } from "../data/team.ts";
 import { placeGroups, properties } from "../data/properties.ts";
@@ -41,14 +41,14 @@ test("the places answer lists every country from the data", () => {
   for (const c of new Set(properties.map((p) => p.country))) assert.match(a, new RegExp(c), c);
 });
 
-// Client decision (CLAUDE.md, Citrine's role): nothing may say Citrine manages, operates or runs Torres de Selma.
+// Client decision (docs/site-rules.md, Citrine's role): nothing may say Citrine manages, operates or runs Torres de Selma.
 test("no string about Torres de Selma states Citrine's role", () => {
   const torres = properties.find((p) => p.name === "Torres de Selma")!;
   const strings = [JSON.stringify(torres), ...faqs.map((f) => f.a).filter((a) => a.includes(torres.name))];
   for (const s of strings) assert.doesNotMatch(s, /managed by|manages|operated by|run by/i, s);
 });
 
-// CLAUDE.md "Prices": no prices anywhere on the site. Every visible string comes from data/ and config/, so a rupee
+// docs/site-rules.md "Prices": no prices anywhere on the site. Every visible string comes from data/ and config/, so a rupee
 // amount there would reach a page. docs/browser-checks-stay.mjs checks the rendered page as well.
 test("no price in any content file", () => {
   for (const f of files) assert.doesNotMatch(readFileSync(f, "utf8"), /₹\s*\d|\bRs\.?\s*\d|\bINR\s*\d/i, f);
@@ -115,7 +115,7 @@ test("client answers: legal name, reply time, socials, enquiries for the associa
   }
 });
 
-// Torres de Selma's page (CLAUDE.md role lines and prices): no role line, no price, no Wi-Fi promised, adults-only stated,
+// Torres de Selma's page (docs/site-rules.md role lines and prices): no role line, no price, no Wi-Fi promised, adults-only stated,
 // and its arrival steps in Simplified Technical English (at most 20 words a sentence).
 test("the Torres de Selma page: no role, no price, no Wi-Fi, short instructions", () => {
   const s = stayPages.find((x) => x.slug === "torres-de-selma-catalonia")!;

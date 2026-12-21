@@ -1,5 +1,5 @@
 /**
- * The site's content rules (CLAUDE.md) as checks the Studio runs on every text field (sanity/schema.ts withRules), so an
+ * The site's content rules (docs/site-rules.md) as checks the Studio runs on every text field (sanity/schema.ts withRules), so an
  * editor sees the problem before publishing. Pure functions: lib/cms.test.ts runs today's content through them.
  *   errors (block publishing): a role line, booking language; on brand-level text, a count of places
  *   warnings: a price anywhere but offers and packages; a state named in brand-level text (a warning, as a proper name

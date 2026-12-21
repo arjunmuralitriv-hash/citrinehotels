@@ -63,7 +63,7 @@ Read from computed styles on https://citrinehotels.com, 2026-11-30. The site run
 
 None of those colours or fonts appear in the logo. They belong to the theme, which explains why the logo looks foreign on the current site. This system **replaces** them with values taken from the logo.
 
-> Note for the orchestrator: the brief expected citrine yellows and golds. The actual logo is pink → orange, with amber only as a highlight. The amber is handled explicitly in §3.3.
+> Note: the brief expected citrine yellows and golds. The actual logo is pink → orange, with amber only as a highlight. The amber is handled explicitly in §3.3.
 
 ---
 

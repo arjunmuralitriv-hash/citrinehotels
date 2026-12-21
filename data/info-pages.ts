@@ -5,7 +5,7 @@ import { contact } from "../config/contact.ts";
  * - Partner with us (user, 2026-12-05): general content until the client answers research/partner-with-us-plan.md §7.
  * - Our Story (user, 2026-12-05): "the marketable parts" of content/external/citrine-company-research.md §9 and the due
  *   diligence (content/external/prasad-manjali-due-diligence.md), confirmed facts only. No founding year, awards, counts
- *   in copy, "leading", or role lines (CLAUDE.md); counts come from data on the page.
+ *   in copy, "leading", or role lines (docs/site-rules.md); counts come from data on the page.
  */
 export type InfoSection =
   | { kind: "text"; heading: string; paragraphs: string[] }
@@ -28,7 +28,7 @@ export type InfoPage = {
   hero: { src: string; position?: string };
   /** A button in the hero. */
   heroCta?: { label: string; href: string };
-  /** A strip of figures under the hero, counted from the places (never typed in: CLAUDE.md). */
+  /** A strip of figures under the hero, counted from the places (never typed in: docs/site-rules.md). */
   figures?: boolean;
   sections: InfoSection[];
 };

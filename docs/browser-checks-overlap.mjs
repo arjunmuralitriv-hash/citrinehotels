@@ -1,4 +1,4 @@
-// CLAUDE.md "No overlap": runs docs/no-overlap.js on the pages that list places, at every width from a small phone to a
+// docs/site-rules.md "No overlap": runs docs/no-overlap.js on the pages that list places, at every width from a small phone to a
 // wide desktop, first as the data stands and then with every list doubled and one long name (places a CMS adds later).
 // Exits non-zero on any overlap. Usage (Playwright available): node docs/browser-checks-overlap.mjs [baseUrl]
 import { chromium } from "playwright";

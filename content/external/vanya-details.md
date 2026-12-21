@@ -1,6 +1,6 @@
 # Vanya Holiday Resort: client details sheet (2026-11-30)
 
-Source: "VANYA RESORT By Citrine Details.pdf", supplied by the user on 2026-11-30 (6 pages, from Citrine Central Reservation; signed "Sandeep S, Executive - Central Reservation, HP: +91 7356777860"). This is client-supplied and outranks the old website where they differ. Text below is transcribed as written (spelling kept); the orchestrator's notes are marked NOTE.
+Source: "VANYA RESORT By Citrine Details.pdf", supplied by the user on 2026-11-30 (6 pages, from Citrine Central Reservation; signed "Sandeep S, Executive - Central Reservation, HP: +91 7356777860"). This is client-supplied and outranks the old website where they differ. Text below is transcribed as written (spelling kept); the developer's notes are marked NOTE.
 
 Extracted images: `content/external/vanya-pdf/` (`p1-1` is the Vanya letterhead logo, not for the site; `p1-2`…`p1-5` property photos, 1280×852 and 1024×682; `p2-2` Bulbul room 801×534; `p2-3` Woodpecker room 872×544; `p3-2` Hornbill room 1012×657; `page-N.png` are low-resolution page previews only).
 

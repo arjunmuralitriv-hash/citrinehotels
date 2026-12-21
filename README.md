@@ -1,6 +1,5 @@
 # Citrine Hotels and Resorts website
 
-The production site for Citrine Hotels and Resorts: Next.js 16 (App Router, Turbopack), TypeScript (strict), Tailwind CSS v4, Lenis and anime.js. Two routes exist so far: the homepage (`/`) and Our Team (`/our-team`). Decisions and rules for working here are in `CLAUDE.md` and `AGENTS.md`.
 
 ## Run it
 
@@ -21,7 +20,6 @@ npm run typecheck    # tsc --noEmit
 npm test             # enquiry validation, and a guard that no copy placeholder ([CLIENT: / [VERIFY:) is in data/ or config/
 ```
 
-`npm run dev` adds a managed "Next.js agent rules" block to `AGENTS.md` (Next.js 16 does this; set `agentRules: false` in `next.config.ts` to stop it). Production commands don't touch it.
 
 ## Deploy to Vercel
 
@@ -41,7 +39,7 @@ npm test             # enquiry validation, and a guard that no copy placeholder 
 | Team | `data/team.ts`, from `copy/pages/our-team.md`: the four people, their titles and role lines. Add a `bio` and it renders |
 | Structured data | `lib/schema.ts` and `components/JsonLd.tsx`, built from the same data as the page; only known facts (no street address, Instagram or language until confirmed) |
 | Site URL | `config/site.ts` (`NEXT_PUBLIC_SITE_URL`) |
-| Look | `prototypes/revised-direction.html` is the spec (CLAUDE.md "DESIGN DIRECTION CONFIRMED"). Colour and type are set at the top of `app/globals.css`: white, neutral greys and ink only (the design system's coloured ramps are replaced by equal-luminance greys there, without editing `design-system/`); Newsreader, Source Serif 4 and Outfit via `next/font` in `app/layout.tsx`. `lib/neutral.test.ts` and `docs/browser-checks-neutral.mjs` fail on any tinted colour |
+| Look | `prototypes/revised-direction.html` is the spec (docs/site-rules.md "DESIGN DIRECTION CONFIRMED"). Colour and type are set at the top of `app/globals.css`: white, neutral greys and ink only (the design system's coloured ramps are replaced by equal-luminance greys there, without editing `design-system/`); Newsreader, Source Serif 4 and Outfit via `next/font` in `app/layout.tsx`. `lib/neutral.test.ts` and `docs/browser-checks-neutral.mjs` fail on any tinted colour |
 | Buttons and glass | `.btn-primary` (ink glass, white label), `.btn-secondary` and `.icon-btn` (clear glass, ink label), `.glass` for the header, dock and phone bar, all in `app/globals.css`; `components/Glass.tsx` adds the pointer highlight and, in Chromium, the refraction filter. Solid fallbacks for no backdrop-filter, reduced transparency and more contrast |
 | Properties bento | `lib/bento.ts` (+ `.test.ts`): justified rows where each tile keeps its photo's own ratio; `components/sections/PlacesFilter.tsx` re-partitions on a filter or at the tablet width |
 | Phone, WhatsApp, email, social | `config/contact.ts`: the one place to change them |

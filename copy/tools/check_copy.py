@@ -3,7 +3,7 @@ import re,sys,pathlib
 d=pathlib.Path(sys.argv[1]); prim={}; bad=0
 # verify-register.md (client 2026-12-01): every inline register ID in a page must have a row there
 REG=set(re.findall(r'^\| ([A-Z]{1,2}-\d{2,3}) \|',(pathlib.Path(__file__).parent.parent/'verify-register.md').read_text(encoding='utf-8'),re.M))
-# brand scope (CLAUDE.md): counts come from data; brand-level pages name no state in their SEO fields
+# brand scope (docs/site-rules.md): counts come from data; brand-level pages name no state in their SEO fields
 BRAND={'home.md','stays.md','our-story.md','our-team.md','contact.md','travel-trade.md','hotel-management.md'}
 STATES=r'\b(kerala|india|tamil nadu|karnataka|goa|malaysia|johor|desaru|spain)\b'
 BANNED=[r'\b(seven|nine)\b',r'\bluxur',r'world-class',r'responsible hospitality',r'book now',r'check availability',r'25\+',r'10k\+',r'4\.8/5']
@@ -32,7 +32,7 @@ for f in sorted(d.glob('*.md')):
     if f.name in BRAND:
         for n,v in (('primary',p),('title',t),('meta',m),('H1',h)):
             if v and re.search(STATES,v,re.I): issues.append(f'brand page names a state in {n}')
-    # CLAUDE.md "Citrine's role" (2026-12-01): associated properties may say only "An associated property of Citrine Hotels
+    # docs/site-rules.md "Citrine's role" (2026-12-01): associated properties may say only "An associated property of Citrine Hotels
     # and Resorts"; no management claim on their page or beside their name elsewhere
     ROLE=r'managed by|\bmanages\b|\bmanaging\b|operated by|\boperates\b|run by|a citrine (hotel|resort|property)|"parentOrganization"'
     for slug,name in (('torres-de-selma','torres de selma'),('lotus-desaru','lotus desaru'),('amritha-heritage','amritha heritage')):
@@ -46,7 +46,7 @@ for f in sorted(d.glob('*.md')):
     # client decision 2026-11-30: no rupee prices on property or region pages (rates live in content/ only)
     if f.name.startswith(('stays-','region-')):
         for mm in re.finditer(r'₹\s?\d|\bRs\.?\s?\d|\bINR\s?\d',s): issues.append(f'rupee amount on property page: …{s[max(0,mm.start()-40):mm.end()+20]}…'.replace('\n',' '))
-    # CLAUDE.md "Weddings, Events and MICE": never imply a venue is outsourced or not Citrine's
+    # docs/site-rules.md "Weddings, Events and MICE": never imply a venue is outsourced or not Citrine's
     if f.name in ('weddings-and-events.md','weddings.md','meetings-and-events.md'):
         for mm in re.finditer(r"partner|third[- ]part|outsourc|vendor|don.t own|not (our|Citrine.s) own|external venue",body,re.I): issues.append(f'venue-sourcing word "{mm.group()}"')
     # client 2026-12-01: Vanya has no spa and no conference hall; page copy (after **BODY**) may not pair them

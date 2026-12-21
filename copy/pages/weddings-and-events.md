@@ -1,6 +1,6 @@
 # Weddings, Events and MICE (hub)
 
-This page replaces the draft of the same name (2026-12-01, client go-ahead: `CLAUDE.md`, "Weddings, Events and MICE"). It is the hub for two child pages: `weddings.md` and `meetings-and-events.md`. Venue cards, the finder and the comparison all come from `copy/events-venues.md`. Do not hard-code a venue, a count or a capacity here.
+This page replaces the draft of the same name (2026-12-01, client go-ahead: `docs/site-rules.md`, "Weddings, Events and MICE"). It is the hub for two child pages: `weddings.md` and `meetings-and-events.md`. Venue cards, the finder and the comparison all come from `copy/events-venues.md`. Do not hard-code a venue, a count or a capacity here.
 
 **Positioning.** Citrine plans and arranges the event wherever the client needs it. Its places are the featured venues, and a brief for anywhere else gets the same answer: we'll find the right venue and arrange it. Never write, or let a layout suggest, that a venue is outsourced, a partner's, a third party's or "not ours". There are no prices.
 

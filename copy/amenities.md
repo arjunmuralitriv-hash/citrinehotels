@@ -6,7 +6,7 @@ This file feeds two things on each property page:
 
 The build maps every **key** below to one icon and one label. Use the keys exactly as written; a missing key means "show nothing", never a default.
 
-**Rules** (`CLAUDE.md`, "Content caution"; orchestrator brief 2026-12-01):
+**Rules** (`docs/site-rules.md`, "Content caution"; brief 2026-12-01):
 - **Confirmed facts only, each with its source.**
 - **Source order:** the client's sheets and brochures in `content/external/` come first. The property's own website (Lotus Desaru, Torres de Selma) comes next. `content/properties.md` (the old Citrine site) is used only where nothing from the client contradicts it.
 - **Nothing inferred from photographs.** For example, no TV or kettle because one appears in a picture.
@@ -144,7 +144,7 @@ Room rows also carry these fields, where stated: `size` (sq ft for India, m² fo
 - **Every room** (Bulbul, Woodpecker and Hornbill alike):
   - `air-conditioning`, `tv`, `kettle` [V, client answer 2026-12-01]
   - `wifi`, `breakfast` (buffet) [V, inclusions]
-  - `bed-king` (orchestrator, 2026-12-01; it matches the king-size beds in the sheet's room photos, but no written source states it, so the client should confirm)
+  - `bed-king` (developer, 2026-12-01; it matches the king-size beds in the sheet's room photos, but no written source states it, so the client should confirm)
 - **Room types** [V]: Bulbul (2 rooms), Woodpecker (8), Hornbill (4). No sizes are stated.
 - **Open:** [CLIENT: view, balcony and sitting area for each room type.]
 

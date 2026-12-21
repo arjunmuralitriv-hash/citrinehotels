@@ -2,7 +2,7 @@
  * Copy for /weddings-and-events and its two paths, from copy/pages/weddings-and-events.md, weddings.md and
  * meetings-and-events.md (reviewed 2026-12-01). Every client question in the copy is left out. Venues, capacities and counts come
  * from data/events.ts; a number written here must also be in that data (lib/events.test.ts). Never say or imply that a
- * venue is outsourced or not Citrine's (CLAUDE.md "Weddings, Events and MICE"). No prices.
+ * venue is outsourced or not Citrine's (docs/site-rules.md "Weddings, Events and MICE"). No prices.
  */
 import type { Occasion } from "./events.ts";
 import type { Faq } from "./home.ts";
@@ -56,7 +56,7 @@ export const hub: EventPage = {
     description: "Weddings, conferences, offsites and incentive trips, planned by one team. Choose a featured venue, or send a brief and we'll find the right one, anywhere.",
   },
   label: "Weddings & Events",
-  // the client's copy (user, 2026-12-08); its "source" is written "find" (CLAUDE.md "Weddings, Events and MICE")
+  // the client's copy (user, 2026-12-08); its "source" is written "find" (docs/site-rules.md "Weddings, Events and MICE")
   eyebrow: "Weddings, Meetings & Events",
   h1: "The right setting. Every detail taken care of.",
   lede: "A wedding by the water. A celebration on a garden lawn. A conference overlooking the sea. A leadership retreat in the hills. Whatever brings people together, Citrine helps you find the right setting and bring the occasion to life. We work with a selection of distinctive venues across India and overseas, and can find additional locations when your plans call for something different. From the venue and guest accommodation to menus, décor, transfers and event-day coordination, one team brings the arrangements together. You focus on the occasion. We'll take care of what goes into making it happen.",

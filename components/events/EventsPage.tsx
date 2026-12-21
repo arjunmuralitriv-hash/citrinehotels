@@ -1,4 +1,4 @@
-/** /weddings-and-events and its two paths (CLAUDE.md "Weddings, Events and MICE"; copy reviewed 2026-12-01). Server component. */
+/** /weddings-and-events and its two paths (docs/site-rules.md "Weddings, Events and MICE"; copy reviewed 2026-12-01). Server component. */
 import Image from "@/components/Img";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";

@@ -48,7 +48,7 @@ Source keys (all on `https://www.torresdeselma.com`, captured 2026-12-02):
 
 ## Programmes (Ayurveda retreats)
 
-Each programme page has the same shape: day 1 arrival and assessment, the treatment days, a closing consultation, departure; a "Before you arrive" note (diet changes one to two weeks before; a health questionnaire after booking; tell them about medical conditions, medication or recent surgery; keep taking prescribed medication); a list of set dates with "Request this date"; and an "Enquire about this programme" form. Rates below are **source only: Citrine shows no prices** (`CLAUDE.md`, Prices).
+Each programme page has the same shape: day 1 arrival and assessment, the treatment days, a closing consultation, departure; a "Before you arrive" note (diet changes one to two weeks before; a health questionnaire after booking; tell them about medical conditions, medication or recent surgery; keep taking prescribed medication); a list of set dates with "Request this date"; and an "Enquire about this programme" form. Rates below are **source only: Citrine shows no prices** (`docs/site-rules.md`, Prices).
 
 | Programme | Length | Focus in brief | Rate shown (source only) | Page |
 |---|---|---|---|---|
@@ -146,7 +146,7 @@ Each programme page has the same shape: day 1 arrival and assessment, the treatm
 ## Not for Citrine's copy
 
 - Rates (table above): source only.
-- Guest testimonials now quoted on the home page (Gerard, Greet, Harry, Maryam, Nuria, Guillermo): not used. Reviews on Citrine come only from the property's Google listing and its own videos (`CLAUDE.md`, Reviews).
+- Guest testimonials now quoted on the home page (Gerard, Greet, Harry, Maryam, Nuria, Guillermo): not used. Reviews on Citrine come only from the property's Google listing and its own videos (`docs/site-rules.md`, Reviews).
 - "Luxury" (the site's word, defined as space and silence) is not evidence for the word in Citrine's sense.
 - Health benefits listed on programme pages are traditional claims the site itself qualifies; Citrine's copy names programmes and treatments, never outcomes.
 
@@ -172,8 +172,8 @@ Each programme page has the same shape: day 1 arrival and assessment, the treatm
 **Conflicts with what the repo already has**
 14. Map pin: the old Citrine listing's pin (10.3528744, 76.5120396) is in Kerala; the property is in Tarragona, Spain. `data/properties.ts` correctly has no coordinates (TS-02).
 15. Wi-Fi: the property has none and no mobile signal, by design. Never show a Wi-Fi icon; `copy/amenities.md` already uses `digital-detox`.
-16. Role line: `data/properties.ts` (`role`) and the earlier stay copy carry "An associated property of Citrine Hotels and Resorts". `CLAUDE.md` (2026-12-02) now says no role tag on any property. The stay copy has been updated; the `role` field in `data/properties.ts` is for the session editing that file.
-17. Prices: the earlier stay copy, its meta description and the verify register (TS-04) show "from €625" and a price table. `CLAUDE.md` says no prices anywhere. Removed from the stay copy; TS-04 can close.
+16. Role line: `data/properties.ts` (`role`) and the earlier stay copy carry "An associated property of Citrine Hotels and Resorts". `docs/site-rules.md` (2026-12-02) now says no role tag on any property. The stay copy has been updated; the `role` field in `data/properties.ts` is for the session editing that file.
+17. Prices: the earlier stay copy, its meta description and the verify register (TS-04) show "from €625" and a price table. `docs/site-rules.md` says no prices anywhere. Removed from the stay copy; TS-04 can close.
 18. Old listing: "family getaways" (the property is adults only), "business gatherings" (it hosts coaching and leadership retreats, not conventional business events), "nourishing breakfast" (full vegetarian meals on programmes), "low-radiation surroundings" (no signal and no Wi-Fi; not a health claim), "TORRES de SELMA-Spain" (the name is "Torres de Selma").
 19. Enquiries: the property's own site takes enquiries directly (form, WhatsApp, email). Citrine's page sends them to Citrine's form (client, 2026-12-01, TS-01). The client should confirm the property knows enquiries may arrive that way.
 20. Photographs: the terms say their materials may not be reproduced without written permission ([TERMS] 14). Written permission is needed before any photo below is used (TS-03).

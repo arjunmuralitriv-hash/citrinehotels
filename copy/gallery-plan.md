@@ -107,7 +107,7 @@ Gaps: no photo of the resort itself.
 
 Same as Lotus: `content/external/torres-de-selma-images.csv` points to the property's own site, not used.
 
-## Summary for the orchestrator
+## Summary
 
 - Galleries with real depth: Vanya (9), Amritha (10). The others have 1–3 photos each, mostly old-site.
 - New files in `public/images/` (brochure byte copies, logged in `docs/image-sources.md`): `amritha-front-day.jpg`, `amritha-courtyard-lanterns.jpg`, `amritha-restaurant.jpg`, `amritha-room-gabled.jpg`, `amritha-room-carved-bed.jpg`, `amritha-room-arch.jpg`, `vanya-entrance-walkway.jpg`.

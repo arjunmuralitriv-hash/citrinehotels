@@ -4,11 +4,11 @@
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" and "Cancellation" are in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
-**Role (`CLAUDE.md`, "Role lines", 2026-12-02).** No role line anywhere on the page: not in the eyebrow, captions or copy. Never "managed by", "operated by", "run by" or "a Citrine hotel", and no `parentOrganization`.
+**Role (`docs/site-rules.md`, "Role lines", 2026-12-02).** No role line anywhere on the page: not in the eyebrow, captions or copy. Never "managed by", "operated by", "run by" or "a Citrine hotel", and no `parentOrganization`.
 
 **Left out:**
-- **Prices:** none on this page (`CLAUDE.md`, Prices). The site's programme rates stay only in the content file as a source. The cancellation percentages stay, because they are policy, not prices.
-- **Guest quotes on the property's home page:** reviews on Citrine come only from Google and the property's own videos (`CLAUDE.md`, Reviews).
+- **Prices:** none on this page (`docs/site-rules.md`, Prices). The site's programme rates stay only in the content file as a source. The cancellation percentages stay, because they are policy, not prices.
+- **Guest quotes on the property's home page:** reviews on Citrine come only from Google and the property's own videos (`docs/site-rules.md`, Reviews).
 - **Health outcomes:** the site lists traditional benefits and says they are not clinically established. The page names programmes and treatments, never results.
 - **"Luxury":** the site's word, which it defines as space and silence. Not used.
 - **Bed and breakfast and single treatments:** the terms list B&B, but its page's dates ended on 1 Sep 2025. Left out until the client confirms it is still offered. Single treatments are mentioned once, without detail.
@@ -264,4 +264,4 @@ No `geo` until the client gives coordinates; do not reuse the old pin 10.3528744
 | "nourishing breakfast experiences" | Full vegetarian meals on programmes | Describes the full meals. |
 | "low-radiation surroundings" | No mobile signal and no Wi-Fi ("low electromagnetic radiation") | Says no Wi-Fi and no signal; makes no health claim. |
 | Implies Citrine | Never mentions Citrine; names its owners and the company Torres de Selma SL; takes its own enquiries | No role line (2026-12-02); no relationship in the structured data. Enquiries go to Citrine's form (client, 2026-12-01). |
-| Programme prices on an earlier draft of this page | Rates published on its site | No prices (`CLAUDE.md`); rates kept in `content/` as source only (TS-04, resolved). |
+| Programme prices on an earlier draft of this page | Rates published on its site | No prices (`docs/site-rules.md`); rates kept in `content/` as source only (TS-04, resolved). |

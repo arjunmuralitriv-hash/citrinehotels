@@ -286,14 +286,14 @@ Tel +960 672 0082 · info@medhufushiisland.com · www.medhufushiisland.com [MF p
 ## Gaps and conflicts
 
 **Not stated on the sheets**
-1. **Citrine's role** at each of the four. Three sheets point to AAA Hotels & Resorts; none mentions Citrine. The pages show no role line (`CLAUDE.md`, 2026-12-02), but the structured data needs to know whether to treat them as Citrine's.
+1. **Citrine's role** at each of the four. Three sheets point to AAA Hotels & Resorts; none mentions Citrine. The pages show no role line (`docs/site-rules.md`, 2026-12-02), but the structured data needs to know whether to treat them as Citrine's.
 2. **Coordinates for Canareef.** Not printed.
 3. **How guests reach Filitheyo** (seaplane, domestic flight or boat) and how long it takes. Only "118 km from Malé".
 4. **Occupancy and beds** for Hondaafushi and Filitheyo. Medhufushi and Canareef give them.
 5. **Meal plans** for Hondaafushi, Filitheyo and Canareef. Only Medhufushi lists them.
 6. **Check-in and check-out** for Hondaafushi, Filitheyo and Medhufushi. Only Canareef gives them.
 7. **Children's and cancellation policies** for all four.
-8. **Event capacities:** Canareef's conference hall and the wedding and vow-renewal set-ups at Medhufushi and Canareef. Never invent them (`CLAUDE.md`, Weddings, Events and MICE).
+8. **Event capacities:** Canareef's conference hall and the wedding and vow-renewal set-ups at Medhufushi and Canareef. Never invent them (`docs/site-rules.md`, Weddings, Events and MICE).
 9. **Whether Hondaafushi's over-water building** (seen on the map) is a spa, bar or something else.
 
 **Conflicts in the sheets**

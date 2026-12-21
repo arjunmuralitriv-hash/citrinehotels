@@ -2,7 +2,7 @@
  * Property pages (/stays/<slug>), one entry per property that has reviewed copy. Shaped like CMS documents so the other
  * properties follow without a new layout; a property without an entry here has no page yet.
  * Copy: copy/pages/stays-vanya-nelliampathi.md (reviewed). Facts: the client's details sheet (content/external/vanya-details.md),
- * awards and postal address from the old site. No prices anywhere (CLAUDE.md "Prices"); every client-placeholder part of the
+ * awards and postal address from the old site. No prices anywhere (docs/site-rules.md "Prices"); every client-placeholder part of the
  * copy is left out (lib/content.test.ts checks both).
  */
 import { childPolicy } from "./policies.ts";
@@ -673,7 +673,7 @@ export const stayPages: StayPage[] = [
   },
   {
     // Copy: copy/pages/stays-torres-de-selma-catalonia.md. Facts: the property's own website, re-read 2026-12-02
-    // (content/external/torres-de-selma.md). No role line (CLAUDE.md "Role lines"), no prices (rates stay in content/ only).
+    // (content/external/torres-de-selma.md). No role line (docs/site-rules.md "Role lines"), no prices (rates stay in content/ only).
     // Left out until the client answers: room capacity [TS-06], group size [TS-07], the estate's own photos
     // [TS-03], and bed and breakfast (its dates ended in 2025). "Who it suits" is covered by the intro, programmes and retreat
     // sections. The copy's "Ayurveda in Kerala" link (Vishram) is not used: its Ayurveda centre is unconfirmed [VV-02].

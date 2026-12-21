@@ -34,12 +34,12 @@ Markers inside the copy:
 - `[VERIFY: …]`: a place fact in a guide (distance, timing, opening hours) that an editor should confirm before publishing.
 - `†` (Wave page only): taken from the unpublished draft pages `/new/` and `/new1/`, waiting for the client's confirmation.
 - "Note:" paragraphs are for the developer or editor, not for the page.
-- `{count:kerala}`, `{count:all}`: a number filled from the property data at build time. No count of properties is typed anywhere (`CLAUDE.md`, brand scope).
+- `{count:kerala}`, `{count:all}`: a number filled from the property data at build time. No count of properties is typed anywhere (`docs/site-rules.md`, brand scope).
 - "Generated from the data": the list, map or answer is built from the property and region records, so it changes when the portfolio does.
 
 ## How to load it into the site
 
-The site keeps content in typed local files so it can move to a CMS later (`CLAUDE.md`). Nothing in `copy/` is code: the developer turns it into TypeScript data. A suggested shape, to adapt to whatever the homepage build already uses:
+The site keeps content in typed local files so it can move to a CMS later (`docs/site-rules.md`). Nothing in `copy/` is code: the developer turns it into TypeScript data. A suggested shape, to adapt to whatever the homepage build already uses:
 
 ```ts
 // e.g. lib/content/types.ts

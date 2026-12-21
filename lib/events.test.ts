@@ -56,7 +56,7 @@ test("only the capacities the user confirmed, and none worked out from a floor a
   for (const v of eventVenues) for (const s of v.spaces) if (s.size) assert.equal(s.capacity, undefined, `${v.slug} ${s.name}`);
 });
 
-// CLAUDE.md "Associated properties": Amritha and Lotus Desaru carry exactly the associated line, never managed, operated or
+// docs/site-rules.md "Associated properties": Amritha and Lotus Desaru carry exactly the associated line, never managed, operated or
 // run by; Torres de Selma carries no line about Citrine's role (user, 2026-12-07); venue cards carry no role line.
 test("roles: the associated properties have exactly the associated line, Torres none, none on venue data", () => {
   for (const slug of ["amritha-heritage-thiruvananthapuram", "lotus-desaru-beach-resort", "torres-de-selma-catalonia"]) {
@@ -67,7 +67,7 @@ test("roles: the associated properties have exactly the associated line, Torres 
   assert.doesNotMatch(JSON.stringify(eventVenues), /managed by|manages|operated by|run by|associated/i);
 });
 
-// CLAUDE.md "Weddings, Events and MICE": never imply a venue is outsourced; a number in the copy must be a venue fact.
+// docs/site-rules.md "Weddings, Events and MICE": never imply a venue is outsourced; a number in the copy must be a venue fact.
 test("event page copy never says a venue is outsourced, and its numbers are venue facts", () => {
   const facts = JSON.stringify(eventVenues);
   for (const page of eventPages) {

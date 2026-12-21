@@ -1,4 +1,4 @@
-// CLAUDE.md "Colour and glass": every colour the browser actually paints in the interface is white, a neutral grey or ink.
+// docs/site-rules.md "Colour and glass": every colour the browser actually paints in the interface is white, a neutral grey or ink.
 // Reads the computed colour, background, border, outline, shadow and gradient colours of every element on both pages
 // (photographs and the raster logo are content and are skipped), at 1440 and 375, plus hover on the actions.
 // Exits non-zero on failure. Usage (Playwright available): node browser-checks-neutral.mjs [baseUrl]

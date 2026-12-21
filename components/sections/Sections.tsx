@@ -243,7 +243,7 @@ function Stars({ value }: { value: number }) {
 /**
  * "Why guests come back": three guests, three places, side by side on a graphite band (user, 2026-12-03: no awards,
  * "3 reviews of different properties"). Each is a pull quote with its guest and place; a review that carries a rating
- * shows it as stars. The words stay exactly as captured: reviews are never edited (CLAUDE.md "Reviews").
+ * shows it as stars. The words stay exactly as captured: reviews are never edited (docs/site-rules.md "Reviews").
  */
 export async function Proof() {
   const { proof } = (await getSite()).home;

@@ -18,7 +18,7 @@ Status: plan only, nothing built (user, 2026-12-04). It is for owners who want a
 
 ## 2. Address and where it is linked
 
-- **URL:** `/partner-with-us`. It is brand-level, so the address names no region and no count. It works unchanged for owners in any state or country (CLAUDE.md, brand scope).
+- **URL:** `/partner-with-us`. It is brand-level, so the address names no region and no count. It works unchanged for owners in any state or country (docs/site-rules.md, brand scope).
 - **Links:**
   - **Footer:** a "Partner with us" link. Owner pages at Marriott and Hilton live in the footer ("Development").
   - **Main navigation:** add "Partner with us" under the Our Story menu, beside Our Team. It stays out of the top row, which is for guests.
@@ -35,7 +35,7 @@ Status: plan only, nothing built (user, 2026-12-04). It is for owners who want a
 | 4 | **Ways to work together** | Up to three models, each a card with "what Citrine does / what you keep". Proposed: **Full management** (Citrine runs it day to day); **Sales and marketing** (Citrine fills it, you run it); **Pre-opening support**. Client to confirm which ones it offers and their names. | No fees or percentages anywhere (prices rule). Do not name or describe any one property's arrangement (Torres de Selma rule). |
 | 5 | **How it works** | Four steps: tell us about the property → we visit and assess it → a proposal → handover or opening. No durations unless the client gives them. | Same `.steps` component as /offers. |
 | 6 | **What owners say** | Only if the client agrees: owner quotes from Citrine's 2022 site (Hills & Blues / Vanya, Contour Group, The Ladder Group), word for word, with names. Drop any for properties Citrine no longer works with (Contour has left the site). Otherwise the section is left out. | Reviews rule: never write or edit testimonials. |
-| 7 | **Our places** | A short photo strip of the places, linking to `/stays/…`. Heading: "See our places", not "Hotels we manage". The count comes from data. | No role tags, and no line saying Citrine manages every place (CLAUDE.md). |
+| 7 | **Our places** | A short photo strip of the places, linking to `/stays/…`. Heading: "See our places", not "Hotels we manage". The count comes from data. | No role tags, and no line saying Citrine manages every place (docs/site-rules.md). |
 | 8 | **Owner enquiry form** | See §4. Beside it: a contact card with an owner-facing phone and email (client to confirm), and the reply time from `config/contact.ts`. | |
 | 9 | **Questions** | Three to five FAQs, e.g.: Do I keep ownership? Does my property have to carry the Citrine name? What kinds of property do you take on? Where do you work? Is what I share kept confidential? Answers only from the client. "What does it cost?" is answered with "Fees depend on the property and the model; we set them out in the proposal", with no figures. | FAQPage JSON-LD, as on /offers. |
 

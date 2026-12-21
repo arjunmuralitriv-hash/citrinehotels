@@ -1,4 +1,4 @@
-// CLAUDE.md "No overlap": inside any element marked data-no-overlap (every list built from data, and the block that holds
+// docs/site-rules.md "No overlap": inside any element marked data-no-overlap (every list built from data, and the block that holds
 // it), no two pieces of text may overlap and no word may be squeezed across lines, at any width and for any number of
 // entries. Runs in the page; docs/browser-checks-overlap.mjs drives it.
 // noOverlap() checks the page as it is. noOverlap({ stress: true }) first doubles every marked list and gives one copied

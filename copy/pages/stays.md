@@ -1,6 +1,6 @@
 # All stays (group overview)
 
-Brand level (`CLAUDE.md`): this page lists every property in the data, grouped by country, then region, and names no place or count of its own. The Kerala-wide terms belong to the region page `/stays/india/kerala/` (`region-kerala.md`). A geography heading links to a page only where that page exists (see `seo-strategy.md`, "Countries, regions and URLs"). A new country or region adds a block; nothing here is rewritten.
+Brand level (`docs/site-rules.md`): this page lists every property in the data, grouped by country, then region, and names no place or count of its own. The Kerala-wide terms belong to the region page `/stays/india/kerala/` (`region-kerala.md`). A geography heading links to a page only where that page exists (see `seo-strategy.md`, "Countries, regions and URLs"). A new country or region adds a block; nothing here is rewritten.
 
 | Field | Value |
 |---|---|

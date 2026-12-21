@@ -1,6 +1,6 @@
 # Vishram Village: the property's own website
 
-Read 2026-12-06 from https://vishramvillage.com/ (a single-page app; routes `#/`, `#/accommodation` and each cottage, `#/medical`, `#/treatments`, `#/retreats`, `#/gallery`, `#/contact`). The user gave the address; it wins over Citrine's old listing (`content/pages/directory__business__vishram-village.md`) where they differ. Prices on the site are not recorded here (CLAUDE.md "Prices").
+Read 2026-12-06 from https://vishramvillage.com/ (a single-page app; routes `#/`, `#/accommodation` and each cottage, `#/medical`, `#/treatments`, `#/retreats`, `#/gallery`, `#/contact`). The user gave the address; it wins over Citrine's old listing (`content/pages/directory__business__vishram-village.md`) where they differ. Prices on the site are not recorded here (docs/site-rules.md "Prices").
 
 ## Used on the page
 
@@ -30,7 +30,7 @@ Read 2026-12-06 from https://vishramvillage.com/ (a single-page app; routes `#/`
 - "Seven secluded cottages" on one page and "six" on the others; the cottage list has six. The page says six.
 - Airport time given as 50, 60 and 75 minutes. The page gives the distance only (about 50 km).
 - Map coordinates on the site (8.7523° N, 76.6961° E) differ from its Google listing (8.7795, 76.6978); the page keeps the Google listing.
-- Named guest reviews (e.g. "Emma Watson, London") and "5.0" ratings: not verifiable; reviews are never written or copied (CLAUDE.md).
+- Named guest reviews (e.g. "Emma Watson, London") and "5.0" ratings: not verifiable; reviews are never written or copied (docs/site-rules.md).
 - "Accredited", "clinical", "BAMS resident physicians" (the named Chief Medical Officer is BNYS): medical claims left out; the page says Ayurveda and naturopathy treatments with a resident medical team.
 - "Revival from addictions" programme: a medical claim, left out.
 - Prices, "kids stay free", "complimentary" items and inclusive-package wording: no prices on the site.

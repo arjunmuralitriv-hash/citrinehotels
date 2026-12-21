@@ -22,7 +22,7 @@ You built the hotel. Running it every day is a different job. Citrine is a hotel
 
 ## What we run today
 
-Build note: leave the associated properties (Amritha Heritage, Torres de Selma, Lotus Desaru Beach Resort & Spa) out of this list and off this page entirely. They are not properties this page can cite as managed (client, 2026-12-01) (`CLAUDE.md`, "Citrine's role").
+Build note: leave the associated properties (Amritha Heritage, Torres de Selma, Lotus Desaru Beach Resort & Spa) out of this list and off this page entirely. They are not properties this page can cite as managed (client, 2026-12-01) (`docs/site-rules.md`, "Citrine's role").
 
 Generated from the property data, grouped by country and region, listing only properties Citrine manages. In India (Kerala):
 

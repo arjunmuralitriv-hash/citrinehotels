@@ -2,7 +2,7 @@
 
 **Sources.** Facts come from the client's 12-page brochure of 2026-12-01, transcribed in `content/external/amritha-heritage.md`, with photos in `content/external/amritha-pdf/`. It replaces the old site, where this property's page was a 404. All copy is in Citrine's words, with no sentence copied from the brochure. The client has said more documents are coming.
 
-**Role (client, 2026-12-01).** The role line is "An associated property of Citrine Hotels and Resorts" (`CLAUDE.md`). So:
+**Role (client, 2026-12-01).** The role line is "An associated property of Citrine Hotels and Resorts" (`docs/site-rules.md`). So:
 - never "Managed by Citrine";
 - no `parentOrganization` in the structured data (an associated property is not a subsidiary);
 - not listed on the owners page.

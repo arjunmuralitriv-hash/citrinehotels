@@ -1,4 +1,4 @@
-// CLAUDE.md "Colour and glass": the interface is white, neutral greys and ink; the logo and the photographs are the colour.
+// docs/site-rules.md "Colour and glass": the interface is white, neutral greys and ink; the logo and the photographs are the colour.
 // Fails if any colour literal in app/ or components/ (CSS, TSX, inline SVG) is tinted beyond neutral.
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -251,7 +251,7 @@ function CapitalBand() {
   );
 }
 
-/** Figures counted from the places, so they hold as places are added (never typed into copy: CLAUDE.md). */
+/** Figures counted from the places, so they hold as places are added (never typed into copy: docs/site-rules.md). */
 async function Figures() {
   const { countries, properties } = await getSite();
   const figures = [

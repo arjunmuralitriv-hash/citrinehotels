@@ -4,7 +4,7 @@
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
-**Role (`CLAUDE.md`, "Role lines", 2026-12-02).** No role tag on the page: the old eyebrow "Managed by Citrine Hotels and Resorts" is removed.
+**Role (`docs/site-rules.md`, "Role lines", 2026-12-02).** No role tag on the page: the old eyebrow "Managed by Citrine Hotels and Resorts" is removed.
 
 **Superseded or left out:**
 - **Prices:** none on this page. The sheet says extra adults, extra mattresses, children aged 6 to 12 and airport transfers are charged; the page says so without amounts.

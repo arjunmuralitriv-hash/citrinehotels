@@ -5,9 +5,9 @@ where they differ. The sheet itself says it combines the resort's official websi
 listings (Booking.com, Google Hotels), and lists items to confirm before distribution (end of this file). Facts below
 marked THIRD-PARTY are flagged as such by the sheet itself; do not advertise them until confirmed.
 
-NOTES (orchestrator):
-- Role: an associated property of Citrine Hotels and Resorts (CLAUDE.md). Never "managed by". The sheet's word
-  "outsourced" (for sea activities) must never reach the site (CLAUDE.md, Weddings, Events and MICE).
+NOTES (developer):
+- Role: an associated property of Citrine Hotels and Resorts (docs/site-rules.md). Never "managed by". The sheet's word
+  "outsourced" (for sea activities) must never reach the site (docs/site-rules.md, Weddings, Events and MICE).
 - Prices: none on the site, even where the sheet implies charges.
 - Telephone on the sheet: +91 95670 97777 (an Indian number, Citrine's line for this property?). Confirm before use.
 - "Malaysia's largest beach resort": a superlative from the sheet; confirm the source before using it as a claim.

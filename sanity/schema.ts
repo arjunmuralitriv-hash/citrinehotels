@@ -2,7 +2,7 @@
  * The CMS's document types, field for field the TypeScript types in data/ (the contract: lib/cms/normalize.ts maps them
  * back). One "Property" document carries everything about a place, in tabs: its card, its page (or a "coming soon" page),
  * its events venue, reviews, gallery and amenities. Publishing one gives a card in every list, a page, a sitemap entry and
- * structured data, with no code change. Field descriptions carry the site's content rules (CLAUDE.md) for the editors.
+ * structured data, with no code change. Field descriptions carry the site's content rules (docs/site-rules.md) for the editors.
  */
 import { defineArrayMember, defineField, defineType, type FieldDefinition, type Rule } from "sanity";
 import { maxLength, textError, textWarning, type Mode } from "./rules";

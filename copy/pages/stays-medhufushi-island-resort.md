@@ -4,9 +4,9 @@
 
 **House rule for practical and policy blocks** (client, 2026-12-01). "Before you travel" is in ASD-STE100 Simplified Technical English, as on the Vanya page: imperative, active voice, one instruction per sentence, no more than 20 words. Descriptive copy keeps the normal house voice.
 
-**Role (`CLAUDE.md`, "Role lines", 2026-12-02).** No role line anywhere on the page. The booklet's cover says "AAA Hotels & Resorts" and does not mention Citrine. Never "managed by", "operated by" or "run by" until the client states Citrine's role [HF-01].
+**Role (`docs/site-rules.md`, "Role lines", 2026-12-02).** No role line anywhere on the page. The booklet's cover says "AAA Hotels & Resorts" and does not mention Citrine. Never "managed by", "operated by" or "run by" until the client states Citrine's role [HF-01].
 
-**Weddings (`CLAUDE.md`, Weddings, Events and MICE).** The booklet offers weddings and vow renewals but gives no packages or guest numbers. The page says Citrine can plan the day, and invents no capacity [MF-03].
+**Weddings (`docs/site-rules.md`, Weddings, Events and MICE).** The booklet offers weddings and vow renewals but gives no packages or guest numbers. The page says Citrine can plan the day, and invents no capacity [MF-03].
 
 **Left out:**
 - **Prices:** the booklet has none, and property pages carry none.

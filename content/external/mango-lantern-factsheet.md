@@ -81,7 +81,7 @@ Travel-agency listings (not used on the page): the name "Mango Lantern Villa" an
 ## Not for the website copy
 
 - **Prices:** the brochure has none.
-- **"A Citrine Resort":** a role line under the site's rules (`CLAUDE.md`, "Role lines"); not shown.
+- **"A Citrine Resort":** a role line under the site's rules (`docs/site-rules.md`, "Role lines"); not shown.
 - **The shared kitchen, play area and picnic spots** (old site only): not in the brochure, so dropped from the page until the client confirms them (ML-02).
 
 ## What this brochure settles, and what is still open

@@ -20,7 +20,7 @@ test("a live offer has no client placeholder and no price, and names a real plac
   for (const o of offers.filter((x) => x.live)) {
     const text = JSON.stringify(o);
     assert.ok(!text.includes(TO_FILL), `${o.id}: still has a slot to fill`);
-    assert.doesNotMatch(text, /(₹|Rs\.?\s?\d|INR|RM\s?\d|€|\$\s?\d|\d+\s?%\s?off)/i, `${o.id}: no prices (CLAUDE.md)`);
+    assert.doesNotMatch(text, /(₹|Rs\.?\s?\d|INR|RM\s?\d|€|\$\s?\d|\d+\s?%\s?off)/i, `${o.id}: no prices (docs/site-rules.md)`);
     if (o.property) assert.ok(properties.some((p) => p.slug === o.property), `${o.id}: ${o.property}`);
   }
   assert.equal(new Set(offers.map((o) => o.id)).size, offers.length, "ids are unique");

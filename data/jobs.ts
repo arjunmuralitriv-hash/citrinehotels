@@ -3,7 +3,7 @@ import { contact } from "../config/contact.ts";
 /**
  * Open positions on /careers (user, 2026-12-08: the CMS feeds the open jobs, each with a deadline for applying; LinkedIn
  * may be linked). Editors add them as "Job opening" documents; none are listed here, so none are invented. A job shows
- * while it is live and its deadline has not passed (the deadline day itself included). No pay is stated (CLAUDE.md: no
+ * while it is live and its deadline has not passed (the deadline day itself included). No pay is stated (docs/site-rules.md: no
  * prices outside offers).
  */
 export type Job = {

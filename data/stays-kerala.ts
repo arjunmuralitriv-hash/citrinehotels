@@ -434,7 +434,7 @@ export const keralaStays: StayPage[] = [
   {
     // Facts: content/external/amritha-heritage.md (the client's brochure; its update block wins), then the property's own
     // site (content/external/amritha-heritage-web.md: beds, verandas, TV, Kohinoor hours, temple by road, map pin). Copy plan:
-    // copy/pages/stays-amritha-heritage-thiruvananthapuram.md. No role line (CLAUDE.md "Role lines", 2026-12-02).
+    // copy/pages/stays-amritha-heritage-thiruvananthapuram.md. No role line (docs/site-rules.md "Role lines", 2026-12-02).
     slug: "amritha-heritage-thiruvananthapuram",
     seo: {
       title: "Amritha Heritage: Heritage Hotel in Trivandrum",

@@ -64,7 +64,7 @@ Listing leads (not used on the page): ixigo lists "Neelagiri Heritage by Citrine
 ## Not for the website copy
 
 - **Prices:** the brochure has none.
-- **"A Citrine Hotel":** a role line under the site's rules (`CLAUDE.md`, "Role lines"); not shown.
+- **"A Citrine Hotel":** a role line under the site's rules (`docs/site-rules.md`, "Role lines"); not shown.
 - **"Impeccable service" and "truly memorable"** (brochure text): claims, not facts; not repeated.
 - **The meeting room's size from the photo:** the chair count is ours, not the client's; no capacity is published.
 

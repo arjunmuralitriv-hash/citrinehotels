@@ -1,8 +1,8 @@
 # Reference direction: the best parts of four sites, as one system for Citrine
 
-Written 2026-11-30 for the orchestrator's review, before the direction goes to the user. Status: **proposal**. Nothing in the site, `design-system/` or `copy/` has been changed.
+Written 2026-11-30 for review, before the direction goes to the user. Status: **proposal**. Nothing in the site, `design-system/` or `copy/` has been changed.
 
-- Prototype of the first three homepage screens: `prototypes/revised-direction.html` (serve `prototypes/` and open it; the `prototypes` entry in `.claude/launch.json` does this).
+- Prototype of the first three homepage screens: `prototypes/revised-direction.html` (serve `prototypes/` with any static server and open it).
 - Side-by-side with the current build: `prototypes/compare.html`.
 - Reference screenshots: `research/reference-screenshots/` (44 files, named `site-page-width-nn-what.jpg`).
 
@@ -224,10 +224,10 @@ Fit is judged against Citrine's situation: a group of hotels and resorts (seven 
 
 One sentence: **warm white pages and a serif voice, a slow citrine field that answers the pointer in a few chosen places, liquid-glass controls, every photo shown no larger than it can carry, and the enquiry always one click away.**
 - Lingers and CGH set the mood, Le Méridien sets the composition, and Marriott sets the order.
-- **The user's own visual vision sets the surface:** no pink in the interface, liquid-glass buttons, and fluid gradients in the Citrine colour scheme that move with the cursor (recorded in `CLAUDE.md`).
+- **The user's own visual vision sets the surface:** no pink in the interface, liquid-glass buttons, and fluid gradients in the Citrine colour scheme that move with the cursor (recorded in `docs/site-rules.md`).
 - That language is louder than any of the four references. §3.12 sets out the restraint that keeps it premium.
 
-The direction is for a **group in three countries**: India (seven properties in Kerala), Spain (Torres de Selma) and Malaysia (Lotus Desaru Beach Resort & Spa), organised country → region → property (`CLAUDE.md`, "Brand scope" and "International properties"). Nothing at brand level names a state or a count; Kerala and place names appear only as facts about a property or a region. §3.11 ("Built to expand") sets out how every part holds with more or fewer properties, regions and countries.
+The direction is for a **group in three countries**: India (seven properties in Kerala), Spain (Torres de Selma) and Malaysia (Lotus Desaru Beach Resort & Spa), organised country → region → property (`docs/site-rules.md`, "Brand scope" and "International properties"). Nothing at brand level names a state or a count; Kerala and place names appear only as facts about a property or a region. §3.11 ("Built to expand") sets out how every part holds with more or fewer properties, regions and countries.
 
 ### 3.1 Layout grid
 - 12 columns, gutter 24 px, content max 1280 px.
@@ -592,7 +592,7 @@ The 1246 column is from the run before the short-row change; that change affects
 
 **Still true from before:**
 - **Tile content:** the whole tile is the Explore link; Enquire is a separate link with the property in its accessible name; Tab goes name, Enquire, next tile; a keyboard-focused tile gets a ring around the whole tile.
-- **No role line on any tile.** Torres de Selma in particular is never labelled "Managed by", "operated by", "run by" or "a Citrine hotel", and the arrangement is not described anywhere (client decision, `CLAUDE.md` "Citrine's role").
+- **No role line on any tile.** Torres de Selma in particular is never labelled "Managed by", "operated by", "run by" or "a Citrine hotel", and the arrangement is not described anywhere (client decision, `docs/site-rules.md` "Citrine's role").
 - **Filters:** Where leads, Landscape refines; unavailable landscapes are disabled.
 - **Filter transition:** the tiles fade, the block's height eases to the new layout, and the new set unveils in reading order.
 - **At larger counts:** up to eleven properties all show; from twelve, ten show plus "See all {n} stays".
@@ -887,12 +887,12 @@ The glass controls themselves sit well with the serif type and are worth keeping
 | **Outfit and Source Serif 4** | **Keep both; add Newsreader; change roles** (from the type specimens, §3.2) | Newsreader takes display, headings, names and the italic voice; Source Serif 4 keeps the reading text; Outfit keeps the UI. Chosen against four alternatives on a specimen page | One more font family (Newsreader roman and italic, `opsz`); Source Serif 4 drops its italic; every heading class changes family; the type tokens are rewritten |
 | **The landscapes hero ("Seven Landscapes") with place index and slow auto-advance** (user's choice) | **Keep the concept; change the styling and drop the fixed count** — a **decision for the user** | Still the strongest idea for a multi-property group. Changes: white header above the photo; centred serif headline from the brand-scope copy; index generated and grouped by region and country; only photos that can fill the hero cycle; enquiry bar on the first screen; scroll-scrubbed frame shrink dropped | About a day and a half of rework in the hero component; the scroll-scrub code is deleted |
 | **Animated gradient primary button** (user's earlier choice) | **Drop; replaced by citrine liquid glass** (user's vision; supersedes my earlier solid pink-700 recommendation) | The user now asks for liquid-glass buttons. The movement the gradient button carried moves to the ground behind the glass, which reads calmer than a moving fill | Glass component and tokens; SVG refraction filter; the gradient-button code and tokens are deleted |
-| **60-30-10 colour balance** (user's earlier choice) | **Superseded** by a paper / ground / glass proportion (§3.3: about 65–70 / 20–25 / under 10) — a **decision for the user** to confirm | The old mapping put pink in the 10; with no pink in the UI and a moving ground, a proportion of surface types is what can be held and checked | The 60-30-10 screenshots and the `CLAUDE.md` rule need replacing |
+| **60-30-10 colour balance** (user's earlier choice) | **Superseded** by a paper / ground / glass proportion (§3.3: about 65–70 / 20–25 / under 10) — a **decision for the user** to confirm | The old mapping put pink in the 10; with no pink in the UI and a moving ground, a proportion of surface types is what can be held and checked | The 60-30-10 screenshots and the `docs/site-rules.md` rule need replacing |
 | **Lenis and anime.js** | **Keep (fixed by the user, not a question)** | Lenis now also feeds the ground's scroll drift on touch devices. They carry all motion in §3.9: Lenis for the scroll feel and as the single source of scroll-linked values, anime.js for the hero entrance, cycle, scrubbed hero exit, header and bar layering, reveals, filter and hover | The hero frame scrub is replaced by a smaller parallax and copy exit; the header-hide and card-unveil behaviours are new (about a day) |
 | **Enquiry bar ("dock") and sheet** | **Change the bar; keep the sheet** | The floating bottom dock becomes the bar that overlaps the hero and docks under the header (Marriott). The phone bar becomes Plan your stay \| WhatsApp \| Call (Lingers). The sheet stays and gains "Not sure yet, suggest a place" (Lingers) | Medium: dock component rework; one new select option and the copy for it |
 | No booking engine; enquiry CTAs only | **Keep** | Every reference that says "Book" is not copied. Labels stay "Plan your stay", "Enquire", "WhatsApp us", "Call" | None |
 | Copy in `copy/` | **Keep** | The prototype uses `copy/pages/home.md` and `copy/naming.md` as revised for brand scope. New: "Not sure yet, suggest a place" (an option, not a fact); a shorter Lotus Desaru place line, "A beach resort laid out for families", from the listing | Add both to `copy/` when approved |
-| **Kerala-only structure** (the built site's data and sections) | **Change** (user's correction, `CLAUDE.md`) | Country → region → property in the data; counts generated; brand-level copy without a state; "Where we are" without a Kerala outline (§3.11) | The data file gains country and region; `KeralaLine` is replaced; about two days across data, nav, filters and the map section |
+| **Kerala-only structure** (the built site's data and sections) | **Change** (user's correction, `docs/site-rules.md`) | Country → region → property in the data; counts generated; brand-level copy without a state; "Where we are" without a Kerala outline (§3.11) | The data file gains country and region; `KeralaLine` is replaced; about two days across data, nav, filters and the map section |
 
 ---
 
@@ -908,7 +908,7 @@ The glass controls themselves sit well with the serif type and are worth keeping
   - Torres de Selma and Lotus Desaru use the **user-supplied photos** (`assets/torres-de-selma.jpg`, `assets/lotus-desaru.webp`); the earlier hot-links are gone.
   - `?palette=ramp` shows alternative B; `?groundbench` makes the ground wait for the GPU each frame so its draw time is measurable.
 - **`prototypes/palette.html`**: palettes A and B, the contrast table and the logo on each, with screenshots in `prototypes/screenshots/palette/`.
-  - **Real Lenis 1.3.29 and anime.js 4.5.0** come from `prototypes/node_modules` through an import map, and the shared runtime from `prototypes/shared/common.js` (`initLenis`, `t`, `ease`, `reduce`). Serve `prototypes/` (the `prototypes` entry in `.claude/launch.json`).
+  - **Real Lenis 1.3.29 and anime.js 4.5.0** come from `prototypes/node_modules` through an import map, and the shared runtime from `prototypes/shared/common.js` (`initLenis`, `t`, `ease`, `reduce`). Serve `prototypes/` with any static server.
   - Fonts from Google (Newsreader, Source Serif 4, Outfit); Citrine's own photos from `prototypes/assets/`, including the user-supplied Neelagiri façade (`neelagiri-facade.webp`, now also used by `shared/common.js`); copy from `copy/pages/home.md` and `copy/naming.md`.
   - Screens: the header with the Stays menu, the hero and enquiry bar; About; Choose your landscape (nine properties, filters and the enquiry tile).
   - It implements everything in §3.9, items 1 to 9. The motion tokens are in the page's `:root`, named as in `design-system/tokens.css`, with the reduced-motion overrides.
@@ -1025,13 +1025,13 @@ The glass controls themselves sit well with the serif type and are worth keeping
 |---|---|---|---|
 | 1 | Torres de Selma | ~~Location unconfirmed; the old pin is in Kerala~~ **Resolved: El Pla de Manlleu, Aiguamúrcia, Catalonia, Spain** (`content/external/torres-de-selma.md`). **Still open: coordinates** (the property's own site gives none; the old Kerala pin must not be reused) | Shown under "Catalonia, Spain", with no map pin until coordinates are confirmed (or geocoded from the address with the client's approval) |
 | 2 | Torres de Selma | Address and access now known from its own site. Note from the copy session: that site does not mention Citrine and takes its own enquiries | The tile uses copy's line ("An Ayurveda retreat in a stone estate begun around 945."); who answers enquiries is a question for `client-questions.md` |
-| 3 | Torres de Selma | **Client decision: never label it "Managed by Citrine" (or "operated by", "run by", "a Citrine hotel") and do not describe the arrangement** (`CLAUDE.md`, "Citrine's role") | It appears in the bento, the Stays menu, the hero and the enquiry list like every other property, with no role line. The prototype shows no role line for any property |
+| 3 | Torres de Selma | **Client decision: never label it "Managed by Citrine" (or "operated by", "run by", "a Citrine hotel") and do not describe the arrangement** (`docs/site-rules.md`, "Citrine's role") | It appears in the bento, the Stays menu, the hero and the enquiry list like every other property, with no role line. The prototype shows no role line for any property |
 | 4 | Torres de Selma | "Low-radiation surroundings" is a health claim | Not used until the client explains and stands behind it |
 | 5 | Torres de Selma | ~~Photos: four 1024 × 427 slider strips~~ **Resolved: the user supplied a 2000 × 1334 aerial** | Large tile and a hero slide; no map position until the location is confirmed |
-| 6 | Torres de Selma | Not on the current homepage cards; the footer has a 170 × 68 `Torres.png` logo | Included as a full portfolio member per `CLAUDE.md` |
+| 6 | Torres de Selma | Not on the current homepage cards; the footer has a 170 × 68 `Torres.png` logo | Included as a full portfolio member per `docs/site-rules.md` |
 | 7 | Lotus Desaru | ~~Citrine's role is not stated~~ **Resolved: the user confirmed Citrine manages it**; "Managed by Citrine" may be stated. Still open: whether enquiries for it go through Citrine's team or the resort's own reservations | Enquire through Citrine, as for every property |
 | 8 | Lotus Desaru | Its phone "+607 – 884 2800" appears only on the listing card and in map data. Citrine's numbers are +91 | Which number guests should call is unconfirmed; the prototype shows Citrine's toll-free number site-wide |
-| 9 | Lotus Desaru | Not in the current site's nav or homepage | Included per `CLAUDE.md` |
+| 9 | Lotus Desaru | Not in the current site's nav or homepage | Included per `docs/site-rules.md` |
 | 10 | Lotus Desaru | Scale: "793 apartments, suites & penthouses" in 18 blocks on 25 acres, far larger than any Kerala property. Restaurants and facilities are unstated, and online listings disagree | Shown as a scale fact in a wide tile, with its own landscape kind (Beach); no facilities claimed |
 | 11 | Lotus Desaru | ~~Photos~~ **Resolved: the user supplied a 1536 × 1024 aerial** | Used, with a light grade; its saturated blue, pink and lilac blocks are the one photo that needs it |
 | 12 | Both | No region for Spain; no landscape kind is stated by either listing (I inferred Forest for Torres from "forests and mountains", and copy chose Beach for Lotus) | Kinds marked as inferred; the client should confirm |
@@ -1066,7 +1066,7 @@ The glass controls themselves sit well with the serif type and are worth keeping
 15. **Checks** (M): contrast (including the hero measurement per photo), keyboard path, reduced motion, no-JS first paint (server-rendered from the data), the stress and fewer-properties cases, a fresh `docs/screenshots/` set, and a Lighthouse pass.
 16. **Copy** (S): add "Not sure yet, suggest a place" and the Lotus Desaru place line to `copy/`; finish the brand-scope pass on the files listed in §3.11.
 
-`CLAUDE.md` still describes the 60-30-10 rule and the "Seven Landscapes" name. The orchestrator should update them after the user confirms decisions 1–2.
+`docs/site-rules.md` still describes the 60-30-10 rule and the "Seven Landscapes" name. The project lead should update them after the user confirms decisions 1–2.
 
 ---
 

@@ -1,6 +1,6 @@
 # Amritha Heritage, Thiruvananthapuram: client brochure (2026-12-01)
 
-Source: "Amritha_Heritage_Brochure.1.pdf", supplied by the user on 2026-12-01 (12 pages). Client-supplied; it outranks the old site, where `/amritha-heritage-trivandrum/` was a 404. More documents are to follow from the user. Facts below are transcribed; NOTE lines are the orchestrator's.
+Source: "Amritha_Heritage_Brochure.1.pdf", supplied by the user on 2026-12-01 (12 pages). Client-supplied; it outranks the old site, where `/amritha-heritage-trivandrum/` was a 404. More documents are to follow from the user. Facts below are transcribed; NOTE lines are the developer's.
 
 Images: `content/external/amritha-pdf/` (`p1-1` cover, `p2-1` the bungalow, `p4-1`, `p5-1` weddings, `p6-1` celebrations, `p7-1` corporate, `p8-1` restaurant, `p10-1`, `p11-1`, `p11-2` rooms, `p12-2` location/exterior; all 1700 px wide. `p1-2`, `p1-3`, `p12-3` are logos, not for the site. `page-N.png` are low-resolution previews).
 
