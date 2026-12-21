@@ -22,10 +22,10 @@ export type TeamMember = {
 
 /**
  * Our Team runs by hierarchy, one titled grid per group, in this order (user, 2026-12-19; 2026-12-20): Leadership (the
- * CEO and MD, and the Joint MD), the directors and corporate managers, then the staff, with the unit heads in their own
+ * CEO and MD, the Joint MD and the Executive Director), the corporate team, then the staff, with the unit heads in their own
  * group after the staff.
  */
-export const teamGroups = ["Leadership", "Executive Director", "Corporate team", "Sales and Marketing", "Reservations", "Accounts", "Unit heads"] as const;
+export const teamGroups = ["Leadership", "Corporate team", "Sales and Marketing", "Reservations", "Accounts", "Unit heads"] as const;
 export type TeamGroup = (typeof teamGroups)[number];
 
 export const teamPage = {
@@ -86,7 +86,7 @@ export const team: TeamMember[] = [
     photo: { ...webp("smitha-prasad", "Smitha Prasad, Joint Managing Director, Citrine Hotels and Resorts"), width: 1254, height: 1254 }, // new square portrait (client, 2026-12-07)
   },
   {
-    slug: "ashwadh-prasad", group: "Executive Director",
+    slug: "ashwadh-prasad", group: "Leadership", // user, 2026-12-21
     name: "Ashwadh Prasad",
     title: "Executive Director",
     role: "Brings the board's decisions into the everyday running of the company, as Executive Director.",
